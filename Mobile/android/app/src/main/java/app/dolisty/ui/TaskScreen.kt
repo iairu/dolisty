@@ -25,6 +25,8 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.HourglassEmpty
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.automirrored.outlined.Label
@@ -161,6 +163,14 @@ fun TaskScreen(state: AppState, id: String) {
                     textStyle = MaterialTheme.typography.titleMedium,
                 )
             }
+            WontDoRow(state, task)
+            if (task.archivedProject) {
+                Text(
+                    T("This project is archived: its tasks stay out of the other lists and do not remind."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.height(8.dp))
             if (preview && notes.isNotBlank()) {
                 Column(Modifier.fillMaxWidth().clickable { preview = false }.padding(4.dp)) { MarkdownText(notes) }
@@ -173,9 +183,11 @@ fun TaskScreen(state: AppState, id: String) {
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+            if (!preview) LinkSuggestions(state, id, notes) { notes = it }
             if (notes.isNotBlank()) {
                 FilterChip(selected = preview, onClick = { preview = !preview }, label = { Text(T("Preview")) })
             }
+            TaskLinks(state, task)
 
             Field(Icons.Outlined.CalendarMonth, stringResource(R.string.date)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -212,6 +224,18 @@ fun TaskScreen(state: AppState, id: String) {
                 DeadlineAndDuration(state, task)
             }
 
+            Field(Icons.Outlined.HourglassEmpty, T("Starts")) {
+                StartDateField(state, task)
+            }
+
+            Field(Icons.Outlined.Lock, T("Blocked by")) {
+                BlockersField(state, task)
+            }
+
+            Field(Icons.Outlined.Timer, T("Time spent")) {
+                TimeSpentField(state, task)
+            }
+
             Field(Icons.Outlined.Repeat, stringResource(R.string.repeat)) {
                 task.repeat?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -232,6 +256,27 @@ fun TaskScreen(state: AppState, id: String) {
                     }
                 }
                 CustomRepeatField(state, task)
+                if (task.repeat != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                        Switch(
+                            checked = task.repeatFromDue,
+                            onCheckedChange = { on -> edit { core.setRepeatFromDue(id, on) } },
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            T("Count from the due date, not from completion"),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (task.dueDate != null) {
+                        TextButton(onClick = {
+                            val next = core.skipOccurrence(id)
+                            state.changed()
+                            state.toast(next?.let { T("Skipped. Next: {date}", "date" to it) } ?: T("This repeat has no next date."))
+                        }) { Text(T("Skip this one")) }
+                    }
+                }
             }
 
             Field(Icons.Outlined.LowPriority, stringResource(R.string.priority)) {

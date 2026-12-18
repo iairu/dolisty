@@ -67,7 +67,7 @@ jobs:
       - name: Every Swift file parses with Swift 5.7
         run: |
           swiftc --version
-          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/Widget/*.swift Apple/macOS/*.swift Apple/Tests/*.swift Apple/UITests/*.swift; do
+          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/Widget/*.swift Apple/Watch/*.swift Apple/macOS/*.swift Apple/Tests/*.swift Apple/UITests/*.swift; do
             swiftc -parse -swift-version 5 "$f"
           done
       - name: The core's bindings compile and run with Swift 5.7

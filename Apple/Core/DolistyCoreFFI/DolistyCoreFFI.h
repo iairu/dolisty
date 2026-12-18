@@ -263,6 +263,11 @@ uint64_t uniffi_dolisty_mobile_fn_constructor_dolisty_open(RustBuffer dir, RustB
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_add(uint64_t ptr, RustBuffer text, RustBuffer list_id, RustBuffer parent_id, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ADD_BLOCKER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ADD_BLOCKER
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_add_blocker(uint64_t ptr, RustBuffer id, RustBuffer blocker, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ADD_PROJECT
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ADD_PROJECT
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_add_project(uint64_t ptr, RustBuffer name, RustCallStatus *_Nonnull out_status
@@ -281,6 +286,21 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_add_reminder_minutes(uint64_t ptr
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ALARMS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ALARMS
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_alarms(uint64_t ptr, uint32_t hours, uint32_t limit, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ARCHIVE_PROJECT
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ARCHIVE_PROJECT
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_archive_project(uint64_t ptr, RustBuffer id, int8_t archived, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_BLOCKER_CANDIDATES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_BLOCKER_CANDIDATES
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_blocker_candidates(uint64_t ptr, RustBuffer id, RustBuffer query, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CANCEL
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CANCEL
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_cancel(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CAPTURE
@@ -373,6 +393,11 @@ RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_preferences(uint64_t ptr, Rus
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_preview(uint64_t ptr, RustBuffer text, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PROJECT_ARCHIVED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PROJECT_ARCHIVED
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_project_archived(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PROJECTS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PROJECTS
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_projects(uint64_t ptr, RustCallStatus *_Nonnull out_status
@@ -381,6 +406,11 @@ RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_projects(uint64_t ptr, RustCa
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RECENT_PLACES
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RECENT_PLACES
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_recent_places(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REMOVE_BLOCKER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REMOVE_BLOCKER
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_remove_blocker(uint64_t ptr, RustBuffer id, RustBuffer blocker, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REMOVE_REMINDER
@@ -453,9 +483,19 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_project(uint64_t ptr, RustBuf
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_repeat(uint64_t ptr, RustBuffer id, RustBuffer text, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_repeat_from_due(uint64_t ptr, RustBuffer id, int8_t from_due, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_SOMEDAY
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_SOMEDAY
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_someday(uint64_t ptr, RustBuffer id, int8_t someday, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_START
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_START
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_start(uint64_t ptr, RustBuffer id, RustBuffer date, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_SYNC
@@ -471,6 +511,11 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_tags(uint64_t ptr, RustBuffer
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_TITLE
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_TITLE
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_title(uint64_t ptr, RustBuffer id, RustBuffer title, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SKIP_OCCURRENCE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SKIP_OCCURRENCE
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_skip_occurrence(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SYNC_INFO
@@ -918,6 +963,71 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_timeline_drag(uint64_t ptr, RustB
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_week_start(uint64_t ptr, RustBuffer day, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CHECK_PASSCODE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CHECK_PASSCODE
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_check_passcode(uint64_t ptr, RustBuffer passcode, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_FINISH_REVIEW
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_FINISH_REVIEW
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_finish_review(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOCK_AFTER_CHOICES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOCK_AFTER_CHOICES
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_lock_after_choices(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOCK_AFTER_MINUTES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOCK_AFTER_MINUTES
+uint32_t uniffi_dolisty_mobile_fn_method_dolisty_lock_after_minutes(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOCK_ENABLED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOCK_ENABLED
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_lock_enabled(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REVIEW
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REVIEW
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_review(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REVIEW_DUE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REVIEW_DUE
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_review_due(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_LOCK_AFTER_MINUTES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_LOCK_AFTER_MINUTES
+void uniffi_dolisty_mobile_fn_method_dolisty_set_lock_after_minutes(uint64_t ptr, uint32_t minutes, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_PASSCODE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_PASSCODE
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_set_passcode(uint64_t ptr, RustBuffer current, RustBuffer passcode, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_REVIEW_DAY
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_REVIEW_DAY
+void uniffi_dolisty_mobile_fn_method_dolisty_set_review_day(uint64_t ptr, uint8_t day, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_INVITE_TO_PROJECT
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_INVITE_TO_PROJECT
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_invite_to_project(uint64_t ptr, RustBuffer project_id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_IS_INVITATION
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_IS_INVITATION
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_is_invitation(uint64_t ptr, RustBuffer text, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_JOIN_INVITATION
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_JOIN_INVITATION
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_join_invitation(uint64_t ptr, RustBuffer link, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PEOPLE
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PEOPLE
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_people(uint64_t ptr, RustCallStatus *_Nonnull out_status
@@ -956,6 +1066,76 @@ void uniffi_dolisty_mobile_fn_method_dolisty_stop_share(uint64_t ptr, RustBuffer
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_YOUR_NAME
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_YOUR_NAME
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_your_name(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CLEAR_LOGGED_TIME
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CLEAR_LOGGED_TIME
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_clear_logged_time(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CREATE_LINKED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CREATE_LINKED
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_create_linked(uint64_t ptr, RustBuffer from_id, RustBuffer title, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_DELETE_FOREVER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_DELETE_FOREVER
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_delete_forever(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_EMPTY_TRASH
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_EMPTY_TRASH
+uint32_t uniffi_dolisty_mobile_fn_method_dolisty_empty_trash(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LINK_SUGGESTIONS
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LINK_SUGGESTIONS
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_link_suggestions(uint64_t ptr, RustBuffer text, RustBuffer except_id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOG_TIME
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_LOG_TIME
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_log_time(uint64_t ptr, RustBuffer id, uint32_t minutes, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PRINT_HTML
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_PRINT_HTML
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_print_html(uint64_t ptr, RustBuffer list_id, int8_t show_completed, RustBuffer title, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RESTORE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RESTORE
+uint32_t uniffi_dolisty_mobile_fn_method_dolisty_restore(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RUNNING_TIMER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RUNNING_TIMER
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_running_timer(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_START_TIMER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_START_TIMER
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_start_timer(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_STOP_TIMER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_STOP_TIMER
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_stop_timer(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_TRASH
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_TRASH
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_trash(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_DATA_LOCKED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_DATA_LOCKED
+int8_t uniffi_dolisty_mobile_fn_func_data_locked(RustBuffer dir, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_OPEN_LOCKED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_OPEN_LOCKED
+RustBuffer uniffi_dolisty_mobile_fn_func_open_locked(RustBuffer dir, RustBuffer device_name, int8_t discovery, RustBuffer passcode, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_THEME_FOR
@@ -1234,6 +1414,18 @@ void ffi_dolisty_mobile_rust_future_free_void(uint64_t handle
 void ffi_dolisty_mobile_rust_future_complete_void(uint64_t handle, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_DATA_LOCKED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_DATA_LOCKED
+uint16_t uniffi_dolisty_mobile_checksum_func_data_locked(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_OPEN_LOCKED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_OPEN_LOCKED
+uint16_t uniffi_dolisty_mobile_checksum_func_open_locked(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_THEME_FOR
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_THEME_FOR
 uint16_t uniffi_dolisty_mobile_checksum_func_theme_for(void
@@ -1258,6 +1450,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_add(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ADD_BLOCKER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ADD_BLOCKER
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_add_blocker(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ADD_PROJECT
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ADD_PROJECT
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_add_project(void
@@ -1279,6 +1477,24 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_add_reminder_minutes(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ALARMS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ALARMS
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_alarms(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ARCHIVE_PROJECT
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ARCHIVE_PROJECT
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_archive_project(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_BLOCKER_CANDIDATES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_BLOCKER_CANDIDATES
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_blocker_candidates(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CANCEL
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CANCEL
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_cancel(void
     
 );
 #endif
@@ -1390,6 +1606,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_preview(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PROJECT_ARCHIVED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PROJECT_ARCHIVED
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_project_archived(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PROJECTS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PROJECTS
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_projects(void
@@ -1399,6 +1621,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_projects(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RECENT_PLACES
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RECENT_PLACES
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_recent_places(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REMOVE_BLOCKER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REMOVE_BLOCKER
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_remove_blocker(void
     
 );
 #endif
@@ -1486,9 +1714,21 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat_from_due(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_SOMEDAY
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_SOMEDAY
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_someday(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_START
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_START
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_start(void
     
 );
 #endif
@@ -1507,6 +1747,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_tags(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_TITLE
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_TITLE
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_title(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SKIP_OCCURRENCE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SKIP_OCCURRENCE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_skip_occurrence(void
     
 );
 #endif
@@ -2044,6 +2290,84 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_week_start(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CHECK_PASSCODE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CHECK_PASSCODE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_check_passcode(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_FINISH_REVIEW
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_FINISH_REVIEW
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_finish_review(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOCK_AFTER_CHOICES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOCK_AFTER_CHOICES
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_lock_after_choices(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOCK_AFTER_MINUTES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOCK_AFTER_MINUTES
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_lock_after_minutes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOCK_ENABLED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOCK_ENABLED
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_lock_enabled(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REVIEW
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REVIEW
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_review(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REVIEW_DUE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REVIEW_DUE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_review_due(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_LOCK_AFTER_MINUTES
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_LOCK_AFTER_MINUTES
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_lock_after_minutes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_PASSCODE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_PASSCODE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_passcode(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_REVIEW_DAY
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_REVIEW_DAY
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_review_day(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_INVITE_TO_PROJECT
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_INVITE_TO_PROJECT
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_invite_to_project(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_IS_INVITATION
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_IS_INVITATION
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_is_invitation(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_JOIN_INVITATION
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_JOIN_INVITATION
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_join_invitation(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PEOPLE
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PEOPLE
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_people(void
@@ -2089,6 +2413,78 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_stop_share(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_YOUR_NAME
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_YOUR_NAME
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_your_name(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CLEAR_LOGGED_TIME
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CLEAR_LOGGED_TIME
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_clear_logged_time(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CREATE_LINKED
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CREATE_LINKED
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_create_linked(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_DELETE_FOREVER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_DELETE_FOREVER
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_delete_forever(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_EMPTY_TRASH
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_EMPTY_TRASH
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_empty_trash(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LINK_SUGGESTIONS
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LINK_SUGGESTIONS
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_link_suggestions(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOG_TIME
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_LOG_TIME
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_log_time(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PRINT_HTML
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_PRINT_HTML
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_print_html(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RESTORE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RESTORE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_restore(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RUNNING_TIMER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RUNNING_TIMER
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_running_timer(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_START_TIMER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_START_TIMER
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_start_timer(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_STOP_TIMER
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_STOP_TIMER
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_stop_timer(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_TRASH
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_TRASH
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_trash(void
     
 );
 #endif

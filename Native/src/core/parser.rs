@@ -1,8 +1,11 @@
 //! Quick add: turns "Buy milk tmrw p1 #Personal @errand 9am every week" into
 //! a title plus priority, project, tags, date, time and repeat rule.
 
+use super::datewords;
 use super::model::{Frequency, RecurrenceRule};
-use super::recurrence::{dow, is_hourly, parse_recurrence, parse_time};
+use super::recurrence::{
+    dow, first_on_or_after, is_hourly, is_monthly_pattern, parse_recurrence, parse_time,
+};
 use chrono::{Datelike, Duration, Months, NaiveDate, NaiveDateTime, Timelike, Weekday};
 use regex::Regex;
 use std::sync::LazyLock;
@@ -23,6 +26,8 @@ pub struct Parsed {
     pub duration: Option<u32>,
     /// `+Anna`: who the task is for in a shared project.
     pub assignee: Option<String>,
+    /// `start:monday`: the day it shows up in the lists.
+    pub start_date: Option<NaiveDate>,
 }
 
 fn re(p: &str) -> Regex {
@@ -45,7 +50,7 @@ static TIME_24: LazyLock<Regex> = LazyLock::new(|| re(r"\b((?:[01]?\d|2[0-3]):[0
 static RECUR: LazyLock<Regex> = LazyLock::new(|| {
     let day = "(?:mon|tues|wednes|thurs|fri|satur|sun)days?";
     re(&format!(
-        r"(?i)\bevery\s+(?:\d+\s+)?(?:hours?|days?|weeks?|months?|years?|weekdays?|{day}(?:\s+and\s+{day})*)\b"
+        r"(?i)\b(?:(?:every|monthly\s+on)\s+(?:the\s+)?(?:first|second|third|fourth|fifth|last|1st|2nd|3rd|4th|5th|\d{{1,2}}(?:st|nd|rd|th))(?:\s+(?:workday|weekday|business day|day|{day}))?(?:\s+of\s+(?:the|each|every)\s+month)?|every\s+month\s+on\s+the\s+\d{{1,2}}(?:st|nd|rd|th)|every\s+(?:\d+\s+)?(?:hours?|days?|weeks?|months?|years?|weekdays?|{day}(?:\s+and\s+{day})*))\b"
     ))
 });
 /// Single words that mean a repeat; only used when no `every …` phrase is
@@ -55,6 +60,9 @@ static RECUR_WORD: LazyLock<Regex> = LazyLock::new(|| {
 });
 
 static DEADLINE: LazyLock<Regex> = LazyLock::new(|| re(r"\{([^{}]+)\}"));
+/// `start:friday`, `start:2027-01-04`, `start:next-week` (a dash or an
+/// underscore stands for a space).
+static START: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)(?:^|\s)starts?:(\S+)"));
 static DURATION: LazyLock<Regex> = LazyLock::new(|| {
     re(
         r"(?i)\bfor\s+(?:(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hours?))?\s*(?:(\d+)\s*(?:m|min|mins|minutes?))?\b",
@@ -156,8 +164,27 @@ fn next_weekday(today: NaiveDate, target: Weekday, skip_today: bool) -> NaiveDat
     today + Duration::days(add)
 }
 
-/// The first date phrase in `text`: where it is and the day it means.
+/// The first date phrase in `text`, in English or the interface language:
+/// where it is and the day it means.
 pub fn find_date(text: &str, today: NaiveDate) -> Option<(std::ops::Range<usize>, NaiveDate)> {
+    find_date_in(text, today, crate::i18n::current().code)
+}
+
+/// [`find_date`] with the words of the language `code` besides English.
+pub fn find_date_in(
+    text: &str,
+    today: NaiveDate,
+    code: &str,
+) -> Option<(std::ops::Range<usize>, NaiveDate)> {
+    let english = find_english_date(text, today);
+    let local = datewords::find_date(text, today, code);
+    match (english, local) {
+        (Some(e), Some(l)) => Some(if l.0.start < e.0.start { l } else { e }),
+        (e, l) => e.or(l),
+    }
+}
+
+fn find_english_date(text: &str, today: NaiveDate) -> Option<(std::ops::Range<usize>, NaiveDate)> {
     if let Some(c) = ISO.captures(text) {
         if let Some(d) =
             NaiveDate::from_ymd_opt(c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?)
@@ -268,6 +295,12 @@ fn known_project(title: &str, projects: &[String]) -> Option<(std::ops::Range<us
 /// Like [`parse`], also matching project names with spaces typed after `#`
 /// when the project exists (`#Home Renovation`).
 pub fn parse_in(input: &str, now: NaiveDateTime, projects: &[String]) -> Parsed {
+    parse_lang(input, now, projects, crate::i18n::current().code)
+}
+
+/// [`parse_in`] reading the date and repeat words of the language `code`
+/// besides English.
+pub fn parse_lang(input: &str, now: NaiveDateTime, projects: &[String], code: &str) -> Parsed {
     let today = now.date();
     let mut title = input.to_string();
     let mut out = Parsed::default();
@@ -314,8 +347,19 @@ pub fn parse_in(input: &str, now: NaiveDateTime, projects: &[String]) -> Parsed 
     }
 
     if let Some(c) = DEADLINE.captures(&title) {
-        if let Some((_, date)) = find_date(&c[1], today) {
+        if let Some((_, date)) = find_date_in(&c[1], today, code) {
             out.deadline = Some(date);
+            let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+            cut(&mut title, range);
+        }
+    }
+    if let Some(c) = START.captures(&title) {
+        let phrase = c[1].replace(['-', '_'], " ");
+        let date = NaiveDate::parse_from_str(&c[1], "%Y-%m-%d")
+            .ok()
+            .or_else(|| find_date(&phrase, today).map(|(_, d)| d));
+        if let Some(date) = date {
+            out.start_date = Some(date);
             let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
             cut(&mut title, range);
         }
@@ -333,9 +377,19 @@ pub fn parse_in(input: &str, now: NaiveDateTime, projects: &[String]) -> Parsed 
     }
 
     // The repeat phrase goes first so "every 2 days" is not read as a date.
-    if let Some(m) = RECUR.find(&title).or_else(|| RECUR_WORD.find(&title)) {
-        if let Some(rule) = parse_recurrence(m.as_str()) {
+    let english = RECUR
+        .find(&title)
+        .or_else(|| RECUR_WORD.find(&title))
+        .and_then(|m| Some((m.range(), parse_recurrence(m.as_str())?)));
+    let local = datewords::find_repeat(&title, code);
+    let repeat = match (english, local) {
+        (Some(e), Some(l)) => Some(if l.0.start < e.0.start { l } else { e }),
+        (e, l) => e.or(l),
+    };
+    if let Some((range, rule)) = repeat {
+        {
             out.due_date = Some(match rule.frequency {
+                _ if is_monthly_pattern(&rule) => first_on_or_after(&rule, today),
                 Frequency::Weekdays => match today.weekday() {
                     Weekday::Sat => today + Duration::days(2),
                     Weekday::Sun => today + Duration::days(1),
@@ -353,7 +407,6 @@ pub fn parse_in(input: &str, now: NaiveDateTime, projects: &[String]) -> Parsed 
                 out.due_time = Some(format!("{:02}:00", next.hour()));
             }
             out.rule = Some(rule);
-            let range = m.range();
             cut(&mut title, range);
         }
     }
@@ -369,7 +422,7 @@ pub fn parse_in(input: &str, now: NaiveDateTime, projects: &[String]) -> Parsed 
         }
     }
 
-    if let Some((range, date)) = find_date(&title, today) {
+    if let Some((range, date)) = find_date_in(&title, today, code) {
         out.due_date = Some(date);
         cut(&mut title, range);
     }
@@ -402,6 +455,20 @@ mod tests {
     }
     fn p(s: &str) -> Parsed {
         parse(s, now())
+    }
+
+    #[test]
+    fn start_date_after_start_colon() {
+        let got = p("File taxes start:friday {2026-12-31} #Home");
+        assert_eq!(got.start_date, day(12, 11));
+        assert_eq!(got.deadline, day(12, 31));
+        assert_eq!(got.title, "File taxes");
+        assert_eq!(
+            p("Plan start:2027-01-04").start_date,
+            NaiveDate::from_ymd_opt(2027, 1, 4)
+        );
+        assert_eq!(p("Plan start:next-week").start_date, day(12, 14));
+        assert_eq!(p("Plan the start: of it").start_date, None);
     }
 
     #[test]
@@ -563,6 +630,49 @@ mod tests {
         let got = p("Review weekly friday");
         assert_eq!(got.due_date, day(12, 11));
         assert_eq!(got.title, "Review");
+    }
+
+    #[test]
+    fn days_inside_the_month() {
+        let got = p("Team retro every 2nd tuesday");
+        assert_eq!(got.title, "Team retro");
+        let rule = got.rule.unwrap();
+        assert_eq!((rule.week_of_month, rule.days_of_week), (Some(2), vec![2]));
+        assert_eq!(got.due_date, day(12, 8));
+        let got = p("Invoices every last workday 9am");
+        assert_eq!(got.title, "Invoices");
+        assert_eq!(got.rule.unwrap().workday_of_month, Some(-1));
+        assert_eq!(got.due_date, day(12, 31));
+        assert_eq!(got.due_time.as_deref(), Some("09:00"));
+        let got = p("Rent monthly on the 15th");
+        assert_eq!(got.title, "Rent");
+        assert_eq!(got.due_date, day(12, 15));
+    }
+
+    #[test]
+    fn in_the_interface_language() {
+        let sk = |s: &str| parse_lang(s, now(), &[], "sk");
+        let got = sk("Kúpiť mlieko zajtra p1 #Domov");
+        assert_eq!(got.title, "Kúpiť mlieko");
+        assert_eq!(got.due_date, day(12, 8));
+        assert_eq!(got.priority, Some(1));
+        let got = sk("Porada každý piatok 10:00");
+        assert_eq!(got.title, "Porada");
+        assert_eq!(got.rule.as_ref().unwrap().days_of_week, vec![5]);
+        assert_eq!(got.due_date, day(12, 11));
+        assert_eq!(got.due_time.as_deref(), Some("10:00"));
+        assert_eq!(sk("Zaplatiť nájom {pozajtra}").deadline, day(12, 9));
+        let de = parse_lang("Steuer machen übermorgen", now(), &[], "de");
+        assert_eq!(
+            (de.title.as_str(), de.due_date),
+            ("Steuer machen", day(12, 9))
+        );
+        let ja = parse_lang("明日 牛乳を買う", now(), &[], "ja");
+        assert_eq!((ja.title.as_str(), ja.due_date), ("牛乳を買う", day(12, 8)));
+        // English keeps working in every language.
+        assert_eq!(sk("Call mum tomorrow").due_date, day(12, 8));
+        // And other languages' words stay plain text.
+        assert_eq!(p("Kúpiť mlieko zajtra").due_date, None);
     }
 
     #[test]

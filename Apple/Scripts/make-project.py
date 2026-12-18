@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes Apple/Dolisty.xcodeproj: the iPhone/iPad app with its widget
-extension, the Mac app and the tests, from the files under Apple/. Run it after adding or removing a
+extension, the Apple Watch app, the Mac app and the tests, from the files under Apple/. Run it after adding or removing a
 Swift file or a language, and commit the result:
 
     python3 Apple/Scripts/make-project.py
@@ -15,10 +15,12 @@ import re
 here = os.path.dirname(os.path.abspath(__file__))
 apple = os.path.dirname(here)
 
-VERSION = '0.7.0'
-BUILD = '700'
+VERSION = '0.8.0'
+BUILD = '800'
 IOS_MIN = '15.0'
 MAC_MIN = '12.0'
+# A watch app in one target (no WatchKit extension) needs watchOS 9.
+WATCH_MIN = '9.0'
 
 
 def oid(*key):
@@ -98,7 +100,7 @@ def group(key, name, children, path=None):
 
 refs = {}
 folder_groups = []
-for folder in ('Shared', 'Core', 'iOS', 'Widget', 'macOS', 'Tests', 'UITests'):
+for folder in ('Shared', 'Core', 'iOS', 'Widget', 'Watch', 'macOS', 'Tests', 'UITests'):
     names = sorted(n for n in os.listdir(os.path.join(apple, folder)) if not n.startswith('.'))
     children = []
     for n in names:
@@ -121,8 +123,9 @@ ios_app = add('product/ios', 'PBXFileReference', explicitFileType='wrapper.appli
 mac_app = add('product/mac', 'PBXFileReference', explicitFileType='wrapper.application', includeInIndex='0', path='Dolisty.app', sourceTree='BUILT_PRODUCTS_DIR')
 widget_appex = add('product/widget', 'PBXFileReference', explicitFileType='wrapper.app-extension', includeInIndex='0', path='DolistyWidget.appex', sourceTree='BUILT_PRODUCTS_DIR')
 tests_bundle = add('product/tests', 'PBXFileReference', explicitFileType='wrapper.cfbundle', includeInIndex='0', path='DolistyTests.xctest', sourceTree='BUILT_PRODUCTS_DIR')
+watch_app = add('product/watch', 'PBXFileReference', explicitFileType='wrapper.application', includeInIndex='0', path='DolistyWatch.app', sourceTree='BUILT_PRODUCTS_DIR')
 uitests_bundle = add('product/uitests', 'PBXFileReference', explicitFileType='wrapper.cfbundle', includeInIndex='0', path='DolistyUITests.xctest', sourceTree='BUILT_PRODUCTS_DIR')
-products = group('Products', 'Products', [ios_app, widget_appex, mac_app, tests_bundle, uitests_bundle])
+products = group('Products', 'Products', [ios_app, widget_appex, watch_app, mac_app, tests_bundle, uitests_bundle])
 main_group = group('main', 'main', folder_groups + [products])
 del objects[main_group]['name']
 
@@ -176,6 +179,7 @@ project_common = {
     'LIBRARY_SEARCH_PATHS': ['$(inherited)', '$(PROJECT_DIR)/build/rust/$(PLATFORM_NAME)'],
     'LOCALIZATION_PREFERS_STRING_CATALOGS': 'NO',
     'MACOSX_DEPLOYMENT_TARGET': MAC_MIN,
+    'WATCHOS_DEPLOYMENT_TARGET': WATCH_MIN,
     'MARKETING_VERSION': VERSION,
     'MTL_FAST_MATH': 'YES',
     'SWIFT_INCLUDE_PATHS': ['$(inherited)', '$(PROJECT_DIR)/Core/DolistyCoreFFI'],
@@ -240,6 +244,27 @@ widget_settings = {
     'SWIFT_ACTIVE_COMPILATION_CONDITIONS': '$(inherited) DOLISTY_WIDGET',
     'SWIFT_EMIT_LOC_STRINGS': 'NO',
     'TARGETED_DEVICE_FAMILY': '1,2',
+}
+# The Apple Watch app (Watch/): no Rust core either, it shows what the
+# iPhone app sends it (iOS/WatchLink.swift). Not embedded in the iPhone
+# app by the project, so that the iPhone app builds without the watchOS
+# platform: CI (ios.yml) builds it on its own and puts it into the .ipa
+# under Dolisty.app/Watch/ when it can. In Xcode, run the "Dolisty Watch"
+# scheme on a watch paired with the iPhone the app is on.
+watch_settings = {
+    'ASSETCATALOG_COMPILER_APPICON_NAME': 'AppIcon',
+    'ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME': 'AccentColor',
+    'CODE_SIGN_STYLE': 'Automatic',
+    'DEVELOPMENT_TEAM': '',
+    'INFOPLIST_FILE': 'Watch/Info.plist',
+    'LD_RUNPATH_SEARCH_PATHS': ['$(inherited)', '@executable_path/Frameworks'],
+    'PRODUCT_BUNDLE_IDENTIFIER': 'app.dolisty.ios.watchkitapp',
+    'PRODUCT_NAME': 'DolistyWatch',
+    'SDKROOT': 'watchos',
+    'SKIP_INSTALL': 'YES',
+    'SUPPORTED_PLATFORMS': 'watchos watchsimulator',
+    'SWIFT_EMIT_LOC_STRINGS': 'NO',
+    'TARGETED_DEVICE_FAMILY': '4',
 }
 mac_settings = {
     'ASSETCATALOG_COMPILER_APPICON_NAME': 'AppIcon',
@@ -326,6 +351,11 @@ embed_widget = add('phase/ios/embed', 'PBXCopyFilesBuildPhase', buildActionMask=
 
 ios_target = app_target('ios', 'Dolisty iOS', ios_app, swift('iOS') + widget_shared_swift, refs['iOS/Assets.xcassets'], ios_settings,
                         extra_phases=[embed_widget], dependencies=[widget_dep])
+watch_target = add('target/watch', 'PBXNativeTarget', buildConfigurationList=config_list('watch', watch_settings, watch_settings),
+                   buildPhases=[phase('watch', 'PBXSourcesBuildPhase', swift('Watch')), phase('watch', 'PBXFrameworksBuildPhase', []),
+                                phase('watch', 'PBXResourcesBuildPhase', [refs['Watch/Assets.xcassets'], strings])],
+                   buildRules=[], dependencies=[], name='Dolisty Watch', productName='DolistyWatch',
+                   productReference=watch_app, productType='com.apple.product-type.application')
 mac_target = app_target('mac', 'Dolisty macOS', mac_app, swift('macOS'), refs['macOS/Assets.xcassets'], mac_settings)
 proxy = add('proxy/tests', 'PBXContainerItemProxy', containerPortal=project_id, proxyType='1',
             remoteGlobalIDString=ios_target, remoteInfo='Dolisty iOS')
@@ -354,6 +384,7 @@ objects[project_id] = {
         'TargetAttributes': {
             ios_target: {'CreatedOnToolsVersion': '14.2'},
             widget_target: {'CreatedOnToolsVersion': '14.2'},
+            watch_target: {'CreatedOnToolsVersion': '14.2'},
             mac_target: {'CreatedOnToolsVersion': '14.2'},
             tests_target: {'CreatedOnToolsVersion': '14.2', 'TestTargetID': ios_target},
             uitests_target: {'CreatedOnToolsVersion': '14.2', 'TestTargetID': ios_target},
@@ -368,7 +399,7 @@ objects[project_id] = {
     'productRefGroup': products,
     'projectDirPath': '',
     'projectRoot': '',
-    'targets': [ios_target, widget_target, mac_target, tests_target, uitests_target],
+    'targets': [ios_target, widget_target, watch_target, mac_target, tests_target, uitests_target],
 }
 
 # ---------------------------------------------------------------- write
@@ -404,8 +435,8 @@ def buildable(target, name, product):
             '               ReferencedContainer = "container:Dolisty.xcodeproj">\n            </BuildableReference>') % (target, product, name)
 
 
-def scheme(target, name, tests):
-    ref = buildable(target, name, 'Dolisty.app')
+def scheme(target, name, tests, product='Dolisty.app'):
+    ref = buildable(target, name, product)
     testables = ''
     if tests:
         testable = '         <TestableReference\n            skipped = "NO">\n            %s\n         </TestableReference>\n'
@@ -477,6 +508,8 @@ schemes = os.path.join(proj, 'xcshareddata', 'xcschemes')
 os.makedirs(schemes, exist_ok=True)
 with open(os.path.join(schemes, 'Dolisty iOS.xcscheme'), 'w') as f:
     f.write(scheme(ios_target, 'Dolisty iOS', True))
+with open(os.path.join(schemes, 'Dolisty Watch.xcscheme'), 'w') as f:
+    f.write(scheme(watch_target, 'Dolisty Watch', False, 'DolistyWatch.app'))
 with open(os.path.join(schemes, 'Dolisty macOS.xcscheme'), 'w') as f:
     f.write(scheme(mac_target, 'Dolisty macOS', False))
 print('Wrote Apple/Dolisty.xcodeproj (%d objects, %d languages)' % (len(objects), len(langs)))

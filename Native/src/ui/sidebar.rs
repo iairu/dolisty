@@ -29,9 +29,11 @@ enum Glyph {
     Focus,
     Habits,
     Logbook,
+    Trash,
     Stats,
     Templates,
     Integrations,
+    Review,
 }
 
 fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color32) {
@@ -147,6 +149,20 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
                 stroke,
             );
         }
+        Glyph::Trash => {
+            // A bin: lid, body narrowing to the bottom.
+            painter.hline((centre.x - 5.5)..=(centre.x + 5.5), centre.y - 4.0, stroke);
+            painter.hline((centre.x - 1.5)..=(centre.x + 1.5), centre.y - 5.8, stroke);
+            painter.line(
+                vec![
+                    centre + vec2(-4.2, -4.0),
+                    centre + vec2(-3.2, 5.5),
+                    centre + vec2(3.2, 5.5),
+                    centre + vec2(4.2, -4.0),
+                ],
+                stroke,
+            );
+        }
         Glyph::Stats => {
             for (i, h) in [5.0, 9.0, 12.0].into_iter().enumerate() {
                 let x = centre.x - 5.0 + i as f32 * 5.0;
@@ -165,6 +181,20 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
                 painter.vline(centre.x + dx, (body.top() - 3.5)..=body.top(), stroke);
             }
             painter.vline(centre.x, body.bottom()..=(body.bottom() + 3.5), stroke);
+        }
+        Glyph::Review => {
+            // A clipboard with a tick.
+            let r = Rect::from_center_size(centre + vec2(0.0, 0.5), vec2(11.0, 13.0));
+            painter.rect_stroke(r, CornerRadius::same(2), stroke, StrokeKind::Inside);
+            painter.hline((r.center().x - 2.5)..=(r.center().x + 2.5), r.top(), Stroke::new(2.5, colour));
+            painter.line(
+                vec![
+                    centre + vec2(-2.8, 1.0),
+                    centre + vec2(-0.6, 3.2),
+                    centre + vec2(3.0, -1.2),
+                ],
+                stroke,
+            );
         }
         Glyph::Templates => {
             let r = Rect::from_center_size(centre + vec2(1.5, 1.5), vec2(10.0, 10.0));
@@ -288,6 +318,87 @@ impl App {
             colour,
         );
         response.on_hover_cursor(egui::CursorIcon::PointingHand)
+    }
+
+    /// "Archived projects": folded until clicked, then each archived
+    /// project, to open, bring back or delete.
+    fn sidebar_archived(&mut self, ui: &mut Ui, on_tasks: bool) {
+        let p = self.pal;
+        let archived: Vec<(String, String, Color32)> = self
+            .data
+            .archived_projects()
+            .into_iter()
+            .map(|pr| {
+                (
+                    pr.id.clone(),
+                    pr.name.clone(),
+                    theme::parse_hex(&pr.color).unwrap_or(p.muted),
+                )
+            })
+            .collect();
+        if archived.is_empty() {
+            return;
+        }
+        let (rect, response) =
+            ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::click());
+        let label = t("Archived projects");
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, true, label));
+        let painter = ui.painter();
+        if response.hovered() {
+            painter.rect_filled(rect, CornerRadius::same(6), p.hover);
+        }
+        widgets::paint_arrow(
+            painter,
+            pos2(rect.left() + 13.0, rect.center().y),
+            !self.show_archived,
+            p.muted,
+        );
+        painter.text(
+            pos2(rect.left() + 26.0, rect.center().y),
+            Align2::LEFT_CENTER,
+            label.to_uppercase(),
+            theme::semi(11.0),
+            p.muted,
+        );
+        painter.text(
+            pos2(rect.right() - 8.0, rect.center().y),
+            Align2::RIGHT_CENTER,
+            archived.len().to_string(),
+            theme::body(11.5),
+            p.muted,
+        );
+        if response.clicked() {
+            self.show_archived = !self.show_archived;
+        }
+        if !self.show_archived {
+            return;
+        }
+        for (id, name, colour) in archived {
+            let active = on_tasks && self.view == View::Project(id.clone());
+            let response = self.nav_row(
+                ui,
+                &name,
+                Glyph::Dot(colour.gamma_multiply(0.5)),
+                None,
+                None,
+                active,
+                14.0,
+            );
+            if response.clicked() {
+                self.act(Action::Go(View::Project(id.clone())));
+            }
+            response.context_menu(|ui| {
+                if ui.button(t("Unarchive project")).clicked() {
+                    self.act(Action::ArchiveProject(id.clone(), false));
+                    ui.close();
+                }
+                ui.separator();
+                if ui.button(t("Delete project")).clicked() {
+                    self.act(Action::AskDeleteProject(id.clone()));
+                    ui.close();
+                }
+            });
+        }
     }
 
     fn section_label(&self, ui: &mut Ui, text: &str) {
@@ -742,6 +853,16 @@ impl App {
                                 self.open_share(&id);
                                 ui.close();
                             }
+                            if ui
+                                .button(t("Archive project"))
+                                .on_hover_text(t(
+                                    "Put it away: out of the sidebar and the other lists",
+                                ))
+                                .clicked()
+                            {
+                                self.act(Action::ArchiveProject(id.clone(), true));
+                                ui.close();
+                            }
                             ui.separator();
                             if ui.button(t("Delete project")).clicked() {
                                 self.act(Action::AskDeleteProject(id.clone()));
@@ -750,12 +871,20 @@ impl App {
                         });
                     }
                 }
+                self.sidebar_archived(ui, on_tasks);
                 self.section_label(ui, t("PLAN"));
                 let focus_label = self.focus_badge().unwrap_or_else(|| t("Focus").into());
+                let review_label = if crate::core::review::due(&self.data, self.today()) {
+                    format!("{} •", t("Weekly review"))
+                } else {
+                    t("Weekly review").to_string()
+                };
                 for (label, glyph, page) in [
                     (focus_label.as_str(), Glyph::Focus, Page::Focus),
+                    (review_label.as_str(), Glyph::Review, Page::Review),
                     (t("Habits"), Glyph::Habits, Page::Habits),
                     (t("Logbook"), Glyph::Logbook, Page::Logbook),
+                    (t("Trash"), Glyph::Trash, Page::Trash),
                     (t("Statistics"), Glyph::Stats, Page::Stats),
                     (t("Templates"), Glyph::Templates, Page::Templates),
                 ] {

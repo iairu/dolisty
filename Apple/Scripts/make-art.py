@@ -200,12 +200,14 @@ def dmg_background(scale):
 
 
 def main():
-    ios_set = os.path.join(apple, 'iOS', 'Assets.xcassets', 'AppIcon.appiconset')
-    os.makedirs(ios_set, exist_ok=True)
-    ios_icon().save(os.path.join(ios_set, 'icon-1024.png'))
-    with open(os.path.join(ios_set, 'Contents.json'), 'w') as f:
-        json.dump({'images': [{'filename': 'icon-1024.png', 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}],
-                   'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
+    # The iPhone's icon, and the same on the Apple Watch (which rounds it).
+    for platform, kind in (('iOS', 'ios'), ('Watch', 'watchos')):
+        icon_set = os.path.join(apple, platform, 'Assets.xcassets', 'AppIcon.appiconset')
+        os.makedirs(icon_set, exist_ok=True)
+        ios_icon().save(os.path.join(icon_set, 'icon-1024.png'))
+        with open(os.path.join(icon_set, 'Contents.json'), 'w') as f:
+            json.dump({'images': [{'filename': 'icon-1024.png', 'idiom': 'universal', 'platform': kind, 'size': '1024x1024'}],
+                       'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
 
     master = mac_icon(1024)
     mac_set = os.path.join(apple, 'macOS', 'Assets.xcassets', 'AppIcon.appiconset')
@@ -220,7 +222,7 @@ def main():
     with open(os.path.join(mac_set, 'Contents.json'), 'w') as f:
         json.dump({'images': images, 'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
 
-    for platform in ('iOS', 'macOS'):
+    for platform in ('iOS', 'Watch', 'macOS'):
         cat = os.path.join(apple, platform, 'Assets.xcassets')
         with open(os.path.join(cat, 'Contents.json'), 'w') as f:
             json.dump({'info': {'author': 'xcode', 'version': 1}}, f, indent=2)

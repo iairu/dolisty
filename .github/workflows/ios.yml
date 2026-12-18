@@ -66,6 +66,9 @@ jobs:
         working-directory: Apple
         run: |
           device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          # Xcode 27's simulators have two displays and simctl will not pick
+          # one; older ones have one and may not know --display.
+          shot() { xcrun simctl io "$device" screenshot --display=1 "$1" 2> /dev/null || xcrun simctl io "$device" screenshot "$1"; }
           xcrun simctl boot "$device" || true
           xcrun simctl bootstatus "$device" -b > /dev/null
           app=$(ls -d build/DerivedData/Build/Products/Debug-iphonesimulator/Dolisty.app)
@@ -76,19 +79,19 @@ jobs:
             sleep 2
             xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo > /dev/null
             sleep 8
-            xcrun simctl io "$device" screenshot "../screenshots/ios-$look.png"
+            shot "../screenshots/ios-$look.png"
           done
           xcrun simctl ui "$device" appearance light
           sleep 2
           xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyOpenTask > /dev/null
           sleep 10
-          xcrun simctl io "$device" screenshot "../screenshots/ios-task.png"
+          shot "../screenshots/ios-task.png"
           xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyOpenTask -DolistyMindMap > /dev/null
           sleep 10
-          xcrun simctl io "$device" screenshot "../screenshots/ios-mindmap.png"
+          shot "../screenshots/ios-mindmap.png"
           xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyLists > /dev/null
           sleep 8
-          xcrun simctl io "$device" screenshot "../screenshots/ios-lists.png"
+          shot "../screenshots/ios-lists.png"
       - name: Dropbox sync in the iPhone app
         working-directory: Apple
         run: |
@@ -106,6 +109,24 @@ jobs:
           grep -q '^real-dropbox: Dropbox 4' "$out"
           grep -q '^a-to-b: ok' "$out"
           grep -q '^b-to-a: ok' "$out"
+      # The Apple Watch app (Apple/Watch), put into the .ipa below when it
+      # builds. Optional: without it the .ipa is the iPhone app alone. The
+      # watchOS platform is fetched first when this Xcode lacks it.
+      - name: Apple Watch app
+        id: watch
+        continue-on-error: true
+        working-directory: Apple
+        run: |
+          xcodebuild -showsdks | grep -q watchos || xcodebuild -downloadPlatform watchOS
+          xcodebuild build -project Dolisty.xcodeproj -scheme "Dolisty Watch" -configuration Release \
+            -sdk watchos -destination 'generic/platform=watchOS' -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" > xcodebuild-watch.log 2>&1 || {
+            grep -E "error:" xcodebuild-watch.log | head -60
+            tail -40 xcodebuild-watch.log
+            exit 1
+          }
+          tail -3 xcodebuild-watch.log
+          test -d build/DerivedData/Build/Products/Release-watchos/DolistyWatch.app
       - name: Unsigned IPA for sideloading
         working-directory: Apple
         run: |
@@ -123,6 +144,14 @@ jobs:
           # Group, so the tool that signs the app for an iPhone keeps the
           # group the app and the widget share.
           test -d Payload/Dolisty.app/PlugIns/DolistyWidget.appex
+          # The watch app, where iOS installs it on the paired Apple Watch.
+          if [ "${{ steps.watch.outcome }}" = success ]; then
+            mkdir -p Payload/Dolisty.app/Watch
+            cp -R build/DerivedData/Build/Products/Release-watchos/DolistyWatch.app Payload/Dolisty.app/Watch/
+            codesign -f -s - Payload/Dolisty.app/Watch/DolistyWatch.app
+          else
+            echo "::warning::No Apple Watch app in this .ipa"
+          fi
           codesign -f -s - --entitlements Widget/DolistyWidget.entitlements Payload/Dolisty.app/PlugIns/DolistyWidget.appex
           codesign -f -s - --entitlements iOS/Dolisty.entitlements Payload/Dolisty.app
           /usr/libexec/PlistBuddy -c 'Print MinimumOSVersion' Payload/Dolisty.app/Info.plist

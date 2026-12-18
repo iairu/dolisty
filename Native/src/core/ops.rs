@@ -360,6 +360,7 @@ impl AppData {
         task.deadline = parsed.deadline;
         task.duration = parsed.duration;
         task.assignee = parsed.assignee.map(|name| self.member_name(&name));
+        task.start_date = parsed.start_date;
         task.is_recurring = parsed.rule.is_some();
         task.recurrence_rule = parsed.rule;
         task.parent_id = ctx.parent_id.clone();
@@ -397,11 +398,14 @@ impl AppData {
         };
         let stamp = Utc::now();
         let checked = !self.tasks[index].is_checked;
+        let was_cancelled = std::mem::take(&mut self.tasks[index].cancelled);
         self.tasks[index].is_checked = checked;
         self.tasks[index].updated_at = stamp;
         self.tasks[index].completed_at = checked.then_some(stamp);
         let snapshot = self.tasks[index].clone();
         if checked {
+            // Finishing a task stops its timer.
+            super::timer::settle(&mut self.tasks[index], stamp);
             self.log("completed", Some(&snapshot), "");
             let next = recurrence::next_occurrence(&snapshot, now);
             let next_id = next.as_ref().map(|t| t.id.clone());
@@ -416,7 +420,12 @@ impl AppData {
                 next_id,
             }
         } else {
-            // Karma earned for this task goes away with the tick.
+            // Karma earned for this task goes away with the tick. A
+            // cancelled task earned none.
+            if was_cancelled {
+                self.log("uncompleted", Some(&snapshot), "cancelled");
+                return Toggled::default();
+            }
             if let Some(pos) = self
                 .action_logs
                 .iter()
@@ -430,6 +439,157 @@ impl AppData {
         }
     }
 
+    /// Close an open task without doing it ("won't do"). It leaves the
+    /// lists like a ticked one but earns no karma. A repeating task moves on
+    /// to its next date. Ticking it again reopens it.
+    pub fn cancel(&mut self, id: &str, now: NaiveDateTime) -> Toggled {
+        let Some(index) = self.tasks.iter().position(|t| t.id == id) else {
+            return Toggled::default();
+        };
+        if self.tasks[index].is_checked {
+            return Toggled::default();
+        }
+        let stamp = Utc::now();
+        let task = &mut self.tasks[index];
+        task.is_checked = true;
+        task.cancelled = true;
+        task.completed_at = Some(stamp);
+        task.updated_at = stamp;
+        let snapshot = task.clone();
+        self.log("cancelled", Some(&snapshot), "");
+        let next = recurrence::next_occurrence(&snapshot, now);
+        let next_id = next.as_ref().map(|t| t.id.clone());
+        if let Some(mut next) = next {
+            self.tasks[index].is_recurring = false;
+            next.parent_id = snapshot.parent_id.clone();
+            self.tasks.push(next);
+        }
+        Toggled {
+            completed: false,
+            next_id,
+        }
+    }
+
+    /// The open tasks that must be done before this one.
+    pub fn blockers(&self, t: &Task) -> Vec<&Task> {
+        t.blocked_by
+            .iter()
+            .filter_map(|id| self.task(id))
+            .filter(|b| !b.is_checked)
+            .collect()
+    }
+    /// Whether an open task waits on another open task.
+    pub fn is_blocked(&self, t: &Task) -> bool {
+        !t.is_checked
+            && t.blocked_by
+                .iter()
+                .any(|id| self.task(id).is_some_and(|b| !b.is_checked))
+    }
+    /// The tasks that wait on this one, open or not.
+    pub fn blocking(&self, id: &str) -> Vec<&Task> {
+        self.tasks
+            .iter()
+            .filter(|t| t.blocked_by.iter().any(|b| b == id))
+            .collect()
+    }
+    /// Whether `blocker` can be made to block `id`: not itself, and not a
+    /// task that already waits on `id` (directly or further down the chain).
+    pub fn can_block(&self, id: &str, blocker: &str) -> bool {
+        if id == blocker || self.task(id).is_none() || self.task(blocker).is_none() {
+            return false;
+        }
+        let mut seen: HashSet<&str> = HashSet::new();
+        let mut queue = vec![blocker];
+        while let Some(at) = queue.pop() {
+            if at == id {
+                return false;
+            }
+            if !seen.insert(at) {
+                continue;
+            }
+            if let Some(t) = self.task(at) {
+                queue.extend(t.blocked_by.iter().map(String::as_str));
+            }
+        }
+        true
+    }
+    /// Make `blocker` a task `id` waits on. Refuses loops.
+    pub fn add_blocker(&mut self, id: &str, blocker: &str) -> bool {
+        if !self.can_block(id, blocker)
+            || self
+                .task(id)
+                .is_some_and(|t| t.blocked_by.iter().any(|b| b == blocker))
+        {
+            return false;
+        }
+        let blocker = blocker.to_string();
+        self.edit(id, "blockedBy", |t| t.blocked_by.push(blocker));
+        true
+    }
+    pub fn remove_blocker(&mut self, id: &str, blocker: &str) -> bool {
+        if !self
+            .task(id)
+            .is_some_and(|t| t.blocked_by.iter().any(|b| b == blocker))
+        {
+            return false;
+        }
+        self.edit(id, "blockedBy", |t| t.blocked_by.retain(|b| b != blocker));
+        true
+    }
+    /// Open tasks that could block `id`, best matches for `needle` first.
+    pub fn blocker_candidates(&self, id: &str, needle: &str, limit: usize) -> Vec<&Task> {
+        let needle = needle.trim().to_lowercase();
+        let Some(task) = self.task(id) else {
+            return Vec::new();
+        };
+        let mut out: Vec<&Task> = self
+            .tasks
+            .iter()
+            .filter(|t| !t.is_checked && !t.is_note() && !task.blocked_by.contains(&t.id))
+            .filter(|t| needle.is_empty() || t.title.to_lowercase().contains(&needle))
+            .filter(|t| self.can_block(id, &t.id))
+            .collect();
+        // Tasks of the same project first, then by title.
+        out.sort_by_key(|t| {
+            (
+                t.project_id != task.project_id,
+                t.display_title().to_lowercase(),
+            )
+        });
+        out.truncate(limit);
+        out
+    }
+
+    /// Put a finished project away, or bring it back.
+    pub fn archive_project(&mut self, id: &str, archived: bool) {
+        let Some(project) = self.projects.iter_mut().find(|p| p.id == id) else {
+            return;
+        };
+        if project.archived == archived {
+            return;
+        }
+        project.archived = archived;
+        project.updated_at = Utc::now();
+        let name = project.name.clone();
+        self.log_plain(
+            if archived { "archived" } else { "unarchived" },
+            &name,
+            "project",
+        );
+    }
+    /// Whether a project is archived.
+    pub fn is_archived(&self, project_id: Option<&str>) -> bool {
+        project_id
+            .and_then(|id| self.project(id))
+            .is_some_and(|p| p.archived)
+    }
+    /// Archived projects, by name.
+    pub fn archived_projects(&self) -> Vec<&Project> {
+        let mut out: Vec<&Project> = self.projects.iter().filter(|p| p.archived).collect();
+        out.sort_by_key(|p| p.name.to_lowercase());
+        out
+    }
+
     /// Delete a task and everything nested under it. Returns how many went.
     pub fn delete_task(&mut self, id: &str) -> usize {
         let Some(task) = self.task(id).cloned() else {
@@ -437,9 +597,31 @@ impl AppData {
         };
         let mut gone: HashSet<String> = self.descendants(id).into_iter().collect();
         gone.insert(id.to_string());
-        self.tasks.retain(|t| !gone.contains(&t.id));
+        let mut nested = Vec::new();
+        self.tasks.retain(|t| {
+            if !gone.contains(&t.id) {
+                return true;
+            }
+            if t.id != id {
+                nested.push(t.clone());
+            }
+            false
+        });
+        let stamp = Utc::now();
+        for t in self
+            .tasks
+            .iter_mut()
+            .filter(|t| t.blocked_by.iter().any(|b| gone.contains(b)))
+        {
+            t.blocked_by.retain(|b| !gone.contains(b));
+            t.updated_at = stamp;
+        }
         self.bury(gone.iter().cloned());
         self.log("deleted", Some(&task), "");
+        // A running timer stops with it, keeping the time.
+        let mut kept = task;
+        super::timer::settle(&mut kept, Utc::now());
+        self.put_in_trash(kept, nested);
         gone.len()
     }
 
@@ -449,11 +631,14 @@ impl AppData {
         let copy = Task {
             id: new_id(),
             is_checked: false,
+            cancelled: false,
             completed_at: None,
             created_date: stamp,
             updated_at: stamp,
             kanban_order: source.kanban_order + 0.5,
             comments: Vec::new(),
+            time_spent: 0,
+            timer_started: None,
             ..source
         };
         let new_id = copy.id.clone();
@@ -516,9 +701,14 @@ impl AppData {
         let Some(task) = self.task_mut(id) else {
             return;
         };
+        let old_title = task.display_title().to_string();
         change(task);
         task.updated_at = Utc::now();
         let snapshot = task.clone();
+        if snapshot.display_title() != old_title {
+            // `[[Old title]]` elsewhere follows the rename.
+            self.rename_links(id, &old_title, snapshot.display_title());
+        }
         self.log(
             if field == "title" {
                 "renamed"
@@ -617,6 +807,7 @@ impl AppData {
         let mut out: Vec<&Project> = self
             .projects
             .iter()
+            .filter(|p| !p.archived)
             .filter(|p| match p.parent_id.as_deref() {
                 Some(g) if known.contains(g) => g == group,
                 _ => group == DEFAULT_GROUP,
@@ -680,13 +871,29 @@ impl AppData {
         today: NaiveDate,
         query: Option<&super::filter::Query>,
     ) -> bool {
+        // A project put away shows only in its own list and in search.
+        if self.is_archived(t.project_id.as_deref())
+            && !matches!(view, View::Project(id) if t.project_id.as_deref() == Some(id.as_str()))
+            && !matches!(view, View::Search(_))
+        {
+            return false;
+        }
+        // A task that starts later waits in Upcoming (and search) until then.
+        if t.not_started(today)
+            && !matches!(view, View::Upcoming | View::Search(_))
+            && !query.is_some_and(|q| q.wants_not_started())
+        {
+            return false;
+        }
         match view {
             View::Inbox => t.project_id.is_none() && !t.someday,
             View::Today => {
                 t.due_date.is_some_and(|d| d <= today) || t.deadline.is_some_and(|d| d <= today)
             }
             View::Upcoming => {
-                t.due_date.is_some_and(|d| d >= today) || t.deadline.is_some_and(|d| d >= today)
+                t.due_date.is_some_and(|d| d >= today)
+                    || t.deadline.is_some_and(|d| d >= today)
+                    || t.not_started(today)
             }
             View::Project(id) => t.project_id.as_deref() == Some(id.as_str()),
             View::Tag(tag) => t.tags.iter().any(|x| x == tag),
@@ -809,7 +1016,8 @@ impl AppData {
         for &t in &tasks {
             let (key, label, overdue, target) = match group {
                 GroupBy::None => ("all".to_string(), String::new(), false, Target::Nothing),
-                GroupBy::Date => match t.due_date {
+                GroupBy::Date => match t.due_date.or(t.start_date.filter(|_| t.not_started(today)))
+                {
                     Some(d) if d < today && !t.is_checked => (
                         "0".into(),
                         crate::i18n::t("Overdue").into(),
@@ -944,17 +1152,26 @@ impl AppData {
             Target::Nothing => {}
             Target::Date(date) => self.edit(id, "dueDate", |t| t.due_date = *date),
             Target::Priority(p) => self.edit(id, "priority", |t| t.priority = *p),
-            Target::Project(project) => {
-                if self.task(id).is_some_and(|t| t.project_id != *project) {
-                    self.move_task(id, project.clone(), None);
+            // A project or a section is a place: a subtask dropped there
+            // comes out of its parent as a task of its own, even when it
+            // already sits in that place.
+            Target::Project(project) => match self.task(id) {
+                Some(t) if t.project_id != *project => self.move_task(id, project.clone(), None),
+                Some(t) if t.parent_id.is_some() => {
+                    self.set_parent(id, None);
                 }
-            }
-            Target::Section(section) => {
-                let project = self.task(id).and_then(|t| t.project_id.clone());
-                if self.task(id).is_some_and(|t| t.section_id != *section) {
+                _ => {}
+            },
+            Target::Section(section) => match self.task(id) {
+                Some(t) if t.section_id != *section => {
+                    let project = t.project_id.clone();
                     self.move_task(id, project, section.clone());
                 }
-            }
+                Some(t) if t.parent_id.is_some() => {
+                    self.set_parent(id, None);
+                }
+                _ => {}
+            },
         }
     }
 
@@ -962,7 +1179,7 @@ impl AppData {
     pub fn due_now(&self, now: NaiveDateTime) -> Vec<&Task> {
         self.tasks
             .iter()
-            .filter(|t| !t.is_checked)
+            .filter(|t| !t.is_checked && !self.is_archived(t.project_id.as_deref()))
             .filter(|t| match (t.due_date, t.due_time.as_deref()) {
                 (Some(date), Some(time)) => chrono::NaiveTime::parse_from_str(time, "%H:%M")
                     .ok()
@@ -980,7 +1197,10 @@ impl AppData {
     /// Whether a task's reminders still come: it is not a note, and it is
     /// still open (or Settings want reminders of done tasks too).
     pub fn reminds(&self, t: &Task) -> bool {
-        !t.is_note() && (!t.is_checked || !self.settings.skip_done_reminders)
+        !t.is_note()
+            && (!t.is_checked || !self.settings.skip_done_reminders)
+            && !t.cancelled
+            && !self.is_archived(t.project_id.as_deref())
     }
 
     /// The tasks whose reminders still come, by id. A reminder of any other
@@ -1130,6 +1350,106 @@ mod tests {
     }
 
     #[test]
+    fn a_cancelled_task_leaves_the_lists_without_karma() {
+        let mut d = AppData::default();
+        let id = add(&mut d, "Call the bank today every week");
+        let done = d.cancel(&id, at());
+        let next = done.next_id.expect("a repeating task moves on");
+        let t = d.task(&id).unwrap();
+        assert!(t.is_checked && t.cancelled && !t.is_recurring);
+        assert!(!d.task(&next).unwrap().cancelled);
+        assert_eq!(crate::core::karma::karma(&d, at().date()).completed, 0);
+        assert!(!d
+            .view_tasks(&View::Today, at().date(), false)
+            .iter()
+            .any(|t| t.id == id));
+        // Ticking it again reopens it.
+        d.toggle(&id, at());
+        let t = d.task(&id).unwrap();
+        assert!(!t.is_checked && !t.cancelled);
+        // A ticked task cannot be cancelled.
+        d.toggle(&id, at());
+        assert!(d.cancel(&id, at()).next_id.is_none());
+        assert!(!d.task(&id).unwrap().cancelled);
+        assert_eq!(crate::core::karma::karma(&d, at().date()).completed, 1);
+    }
+
+    #[test]
+    fn a_task_waits_on_its_blockers_and_loops_are_refused() {
+        let mut d = AppData::default();
+        let a = add(&mut d, "Get the quote");
+        let b = add(&mut d, "Sign the contract");
+        let c = add(&mut d, "Start the work");
+        assert!(d.add_blocker(&b, &a));
+        assert!(d.add_blocker(&c, &b));
+        assert!(!d.add_blocker(&b, &a), "already there");
+        assert!(!d.add_blocker(&a, &c), "a loop");
+        assert!(!d.add_blocker(&a, &a), "itself");
+        assert!(d.is_blocked(d.task(&b).unwrap()));
+        assert_eq!(d.blocking(&a).len(), 1);
+        assert!(d.blocker_candidates(&a, "", 10).is_empty());
+        d.toggle(&a, at());
+        assert!(!d.is_blocked(d.task(&b).unwrap()));
+        assert!(d.is_blocked(d.task(&c).unwrap()));
+        let q = crate::core::filter::parse("blocked", at().date()).unwrap();
+        assert!(q.matches(&d, d.task(&c).unwrap(), at()));
+        d.delete_task(&b);
+        assert!(d.task(&c).unwrap().blocked_by.is_empty());
+        assert!(!d.remove_blocker(&c, &b));
+    }
+
+    #[test]
+    fn a_task_that_starts_later_waits_in_upcoming() {
+        let mut d = AppData::default();
+        let id = add(&mut d, "Renew passport start:friday");
+        let today = at().date();
+        let ids = |d: &AppData, v: &View| -> Vec<String> {
+            d.view_tasks(v, today, false)
+                .iter()
+                .map(|t| t.id.clone())
+                .collect()
+        };
+        assert!(!ids(&d, &View::Inbox).contains(&id));
+        assert_eq!(d.count(&View::Inbox, today), 0);
+        assert!(ids(&d, &View::Upcoming).contains(&id));
+        assert!(ids(&d, &View::Search("passport".into())).contains(&id));
+        let groups = d.grouped(
+            &View::Upcoming,
+            GroupBy::Date,
+            SortBy::Default,
+            today,
+            false,
+        );
+        assert_eq!(groups[0].key, "120261211");
+        // On its start date it shows again.
+        let friday = NaiveDate::from_ymd_opt(2026, 12, 11).unwrap();
+        assert!(d
+            .view_tasks(&View::Inbox, friday, false)
+            .iter()
+            .any(|t| t.id == id));
+    }
+
+    #[test]
+    fn an_archived_project_keeps_its_tasks_out_of_other_lists() {
+        let mut d = AppData::default();
+        let id = add(&mut d, "Pack boxes today #Move");
+        let project = d.task(&id).unwrap().project_id.clone().unwrap();
+        d.archive_project(&project, true);
+        let today = at().date();
+        assert!(d.view_tasks(&View::Today, today, false).is_empty());
+        assert_eq!(
+            d.view_tasks(&View::Project(project.clone()), today, false)
+                .len(),
+            1
+        );
+        assert!(d.projects_in(DEFAULT_GROUP).is_empty());
+        assert_eq!(d.archived_projects().len(), 1);
+        assert!(!d.reminds(d.task(&id).unwrap()));
+        d.archive_project(&project, false);
+        assert_eq!(d.view_tasks(&View::Today, today, false).len(), 1);
+    }
+
+    #[test]
     fn subtasks_follow_their_parent() {
         let mut d = AppData::default();
         let parent = add(&mut d, "Plan trip #Travel");
@@ -1161,6 +1481,55 @@ mod tests {
         assert!(d.task(&grandchild).unwrap().project_id.is_none());
         assert_eq!(d.delete_task(&parent), 3);
         assert!(d.tasks.is_empty());
+    }
+
+    #[test]
+    fn a_subtask_dropped_on_a_place_comes_out_of_its_parent() {
+        let mut d = AppData::default();
+        let parent = add(&mut d, "Plan trip #Travel");
+        let project = d.task(&parent).unwrap().project_id.clone();
+        let sub = |d: &mut AppData, text: &str| {
+            d.add_parsed(
+                parse(text, at()),
+                &AddContext {
+                    parent_id: Some(parent.clone()),
+                    ..Default::default()
+                },
+            )
+            .unwrap()
+        };
+        // Onto its own project (no section): out of the parent, still there.
+        let a = sub(&mut d, "Book flights");
+        d.apply_target(&a, &Target::Section(None));
+        let t = d.task(&a).unwrap();
+        assert!(t.parent_id.is_none());
+        assert_eq!(t.project_id, project);
+        // Grouped by project, onto the same project.
+        let b = sub(&mut d, "Pack");
+        let grandchild = d
+            .add_parsed(
+                parse("Charger", at()),
+                &AddContext {
+                    parent_id: Some(b.clone()),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        d.apply_target(&b, &Target::Project(project.clone()));
+        assert!(d.task(&b).unwrap().parent_id.is_none());
+        // Its own subtasks come along.
+        assert_eq!(
+            d.task(&grandchild).unwrap().parent_id.as_deref(),
+            Some(b.as_str())
+        );
+        // A date or a priority is not a place: the subtask stays under its parent.
+        let c = sub(&mut d, "Visa");
+        d.apply_target(&c, &Target::Priority(1));
+        let t = d.task(&c).unwrap();
+        assert_eq!(
+            (t.priority, t.parent_id.as_deref()),
+            (1, Some(parent.as_str()))
+        );
     }
 
     #[test]

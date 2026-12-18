@@ -122,6 +122,12 @@ struct TaskView: View {
                         }
                     priorityMenu(task)
                 }
+                WontDoRow(task: task)
+                if task.archivedProject {
+                    Label(T("This project is archived: its tasks stay out of the other lists and do not remind."), systemImage: "archivebox")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                }
                 // `task.notes` (what is saved), not the typed text, so the first
                 // letter typed into empty notes neither swaps the editor out
                 // nor goes unsaved.
@@ -137,6 +143,7 @@ struct TaskView: View {
                                 .allowsHitTesting(false)
                         }
                     }
+                    LinkSuggestions(taskId: taskId, notes: $notes)
                     if editingNotes {
                         Button(T("Done")) { editingNotes = false }
                     }
@@ -155,6 +162,8 @@ struct TaskView: View {
                     model.changedSoon()
                 }
             }
+
+            TaskLinksSection(task: task)
 
             // When: the day and time, typed dates, repeat, reminders,
             // deadline, duration and Someday.
@@ -177,8 +186,27 @@ struct TaskView: View {
                 if repeatKey(task.repeat) == "custom" || customRepeatOpen {
                     RowWithIcon("") { CustomRepeatField(task: task) }
                 }
+                if task.repeat != nil {
+                    RowWithIcon("") {
+                        Toggle(T("Count from the due date, not from completion"), isOn: Binding(
+                            get: { task.repeatFromDue },
+                            set: { on in edit { _ = model.core.setRepeatFromDue(id: taskId, fromDue: on) } }
+                        ))
+                    }
+                    if task.dueDate != nil {
+                        RowWithIcon("forward.end") {
+                            Button(T("Skip this one")) {
+                                let next = model.core.skipOccurrence(id: taskId)
+                                model.changed()
+                                model.toast(next.map { T("Skipped. Next: {date}", ["date": $0]) } ?? T("This repeat has no next date."))
+                            }
+                        }
+                    }
+                }
                 RemindersRow(task: task)
                 DeadlineRows(task: task)
+                StartRow(task: task)
+                TimeSpentRows(task: task)
                 RowWithIcon("moon.zzz", tint: task.someday ? .indigo : nil) {
                     Toggle(L("list_someday"), isOn: Binding(
                         get: { task.someday },
@@ -187,6 +215,11 @@ struct TaskView: View {
                 }
             } footer: {
                 Text(L("someday_explain"))
+            }
+
+            // What it waits on, and what waits on it.
+            Section(T("Blocked by")) {
+                BlockerRows(task: task)
             }
 
             // Where it belongs: project and section, parent task, tags,

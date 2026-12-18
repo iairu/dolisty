@@ -124,6 +124,10 @@
 			isa = PBXBuildFile;
 			fileRef = A01D11BC81ACD39F2EF10171;
 		};
+		52286AEB020B0F1C315524CE = {
+			isa = PBXBuildFile;
+			fileRef = 74754E50F44A6320DC214CFB;
+		};
 		5347C9ABD7FABCB00CD301DC = {
 			isa = PBXBuildFile;
 			fileRef = 6618B8A2E4EEC7F84141DEBE;
@@ -156,6 +160,10 @@
 			isa = PBXBuildFile;
 			fileRef = DA6375B01FB8DD843C3B2050;
 		};
+		6C368EF52FD8A742F44F1E97 = {
+			isa = PBXBuildFile;
+			fileRef = 17545F579E38E38ED3BC8297;
+		};
 		6CEB4461EB170CD9427918FC = {
 			isa = PBXBuildFile;
 			fileRef = 11D7359DC7140F71399EF718;
@@ -171,6 +179,10 @@
 		6FC350349E4A19E05193C7FF = {
 			isa = PBXBuildFile;
 			fileRef = 47C4C1DC5CBDB8C6A8D10FE0;
+		};
+		72248013CBB3C2AFB0F06206 = {
+			isa = PBXBuildFile;
+			fileRef = A7C4B1BBF8E8A45052F52C04;
 		};
 		73601D481A9D38E78BCE1494 = {
 			isa = PBXBuildFile;
@@ -212,9 +224,17 @@
 			isa = PBXBuildFile;
 			fileRef = 7F30A09796E7817E422758BD;
 		};
+		9735302765C987980583BA6B = {
+			isa = PBXBuildFile;
+			fileRef = D6B0C27366ABE51B4FE12DB0;
+		};
 		9BC3F1E03E7478259C1F874D = {
 			isa = PBXBuildFile;
 			fileRef = E1B1F6E955AEB67DE717E95E;
+		};
+		9C9F6BAC46D8A3DE2C78285A = {
+			isa = PBXBuildFile;
+			fileRef = D6B0C27366ABE51B4FE12DB0;
 		};
 		A4F58657DF82D3B96D8C02C2 = {
 			isa = PBXBuildFile;
@@ -232,6 +252,10 @@
 			isa = PBXBuildFile;
 			fileRef = 4AADB3435189EFF1C8139F01;
 		};
+		BCAC0486D01D724B05F97C95 = {
+			isa = PBXBuildFile;
+			fileRef = 4EF2BA20EA501C8EB45AC71B;
+		};
 		BDD5784AFE01210B1393A66D = {
 			isa = PBXBuildFile;
 			fileRef = 74754E50F44A6320DC214CFB;
@@ -239,6 +263,10 @@
 		BE6DE1615C250D4931EC4A78 = {
 			isa = PBXBuildFile;
 			fileRef = D9BB814B807BF2D6E86A32D9;
+		};
+		C074D4C5CA038448BD4E9F06 = {
+			isa = PBXBuildFile;
+			fileRef = 9774971BCC2A98A5B81E050B;
 		};
 		C14D2673780AC0489ACDE36A = {
 			isa = PBXBuildFile;
@@ -276,6 +304,10 @@
 			isa = PBXBuildFile;
 			fileRef = 47C4C1DC5CBDB8C6A8D10FE0;
 		};
+		D1B26F32459D545851052798 = {
+			isa = PBXBuildFile;
+			fileRef = 4EF2BA20EA501C8EB45AC71B;
+		};
 		D3953534D2C1DDF6714B8E8F = {
 			isa = PBXBuildFile;
 			fileRef = 81165E83638DEBEC389B6BE0;
@@ -291,6 +323,10 @@
 		D5784C8037154839C37A56A7 = {
 			isa = PBXBuildFile;
 			fileRef = 9E78E91DBEDCE3C7C1A4D1B3;
+		};
+		D58BD1C1AAA5D1E22720391B = {
+			isa = PBXBuildFile;
+			fileRef = ABEB0AB7FDAEDA29B57FCAA6;
 		};
 		E0E0BC88B2199A26E048EB38 = {
 			isa = PBXBuildFile;
@@ -380,6 +416,13 @@
 			path = ro.lproj/Localizable.strings;
 			sourceTree = "<group>";
 		};
+		0C32385FEB5256D2935912E0 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = DolistyWatch.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		0D08117EA75D5BDD4C5547FA = {
 			isa = PBXFileReference;
 			lastKnownFileType = folder.assetcatalog;
@@ -390,6 +433,18 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = Platform.swift;
+			sourceTree = "<group>";
+		};
+		17545F579E38E38ED3BC8297 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WatchLink.swift;
+			sourceTree = "<group>";
+		};
+		1F43992A6771E8BFE857A285 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
 			sourceTree = "<group>";
 		};
 		20EFFA53D963249AE8282F3B = {
@@ -478,6 +533,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = BoardView.swift;
+			sourceTree = "<group>";
+		};
+		4EF2BA20EA501C8EB45AC71B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LockReview.swift;
 			sourceTree = "<group>";
 		};
 		52672FE39A75D031DD3772B4 = {
@@ -652,6 +713,12 @@
 			path = module.modulemap;
 			sourceTree = "<group>";
 		};
+		9774971BCC2A98A5B81E050B = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
 		978F5E5D5954351E3999AD42 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -713,6 +780,18 @@
 			lastKnownFileType = text.plist.strings;
 			name = it;
 			path = it.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A7C4B1BBF8E8A45052F52C04 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WatchApp.swift;
+			sourceTree = "<group>";
+		};
+		ABEB0AB7FDAEDA29B57FCAA6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WatchStore.swift;
 			sourceTree = "<group>";
 		};
 		B147B3EC3D8DFA823113BBBF = {
@@ -804,6 +883,12 @@
 			includeInIndex = 0;
 			path = DolistyTests.xctest;
 			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		D6B0C27366ABE51B4FE12DB0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Tracking.swift;
+			sourceTree = "<group>";
 		};
 		D9AD7A0380D26FC886309A78 = {
 			isa = PBXFileReference;
@@ -898,6 +983,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0004D596151A53915CC5B3A3 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0019DAAAD564286B04611E2E = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -941,6 +1033,7 @@
 			children = (
 				E314DF78F87502B983B3E5FF,
 				78D3744F69CDF987DA11C08B,
+				0C32385FEB5256D2935912E0,
 				7C0C74234C0AE10ED8F6B181,
 				D5400806AFA697D620185B72,
 				CD6749884181E581AEB17724,
@@ -965,6 +1058,7 @@
 				20EFFA53D963249AE8282F3B,
 				C93B951091B30D522894F18C,
 				532E7D803284978ACD199967,
+				17545F579E38E38ED3BC8297,
 				C3A4875EDC1833394320E3C1,
 			);
 			sourceTree = "<group>";
@@ -977,6 +1071,7 @@
 				647E7164A06FF71518326D10,
 				4BB4DDA056F6DB57003A27FE,
 				C1EF8ABC2ECA40E85960094B,
+				5690409276424FF9A601359B,
 				9873A5EBF3CF38A74E7816EB,
 				3184AC997C8F88876EF76A8C,
 				E804F12295B1D384706FDA79,
@@ -984,6 +1079,17 @@
 				2AC8BA37DAC32D5437812408,
 			);
 			sourceTree = "<group>";
+		};
+		5690409276424FF9A601359B = {
+			isa = PBXGroup;
+			children = (
+				9774971BCC2A98A5B81E050B,
+				1F43992A6771E8BFE857A285,
+				A7C4B1BBF8E8A45052F52C04,
+				ABEB0AB7FDAEDA29B57FCAA6,
+			);
+			sourceTree = "<group>";
+			path = Watch;
 		};
 		647E7164A06FF71518326D10 = {
 			isa = PBXGroup;
@@ -1041,6 +1147,7 @@
 				C30F40A6560B673FF38364AE,
 				D9AD7A0380D26FC886309A78,
 				C754711799B8382E911BAA27,
+				4EF2BA20EA501C8EB45AC71B,
 				A4AF7BC007E93CEABE3FBD77,
 				BC14B1A3D01046AC43646496,
 				A2482CF1B10166630F18CE85,
@@ -1057,6 +1164,7 @@
 				DC18A4A9997D8D0F73F9863A,
 				387995EEF934C1557B00B2F4,
 				544038F14EA9F410E0DA2DF7,
+				D6B0C27366ABE51B4FE12DB0,
 			);
 			sourceTree = "<group>";
 			path = Shared;
@@ -1083,6 +1191,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		030CBC20C8C5A3C694A97DE8 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 298BA6F84C1BFC5B54F630C3;
+			buildPhases = (
+				EC9267EEF12A258EED54A73A,
+				0004D596151A53915CC5B3A3,
+				1FF1A9D2FFA74407810F52F0,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Dolisty Watch";
+			productName = DolistyWatch;
+			productReference = 0C32385FEB5256D2935912E0;
+			productType = "com.apple.product-type.application";
+		};
 		281C7BC06802FDCD5911DFEE = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7BAC74D761AF598C70FFF9A8;
@@ -1190,6 +1315,9 @@
 					896E5781BEABC736F8C5A7A4 = {
 						CreatedOnToolsVersion = 14.2;
 					};
+					030CBC20C8C5A3C694A97DE8 = {
+						CreatedOnToolsVersion = 14.2;
+					};
 					F99436A044F18CCEA78D0A6A = {
 						CreatedOnToolsVersion = 14.2;
 					};
@@ -1242,6 +1370,7 @@
 			targets = (
 				340A7F84F369FCE4DE659AFB,
 				896E5781BEABC736F8C5A7A4,
+				030CBC20C8C5A3C694A97DE8,
 				F99436A044F18CCEA78D0A6A,
 				EAD339D2F2744DEFF36925C1,
 				281C7BC06802FDCD5911DFEE,
@@ -1254,6 +1383,15 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1FF1A9D2FFA74407810F52F0 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C074D4C5CA038448BD4E9F06,
+				52286AEB020B0F1C315524CE,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1373,6 +1511,7 @@
 				26C130366F9E7363722424CD,
 				8408F6258884727DA7179778,
 				65B947AFB60C1419AC0DC239,
+				D1B26F32459D545851052798,
 				FF95B61EABE6997812462886,
 				E0E0BC88B2199A26E048EB38,
 				C68E06D27683B9DCE2AF15A2,
@@ -1389,10 +1528,12 @@
 				EA4E6EAF0EBF411CAEC0C987,
 				0812DFAEC21492B95FB89AEF,
 				5E2446997F5D87E76457E303,
+				9C9F6BAC46D8A3DE2C78285A,
 				2B10C788B3FAFD9EEC0D6508,
 				FA616B06D53524BC4D0FAEED,
 				EF78C475D70931C93F8964CF,
 				78AA6C73644E176DEFB7B567,
+				6C368EF52FD8A742F44F1E97,
 				14D35AD8C3B69DC1F8F05FE7,
 				BE6DE1615C250D4931EC4A78,
 			);
@@ -1424,6 +1565,7 @@
 				336F138CD2AF59ED27039485,
 				73601D481A9D38E78BCE1494,
 				A7BF0C10AA192E9F2572AD25,
+				BCAC0486D01D724B05F97C95,
 				88EFE71A0E89FF5D5664173A,
 				2C1825821D4F3EE96C9A7E23,
 				6D7D5B65F5830A52C2352AAC,
@@ -1440,10 +1582,20 @@
 				4A433DAB14801F9496DB9A0C,
 				C14D2673780AC0489ACDE36A,
 				C7F797306D1299D59D447290,
+				9735302765C987980583BA6B,
 				339299B6E2849897B382A721,
 				A90CC3950BA293DEC081C81E,
 				D52843C86B862B5E8B2EFFD6,
 				335722245BAF4DDF565A657D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC9267EEF12A258EED54A73A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72248013CBB3C2AFB0F06206,
+				D58BD1C1AAA5D1E22720391B,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1595,6 +1747,28 @@
 			};
 			name = Release;
 		};
+		3CCB68739EAFB7B1AFDED178 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Watch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios.watchkitapp;
+				PRODUCT_NAME = DolistyWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
 		48BC085BBF9BBAAE51532390 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1622,7 +1796,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 700;
+				CURRENT_PROJECT_VERSION = 800;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_LANGUAGE = en;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1636,7 +1810,8 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 0.7.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+				MARKETING_VERSION = 0.8.0;
 				MTL_FAST_MATH = YES;
 				SWIFT_INCLUDE_PATHS = (
 					"$(inherited)",
@@ -1684,6 +1859,28 @@
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		944611B5E3C673D6224A4923 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Watch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios.watchkitapp;
+				PRODUCT_NAME = DolistyWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Release;
 		};
@@ -1747,7 +1944,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 700;
+				CURRENT_PROJECT_VERSION = 800;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_LANGUAGE = en;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1761,7 +1958,8 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 0.7.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+				MARKETING_VERSION = 0.8.0;
 				MTL_FAST_MATH = YES;
 				SWIFT_INCLUDE_PATHS = (
 					"$(inherited)",
@@ -1851,6 +2049,15 @@
 			buildConfigurations = (
 				037C484E8EFCB1680471A26F,
 				EF6FB3682BC56A02239D1BF8,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		298BA6F84C1BFC5B54F630C3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3CCB68739EAFB7B1AFDED178,
+				944611B5E3C673D6224A4923,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

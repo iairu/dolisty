@@ -15,6 +15,7 @@ pub mod demo;
 mod detail;
 mod flow;
 mod integrations;
+mod lock;
 mod mailbox;
 mod mirror;
 mod more;
@@ -24,10 +25,12 @@ mod places;
 mod planning;
 mod preview;
 pub mod reminder;
-mod share;
+mod review;
+pub mod share;
 mod sidebar;
 mod syncing;
 mod tasks;
+mod trash;
 #[cfg(not(target_arch = "wasm32"))]
 mod terminal;
 pub mod theme;
@@ -399,8 +402,10 @@ pub fn open_page(app: &mut App, page: &str) {
         }
         "stats" => app.page = crate::ui::Page::Stats,
         "habits" => app.page = crate::ui::Page::Habits,
+        "review" => app.page = crate::ui::Page::Review,
         "focus" => app.page = crate::ui::Page::Focus,
         "logbook" => app.page = crate::ui::Page::Logbook,
+        "trash" => app.page = crate::ui::Page::Trash,
         "templates" => app.page = crate::ui::Page::Templates,
         "integrations" => app.page = crate::ui::Page::Integrations,
         "integrations-ai" => {

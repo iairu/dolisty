@@ -23,12 +23,16 @@ pub enum Page {
     Labels,
     Settings,
     Logbook,
+    /// Deleted tasks, kept for 30 days.
+    Trash,
     Stats,
     Templates,
     Habits,
     Focus,
     /// AI apps, webhooks, calendars, sync and the other connections.
     Integrations,
+    /// The guided weekly review.
+    Review,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -117,13 +121,30 @@ pub enum Action {
     Add(String, AddContext),
     Toggle(String, Option<Pos2>),
     Open(String),
+    /// Start or stop the timer of a task.
+    StartTimer(String),
+    StopTimer(String),
+    /// Bring a task back from the trash, or delete it for good.
+    Restore(String),
+    DeleteForever(String),
+    AskEmptyTrash,
+    EmptyTrash,
+    /// Print the open list (or save it as a PDF).
+    Print,
     AskDelete(Vec<String>),
     Delete(Vec<String>),
     Complete(Vec<String>),
+    /// Close tasks without doing them ("won't do").
+    Cancel(Vec<String>),
+    /// Put a finished project away, or bring it back.
+    ArchiveProject(String, bool),
     Priority(Vec<String>, u8),
     Due(Vec<String>, Option<NaiveDate>),
     Move(Vec<String>, Option<String>, Option<String>),
     Drop(String, Target),
+    /// A task dropped outside any task in the list (on a heading or below
+    /// the rows): the drop's target, and out of its parent.
+    DropOut(String, Target),
     SetParent(String, Option<String>),
     Duplicate(String),
     Collapse(String),
@@ -218,7 +239,12 @@ pub struct Detail {
     pub time_input: String,
     pub repeat_input: String,
     pub deadline_input: String,
+    pub start_input: String,
+    /// Searches the tasks this one could wait on.
+    pub blocker_input: String,
     pub duration_input: String,
+    /// Time to log on the task, such as 15m.
+    pub spent_input: String,
     pub reminder_input: String,
     pub month: NaiveDate,
     pub picker_open: bool,
@@ -253,6 +279,8 @@ pub struct App {
     /// Subtasks under a task's details show completed ones too, whatever
     /// the page's choice.
     pub completed_override: bool,
+    /// The sidebar lists the archived projects.
+    pub show_archived: bool,
     pub quick: String,
     pub search: String,
     pub selected: BTreeSet<String>,
@@ -326,7 +354,7 @@ pub struct App {
     pub(crate) caldav_events:
         std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
     pub(crate) shares: crate::cloud::shares::Shares,
-    pub(crate) share_ui: super::share::ShareUi,
+    pub share_ui: super::share::ShareUi,
     /// When the data file was last written by this window.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
@@ -371,6 +399,10 @@ pub struct App {
     pub integration: super::connect::Integration,
     /// Email to task: the looks at the mail folder.
     pub(crate) mail: super::mailbox::MailCheck,
+    /// App lock: whether the passcode is being asked for, and its forms.
+    pub(crate) lock: super::lock::LockState,
+    /// The weekly review's open step.
+    pub(crate) review_step: usize,
 }
 
 impl App {
@@ -378,6 +410,7 @@ impl App {
         let today = ops::today();
         let settings = data.settings.clone();
         crate::i18n::set(&settings.language);
+        let store_locked = store.as_ref().is_some_and(|s| s.needs_passcode());
         App {
             store,
             history: History::default(),
@@ -386,6 +419,7 @@ impl App {
             page: Page::Tasks,
             mode: Mode::from_id(&settings.default_view),
             completed_override: false,
+            show_archived: false,
             quick: String::new(),
             search: String::new(),
             selected: BTreeSet::new(),
@@ -455,6 +489,8 @@ impl App {
             hook_seen: None,
             integration: Default::default(),
             mail: Default::default(),
+            lock: super::lock::LockState::new(store_locked),
+            review_step: 0,
             data,
         }
     }
@@ -624,11 +660,13 @@ impl App {
             (Page::Labels, _) => t("Tags").into(),
             (Page::Settings, _) => t("Settings").into(),
             (Page::Logbook, _) => t("Logbook").into(),
+            (Page::Trash, _) => t("Trash").into(),
             (Page::Stats, _) => t("Statistics").into(),
             (Page::Templates, _) => t("Templates").into(),
             (Page::Habits, _) => t("Habits").into(),
             (Page::Focus, _) => t("Focus").into(),
             (Page::Integrations, _) => t("Integrations").into(),
+            (Page::Review, _) => t("Weekly review").into(),
             (_, View::Inbox) => t("Inbox").into(),
             (_, View::Today) => t("Today").into(),
             (_, View::Upcoming) => t("Upcoming").into(),
@@ -666,10 +704,13 @@ impl App {
             time_input: task.due_time.clone().unwrap_or_default(),
             repeat_input: String::new(),
             deadline_input: String::new(),
+            start_input: String::new(),
+            blocker_input: String::new(),
             duration_input: task
                 .duration
                 .map(crate::core::parser::format_duration)
                 .unwrap_or_default(),
+            spent_input: String::new(),
             reminder_input: String::new(),
             month: widgets::first_of_month(task.due_date.unwrap_or_else(|| self.today())),
             picker_open: false,
@@ -870,6 +911,47 @@ impl App {
                 self.after_completion(before, None);
                 self.selected.clear();
             }
+            Action::Cancel(ids) => {
+                let open: Vec<String> = ids
+                    .into_iter()
+                    .filter(|id| self.data.task(id).is_some_and(|t| !t.is_checked))
+                    .collect();
+                if open.is_empty() {
+                    return;
+                }
+                self.change(t("Won't do"), |d| {
+                    for id in &open {
+                        d.cancel(id, now);
+                    }
+                });
+                self.selected.clear();
+                self.toast(tn!(
+                    "{n} task marked as won't do. Ctrl+Z brings it back.",
+                    "{n} tasks marked as won't do. Ctrl+Z brings them back.",
+                    open.len()
+                ));
+            }
+            Action::ArchiveProject(id, archived) => {
+                let Some(name) = self.data.project(&id).map(|p| p.name.clone()) else {
+                    return;
+                };
+                self.change(
+                    if archived {
+                        t("Archive project")
+                    } else {
+                        t("Unarchive project")
+                    },
+                    |d| d.archive_project(&id, archived),
+                );
+                self.toast(if archived {
+                    tf!(
+                        "\"{name}\" is archived. Find it under Archived projects.",
+                        name = name
+                    )
+                } else {
+                    tf!("\"{name}\" is back in the sidebar.", name = name)
+                });
+            }
             Action::Open(id) => self.open_detail(&id),
             Action::AskDelete(ids) => {
                 if ids.is_empty() {
@@ -907,6 +989,47 @@ impl App {
                     action: Box::new(Action::Delete(ids)),
                 };
             }
+            Action::StartTimer(id) => {
+                self.change(t("Start timer"), |d| {
+                    d.start_timer(&id);
+                });
+            }
+            Action::StopTimer(id) => {
+                let mut added = None;
+                self.change(t("Stop timer"), |d| added = d.stop_timer(&id));
+                if let Some(minutes) = added {
+                    self.toast(tf!(
+                        "Logged {time}",
+                        time = crate::core::parser::format_duration(minutes)
+                    ));
+                }
+            }
+            Action::Restore(id) => {
+                let mut back = 0;
+                self.change(t("Restore task"), |d| back = d.restore(&id));
+                if back > 0 {
+                    self.toast(t("Restored from the trash"));
+                }
+            }
+            Action::DeleteForever(id) => {
+                self.change(t("Delete for good"), |d| {
+                    d.delete_forever(&id);
+                });
+            }
+            Action::AskEmptyTrash => {
+                self.dialog = Dialog::Confirm {
+                    title: t("Empty the trash?").to_string(),
+                    body: t("The tasks in it will be gone for good.").to_string(),
+                    confirm: t("Empty trash").to_string(),
+                    action: Box::new(Action::EmptyTrash),
+                };
+            }
+            Action::EmptyTrash => {
+                self.change(t("Empty trash"), |d| {
+                    d.empty_trash();
+                });
+            }
+            Action::Print => self.print_list(),
             Action::Delete(ids) => {
                 let mut removed = 0;
                 self.change(t("Delete task"), |d| {
@@ -954,6 +1077,14 @@ impl App {
                 if target != Target::Nothing {
                     self.change(t("Move task"), |d| d.apply_target(&id, &target));
                 }
+            }
+            Action::DropOut(id, target) => {
+                self.change(t("Move task"), |d| {
+                    d.apply_target(&id, &target);
+                    if d.task(&id).is_some_and(|t| t.parent_id.is_some()) {
+                        d.set_parent(&id, None);
+                    }
+                });
             }
             Action::SetParent(id, parent) => {
                 let mut ok = false;
@@ -1479,6 +1610,12 @@ impl App {
 
     /// Background work once per frame: theme, saving, due reminders, auto export.
     fn tick(&mut self, ctx: &egui::Context) {
+        self.looks_tick(ctx);
+        self.work_tick(ctx);
+    }
+
+    /// The theme, text size and language as Settings want them.
+    pub(crate) fn looks_tick(&mut self, ctx: &egui::Context) {
         let system_dark = ctx
             .system_theme()
             .map(|t| t == egui::Theme::Dark)
@@ -1498,6 +1635,11 @@ impl App {
             self.applied_theme = Some((pal, size));
         }
         self.lang_tick(ctx);
+    }
+
+    /// Saving, sync, reminders and the other work that goes on in the
+    /// background (also while the app is locked).
+    pub(crate) fn work_tick(&mut self, ctx: &egui::Context) {
         self.sync_tick(ctx);
         self.cloud_tick(ctx);
         self.caldav_tick(ctx);
@@ -1622,6 +1764,13 @@ impl App {
         if command && (y || (z && shift)) {
             return self.act(Action::Redo);
         }
+        if command
+            && self.page == Page::Tasks
+            && self.detail.is_none()
+            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, Key::P))
+        {
+            return self.act(Action::Print);
+        }
         if !matches!(self.dialog, Dialog::None) || self.detail.is_some() || command {
             return;
         }
@@ -1651,6 +1800,7 @@ impl App {
                         ('g', 'k') => Some(Action::GoPage(Page::Karma)),
                         ('g', 'h') => Some(Action::GoPage(Page::History)),
                         ('g', 'l') => Some(Action::GoPage(Page::Labels)),
+                        ('g', 'w') => Some(Action::GoPage(Page::Review)),
                         ('v', 'l') => Some(Action::SetMode(Mode::List)),
                         ('v', 'b') => Some(Action::SetMode(Mode::Board)),
                         ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
@@ -1786,6 +1936,9 @@ impl App {
             rows.clear();
         }
         self.shown_rows.clear();
+        if self.lock_gate(ui) {
+            return;
+        }
         self.tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
@@ -1894,11 +2047,13 @@ impl App {
             Page::Labels => self.labels_page(ui),
             Page::Settings => self.settings_page(ui),
             Page::Logbook => self.logbook_page(ui),
+            Page::Trash => self.trash_page(ui),
             Page::Stats => self.stats_page(ui),
             Page::Templates => self.templates_page(ui),
             Page::Habits => self.habits_page(ui),
             Page::Focus => self.focus_page(ui),
             Page::Integrations => self.integrations_page(ui),
+            Page::Review => self.review_page(ui),
         }
     }
 
@@ -2207,7 +2362,7 @@ impl App {
     }
 }
 
-pub const SHORTCUTS: [(&str, &str); 25] = [
+pub const SHORTCUTS: [(&str, &str); 27] = [
     ("Q", mark("Quick add from anywhere")),
     ("N", mark("Type in the add field")),
     ("/", mark("Search")),
@@ -2217,6 +2372,8 @@ pub const SHORTCUTS: [(&str, &str); 25] = [
     ("G K", mark("Karma & Activity")),
     ("G H", mark("History Log")),
     ("G L", mark("Tags")),
+    ("G W", mark("Weekly review")),
+    ("Ctrl+Shift+L", mark("Lock Dolisty (with app lock on)")),
     ("V L", mark("List view")),
     ("V B", mark("Board view")),
     ("V C", mark("Calendar view")),

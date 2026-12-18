@@ -742,6 +742,43 @@ fn task_properties_sit_in_a_side_pane_or_their_own_tab() {
 }
 
 #[test]
+fn a_deleted_task_waits_in_the_trash_and_comes_back() {
+    let mut t = start();
+    let id = t.task("Finish the brand book").id;
+    let count = t.app().data.tasks.len();
+    t.app().act(Action::Delete(vec![id.clone()]));
+    t.steps();
+    assert_eq!(t.app().data.tasks.len(), count - 4);
+    t.app().act(Action::GoPage(Page::Trash));
+    t.steps();
+    assert!(t.has_text("Finish the brand book"));
+    assert!(t.has_text("3 subtasks"));
+    t.click("Restore");
+    assert_eq!(t.app().data.tasks.len(), count);
+    assert!(t.app().data.trash.is_empty());
+    assert!(t.has_text("The trash is empty."));
+}
+
+#[test]
+fn a_task_shows_its_links_and_its_timer() {
+    let mut t = start();
+    let target = t.task("Finish the brand book").id;
+    let from = t.app().data.tasks.iter().find(|x| x.id != target && x.parent_id.is_none()).unwrap().id.clone();
+    t.app().data.edit(&from, "notes", |x| x.notes = "See [[Finish the brand book]]".into());
+    t.app().act(Action::Open(target.clone()));
+    t.steps();
+    assert!(t.has_text("Linked from"));
+    t.h.get_by_label("Start timer").scroll_to_me();
+    t.steps();
+    t.click("Start timer");
+    assert!(t.task("Finish the brand book").timer_started.is_some());
+    t.h.get_by_label("Stop timer").scroll_to_me();
+    t.steps();
+    t.click("Stop timer");
+    assert!(t.task("Finish the brand book").timer_started.is_none());
+}
+
+#[test]
 fn matrix_and_timeline_show_the_tasks() {
     let mut t = start();
     t.app().act(Action::SetMode(Mode::Matrix));
@@ -926,7 +963,13 @@ fn settings_offer_the_terminal_command() {
 fn a_place_can_be_set_on_a_task_by_its_coordinates() {
     let mut t = start();
     t.click("Finish the brand book");
+    // The button sits low in the properties pane.
+    t.h.get_by_label("Remind me at a place").scroll_to_me();
+    t.steps();
     t.click("Remind me at a place");
+    t.h.get_by(|n| n.role() == Role::TextInput && n.placeholder() == Some("Latitude"))
+        .scroll_to_me();
+    t.steps();
     assert!(t.has_text("When arriving"));
     for (hint, value) in [("Latitude", "48.1486"), ("Longitude", "17.1077")] {
         t.h.get_by(|n| n.role() == Role::TextInput && n.placeholder() == Some(hint))
@@ -1571,4 +1614,180 @@ fn hebrew_mirrors_the_window_and_clicks_land_where_they_show() {
     t.click("תיבת הדואר הנכנס");
     assert_eq!(t.app().view, View::Inbox);
     dolisty::i18n::set_thread("en");
+}
+
+impl T {
+    /// Drag the row of `title` with the mouse and let go at `to`.
+    fn drag_row(&mut self, title: &str, to: egui::Pos2) {
+        let from = self
+            .h
+            .get_by_role_and_label(Role::Button, title)
+            .rect()
+            .center();
+        self.h.hover_at(from);
+        self.h.run();
+        self.h.drag_at(from);
+        self.h.run();
+        for i in 1..=6 {
+            self.h.hover_at(from + (to - from) * (i as f32 / 6.0));
+            self.h.run();
+        }
+        self.h.drop_at(to);
+        self.steps();
+    }
+}
+
+#[test]
+fn a_subtask_dragged_out_of_its_parent_becomes_a_task_of_its_own() {
+    let mut t = start();
+    let parent = t.task("Pick the final red").parent_id;
+    assert!(parent.is_some(), "the demo's subtask has a parent");
+    // Below the rows: out of the parent, everything else kept.
+    let due = t.task("Pick the final red").due_date;
+    let x =
+        t.h.get_by_role_and_label(Role::Button, "Pick the final red")
+            .rect()
+            .center()
+            .x;
+    t.drag_row("Pick the final red", egui::pos2(x, 780.0));
+    let task = t.task("Pick the final red");
+    assert!(task.parent_id.is_none(), "no longer a subtask");
+    assert_eq!(task.due_date, due);
+    // Undo puts it back under its parent.
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(t.task("Pick the final red").parent_id, parent);
+}
+
+#[test]
+fn a_project_is_shared_and_joined_by_invitation_link() {
+    let mut t = start();
+    let id = t
+        .app()
+        .data
+        .tasks
+        .iter()
+        .find_map(|task| task.project_id.clone())
+        .unwrap();
+    t.app().open_share(&id);
+    t.steps();
+    assert!(t.has("Create invitation link"));
+    assert!(!t.has("File address"), "the WebDAV form waits behind a button");
+    t.click("Create invitation link");
+    let share = t.app().data.settings.shares[0].clone();
+    assert_eq!(share.project_id, id);
+    let link = dolisty::cloud::invite::link(&share).unwrap();
+    assert!(t.has("Copy link"), "the dialog stays open on the link");
+    t.click("Close");
+
+    // Someone else pastes it.
+    let mut other = start();
+    other.app().share_ui = dolisty::ui::share::ShareUi {
+        open: Some(String::new()),
+        ..Default::default()
+    };
+    other.steps();
+    assert!(other.has("Join"));
+    other.app().share_ui.invitation = format!("Join our project: {link}");
+    other.steps();
+    other.click("Join");
+    let joined = &other.app().data.settings.shares[0];
+    assert_eq!(joined.project_id, "", "the project is learnt from the file");
+    assert_eq!(joined.webdav_url, share.webdav_url);
+    assert_eq!(joined.passphrase, share.passphrase);
+
+    // The WebDAV way is still there.
+    t.app().open_share(&id);
+    t.steps();
+    t.click("Stop sharing");
+    assert!(t.app().data.settings.shares.is_empty());
+    t.app().open_share(&id);
+    t.steps();
+    t.click("Use your own WebDAV folder instead…");
+    assert!(t.has("File address"));
+}
+
+#[test]
+fn wont_do_closes_a_task_from_its_window_and_reopen_brings_it_back() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    t.click("Won't do");
+    let task = t.task("Finish the brand book");
+    assert!(task.is_checked && task.cancelled);
+    t.click("Reopen");
+    let task = t.task("Finish the brand book");
+    assert!(!task.is_checked && !task.cancelled);
+}
+
+#[test]
+fn a_task_waits_on_another_picked_in_its_window() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    t.h.get_by(|n| {
+        n.role() == Role::TextInput && n.placeholder() == Some("Search a task it waits on")
+    })
+    .focus();
+    t.steps();
+    t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+        .type_text("dentist");
+    t.steps();
+    // The pick under the search box, not the row in the list behind.
+    t.h.get_all_by_label("Book dentist appointment")
+        .last()
+        .expect("a match")
+        .click();
+    t.steps();
+    let dentist = t.task("Book dentist appointment").id.clone();
+    assert_eq!(t.task("Finish the brand book").blocked_by, vec![dentist]);
+    assert!(t.has_text("Book dentist appointment"));
+}
+
+#[test]
+fn a_locked_data_file_opens_with_its_passcode() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut store = Store::new(dir.path().to_path_buf());
+    let mut data = AppData::default();
+    data.tasks
+        .push(dolisty::core::model::Task::new("Secret plan"));
+    store.set_passcode_rounds(Some("2468"), &data, 10).unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(store.needs_passcode());
+    let (data, _) = store.load();
+    let mut t = harness(App::new(data, Some(store)));
+    assert!(t.has("Dolisty is locked"));
+    assert!(!t.has_text("Secret plan"));
+    let field = |t: &mut T| {
+        t.h.get_by(|n| n.role() == Role::PasswordInput || (n.is_focused() && n.role() == Role::TextInput))
+            .type_text("1111");
+    };
+    field(&mut t);
+    t.steps();
+    t.click("Unlock");
+    assert!(t.has("That is not the passcode."));
+    t.h.get_by(|n| n.role() == Role::PasswordInput || (n.is_focused() && n.role() == Role::TextInput))
+        .type_text("2468");
+    t.steps();
+    t.click("Unlock");
+    t.steps();
+    assert!(!t.has("Dolisty is locked"));
+    assert!(t.app().data.tasks.iter().any(|x| x.title == "Secret plan"));
+    // Locking again hides the tasks until the passcode is typed.
+    t.app().lock_now();
+    t.steps();
+    assert!(t.has("Dolisty is locked"));
+}
+
+#[test]
+fn the_weekly_review_walks_its_steps_and_finishes() {
+    let mut t = start();
+    t.app().act(Action::GoPage(Page::Review));
+    t.steps();
+    assert!(t.has_text("Step 1 of 7"));
+    for _ in 0..6 {
+        t.click("Next step");
+    }
+    assert!(t.has_text("Step 7 of 7"));
+    t.click("Finish the review");
+    assert_eq!(t.app().data.settings.last_review, "2026-12-07");
+    assert!(!dolisty::core::review::due(&t.app().data, NaiveDate::from_ymd_opt(2026, 12, 7).unwrap()));
 }

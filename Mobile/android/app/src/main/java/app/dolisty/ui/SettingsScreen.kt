@@ -211,6 +211,9 @@ fun SettingsScreen(state: AppState) {
             Heading(T("Assistant"))
             AssistantSection(state)
 
+            Heading(T("App lock"))
+            LockSection(state)
+
             Heading(T("Data"))
             DataSection(state)
 

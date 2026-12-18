@@ -12,6 +12,15 @@ struct DolistyApp: App {
             RootView()
                 .environmentObject(model)
                 .themed(model)
+                .overlay {
+                    // App lock: the passcode screen, and a blank cover in the
+                    // app switcher.
+                    if model.locked {
+                        LockView().environmentObject(model).themed(model)
+                    } else if phase != .active && (model.core.lockEnabled() || model.needsPasscode) {
+                        ThemeState.color { $0.bg }.ignoresSafeArea()
+                    }
+                }
         }
         .onChange(of: phase) { now in
             model.setActive(now == .active)
@@ -22,6 +31,8 @@ struct DolistyApp: App {
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         NotificationDelegate.shared.start()
+        // The Apple Watch app's link to the data (iOS/WatchLink.swift).
+        WatchLink.shared.start()
         return true
     }
 }
@@ -41,6 +52,7 @@ struct RootView: View {
         .confirmations(model)
         // The widget's taps and dolisty:// links (iOS/WidgetFeed.swift).
         .onOpenURL { DeepLink.open($0) }
+        .shareSheet(Binding(get: { model.joining }, set: { model.joining = $0 }))
         .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
             PlanDaySheet().environmentObject(model).themed(model)
         }

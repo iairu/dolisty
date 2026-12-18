@@ -84,6 +84,26 @@ fn repeating_tasks_come_back() {
 }
 
 #[test]
+fn skipping_and_fixed_schedules() {
+    let (_d, app) = open();
+    let id = app
+        .add("Stretch every day".into(), "inbox".into(), None)
+        .unwrap();
+    assert_eq!(app.skip_occurrence(id.clone()).as_deref(), Some("Tomorrow"));
+    let task = app.task(id.clone()).unwrap();
+    assert!(!task.checked && !task.repeat_from_due);
+    assert!(app.set_repeat_from_due(id.clone(), true));
+    assert!(app.task(id.clone()).unwrap().repeat_from_due);
+    assert!(app.set_repeat(id.clone(), Some("every last workday".into())));
+    assert_eq!(
+        app.task(id.clone()).unwrap().repeat.as_deref(),
+        Some("Monthly: last workday")
+    );
+    let plain = app.add("Plain".into(), "inbox".into(), None).unwrap();
+    assert_eq!(app.skip_occurrence(plain), None);
+}
+
+#[test]
 fn alarms_cover_due_times_and_reminders() {
     let (_d, app) = open();
     let id = app
@@ -287,7 +307,9 @@ fn own_dropbox_app_key() {
     let (_d, app) = open();
     assert_eq!(app.cloud_info().dropbox_app_key, "");
     assert!(app.set_dropbox_app_key("not a key".into()).is_some());
-    assert!(app.set_dropbox_app_key(" abc123def456ghi ".into()).is_none());
+    assert!(app
+        .set_dropbox_app_key(" abc123def456ghi ".into())
+        .is_none());
     assert_eq!(app.cloud_info().dropbox_app_key, "abc123def456ghi");
     assert!(app
         .dropbox_sign_in_url()
@@ -657,8 +679,12 @@ fn assistant_lines_are_read_and_applied() {
         .iter()
         .any(|s| s.tasks.iter().any(|t| t.title == "Buy milk")));
     // Rescheduling, edits and subtasks.
-    let b = app.add("Plan the trip".into(), "inbox".into(), None).unwrap();
-    assert!(app.assistant_brief(true, None).contains("| Plan the trip |"));
+    let b = app
+        .add("Plan the trip".into(), "inbox".into(), None)
+        .unwrap();
+    assert!(app
+        .assistant_brief(true, None)
+        .contains("| Plan the trip |"));
     let r = app.assistant_brief(true, None);
     let r = r
         .lines()
@@ -680,7 +706,9 @@ fn assistant_lines_are_read_and_applied() {
     assert!(t.due_date.unwrap().ends_with("-12-24"));
     assert_eq!(t.notes, "Window seat");
     assert_eq!(t.tags, vec!["travel".to_string()]);
-    assert!(app.assistant_brief(true, None).contains(&format!("(subtask of {r}) Book flights")));
+    assert!(app
+        .assistant_brief(true, None)
+        .contains(&format!("(subtask of {r}) Book flights")));
 }
 
 #[test]
@@ -773,9 +801,14 @@ fn shared_pages_and_emails_land_in_the_inbox() {
     assert_eq!(t.notes, "https://example.com/post");
     assert!(t.due_date.is_none());
     // Chat text: read like quick add.
-    let id = app.capture(None, Some("Call Anna p1\nabout the trip".into()), None).unwrap();
+    let id = app
+        .capture(None, Some("Call Anna p1\nabout the trip".into()), None)
+        .unwrap();
     let t = app.task(id).unwrap();
-    assert_eq!((t.title.as_str(), t.priority, t.notes.as_str()), ("Call Anna", 1, "about the trip"));
+    assert_eq!(
+        (t.title.as_str(), t.priority, t.notes.as_str()),
+        ("Call Anna", 1, "about the trip")
+    );
     assert!(app.capture(None, Some(" ".into()), None).is_none());
 }
 
@@ -783,17 +816,63 @@ fn shared_pages_and_emails_land_in_the_inbox() {
 fn tasks_are_assigned_by_name() {
     let (_d, app) = open();
     app.set_your_name("Ondrej".into());
-    let id = app.add("Book venue +anna #Party".into(), "inbox".into(), None).unwrap();
-    assert_eq!(app.task(id.clone()).unwrap().assignee.as_deref(), Some("Anna"));
+    let id = app
+        .add("Book venue +anna #Party".into(), "inbox".into(), None)
+        .unwrap();
+    assert_eq!(
+        app.task(id.clone()).unwrap().assignee.as_deref(),
+        Some("Anna")
+    );
     assert!(app.set_assignee(id.clone(), Some("ondrej".into())));
-    assert_eq!(app.task(id.clone()).unwrap().assignee.as_deref(), Some("Ondrej"));
+    assert_eq!(
+        app.task(id.clone()).unwrap().assignee.as_deref(),
+        Some("Ondrej")
+    );
     assert_eq!(app.people(), vec!["Ondrej".to_string()]);
     assert!(app.set_assignee(id.clone(), None));
     assert_eq!(app.task(id).unwrap().assignee, None);
     // A share needs a passphrase long enough before it looks at the server.
     assert!(app
-        .share_project(String::new(), "https://x/y.dolisty".into(), String::new(), String::new(), "short".into())
+        .share_project(
+            String::new(),
+            "https://x/y.dolisty".into(),
+            String::new(),
+            String::new(),
+            "short".into()
+        )
         .is_some());
+    assert!(app.shares().is_empty());
+}
+
+#[test]
+fn projects_are_shared_and_joined_by_invitation() {
+    let (_d, app) = open();
+    app.set_your_name("Ondrej".into());
+    app.add("Book venue #Party".into(), "inbox".into(), None).unwrap();
+    let party = app
+        .projects()
+        .into_iter()
+        .find(|p| p.name == "Party")
+        .unwrap()
+        .id;
+    assert!(app.invite_to_project("nope".into()).is_none());
+    let link = app.invite_to_project(party.clone()).unwrap();
+    assert!(link.starts_with("https://dolisty.app/join#"));
+    assert_eq!(app.invite_to_project(party.clone()), Some(link.clone()), "the same link again");
+    let shares = app.shares();
+    assert_eq!(shares.len(), 1);
+    assert_eq!(shares[0].invitation.as_deref(), Some(link.as_str()));
+    assert!(shares[0].members.contains(&"Ondrej".to_string()));
+
+    let (_d2, other) = open();
+    assert!(!other.is_invitation("hello".into()));
+    assert!(other.is_invitation(format!("Join us: {link}")));
+    assert!(other.join_invitation("hello".into()).is_some());
+    assert_eq!(other.join_invitation(link.clone()), None);
+    assert!(other.join_invitation(link).is_some(), "only once");
+    assert_eq!(other.shares().len(), 1);
+    other.stop_share(String::new());
+    app.stop_share(party);
     assert!(app.shares().is_empty());
 }
 
@@ -807,14 +886,24 @@ fn organizing_follows_the_desktop_rules_and_undoes_in_one_step() {
         .unwrap();
     let groups = app.project_groups();
     assert_eq!(groups[0].id, dolisty::core::model::DEFAULT_GROUP);
-    assert_eq!(groups.iter().find(|x| x.id == g).unwrap().project_ids, vec![p.clone()]);
+    assert_eq!(
+        groups.iter().find(|x| x.id == g).unwrap().project_ids,
+        vec![p.clone()]
+    );
     assert!(app.new_section(p.clone(), "Design".into()).is_some());
     assert!(app.new_section("nope".into(), "Design".into()).is_none());
 
     // All seven days is every day, as on the desktop.
-    let h = app.new_habit("Read".into(), None, vec![0, 1, 2, 3, 4, 5, 6, 9]).unwrap();
+    let h = app
+        .new_habit("Read".into(), None, vec![0, 1, 2, 3, 4, 5, 6, 9])
+        .unwrap();
     let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
-    let habit = data["habits"].as_array().unwrap().iter().find(|x| x["id"] == h.as_str()).unwrap();
+    let habit = data["habits"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|x| x["id"] == h.as_str())
+        .unwrap();
     assert_eq!(habit["daysOfWeek"].as_array().unwrap().len(), 0);
 
     assert!(app.new_filter("Urgent".into(), "p1".into(), None).is_some());
@@ -840,19 +929,58 @@ fn calendar_sync_both_ways() {
     assert!(app.calendar_views().iter().any(|v| v.id == "upcoming"));
 
     // Sign in, make a calendar and sync Upcoming with it.
-    let found = app.calendar_find("other".into(), server.clone(), user.into(), password.into(), String::new());
+    let found = app.calendar_find(
+        "other".into(),
+        server.clone(),
+        user.into(),
+        password.into(),
+        String::new(),
+    );
     assert!(found.error.is_none(), "{:?}", found.error);
-    let home = if found.home.is_empty() { server.clone() } else { found.home.clone() };
-    let made = app.calendar_make("other".into(), server.clone(), user.into(), password.into(), home, false);
+    let home = if found.home.is_empty() {
+        server.clone()
+    } else {
+        found.home.clone()
+    };
+    let made = app.calendar_make(
+        "other".into(),
+        server.clone(),
+        user.into(),
+        password.into(),
+        home,
+        false,
+    );
     assert!(made.error.is_none(), "{:?}", made.error);
     let cal = made.calendars[0].clone();
-    let id = app.add("Dentist tomorrow 10am".into(), "inbox".into(), None).unwrap();
+    let id = app
+        .add("Dentist tomorrow 10am".into(), "inbox".into(), None)
+        .unwrap();
     app.set_active(true);
     assert_eq!(
-        app.calendar_add("other".into(), server.clone(), user.into(), password.into(), cal.clone(), "upcoming".into(), false, true),
+        app.calendar_add(
+            "other".into(),
+            server.clone(),
+            user.into(),
+            password.into(),
+            cal.clone(),
+            "upcoming".into(),
+            false,
+            true
+        ),
         None
     );
-    assert!(app.calendar_add("other".into(), server.clone(), user.into(), String::new(), cal.clone(), "".into(), false, true).is_some());
+    assert!(app
+        .calendar_add(
+            "other".into(),
+            server.clone(),
+            user.into(),
+            String::new(),
+            cal.clone(),
+            "".into(),
+            false,
+            true
+        )
+        .is_some());
     let syncs = app.calendar_syncs();
     assert_eq!(syncs.len(), 1);
     assert_eq!(syncs[0].view_name, "Upcoming");
@@ -871,22 +999,44 @@ fn calendar_sync_both_ways() {
         false
     };
     app.calendar_sync_now();
-    assert!(wait(&|| app.calendar_syncs()[0].linked == 1), "{:?}", app.calendar_syncs());
+    assert!(
+        wait(&|| app.calendar_syncs()[0].linked == 1),
+        "{:?}",
+        app.calendar_syncs()
+    );
 
     // An event made in the calendar comes back as a task.
-    let day = (Local::now() + Duration::days(2)).format("%Y%m%d").to_string();
+    let day = (Local::now() + Duration::days(2))
+        .format("%Y%m%d")
+        .to_string();
     let body = format!(
         "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nBEGIN:VEVENT\r\nUID:from-phone-test\r\nDTSTAMP:20260101T000000Z\r\nDTSTART;VALUE=DATE:{day}\r\nSUMMARY:Made in the calendar\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
     );
     let out = std::process::Command::new("curl")
-        .args(["-s", "-o", "/dev/null", "-w", "%{http_code}", "-u", &format!("{user}:{password}"), "-X", "PUT", "-H", "Content-Type: text/calendar", "--data-binary", &body])
+        .args([
+            "-s",
+            "-o",
+            "/dev/null",
+            "-w",
+            "%{http_code}",
+            "-u",
+            &format!("{user}:{password}"),
+            "-X",
+            "PUT",
+            "-H",
+            "Content-Type: text/calendar",
+            "--data-binary",
+            &body,
+        ])
         .arg(format!("{}from-phone-test.ics", cal.url))
         .output()
         .unwrap();
     assert!(String::from_utf8_lossy(&out.stdout).starts_with('2'));
     // Shown beside the tasks first…
     app.calendar_sync_now();
-    assert!(wait(&|| app.calendar_sync_events().contains("Made in the calendar")));
+    assert!(wait(&|| app
+        .calendar_sync_events()
+        .contains("Made in the calendar")));
     // …and a task once every event is one.
     let mut o = app.calendar_options();
     o.events_as_tasks = true;
@@ -904,4 +1054,101 @@ fn calendar_sync_both_ways() {
     app.calendar_remove(syncs[0].id.clone());
     assert!(app.calendar_syncs().is_empty());
     assert!(app.task(id).is_some());
+}
+
+#[test]
+fn wont_do_blockers_start_dates_and_archived_projects() {
+    let (_d, app) = open();
+    let quote = app.add("Get the quote".into(), "inbox".into(), None).unwrap();
+    let sign = app.add("Sign the contract".into(), "inbox".into(), None).unwrap();
+    assert!(app.add_blocker(sign.clone(), quote.clone()));
+    assert!(!app.add_blocker(quote.clone(), sign.clone()), "a loop");
+    let row = |id: &str| {
+        app.tasks("inbox".into(), false)
+            .into_iter()
+            .flat_map(|g| g.tasks)
+            .find(|t| t.id == id)
+    };
+    assert_eq!(
+        row(&sign).unwrap().blocked_label.as_deref(),
+        Some("Waits on: Get the quote")
+    );
+    let detail = app.task(sign.clone()).unwrap();
+    assert_eq!(detail.blocked_by[0].title, "Get the quote");
+    assert_eq!(app.task(quote.clone()).unwrap().blocking[0].id, sign);
+    assert!(app.blocker_candidates(quote.clone(), String::new()).is_empty());
+
+    // Won't do: out of the list, in the logbook, no karma.
+    app.cancel(quote.clone());
+    assert!(row(&quote).is_none());
+    assert!(row(&sign).unwrap().blocked_label.is_none());
+    assert!(app.tasks("logbook".into(), false)[0].tasks[0].cancelled);
+    assert_eq!(app.stats(7).completed, 0);
+    assert_eq!(app.stats(7).cancelled, 1);
+
+    // A start date ahead hides it until then.
+    let later = (ops::today() + Duration::days(3)).format("%Y-%m-%d").to_string();
+    assert!(app.set_start(sign.clone(), Some(later.clone())));
+    assert!(row(&sign).is_none());
+    assert!(app
+        .tasks("upcoming".into(), false)
+        .into_iter()
+        .flat_map(|g| g.tasks)
+        .any(|t| t.id == sign && t.start_label.is_some()));
+    assert_eq!(app.task(sign.clone()).unwrap().start_date, Some(later));
+
+    // Archiving a project moves it to the end of the drawer.
+    let moving = app.add("Pack boxes #Move".into(), "inbox".into(), None).unwrap();
+    let project = app.task(moving.clone()).unwrap().project_id.unwrap();
+    assert!(app.archive_project(project.clone(), true));
+    assert!(app.project_archived(project.clone()));
+    let lists = app.lists();
+    assert!(lists.iter().any(|l| l.kind == "archived" && l.name == "Move"));
+    assert!(!lists.iter().any(|l| l.kind == "project" && l.name == "Move"));
+    assert!(app.projects().is_empty());
+    assert!(app.task(moving).unwrap().archived_project);
+    assert!(app.archive_project(project, false));
+}
+
+#[test]
+fn app_lock_encrypts_the_file_and_opens_with_the_passcode() {
+    let (dir, app) = open();
+    let path: String = dir.path().to_string_lossy().into();
+    app.add("Secret plan".into(), "inbox".into(), None).unwrap();
+    assert!(!app.lock_enabled());
+    assert!(app.set_passcode(None, Some("12".into())).is_some());
+    assert_eq!(app.set_passcode(None, Some("2468".into())), None);
+    assert!(app.lock_enabled());
+    assert!(app.check_passcode("2468".into()));
+    assert!(!app.check_passcode("0000".into()));
+    let raw = std::fs::read(dir.path().join("data.json")).unwrap();
+    assert!(!String::from_utf8_lossy(&raw).contains("Secret plan"));
+    assert!(data_locked(path.clone()));
+    drop(app);
+    assert!(open_locked(path.clone(), "Test".into(), false, "1111".into()).is_none());
+    let app = open_locked(path.clone(), "Test".into(), false, "2468".into()).unwrap();
+    assert!(app.data_json().contains("Secret plan"));
+    // Turning it off needs the passcode.
+    assert!(app.set_passcode(Some("0000".into()), None).is_some());
+    assert_eq!(app.set_passcode(Some("2468".into()), None), None);
+    assert!(!data_locked(path));
+}
+
+#[test]
+fn weekly_review_lists_its_steps_and_finishes() {
+    let (_dir, app) = open();
+    app.add("Call Anna".into(), "inbox".into(), None).unwrap();
+    app.add("Pay bill yesterday #Home".into(), "inbox".into(), None).unwrap();
+    let info = app.review();
+    assert!(info.due);
+    assert_eq!(info.steps.len(), 7);
+    assert_eq!(info.steps[0].id, "inbox");
+    assert_eq!(info.steps[0].tasks[0].title, "Call Anna");
+    assert_eq!(info.steps[2].tasks[0].title, "Pay bill");
+    let projects = &info.steps[4].projects;
+    assert_eq!(projects.iter().find(|p| p.name == "Home").unwrap().overdue, 1);
+    app.finish_review();
+    assert!(!app.review().due);
+    app.set_review_day(1);
+    assert_eq!(app.review().review_day, 1);
 }

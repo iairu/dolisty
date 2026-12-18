@@ -47,7 +47,14 @@ impl Dolisty {
     pub fn assistant_brief(&self, share_tasks: bool, open_task: Option<String>) -> String {
         let mut st = self.lock();
         let st = &mut *st;
-        protocol::brief(&st.data, &mut st.assistant_refs, ops::now(), share_tasks, open_task.as_deref(), false)
+        protocol::brief(
+            &st.data,
+            &mut st.assistant_refs,
+            ops::now(),
+            share_tasks,
+            open_task.as_deref(),
+            false,
+        )
     }
 
     /// The lines of an answer the user can apply, each described.
@@ -63,7 +70,12 @@ impl Dolisty {
                     Ok(d) => (d, true),
                     Err(e) => (e, false),
                 };
-                Some(AssistantLine { line: i as u32, text: l.to_string(), describe, ok })
+                Some(AssistantLine {
+                    line: i as u32,
+                    text: l.to_string(),
+                    describe,
+                    ok,
+                })
             })
             .collect()
     }
@@ -71,7 +83,9 @@ impl Dolisty {
     /// Carry out one line of an answer. False when its tasks are gone.
     pub fn assistant_apply(&self, line: String) -> bool {
         let now = ops::now();
-        let Some(p) = proposal(&line, now) else { return false };
+        let Some(p) = proposal(&line, now) else {
+            return false;
+        };
         let (refs, op) = match p {
             Proposal::Add(text) => return self.add(text, "inbox".into(), None).is_some(),
             Proposal::Subtask(parent, text) => {
@@ -105,7 +119,9 @@ impl Dolisty {
                             Some(id) => id,
                             None => {
                                 s.checkpoint(text("Add project"));
-                                let id = s.data.add_project(&name, dolisty::core::model::DEFAULT_GROUP);
+                                let id = s
+                                    .data
+                                    .add_project(&name, dolisty::core::model::DEFAULT_GROUP);
                                 s.commit();
                                 id
                             }

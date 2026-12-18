@@ -56,6 +56,9 @@ pub enum Term {
     HasTime,
     Duration,
     Completed,
+    Cancelled,
+    Blocked,
+    NotStarted,
     /// Assigned to this name, or to you when it is `me`.
     Assigned(String),
     /// Assigned to anyone.
@@ -231,6 +234,9 @@ fn term(text: &str, today: NaiveDate) -> Result<Term, String> {
         "has time" => Term::HasTime,
         "duration" | "has duration" => Term::Duration,
         "completed" | "done" => Term::Completed,
+        "cancelled" | "canceled" | "won't do" | "wont do" => Term::Cancelled,
+        "blocked" | "waiting" => Term::Blocked,
+        "not started" | "starts later" | "deferred" => Term::NotStarted,
         "assigned" | "has assignee" => Term::AnyAssignee,
         "unassigned" | "no assignee" => Term::Unassigned,
         _ => Term::Text(lower.to_string()),
@@ -274,7 +280,17 @@ impl Query {
         match self {
             Query::And(a, b) | Query::Or(a, b) => a.wants_completed() || b.wants_completed(),
             Query::Not(_) => false,
-            Query::Term(t) => *t == Term::Completed,
+            Query::Term(t) => matches!(t, Term::Completed | Term::Cancelled),
+        }
+    }
+
+    /// Whether the query asks for tasks whose start date is still ahead,
+    /// which the lists otherwise leave out.
+    pub fn wants_not_started(&self) -> bool {
+        match self {
+            Query::And(a, b) | Query::Or(a, b) => a.wants_not_started() || b.wants_not_started(),
+            Query::Not(_) => false,
+            Query::Term(t) => *t == Term::NotStarted,
         }
     }
 
@@ -335,6 +351,9 @@ fn term_matches(term: &Term, data: &AppData, t: &Task, today: NaiveDate) -> bool
         Term::HasTime => t.due_time.is_some(),
         Term::Duration => t.duration.is_some(),
         Term::Completed => t.is_checked,
+        Term::Cancelled => t.cancelled,
+        Term::Blocked => data.is_blocked(t),
+        Term::NotStarted => t.not_started(today),
         Term::Assigned(name) => t.assignee.as_deref().is_some_and(|a| {
             let a = a.to_lowercase();
             let me = data.settings.your_name.trim().to_lowercase();

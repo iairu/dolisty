@@ -581,7 +581,7 @@ impl App {
         let p = self.pal;
         let today = self.today();
         let needle = self.logbook_search.trim().to_lowercase();
-        let mut done: Vec<(NaiveDate, String, String, String)> = self
+        let mut done: Vec<(NaiveDate, String, String, String, bool)> = self
             .data
             .tasks
             .iter()
@@ -600,6 +600,7 @@ impl App {
                     t.id.clone(),
                     t.display_title().to_string(),
                     self.data.project_name(t.project_id.as_deref()),
+                    t.cancelled,
                 )
             })
             .collect();
@@ -626,7 +627,7 @@ impl App {
                 );
             }
             let mut last: Option<NaiveDate> = None;
-            for (day, id, title, project) in done.iter().take(self.logbook_rows) {
+            for (day, id, title, project, cancelled) in done.iter().take(self.logbook_rows) {
                 if last != Some(*day) {
                     heading(ui, &ops::day_label(*day, today));
                     last = Some(*day);
@@ -648,6 +649,9 @@ impl App {
                         .clicked()
                     {
                         open = Some(id.clone());
+                    }
+                    if *cancelled {
+                        widgets::chip(ui, t("Won't do"), p.muted, p.muted.gamma_multiply(0.14));
                     }
                     ui.label(
                         egui::RichText::new(project)
@@ -699,6 +703,9 @@ impl App {
                 self.stat_tile(ui, t("COMPLETED"), &s.completed.to_string(), None);
                 self.stat_tile(ui, t("PER DAY"), &format!("{avg:.1}"), None);
                 self.stat_tile(ui, t("ADDED"), &s.created.to_string(), None);
+                if s.cancelled > 0 {
+                    self.stat_tile(ui, t("WON'T DO"), &s.cancelled.to_string(), None);
+                }
                 let on_time = if s.on_time.1 == 0 {
                     "–".to_string()
                 } else {

@@ -7,24 +7,62 @@ import android.content.Context
 import android.os.Build
 import android.provider.Settings
 import app.dolisty.core.Dolisty
+import app.dolisty.core.dataLocked
+import app.dolisty.core.openLocked
+import java.io.File
 
 /** Opens the Rust core once per process and keeps the system's reminders in step with it. */
 class DolistyApp : Application() {
     lateinit var core: Dolisty
         private set
 
+    /** Set by the open screens: the data changed outside them (from the watch). */
+    var onOutsideChange: (() -> Unit)? = null
+
+    /**
+     * The data file is locked and its passcode is not on this phone (a
+     * restored backup): [core] is an empty stand-in until [unlock].
+     */
+    var needsPasscode = false
+        private set
+
     override fun onCreate() {
         super.onCreate()
-        core = Dolisty.open(filesDir.absolutePath, deviceName(), true)
+        val dir = filesDir.absolutePath
+        core = if (dataLocked(dir)) {
+            AppLock.passcode(this)?.let { openLocked(dir, deviceName(), true, it) } ?: run {
+                needsPasscode = true
+                Dolisty.open(File(cacheDir, "locked").absolutePath, deviceName(), false)
+            }
+        } else {
+            Dolisty.open(dir, deviceName(), true)
+        }
         app.dolisty.ui.Texts.core = core
+        AppLock.locked = needsPasscode || core.lockEnabled()
         createChannels()
+        // The watch gets today's tasks from the start.
+        if (!needsPasscode) WearLink.update(this)
+    }
+
+    /** Open the locked data with its passcode. Returns whether it was right. */
+    fun unlock(passcode: String): Boolean {
+        val opened = openLocked(filesDir.absolutePath, deviceName(), true, passcode) ?: return false
+        core = opened
+        app.dolisty.ui.Texts.core = opened
+        AppLock.savePasscode(this, passcode)
+        needsPasscode = false
+        refreshSystem()
+        return true
     }
 
     /** After any change: hand the coming reminders and the watched places to the system, and redraw the widget. */
     fun refreshSystem() {
+        // The stand-in for locked data must not clear the real reminders.
+        if (needsPasscode) return
         Reminders.schedule(this, core)
         Places.register(this, core)
         runCatching { TodayWidget.refresh(this) }
+        WearLink.update(this)
     }
 
     private fun deviceName(): String {

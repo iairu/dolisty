@@ -14,3 +14,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Dolisty"
 include(":app")
+// The Wear OS app: today's tasks from the phone app, on the watch.
+include(":wear")

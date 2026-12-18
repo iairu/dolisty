@@ -12,6 +12,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import android.content.Intent
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Visibility
@@ -169,17 +176,126 @@ private fun ShareForm(state: AppState, projectId: String, onDone: () -> Unit) {
     }
 }
 
+/**
+ * Sharing by invitation: a link to send for a project, or a link to paste to
+ * join one (`projectId` empty). [onWebDav] switches to the WebDAV form.
+ */
+@Composable
+private fun InviteForm(state: AppState, projectId: String, onWebDav: () -> Unit, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
+    val joining = projectId.isEmpty()
+    var link by remember(projectId, state.rev) {
+        mutableStateOf(state.core.shares().firstOrNull { !joining && it.projectId == projectId }?.invitation)
+    }
+    var name by remember { mutableStateOf(state.core.yourName()) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val nameField = @Composable {
+        OutlinedTextField(
+            value = name, onValueChange = { name = it },
+            label = { Text(T("Your name")) },
+            placeholder = { Text(T("How the others see you")) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    fun saveName() { if (name.trim() != state.core.yourName()) state.core.setYourName(name) }
+    if (joining) {
+        var pasted by remember {
+            mutableStateOf(state.invitation.ifEmpty {
+                clipboard.getText()?.text?.takeIf { state.core.isInvitation(it) } ?: ""
+            })
+        }
+        Text(T("Paste the invitation link someone sent you."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedTextField(
+            value = pasted, onValueChange = { pasted = it },
+            label = { Text(T("Invitation link")) },
+            placeholder = { Text("https://dolisty.app/join#…") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (pasted.isNotBlank() && !state.core.isInvitation(pasted)) {
+            Text(T("That is not a Dolisty invitation link."), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        }
+        nameField()
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        Button(
+            onClick = {
+                saveName()
+                error = state.core.joinInvitation(pasted)
+                if (error == null) {
+                    state.invitation = ""
+                    state.toast(T("Joined. The project appears once it has been read."))
+                    state.changed()
+                    onDone()
+                }
+            },
+            enabled = state.core.isInvitation(pasted),
+        ) { Text(T("Join")) }
+    } else if (link == null) {
+        Text(
+            T("Create a link and send it to the people you want in this project. Whoever opens it sees its tasks and sections and can change them; your other projects are not shared. The tasks are encrypted on your device with a secret that only the link holds."),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        nameField()
+        Button(onClick = {
+            saveName()
+            link = state.core.inviteToProject(projectId)
+            state.changed()
+        }) { Text(T("Create invitation link")) }
+    } else {
+        val shown = link ?: ""
+        Text(
+            T("Anyone with this link can open this project and change its tasks. Send it only to the people you want in it. The tasks are encrypted with the secret in the link; the relay on dolisty.app keeps only that encrypted copy."),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(shown, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Button(onClick = {
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shown)
+                context.startActivity(Intent.createChooser(send, null))
+            }) { Text(T("Send link")) }
+            OutlinedButton(onClick = {
+                clipboard.setText(AnnotatedString(shown))
+                state.toast(T("Link copied."))
+            }) { Text(T("Copy link")) }
+        }
+        TextButton(onClick = {
+            state.core.stopShare(projectId)
+            state.toast(T("Stopped sharing. The tasks stay here."))
+            state.changed()
+            onDone()
+        }) { Text(T("Stop sharing"), color = MaterialTheme.colorScheme.error) }
+    }
+    if (link == null) {
+        HorizontalDivider(Modifier.padding(vertical = 4.dp))
+        TextButton(onClick = onWebDav) {
+            Text(if (joining) T("Join through a WebDAV folder instead…") else T("Use your own WebDAV folder instead…"))
+        }
+    }
+}
+
 /** The Share dialog of a project, or the Join dialog with an empty id. */
 @Composable
 fun ShareDialog(state: AppState, projectId: String) {
     val title = if (projectId.isEmpty()) T("Join a shared project")
     else T("Share \"{project}\"", "project" to (state.data.project(projectId)?.name ?: ""))
+    // A project already shared through WebDAV opens on its form.
+    var webdav by remember(projectId) {
+        mutableStateOf(state.core.shares().any { projectId.isNotEmpty() && it.projectId == projectId && it.invitation == null })
+    }
     AlertDialog(
         onDismissRequest = { state.sharing = null },
         title = { Text(title) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ShareForm(state, projectId) { state.sharing = null }
+                if (webdav) {
+                    ShareForm(state, projectId) { state.sharing = null }
+                } else {
+                    InviteForm(state, projectId, onWebDav = { webdav = true }) { state.sharing = null }
+                }
             }
         },
         confirmButton = {},

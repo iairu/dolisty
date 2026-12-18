@@ -85,7 +85,11 @@ impl Service {
 
 /// Find the calendars of an account: Google's by their own addresses, any
 /// other server's from its address.
-pub async fn find(service: Service, account: Account, google_ids: Vec<String>) -> Result<Found, String> {
+pub async fn find(
+    service: Service,
+    account: Account,
+    google_ids: Vec<String>,
+) -> Result<Found, String> {
     if service == Service::Google {
         return google::find(account, google_ids).await;
     }
@@ -292,7 +296,8 @@ impl Syncs {
             .iter()
             .filter_map(|(id, sync)| {
                 let s = data.settings.calendar_syncs.iter().find(|s| s.id == *id)?;
-                sync.flush(plan::snapshot(data, s, today)).map(|r| (id.clone(), r))
+                sync.flush(plan::snapshot(data, s, today))
+                    .map(|r| (id.clone(), r))
             })
             .collect()
     }
@@ -351,7 +356,11 @@ pub fn settings_for(
     view: &str,
     only_dated: bool,
 ) -> CalDavSettings {
-    let kind = if service == Service::Google { Kind::Event } else { kind };
+    let kind = if service == Service::Google {
+        Kind::Event
+    } else {
+        kind
+    };
     CalDavSettings {
         id: new_id(),
         enabled: true,
@@ -369,9 +378,21 @@ pub fn settings_for(
         only_dated: only_dated || kind == Kind::Event,
         links: Vec::new(),
         carries: Vec::new(),
-        google_client_id: account.google.as_ref().map(|g| g.client_id.clone()).unwrap_or_default(),
-        google_client_secret: account.google.as_ref().map(|g| g.client_secret.clone()).unwrap_or_default(),
-        google_refresh_token: account.google.as_ref().map(|g| g.refresh_token.clone()).unwrap_or_default(),
+        google_client_id: account
+            .google
+            .as_ref()
+            .map(|g| g.client_id.clone())
+            .unwrap_or_default(),
+        google_client_secret: account
+            .google
+            .as_ref()
+            .map(|g| g.client_secret.clone())
+            .unwrap_or_default(),
+        google_refresh_token: account
+            .google
+            .as_ref()
+            .map(|g| g.refresh_token.clone())
+            .unwrap_or_default(),
     }
 }
 
@@ -398,7 +419,14 @@ mod tests {
         };
         let g = account_for(Service::Google, "", "me@gmail.com", "", Some(auth.clone()));
         assert_eq!(g.server, google::address("me@gmail.com", true));
-        let gs = settings_for(Service::Google, &g, &caldav::Calendar::default(), Kind::Event, "", true);
+        let gs = settings_for(
+            Service::Google,
+            &g,
+            &caldav::Calendar::default(),
+            Kind::Event,
+            "",
+            true,
+        );
         assert_eq!(google_auth(&gs), Some(auth.clone()));
         let mut d = AppData::default();
         d.settings.calendar_syncs.push(gs);

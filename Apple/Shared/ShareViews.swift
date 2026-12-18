@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// The project a Share sheet is for; an empty id joins a shared project.
+/// The project a Share sheet is for; an empty id joins a shared project,
+/// with an invitation link already filled in when one was opened.
 struct ShareTarget: Identifiable {
     let id: String
+    var invitation: String = ""
 }
 
 /// Who the task is for, in one row: the name with ⓧ to unassign, or a
@@ -56,8 +58,128 @@ struct AssigneeRow: View {
     }
 }
 
-/// Share a project through an encrypted file in a WebDAV folder, or join one.
+/// Share a project by invitation link, or join one with a link: the default.
+/// "Use your own WebDAV folder instead" switches to `WebDavShareSheet`.
 struct ShareSheet: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    let projectId: String
+    var invitation: String = ""
+    @State private var webdav = false
+    @State private var link: String?
+    @State private var pasted = ""
+    @State private var name = ""
+    @State private var error: String?
+    @State private var loaded = false
+
+    private var joining: Bool { projectId.isEmpty }
+
+    var body: some View {
+        if webdav {
+            WebDavShareSheet(projectId: projectId)
+        } else {
+            invite
+        }
+    }
+
+    private var invite: some View {
+        SheetContainer {
+            Form {
+                Section {
+                    TextField(T("Your name"), text: $name, prompt: Text(T("How the others see you")))
+                    if joining {
+                        TextField(T("Invitation link"), text: $pasted, prompt: Text("https://dolisty.app/join#…"))
+                            .plainInput(url: true)
+                        Button(T("Paste")) { pasted = Platform.pastedText ?? "" }
+                    } else if let link = link {
+                        Text(link).font(.system(.footnote, design: .monospaced)).textSelection(.enabled)
+                        Button(T("Copy link")) {
+                            Platform.copy(link)
+                            model.toast(T("Link copied."))
+                        }
+                    } else {
+                        Button(T("Create invitation link")) {
+                            saveName()
+                            link = model.core.inviteToProject(projectId: projectId)
+                            if let link = link { Platform.copy(link) }
+                            model.toast(T("Invitation link copied. Send it to the people you want in this project."))
+                            model.changed()
+                        }
+                    }
+                } footer: {
+                    Text(joining
+                        ? T("Paste the invitation link someone sent you.")
+                        : link != nil
+                        ? T("Anyone with this link can open this project and change its tasks. Send it only to the people you want in it. The tasks are encrypted with the secret in the link; the relay on dolisty.app keeps only that encrypted copy.")
+                        : T("Create a link and send it to the people you want in this project. Whoever opens it sees its tasks and sections and can change them; your other projects are not shared. The tasks are encrypted on your device with a secret that only the link holds."))
+                }
+                if joining && !pasted.trimmingCharacters(in: .whitespaces).isEmpty && !model.core.isInvitation(text: pasted) {
+                    Text(T("That is not a Dolisty invitation link.")).font(.footnote).foregroundColor(.brand)
+                }
+                if let error = error {
+                    Text(error).font(.footnote).foregroundColor(.brand)
+                }
+                if let members = model.core.shares().first(where: { !joining && $0.projectId == projectId })?.members, !members.isEmpty {
+                    Section {
+                        Text(T("Members: {names}", ["names": members.joined(separator: ", ")]))
+                    }
+                }
+                if link != nil {
+                    Button(T("Stop sharing"), role: .destructive) {
+                        model.core.stopShare(projectId: projectId)
+                        model.toast(T("Stopped sharing. The tasks stay here."))
+                        model.changed()
+                        dismiss()
+                    }
+                } else {
+                    Button(joining ? T("Join through a WebDAV folder instead…") : T("Use your own WebDAV folder instead…")) {
+                        webdav = true
+                    }
+                }
+            }
+            .groupedForm()
+            .themedBackground()
+            .navigationTitle(joining ? T("Join a shared project") : T("Share \"{project}\"", ["project": model.data.project(projectId)?.name ?? ""]))
+            .inlineTitle()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(joining ? T("Cancel") : T("Close")) { dismiss() } }
+                if joining {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(T("Join"), action: join).disabled(!model.core.isInvitation(text: pasted))
+                    }
+                }
+            }
+            .onAppear {
+                guard !loaded else { return }
+                loaded = true
+                name = model.core.yourName()
+                pasted = invitation
+                if !joining, let share = model.core.shares().first(where: { $0.projectId == projectId }) {
+                    if let l = share.invitation { link = l } else { webdav = true }
+                }
+            }
+        }
+    }
+
+    private func saveName() {
+        if name.trimmingCharacters(in: .whitespaces) != model.core.yourName() {
+            model.core.setYourName(name: name)
+        }
+    }
+
+    private func join() {
+        saveName()
+        error = model.core.joinInvitation(link: pasted)
+        model.changed()
+        if error == nil {
+            model.toast(T("Joined. The project appears once it has been read."))
+            dismiss()
+        }
+    }
+}
+
+/// Share a project through an encrypted file in a WebDAV folder, or join one.
+struct WebDavShareSheet: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     let projectId: String
@@ -210,7 +332,7 @@ struct SharesSection: View {
 extension View {
     func shareSheet(_ item: Binding<ShareTarget?>) -> some View {
         sheet(item: item) { target in
-            ShareSheet(projectId: target.id)
+            ShareSheet(projectId: target.id, invitation: target.invitation)
                 .environmentObject(AppModel.shared)
                 .themed(AppModel.shared)
         }

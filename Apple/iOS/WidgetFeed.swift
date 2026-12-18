@@ -11,7 +11,18 @@ enum WidgetFeedWriter {
     private static let limit = 60
 
     static func update(_ core: Dolisty) {
+        let feed = feed(core)
+        // The Apple Watch app gets the same tasks (iOS/WatchLink.swift).
+        WatchLink.shared.update(feed)
         guard SharedBox.folder != nil else { return }
+        if SharedBox.writeFeed(feed) {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
+    /// Today's and the next few days' open tasks, as the widget and the
+    /// watch show them.
+    static func feed(_ core: Dolisty) -> TodayFeed {
         let now = Date()
         let today = TodayFeed.dayString(now)
         let last = TodayFeed.dayString(Calendar.current.date(byAdding: .day, value: daysAhead, to: now) ?? now)
@@ -23,13 +34,14 @@ enum WidgetFeedWriter {
                                     day: row.dueDate, time: row.dueTime, dueLabel: row.dueLabel, project: row.projectName))
             }
         }
-        take(core.tasks(listId: "today", showCompleted: false).flatMap { $0.tasks })
-        take(core.tasks(listId: "upcoming", showCompleted: false).flatMap { $0.tasks }
-            .filter { ($0.dueDate ?? "") > today && ($0.dueDate ?? "") <= last })
-        let counts = (1...limit).map { TN("{n} task", "{n} tasks", $0) }
-        if SharedBox.writeFeed(TodayFeed(day: today, tasks: out, counts: counts, keepDoneReminders: !core.preferences().skipDoneReminders)) {
-            WidgetCenter.shared.reloadAllTimelines()
+        // With app lock on, the Home and Lock Screen show no tasks.
+        if !core.lockEnabled() {
+            take(core.tasks(listId: "today", showCompleted: false).flatMap { $0.tasks })
+            take(core.tasks(listId: "upcoming", showCompleted: false).flatMap { $0.tasks }
+                .filter { ($0.dueDate ?? "") > today && ($0.dueDate ?? "") <= last })
         }
+        let counts = (1...limit).map { TN("{n} task", "{n} tasks", $0) }
+        return TodayFeed(day: today, tasks: out, counts: counts, keepDoneReminders: !core.preferences().skipDoneReminders)
     }
 
     /// The circle tapped in the widget (CompleteFromWidgetIntent, run in
@@ -73,9 +85,16 @@ enum DeepLink {
         let model = AppModel.shared
         var rest = Substring(url.absoluteString.dropFirst("dolisty:".count))
         while rest.hasPrefix("/") { rest = rest.dropFirst() }
-        let path = rest.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""
+        let path = rest.prefix { $0 != "?" && $0 != "#" }
         let parts = path.split(separator: "/").map { String($0).removingPercentEncoding ?? String($0) }
         switch parts.first?.lowercased() {
+        case "join":
+            // An invitation to a shared project: dolisty://join#<code>, from
+            // the dolisty.app/join page.
+            let code = url.fragment ?? ""
+            if model.core.isInvitation(text: code) {
+                model.joining = ShareTarget(id: "", invitation: "https://dolisty.app/join#" + code)
+            }
         case "task":
             if parts.count > 1, model.core.task(id: parts[1]) != nil {
                 model.open(task: parts[1])

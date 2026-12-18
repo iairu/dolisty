@@ -84,7 +84,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Type it the way you'd say it.** `Weekly review every friday 16:00 p2 #Work @planning` becomes a task with a date, time, priority, project, tag and repeat. No forms.
 * **Subtasks all the way down**, each with its own notes, files, comments and a mind map.
 * **Six ways to look at one list:** list, board, calendar (month and week timetable), Eisenhower priority matrix, five-week timeline, and the task window.
-* **Planning built in:** deadlines apart from due dates, durations, multiple reminders, Someday, saved filters with a query language, and "Plan my day".
+* **Planning built in:** deadlines apart from due dates, start dates that keep a task hidden until its day, dependencies ("blocked by"), "won't do" kept apart from done in karma and statistics, archived projects, durations, multiple reminders, Someday, saved filters with a query language, "Plan my day" and a guided weekly review.
 * **Game mode:** karma, levels, daily streaks and 12 achievements. Uncheck a task and the points go back. One switch turns it off.
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
 * **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
@@ -333,7 +333,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Works without an account, data stays local:** Reminders works on-device without iCloud.
 * **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export, and any view or selection exports to CSV in the order shown. To Do's export tool is promised before retirement.
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
-* **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
+* **Sharing and assignees:** share a project by sending an invitation link (`dolisty.app/join#…`): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts. The project is sealed on each device with the secret in the link, which never leaves the devices, and kept by a small relay on dolisty.app that holds only that encrypted file (`website/api/share.js`, on Vercel Blob; files unchanged for 12 months are deleted). A WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS) still works instead of the relay.
 * **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. On iPhone, Shortcuts and Siri can add, list and complete tasks. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
 * **Widgets, tray or menu bar:** Dolisty has a Today widget on Android and iPhone home screens and the iPhone Lock Screen, a tray icon on Windows and Linux, and a menu bar icon on Mac. Opening Dolisty again brings the running window forward from the tray.
@@ -409,6 +409,9 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Notes without a checkbox:** start a line with `!`.
 * **Bulk actions:** multi-select to move tasks between projects and sections or delete them, subtasks included.
 * **Undo and redo** for every change, from a tick to a deleted project, and a History Log of what happened.
+* **Trash:** deleted tasks wait in the Trash for 30 days, subtasks included, and come back with one click, even after a restart.
+* **Links between tasks:** write `[[Task title]]` in a task's notes to link to another task (typing `[[` suggests titles). The linked task lists it under *Linked from*, and renaming a task updates the links to it.
+* **Print or save as PDF:** print any list as it is shown, with subtasks, dates, tags and notes (Ctrl+P on the desktop, the list menu on phones).
 * **Templates** for projects and tasks, and a **Logbook** of everything you have finished.
 * **Shared projects and assignees:** share a project with other people through an encrypted file in a WebDAV folder you all reach, assign tasks with `+Anna`, see who wrote each comment, and filter with `assigned to me`. See [Shared projects](#shared-projects).
 
@@ -416,7 +419,7 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 * **Projects → sections → tasks**, with projects grouped into project groups. Drag tasks, sections and whole projects between them.
 * **Smart views:** Inbox, Today (with overdue), Upcoming and Someday.
-* **Tags** with sidebar multi-tag filtering, and **saved filters** with a query language: `(today | overdue) & p1`, `@work & !#Errands`. Conditions cover dates, deadlines, priorities, projects, sections, tags, assignees (`assigned to me`, `+Anna`, `unassigned`), repeats, notes, files and more.
+* **Tags** with sidebar multi-tag filtering, and **saved filters** with a query language: `(today | overdue) & p1`, `@work & !#Errands`. Conditions cover dates, deadlines, priorities, projects, sections, tags, assignees (`assigned to me`, `+Anna`, `unassigned`), repeats, notes, files, `blocked`, `not started`, `won't do` and more.
 * **List, Board and Calendar** for every project and view, switched with two keys. The calendar has a month view and an hourly **week timetable** with an all-day row; drop a task on an hour to move it, or double-click a slot to add one there. Tasks with a duration fill their length, and events from subscribed `.ics` files show alongside.
 * **Eisenhower matrix** and a **five-week timeline**.
 * **Group** by date, project, section, priority or none, and **sort** manually or automatically.
@@ -425,9 +428,11 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 * **Repeats** every few hours, days, weeks or months, on chosen weekdays, at a set time, until an end date. Tick one and the next is ready.
 * **Deadlines** separate from the due date, and **durations** that size the task in the week view.
+* **Time tracking:** a start/stop timer on each task, time logged by hand (`15m`, `1h 30m`) and focus sessions add up to the time spent, shown next to the duration as the estimate ("1h 10m of 2h").
 * **Reminders in their own window** in the corner of the screen: complete the task, open it, or snooze for 10, 30 or 60 minutes. Several reminders per task, a default reminder time, optional sound, and a choice of closing after 8 seconds or staying until closed.
 * **Location reminders:** "remind me when I arrive at / leave a place", fired by the phone apps and by the web app while it is open. The desktop keeps and shows them.
 * **Plan my day** walks through overdue and unscheduled tasks and lets you send each one to today, tomorrow, next week or Someday in one click.
+* **Weekly review**, a guided walk through everything once a week (Getting Things Done style): empty the Inbox, look back at what you finished, catch up on overdue tasks, look at the next two weeks, check that every project has a next step, go through Someday, and mark the week reviewed. Pick its day; the sidebar marks it when it is due. `G W` opens it on the desktop.
 
 ### Focus and game mode
 
@@ -480,11 +485,17 @@ Press <kbd>Q</kbd> anywhere and write one line. Dolisty reads the details out of
 | `@errands` | tag |
 | `+Anna` | who the task is for (in a shared project) |
 | `every 3 days`, `every friday`, `every weekday at 10:30am` | repeat |
+| `every 2nd tuesday`, `every last friday`, `every last workday`, `monthly on the 15th` | repeat on a day of the month |
 | `{friday}` | deadline, apart from the due date |
+| `start:monday`, `start:2027-01-04`, `start:next-week` | start date: the task stays out of the lists (Upcoming shows it) until then |
 | `for 45 min`, `for 1h30m` | duration |
 | `!` at the start | a note without a checkbox |
 
 Example: `Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}`
+
+Dates and repeats also work in the language Dolisty is set to, in all 25 languages: `zajtra`, `übermorgen`, `vendredi prochain`, `o 3 dni`, `24. decembra`, `každý pondelok`, `alle 2 Wochen`, `明日`, `每周一`. English keeps working alongside.
+
+A repeating task comes back a set time after you tick it off. In the task, **Count from the due date, not from completion** keeps it on a fixed schedule instead (rent on the 1st stays on the 1st, however late you pay), and **Skip this one** moves it to its next date without ticking it off.
 
 ## Keyboard shortcuts
 
@@ -669,7 +680,9 @@ Everything lives in one JSON file you can back up, version, or read with any too
 | Linux | `~/.local/share/Dolisty/data.json` |
 | macOS | `~/Library/Application Support/Dolisty/data.json` |
 
-Set `DOLISTY_HOME` to keep it somewhere else. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
+Set `DOLISTY_HOME` to keep it somewhere else.
+
+**App lock.** Settings → App lock locks Dolisty with a passcode, on every platform. The data file is then encrypted with it (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), and Dolisty asks for it when it starts and after you have been away for the minutes you pick (Ctrl+Shift+L locks at once on the desktop). On Android and iPhone a fingerprint, Face ID or Touch ID can open it, the passcode is kept in the phone's keychain so reminders still come, and the widget shows no tasks while the lock is on. The command line and the MCP server read a locked file when `DOLISTY_PASSCODE` holds the passcode. A forgotten passcode cannot be recovered. Exports, auto export, .ics copies and attached files are not encrypted. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
 
 Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
 
@@ -729,7 +742,6 @@ Next:
 * Publishing the first release (`dolisty-v0.3.0`) with desktop installers, the APK and the `.ipa`.
 * Signed phone builds: Google Play, and TestFlight or the App Store.
 * A notarized macOS `.dmg`, once there is a Developer ID.
-* Sharing by invitation, without a folder every member has to reach.
 
 ## Repository layout
 

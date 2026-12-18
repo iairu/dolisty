@@ -36,10 +36,77 @@ fn add_months(d: NaiveDateTime, n: u32) -> NaiveDateTime {
     d.checked_add_months(Months::new(n)).unwrap_or(d)
 }
 
+fn days_in_month(year: i32, month: u32) -> u32 {
+    let first = NaiveDate::from_ymd_opt(year, month, 1).unwrap_or_default();
+    let next = first
+        .checked_add_months(Months::new(1))
+        .unwrap_or(first + Duration::days(31));
+    (next - first).num_days() as u32
+}
+
+/// Whether the rule picks a day inside each month: "the 15th", "the 2nd
+/// Tuesday", "the last workday".
+pub fn is_monthly_pattern(rule: &RecurrenceRule) -> bool {
+    let monthly = rule.frequency == Frequency::Monthly
+        || (rule.frequency == Frequency::Custom && rule.custom_unit == Some(Unit::Months));
+    monthly
+        && (rule.workday_of_month.is_some()
+            || (rule.week_of_month.is_some() && !rule.days_of_week.is_empty())
+            || rule.day_of_month.is_some())
+}
+
+/// The day the rule picks in one month, if that month has it.
+fn day_in_month(rule: &RecurrenceRule, year: i32, month: u32) -> Option<NaiveDate> {
+    let len = days_in_month(year, month);
+    let date = |d: u32| NaiveDate::from_ymd_opt(year, month, d);
+    if let Some(n) = rule.workday_of_month {
+        let workdays: Vec<NaiveDate> = (1..=len)
+            .filter_map(date)
+            .filter(|d| !matches!(d.weekday(), Weekday::Sat | Weekday::Sun))
+            .collect();
+        return if n < 0 {
+            workdays.last().copied()
+        } else {
+            workdays.get((n.max(1) - 1) as usize).copied()
+        };
+    }
+    if let (Some(n), Some(&wd)) = (rule.week_of_month, rule.days_of_week.first()) {
+        let matching: Vec<NaiveDate> = (1..=len)
+            .filter_map(date)
+            .filter(|d| dow(*d) == wd)
+            .collect();
+        return if n < 0 {
+            matching.last().copied()
+        } else {
+            matching.get((n.max(1) - 1) as usize).copied()
+        };
+    }
+    // The 31st in a shorter month is its last day.
+    date((rule.day_of_month.unwrap_or(1).max(1) as u32).min(len))
+}
+
+/// The first day the monthly pattern picks after `from`, `n` months apart.
+fn next_in_months(rule: &RecurrenceRule, from: NaiveDateTime, n: u32) -> NaiveDateTime {
+    let start = from.date().with_day(1).unwrap_or(from.date());
+    // This month first, if its day is still ahead; then every n months.
+    if let Some(d) = day_in_month(rule, start.year(), start.month()).filter(|d| *d > from.date()) {
+        return d.and_time(from.time());
+    }
+    let mut month = start;
+    for _ in 0..48 {
+        month = month.checked_add_months(Months::new(n)).unwrap_or(month);
+        if let Some(d) = day_in_month(rule, month.year(), month.month()) {
+            return d.and_time(from.time());
+        }
+    }
+    add_months(from, n)
+}
+
 /// The next moment the rule fires after `from`, or `None` past its end date.
 pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDateTime> {
     let n = rule.interval.unwrap_or(1).max(1);
     let next = match rule.frequency {
+        _ if is_monthly_pattern(rule) => next_in_months(rule, from, n),
         Frequency::Hourly => from + Duration::hours(n as i64),
         Frequency::Daily => from + Duration::days(n as i64),
         Frequency::Weekly => {
@@ -80,19 +147,91 @@ pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDat
     }
 }
 
+/// The first day on or after `from` that the rule lands on: where a new
+/// repeating task starts ("every 2nd Tuesday" typed on a Monday).
+pub fn first_on_or_after(rule: &RecurrenceRule, from: NaiveDate) -> NaiveDate {
+    let start = (from - Duration::days(1))
+        .and_hms_opt(12, 0, 0)
+        .unwrap_or_default();
+    if is_monthly_pattern(rule) {
+        return next_after(rule, start).map(|d| d.date()).unwrap_or(from);
+    }
+    from
+}
+
+/// The due date and time of a task as one moment; noon when it has no time.
+fn due_moment(task: &Task) -> Option<NaiveDateTime> {
+    let due = task.due_date?;
+    let time = task
+        .due_time
+        .as_deref()
+        .and_then(|t| chrono::NaiveTime::parse_from_str(t, "%H:%M").ok())
+        .unwrap_or_else(|| chrono::NaiveTime::from_hms_opt(12, 0, 0).unwrap_or_default());
+    Some(due.and_time(time))
+}
+
 pub fn is_hourly(rule: &RecurrenceRule) -> bool {
     rule.frequency == Frequency::Hourly
         || (rule.frequency == Frequency::Custom && rule.custom_unit == Some(Unit::Hours))
 }
 
-/// The copy of a repeating task that replaces it once it is ticked off. The
-/// next date counts from the moment of completion, not from the old due date.
+/// When a repeating task comes back after it is ticked off at `now`. It
+/// counts from the moment of completion, or, for a fixed schedule
+/// (`from_due_date`), from the old due date: the first date after it that is
+/// not already past.
+pub fn next_date(task: &Task, now: NaiveDateTime) -> Option<NaiveDateTime> {
+    let rule = task
+        .recurrence_rule
+        .as_ref()
+        .filter(|_| task.is_recurring)?;
+    match due_moment(task).filter(|_| rule.from_due_date) {
+        Some(due) => {
+            let mut next = next_after(rule, due)?;
+            let floor = if is_hourly(rule) {
+                now
+            } else {
+                now.date().and_hms_opt(0, 0, 0)?
+            };
+            for _ in 0..10_000 {
+                if next >= floor {
+                    break;
+                }
+                next = next_after(rule, next)?;
+            }
+            Some(next)
+        }
+        None => next_after(rule, now),
+    }
+}
+
+/// Move a repeating task on to its next date without ticking it off: skip
+/// this one. The deadline keeps its distance. Returns the new date, or
+/// `None` when the task does not repeat or the rule has ended.
+pub fn skip(task: &mut Task) -> Option<NaiveDate> {
+    let rule = task.recurrence_rule.clone().filter(|_| task.is_recurring)?;
+    let due = due_moment(task)?;
+    let next = next_after(&rule, due)?;
+    if let (Some(deadline), Some(old)) = (task.deadline, task.due_date) {
+        task.deadline = Some(next.date() + (deadline - old));
+    }
+    if let (Some(start), Some(old)) = (task.start_date, task.due_date) {
+        task.start_date = Some(next.date() - (old - start));
+    }
+    task.due_date = Some(next.date());
+    if is_hourly(&rule) {
+        task.due_time = Some(next.format("%H:%M").to_string());
+    }
+    Some(next.date())
+}
+
+/// The copy of a repeating task that replaces it once it is ticked off. See
+/// [`next_date`] for when it comes back.
 pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
     let rule = task
         .recurrence_rule
         .as_ref()
         .filter(|_| task.is_recurring)?;
-    let next = next_after(rule, now)?;
+    let next = next_date(task, now)?;
     let mut clone = Task {
         id: super::model::new_id(),
         is_checked: false,
@@ -103,10 +242,19 @@ pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
             (Some(deadline), Some(due)) => Some(next.date() + (deadline - due)),
             (deadline, _) => deadline,
         },
+        // So does a start date: it hides the next copy until as many days
+        // before its due date.
+        start_date: match (task.start_date, task.due_date) {
+            (Some(start), Some(due)) => Some(next.date() - (due - start)),
+            _ => None,
+        },
+        cancelled: false,
         someday: false,
         original_task_id: Some(task.id.clone()),
         parent_id: None,
         comments: Vec::new(),
+        time_spent: 0,
+        timer_started: None,
         ..task.clone()
     };
     let stamp = chrono::Utc::now();
@@ -153,6 +301,16 @@ static EVERY_N: LazyLock<Regex> =
 
 /// Reads "daily", "every 3 days", "every monday and friday", "weekdays" …
 pub fn parse_recurrence(input: &str) -> Option<RecurrenceRule> {
+    parse_english(input).or_else(|| {
+        // Or the whole text in the interface language: "každý pondelok".
+        let text = input.trim();
+        super::datewords::find_repeat(text, crate::i18n::current().code)
+            .filter(|(range, _)| range.start == 0 && range.end == text.len())
+            .map(|(_, rule)| rule)
+    })
+}
+
+fn parse_english(input: &str) -> Option<RecurrenceRule> {
     let s = input.trim().to_lowercase();
     let s = s.split_whitespace().collect::<Vec<_>>().join(" ");
     let simple = |frequency| {
@@ -175,6 +333,9 @@ pub fn parse_recurrence(input: &str) -> Option<RecurrenceRule> {
             })
         }
         _ => {}
+    }
+    if let Some(rule) = parse_monthly(&s) {
+        return Some(rule);
     }
     if let Some(c) = EVERY_N.captures(&s) {
         let interval: u32 = c[1].parse().ok().filter(|n| *n > 0)?;
@@ -205,6 +366,77 @@ pub fn parse_recurrence(input: &str) -> Option<RecurrenceRule> {
         }
     }
     None
+}
+
+/// "every 2nd tuesday", "every last friday of the month", "every last
+/// workday", "every 15th", "monthly on the 15th", "every last day".
+static MONTHLY: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"^(?:every|monthly(?:\s+on)?|each)\s+(?:(?:the\s+)?(first|second|third|fourth|fifth|last|1st|2nd|3rd|4th|5th|\d{1,2}(?:st|nd|rd|th))\s*)?(workday|weekday|business day|day|mon|tues|wednes|thurs|fri|satur|sun)?(?:day)?(\s+of\s+(?:the|each|every)\s+month)?$",
+    )
+    .unwrap()
+});
+
+fn ordinal(word: &str) -> Option<i8> {
+    Some(match word {
+        "first" | "1st" => 1,
+        "second" | "2nd" => 2,
+        "third" | "3rd" => 3,
+        "fourth" | "4th" => 4,
+        "fifth" | "5th" => 5,
+        "last" => -1,
+        _ => word
+            .trim_end_matches(|c: char| c.is_ascii_alphabetic())
+            .parse()
+            .ok()?,
+    })
+}
+
+fn parse_monthly(s: &str) -> Option<RecurrenceRule> {
+    let s = s
+        .replace("every month on the ", "monthly ")
+        .replace("every month on ", "monthly ")
+        .replace(" on the ", " the ");
+    let c = MONTHLY.captures(&s)?;
+    let n = ordinal(c.get(1)?.as_str())?;
+    let monthly = RecurrenceRule {
+        frequency: Frequency::Monthly,
+        interval: Some(1),
+        ..Default::default()
+    };
+    match c.get(2).map(|m| m.as_str()) {
+        // "every 2nd day" is every other day.
+        Some("day") if n > 0 && c.get(3).is_none() && !s.starts_with("monthly") => {
+            Some(RecurrenceRule {
+                frequency: Frequency::Custom,
+                interval: Some(n as u32),
+                custom_unit: Some(Unit::Days),
+                ..Default::default()
+            })
+        }
+        // "every 15th", "every last day".
+        None | Some("day") => {
+            let day = if n < 0 { 31 } else { n };
+            (1..=31).contains(&day).then_some(RecurrenceRule {
+                day_of_month: Some(day as u8),
+                ..monthly
+            })
+        }
+        Some("workday" | "weekday" | "business day") => {
+            ((-1..=23).contains(&n) && n != 0).then_some(RecurrenceRule {
+                workday_of_month: Some(n),
+                ..monthly
+            })
+        }
+        Some(day) => {
+            let index = DAY_NAMES.iter().position(|d| d.starts_with(day))? as u8;
+            ((-1..=5).contains(&n) && n != 0).then(|| RecurrenceRule {
+                week_of_month: Some(n),
+                days_of_week: vec![index],
+                ..monthly
+            })
+        }
+    }
 }
 
 static TIME: LazyLock<Regex> =
@@ -254,6 +486,65 @@ pub fn format_time(time: &str) -> String {
     }
 }
 
+const DAY_FULL: [&str; 7] = [
+    mark("Sunday"),
+    mark("Monday"),
+    mark("Tuesday"),
+    mark("Wednesday"),
+    mark("Thursday"),
+    mark("Friday"),
+    mark("Saturday"),
+];
+
+/// "2nd Tuesday", "last workday", "day 15".
+fn describe_day_in_month(rule: &RecurrenceRule) -> String {
+    if let Some(n) = rule.workday_of_month {
+        return if n < 0 {
+            t("last workday").to_string()
+        } else {
+            tf!("workday {n}", n = n)
+        };
+    }
+    if let (Some(n), Some(&d)) = (rule.week_of_month, rule.days_of_week.first()) {
+        let mut day = DAY_FULL
+            .get(d as usize)
+            .map(|s| t(s))
+            .unwrap_or("")
+            .to_string();
+        // Weekday names are written small inside a sentence in these.
+        if matches!(
+            crate::i18n::current().code,
+            "sk" | "cs"
+                | "pl"
+                | "ru"
+                | "uk"
+                | "es"
+                | "fr"
+                | "it"
+                | "pt-BR"
+                | "ro"
+                | "hu"
+                | "tr"
+                | "nl"
+                | "sv"
+        ) {
+            day = day.to_lowercase();
+        }
+        return match n {
+            1 => tf!("1st {day}", day = day),
+            2 => tf!("2nd {day}", day = day),
+            3 => tf!("3rd {day}", day = day),
+            4 => tf!("4th {day}", day = day),
+            5 => tf!("5th {day}", day = day),
+            _ => tf!("last {day}", day = day),
+        };
+    }
+    match rule.day_of_month.unwrap_or(1) {
+        31 => t("last day").to_string(),
+        n => tf!("day {n}", n = n),
+    }
+}
+
 pub fn describe(rule: &RecurrenceRule) -> String {
     let n = rule.interval.unwrap_or(1);
     let every = |one: &'static str, one_n: &'static str, many: &'static str| {
@@ -264,6 +555,14 @@ pub fn describe(rule: &RecurrenceRule) -> String {
         }
     };
     let mut out = match rule.frequency {
+        _ if is_monthly_pattern(rule) => {
+            let when = describe_day_in_month(rule);
+            if n > 1 {
+                format!("{}: {when}", tn!("Every {n} month", "Every {n} months", n))
+            } else {
+                tf!("Monthly: {when}", when = when)
+            }
+        }
         Frequency::Hourly => every("Hourly", "Every {n} hour", "Every {n} hours"),
         Frequency::Daily => every("Daily", "Every {n} day", "Every {n} days"),
         Frequency::Weekly if !rule.days_of_week.is_empty() => {
@@ -426,6 +725,138 @@ mod tests {
                 day(2026, 12, 14)
             ]
         );
+    }
+
+    #[test]
+    fn days_inside_the_month() {
+        let second_tue = rule("every 2nd tuesday");
+        assert_eq!(second_tue.week_of_month, Some(2));
+        assert_eq!(second_tue.days_of_week, vec![2]);
+        // 8 Dec 2026 is the 2nd Tuesday; from it, the next is 12 Jan 2027.
+        assert_eq!(
+            next_after(&second_tue, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 8)
+        );
+        assert_eq!(
+            next_after(&second_tue, noon(2026, 12, 8)).unwrap().date(),
+            day(2027, 1, 12)
+        );
+        let last_fri = rule("every last friday of the month");
+        assert_eq!(
+            next_after(&last_fri, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 25)
+        );
+        let last_workday = rule("every last workday");
+        assert_eq!(last_workday.workday_of_month, Some(-1));
+        // 31 Jan 2027 is a Sunday: the last workday is Friday the 29th.
+        assert_eq!(
+            next_after(&last_workday, noon(2027, 1, 2)).unwrap().date(),
+            day(2027, 1, 29)
+        );
+        let first_workday = rule("every first workday");
+        // 1 May 2027 is a Saturday: Monday the 3rd.
+        assert_eq!(
+            next_after(&first_workday, noon(2027, 4, 20))
+                .unwrap()
+                .date(),
+            day(2027, 5, 3)
+        );
+        let fifteenth = rule("monthly on the 15th");
+        assert_eq!(fifteenth.day_of_month, Some(15));
+        assert_eq!(
+            next_after(&fifteenth, noon(2026, 12, 20)).unwrap().date(),
+            day(2027, 1, 15)
+        );
+        let last_day = rule("every last day of the month");
+        assert_eq!(
+            next_after(&last_day, noon(2027, 2, 1)).unwrap().date(),
+            day(2027, 2, 28)
+        );
+        assert_eq!(rule("every month on the 3rd").day_of_month, Some(3));
+        // Every other day, not a day of the month.
+        assert_eq!(rule("every 2nd day").custom_unit, Some(Unit::Days));
+        assert_eq!(rule("every weekday").frequency, Frequency::Weekdays);
+        assert!(parse_recurrence("every 6th tuesday").is_none_or(|r| r.week_of_month.is_none()));
+        // A fifth Tuesday only some months have.
+        let fifth = rule("every 5th tuesday");
+        assert_eq!(
+            next_after(&fifth, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 29)
+        );
+        assert_eq!(
+            next_after(&fifth, noon(2026, 12, 29)).unwrap().date(),
+            day(2027, 3, 30)
+        );
+        assert_eq!(describe(&second_tue), "Monthly: 2nd Tuesday");
+        assert_eq!(describe(&last_workday), "Monthly: last workday");
+        assert_eq!(describe(&fifteenth), "Monthly: day 15");
+        assert_eq!(
+            first_on_or_after(&second_tue, day(2026, 12, 8)),
+            day(2026, 12, 8)
+        );
+        assert_eq!(
+            first_on_or_after(&second_tue, day(2026, 12, 9)),
+            day(2027, 1, 12)
+        );
+    }
+
+    #[test]
+    fn fixed_schedules_count_from_the_due_date() {
+        let mut t = Task::new("Pay rent");
+        t.is_recurring = true;
+        t.recurrence_rule = Some(rule("monthly"));
+        t.due_date = Some(day(2026, 12, 1));
+        // Ticked off late: after completion, a month from then.
+        assert_eq!(
+            next_date(&t, noon(2026, 12, 5)).unwrap().date(),
+            day(2027, 1, 5)
+        );
+        t.recurrence_rule.as_mut().unwrap().from_due_date = true;
+        // Fixed: a month from the due date.
+        assert_eq!(
+            next_date(&t, noon(2026, 12, 5)).unwrap().date(),
+            day(2027, 1, 1)
+        );
+        // Months behind: the first date that is not already past.
+        assert_eq!(
+            next_date(&t, noon(2027, 3, 10)).unwrap().date(),
+            day(2027, 4, 1)
+        );
+        // Done early: the schedule holds.
+        let mut d = Task::new("Daily");
+        d.is_recurring = true;
+        d.recurrence_rule = Some(RecurrenceRule {
+            from_due_date: true,
+            ..rule("daily")
+        });
+        d.due_date = Some(day(2026, 12, 9));
+        assert_eq!(
+            next_date(&d, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 10)
+        );
+        // Overdue since yesterday: today's is still to do.
+        assert_eq!(
+            next_date(&d, noon(2026, 12, 10)).unwrap().date(),
+            day(2026, 12, 10)
+        );
+    }
+
+    #[test]
+    fn skipping_one_occurrence() {
+        let mut t = Task::new("Standup");
+        t.is_recurring = true;
+        t.recurrence_rule = Some(rule("weekdays"));
+        t.due_date = Some(day(2026, 12, 11));
+        t.deadline = Some(day(2026, 12, 12));
+        assert_eq!(skip(&mut t), Some(day(2026, 12, 14)));
+        assert_eq!(t.due_date, Some(day(2026, 12, 14)));
+        assert_eq!(t.deadline, Some(day(2026, 12, 15)));
+        assert!(!t.is_checked);
+        t.recurrence_rule.as_mut().unwrap().end_date = Some(day(2026, 12, 14));
+        assert_eq!(skip(&mut t), None);
+        assert_eq!(t.due_date, Some(day(2026, 12, 14)));
+        t.is_recurring = false;
+        assert_eq!(skip(&mut t), None);
     }
 
     #[test]
