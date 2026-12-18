@@ -104,7 +104,7 @@ struct TimeSpentRows: View {
                 Text(task.spentLabel ?? T("None yet"))
                     .foregroundColor(task.overEstimate ? .brand : (task.spentLabel == nil ? .secondary : .primary))
                 if let started = task.timerStarted {
-                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                    SwiftUI.TimelineView(.periodic(from: .now, by: 1)) { context in
                         Text(clockText(max(0, Int64(context.date.timeIntervalSince1970) - started)))
                             .monospacedDigit()
                             .foregroundColor(.brand)
