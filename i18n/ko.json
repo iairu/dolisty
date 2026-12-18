@@ -1421,5 +1421,45 @@
   ],
   "{n} overdue": [
     "{n}개 기한 지남"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Dolisty가 인쇄할 수 있도록 팝업을 허용하세요.",
+  "Clear logged time": "기록한 시간 지우기",
+  "Could not open the browser to print.": "인쇄할 브라우저를 열 수 없습니다.",
+  "Create": "만들기",
+  "Delete for good": "영구 삭제",
+  "Deleted tasks stay here for {days} days, then go for good.": "삭제한 할 일은 {days}일 동안 여기에 남아 있다가 영구히 사라집니다.",
+  "Empty the trash?": "휴지통을 비울까요?",
+  "Empty trash": "휴지통 비우기",
+  "Focus sessions for this task still count": "이 할 일의 집중 세션은 계속 계산됩니다",
+  "It cannot be brought back": "되돌릴 수 없습니다",
+  "Link to": "연결 대상",
+  "Linked from": "여기에 연결한 할 일",
+  "Log time": "시간 기록",
+  "Log time: 15m, 1h 30m": "시간 기록: 15m, 1h 30m",
+  "Logged {time}": "{time} 기록됨",
+  "No task has this title": "이 제목의 할 일이 없습니다",
+  "Nothing to print": "인쇄할 항목이 없습니다",
+  "Open this task": "이 할 일 열기",
+  "Opened in your browser: print it or save it as a PDF.": "브라우저에서 열었습니다: 인쇄하거나 PDF로 저장하세요.",
+  "Print or save as PDF…": "인쇄 또는 PDF로 저장…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "보이는 그대로 이 목록을 인쇄하거나 PDF로 저장합니다 (Ctrl+P)",
+  "Printed {date}": "인쇄 날짜 {date}",
+  "Put it back where it was": "원래 있던 곳으로 되돌리기",
+  "Restore": "복원",
+  "Restore task": "할 일 복원",
+  "Restored": "복원됨",
+  "Restored from the trash": "휴지통에서 복원했습니다",
+  "Start timer": "타이머 시작",
+  "Stop timer": "타이머 정지",
+  "The tasks in it will be gone for good.": "안에 있는 할 일은 영구히 사라집니다.",
+  "The trash is empty.": "휴지통이 비어 있습니다.",
+  "Time spent": "들인 시간",
+  "Trash": "휴지통",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "{n}일 남음"
+  ],
+  "{n} subtasks": [
+    "하위 할 일 {n}개"
   ]
 }

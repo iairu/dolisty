@@ -372,6 +372,7 @@ pub fn attachment_label(stored: &str) -> &str {
 /// Make loaded data safe to use: the Default group exists, and nothing
 /// points at a parent, project or section that is gone.
 pub fn normalise(data: &mut AppData) {
+    data.empty_old_trash(chrono::Utc::now());
     if !data.project_groups.iter().any(|g| g.id == DEFAULT_GROUP) {
         data.project_groups.insert(
             0,

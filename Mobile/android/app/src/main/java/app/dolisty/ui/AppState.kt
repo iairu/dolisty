@@ -337,5 +337,6 @@ fun pageName(id: String): String? = when (id) {
     "page:stats" -> T("Statistics")
     "page:templates" -> T("Templates")
     "page:assistant" -> T("Assistant")
+    "page:trash" -> T("Trash")
     else -> null
 }

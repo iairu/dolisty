@@ -15,6 +15,7 @@ struct Snapshot {
     habits: Vec<Habit>,
     focus: Vec<FocusSession>,
     templates: Vec<Template>,
+    trash: Vec<super::trash::Trashed>,
 }
 
 impl Snapshot {
@@ -30,6 +31,7 @@ impl Snapshot {
             habits: d.habits.clone(),
             focus: d.focus_sessions.clone(),
             templates: d.templates.clone(),
+            trash: d.trash.clone(),
         }
     }
     fn put(self, d: &mut AppData) {
@@ -42,6 +44,7 @@ impl Snapshot {
         d.habits = self.habits;
         d.focus_sessions = self.focus;
         d.templates = self.templates;
+        d.trash = self.trash;
     }
 }
 

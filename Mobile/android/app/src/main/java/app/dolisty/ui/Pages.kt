@@ -83,6 +83,7 @@ fun PageContent(state: AppState, id: String) {
         "page:stats" -> StatsPage(state)
         "page:templates" -> TemplatesPage(state)
         "page:assistant" -> AssistantPage(state)
+        "page:trash" -> TrashPage(state)
     }
 }
 
@@ -165,6 +166,7 @@ private fun what(type: String) = when (type) {
     "completed" -> T("Completed")
     "uncompleted" -> T("Reopened")
     "deleted" -> T("Deleted")
+    "restored" -> T("Restored")
     "updated" -> T("Updated")
     "renamed" -> T("Renamed")
     "moved" -> T("Moved")

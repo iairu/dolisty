@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} en retard",
     "{n} en retard"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Autorisez les fenêtres pop-up pour que Dolisty puisse imprimer.",
+  "Clear logged time": "Effacer le temps saisi",
+  "Could not open the browser to print.": "Impossible d’ouvrir le navigateur pour imprimer.",
+  "Create": "Créer",
+  "Delete for good": "Supprimer définitivement",
+  "Deleted tasks stay here for {days} days, then go for good.": "Les tâches supprimées restent ici {days} jours, puis disparaissent définitivement.",
+  "Empty the trash?": "Vider la corbeille ?",
+  "Empty trash": "Vider la corbeille",
+  "Focus sessions for this task still count": "Les sessions de concentration de cette tâche comptent toujours",
+  "It cannot be brought back": "Impossible de la récupérer ensuite",
+  "Link to": "Lier à",
+  "Linked from": "Liée depuis",
+  "Log time": "Saisir du temps",
+  "Log time: 15m, 1h 30m": "Saisir du temps : 15m, 1h 30m",
+  "Logged {time}": "{time} saisi",
+  "No task has this title": "Aucune tâche ne porte ce titre",
+  "Nothing to print": "Rien à imprimer",
+  "Open this task": "Ouvrir cette tâche",
+  "Opened in your browser: print it or save it as a PDF.": "Ouvert dans votre navigateur : imprimez-le ou enregistrez-le en PDF.",
+  "Print or save as PDF…": "Imprimer ou enregistrer en PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Imprimer cette liste telle qu’elle est affichée, ou l’enregistrer en PDF (Ctrl+P)",
+  "Printed {date}": "Imprimé le {date}",
+  "Put it back where it was": "La remettre là où elle était",
+  "Restore": "Restaurer",
+  "Restore task": "Restaurer la tâche",
+  "Restored": "Restaurée",
+  "Restored from the trash": "Restaurée depuis la corbeille",
+  "Start timer": "Démarrer le minuteur",
+  "Stop timer": "Arrêter le minuteur",
+  "The tasks in it will be gone for good.": "Les tâches qu’elle contient disparaîtront définitivement.",
+  "The trash is empty.": "La corbeille est vide.",
+  "Time spent": "Temps passé",
+  "Trash": "Corbeille",
+  "{spent} of {estimate}": "{spent} sur {estimate}",
+  "{n} days left": [
+    "{n} jour restant",
+    "{n} jours restants"
+  ],
+  "{n} subtasks": [
+    "{n} sous-tâche",
+    "{n} sous-tâches"
   ]
 }

@@ -39,7 +39,7 @@ fn flex_day<'de, D: Deserializer<'de>>(d: D) -> Result<Option<NaiveDate>, D::Err
     })
 }
 
-fn flex_time<'de, D: Deserializer<'de>>(d: D) -> Result<DateTime<Utc>, D::Error> {
+pub(crate) fn flex_time<'de, D: Deserializer<'de>>(d: D) -> Result<DateTime<Utc>, D::Error> {
     let v = Option::<serde_json::Value>::deserialize(d)?;
     Ok(match v {
         Some(serde_json::Value::String(s)) => DateTime::parse_from_rfc3339(&s)
@@ -274,6 +274,20 @@ pub struct Task {
     /// not count as completed in Statistics.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub cancelled: bool,
+    /// Minutes logged on it by hand or with its timer (focus sessions for
+    /// it count on top, see `core::timer`).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub time_spent: u32,
+    /// When its timer was started, while it runs.
+    #[serde(
+        deserialize_with = "flex_time_opt",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timer_started: Option<DateTime<Utc>>,
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
 }
 
 /// A place a task reminds you at.
@@ -364,6 +378,8 @@ impl Default for Task {
             start_date: None,
             blocked_by: Vec::new(),
             cancelled: false,
+            time_spent: 0,
+            timer_started: None,
         }
     }
 }
@@ -495,7 +511,8 @@ pub struct ActionLog {
     pub task_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub project_id: Option<String>,
-    /// created, completed, uncompleted, deleted, updated, renamed, moved, undo, redo.
+    /// created, completed, uncompleted, deleted, restored, updated, renamed,
+    /// moved, undo, redo.
     pub action_type: String,
     #[serde(deserialize_with = "flex_time")]
     pub timestamp: DateTime<Utc>,
@@ -1081,6 +1098,13 @@ pub struct AppData {
     pub shared_settings: Option<super::sync::SharedSettings>,
     /// Records deleted here, so sync can delete them elsewhere too.
     pub tombstones: Vec<Tombstone>,
+    /// Deleted tasks, kept for 30 days on this device (see `core::trash`).
+    /// Not synced: each device keeps what was deleted on it.
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
+    pub trash: Vec<super::trash::Trashed>,
 }
 
 impl Default for AppData {
@@ -1106,6 +1130,7 @@ impl Default for AppData {
             calendar_events: Vec::new(),
             shared_settings: None,
             tombstones: Vec::new(),
+            trash: Vec::new(),
         }
     }
 }

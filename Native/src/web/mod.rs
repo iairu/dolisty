@@ -135,6 +135,32 @@ pub fn download(name: &str, bytes: &[u8], mime: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// Print a page of HTML (one that prints itself once loaded, see
+/// `core::print`) from a hidden frame, so no pop-up is needed. The browser's
+/// print dialog can also save it as a PDF.
+pub fn print_html(page: &str) -> bool {
+    let Some(document) = window().and_then(|w| w.document()) else {
+        return false;
+    };
+    let Some(body) = document.body() else {
+        return false;
+    };
+    if let Some(old) = document.get_element_by_id("dolisty-print") {
+        old.remove();
+    }
+    let Ok(frame) = document.create_element("iframe") else {
+        return false;
+    };
+    frame.set_id("dolisty-print");
+    let _ = frame.set_attribute("title", "Print");
+    let _ = frame.set_attribute(
+        "style",
+        "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0",
+    );
+    let _ = frame.set_attribute("srcdoc", page);
+    body.append_child(&frame).is_ok()
+}
+
 /// What a file picker was opened for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Purpose {

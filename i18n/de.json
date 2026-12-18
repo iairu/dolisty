@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} überfällig",
     "{n} überfällig"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Erlaube Pop-ups für Dolisty, um zu drucken.",
+  "Clear logged time": "Erfasste Zeit löschen",
+  "Could not open the browser to print.": "Der Browser zum Drucken ließ sich nicht öffnen.",
+  "Create": "Erstellen",
+  "Delete for good": "Endgültig löschen",
+  "Deleted tasks stay here for {days} days, then go for good.": "Gelöschte Aufgaben bleiben {days} Tage hier und sind dann endgültig weg.",
+  "Empty the trash?": "Papierkorb leeren?",
+  "Empty trash": "Papierkorb leeren",
+  "Focus sessions for this task still count": "Fokus-Sitzungen für diese Aufgabe zählen weiter",
+  "It cannot be brought back": "Das lässt sich nicht rückgängig machen",
+  "Link to": "Verknüpfen mit",
+  "Linked from": "Verknüpft von",
+  "Log time": "Zeit erfassen",
+  "Log time: 15m, 1h 30m": "Zeit erfassen: 15m, 1h 30m",
+  "Logged {time}": "{time} erfasst",
+  "No task has this title": "Keine Aufgabe hat diesen Titel",
+  "Nothing to print": "Nichts zu drucken",
+  "Open this task": "Diese Aufgabe öffnen",
+  "Opened in your browser: print it or save it as a PDF.": "Im Browser geöffnet: drucken oder als PDF speichern.",
+  "Print or save as PDF…": "Drucken oder als PDF speichern…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Diese Liste so drucken, wie sie angezeigt wird, oder als PDF speichern (Strg+P)",
+  "Printed {date}": "Gedruckt am {date}",
+  "Put it back where it was": "Dorthin zurücklegen, wo sie war",
+  "Restore": "Wiederherstellen",
+  "Restore task": "Aufgabe wiederherstellen",
+  "Restored": "Wiederhergestellt",
+  "Restored from the trash": "Aus dem Papierkorb wiederhergestellt",
+  "Start timer": "Timer starten",
+  "Stop timer": "Timer stoppen",
+  "The tasks in it will be gone for good.": "Die Aufgaben darin sind dann endgültig weg.",
+  "The trash is empty.": "Der Papierkorb ist leer.",
+  "Time spent": "Aufgewendete Zeit",
+  "Trash": "Papierkorb",
+  "{spent} of {estimate}": "{spent} von {estimate}",
+  "{n} days left": [
+    "noch {n} Tag",
+    "noch {n} Tage"
+  ],
+  "{n} subtasks": [
+    "{n} Unteraufgabe",
+    "{n} Unteraufgaben"
   ]
 }

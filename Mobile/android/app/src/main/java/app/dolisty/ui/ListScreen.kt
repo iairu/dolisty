@@ -67,6 +67,8 @@ import androidx.compose.material.icons.outlined.LibraryAddCheck
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.TaskAlt
@@ -435,6 +437,14 @@ private fun OptionsMenu(state: AppState, listId: String) {
                     },
                 )
             }
+            DropdownMenuItem(
+                text = { Text(T("Print or save as PDF…")) },
+                leadingIcon = { Icon(Icons.Outlined.Print, null) },
+                onClick = {
+                    open = false
+                    printList(context, state, listId, look.showCompleted, state.listName(listId))
+                },
+            )
             HorizontalDivider()
             DropdownMenuItem(
                 text = { Text(T("Undo")) }, enabled = undo.canUndo,
@@ -671,6 +681,7 @@ private fun Drawer(state: AppState, lists: List<ListItem>, pick: (String) -> Uni
             add(Triple("page:templates", T("Templates"), Icons.Outlined.ContentCopy))
             add(Triple("page:assistant", T("Assistant"), Icons.Outlined.AutoAwesome))
             add(Triple("page:history", T("History Log"), Icons.Outlined.History))
+            add(Triple("page:trash", T("Trash"), Icons.Outlined.Delete))
         }
         items(pages, key = { it.first }) { (id, name, icon) ->
             DrawerRow(state, id, name, { Icon(icon, null, tint = MaterialTheme.colorScheme.primary) }, 0, pick)
@@ -959,7 +970,7 @@ private fun CompactMeta(row: TaskRow) {
 fun TaskMeta(row: TaskRow) {
     val has = row.dueLabel != null || row.projectName.isNotEmpty() || row.tags.isNotEmpty() || row.assignee != null || row.recurring ||
         row.hasLocation || row.hasNotes || row.subtasksTotal > 0u || row.deadlineLabel != null ||
-        row.cancelled || row.blockedLabel != null || row.startLabel != null
+        row.cancelled || row.blockedLabel != null || row.startLabel != null || row.spentLabel != null
     if (!has) return
     val small = MaterialTheme.typography.labelMedium
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
@@ -987,6 +998,11 @@ fun TaskMeta(row: TaskRow) {
             Text(it, style = small, color = muted, maxLines = 1)
         }
         if (row.subtasksTotal > 0u) Text("${row.subtasksDone}/${row.subtasksTotal}", style = small, color = muted)
+        row.spentLabel?.let {
+            val c = if (row.timerRunning) MaterialTheme.colorScheme.primary else if (row.overEstimate) MaterialTheme.colorScheme.error else muted
+            Icon(Icons.Outlined.Timer, T("Time spent"), Modifier.size(13.dp), tint = c)
+            Text(it, style = small, color = c, maxLines = 1)
+        }
         if (row.hasLocation) Icon(Icons.Outlined.LocationOn, stringResource(R.string.location), Modifier.size(14.dp), tint = muted)
         if (row.hasNotes) Icon(Icons.AutoMirrored.Outlined.Notes, null, Modifier.size(14.dp), tint = muted)
         row.assignee?.let { Text("+$it", style = small, color = MaterialTheme.colorScheme.secondary, maxLines = 1) }

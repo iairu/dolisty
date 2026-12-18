@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} gecikmiş",
     "{n} gecikmiş"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Dolisty'nin yazdırabilmesi için açılır pencerelere izin verin.",
+  "Clear logged time": "Kaydedilen süreyi temizle",
+  "Could not open the browser to print.": "Yazdırmak için tarayıcı açılamadı.",
+  "Create": "Oluştur",
+  "Delete for good": "Kalıcı olarak sil",
+  "Deleted tasks stay here for {days} days, then go for good.": "Silinen görevler burada {days} gün kalır, sonra kalıcı olarak gider.",
+  "Empty the trash?": "Çöp kutusu boşaltılsın mı?",
+  "Empty trash": "Çöp kutusunu boşalt",
+  "Focus sessions for this task still count": "Bu görev için odak oturumları yine sayılır",
+  "It cannot be brought back": "Geri getirilemez",
+  "Link to": "Bağlantı ver",
+  "Linked from": "Buradan bağlanmış",
+  "Log time": "Süre kaydet",
+  "Log time: 15m, 1h 30m": "Süre kaydet: 15m, 1h 30m",
+  "Logged {time}": "{time} kaydedildi",
+  "No task has this title": "Bu başlıkta görev yok",
+  "Nothing to print": "Yazdırılacak bir şey yok",
+  "Open this task": "Bu görevi aç",
+  "Opened in your browser: print it or save it as a PDF.": "Tarayıcınızda açıldı: yazdırın ya da PDF olarak kaydedin.",
+  "Print or save as PDF…": "Yazdır veya PDF olarak kaydet…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Bu listeyi göründüğü gibi yazdırın ya da PDF olarak kaydedin (Ctrl+P)",
+  "Printed {date}": "Yazdırma: {date}",
+  "Put it back where it was": "Olduğu yere geri koy",
+  "Restore": "Geri yükle",
+  "Restore task": "Görevi geri yükle",
+  "Restored": "Geri yüklendi",
+  "Restored from the trash": "Çöp kutusundan geri yüklendi",
+  "Start timer": "Zamanlayıcıyı başlat",
+  "Stop timer": "Zamanlayıcıyı durdur",
+  "The tasks in it will be gone for good.": "İçindeki görevler kalıcı olarak gider.",
+  "The trash is empty.": "Çöp kutusu boş.",
+  "Time spent": "Harcanan süre",
+  "Trash": "Çöp kutusu",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "{n} gün kaldı",
+    "{n} gün kaldı"
+  ],
+  "{n} subtasks": [
+    "{n} alt görev",
+    "{n} alt görev"
   ]
 }

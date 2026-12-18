@@ -1421,5 +1421,45 @@
   ],
   "{n} overdue": [
     "{n} 个逾期"
+  ],
+  "Allow pop-ups for Dolisty to print.": "请允许弹出窗口，以便 Dolisty 打印。",
+  "Clear logged time": "清除记录的时间",
+  "Could not open the browser to print.": "无法打开浏览器进行打印。",
+  "Create": "创建",
+  "Delete for good": "永久删除",
+  "Deleted tasks stay here for {days} days, then go for good.": "删除的任务会在这里保留 {days} 天，然后永久删除。",
+  "Empty the trash?": "清空回收站？",
+  "Empty trash": "清空回收站",
+  "Focus sessions for this task still count": "此任务的专注时段仍然计入",
+  "It cannot be brought back": "无法恢复",
+  "Link to": "链接到",
+  "Linked from": "被链接自",
+  "Log time": "记录时间",
+  "Log time: 15m, 1h 30m": "记录时间：15m、1h 30m",
+  "Logged {time}": "已记录 {time}",
+  "No task has this title": "没有任务使用此标题",
+  "Nothing to print": "没有可打印的内容",
+  "Open this task": "打开此任务",
+  "Opened in your browser: print it or save it as a PDF.": "已在浏览器中打开：打印或另存为 PDF。",
+  "Print or save as PDF…": "打印或另存为 PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "按显示的样子打印此列表，或另存为 PDF (Ctrl+P)",
+  "Printed {date}": "打印于 {date}",
+  "Put it back where it was": "放回原处",
+  "Restore": "恢复",
+  "Restore task": "恢复任务",
+  "Restored": "已恢复",
+  "Restored from the trash": "已从回收站恢复",
+  "Start timer": "开始计时",
+  "Stop timer": "停止计时",
+  "The tasks in it will be gone for good.": "其中的任务将被永久删除。",
+  "The trash is empty.": "回收站是空的。",
+  "Time spent": "已用时间",
+  "Trash": "回收站",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "剩余 {n} 天"
+  ],
+  "{n} subtasks": [
+    "{n} 个子任务"
   ]
 }

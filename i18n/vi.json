@@ -1421,5 +1421,45 @@
   ],
   "{n} overdue": [
     "{n} quá hạn"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Hãy cho phép cửa sổ bật lên để Dolisty có thể in.",
+  "Clear logged time": "Xóa thời gian đã ghi",
+  "Could not open the browser to print.": "Không mở được trình duyệt để in.",
+  "Create": "Tạo",
+  "Delete for good": "Xóa vĩnh viễn",
+  "Deleted tasks stay here for {days} days, then go for good.": "Việc đã xóa được giữ ở đây {days} ngày, sau đó bị xóa vĩnh viễn.",
+  "Empty the trash?": "Dọn sạch thùng rác?",
+  "Empty trash": "Dọn sạch thùng rác",
+  "Focus sessions for this task still count": "Các phiên tập trung cho việc này vẫn được tính",
+  "It cannot be brought back": "Không thể lấy lại",
+  "Link to": "Liên kết tới",
+  "Linked from": "Được liên kết từ",
+  "Log time": "Ghi thời gian",
+  "Log time: 15m, 1h 30m": "Ghi thời gian: 15m, 1h 30m",
+  "Logged {time}": "Đã ghi {time}",
+  "No task has this title": "Không có việc nào có tiêu đề này",
+  "Nothing to print": "Không có gì để in",
+  "Open this task": "Mở việc này",
+  "Opened in your browser: print it or save it as a PDF.": "Đã mở trong trình duyệt: in ra hoặc lưu thành PDF.",
+  "Print or save as PDF…": "In hoặc lưu thành PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "In danh sách này như đang hiển thị, hoặc lưu thành PDF (Ctrl+P)",
+  "Printed {date}": "In ngày {date}",
+  "Put it back where it was": "Đặt lại chỗ cũ",
+  "Restore": "Khôi phục",
+  "Restore task": "Khôi phục việc",
+  "Restored": "Đã khôi phục",
+  "Restored from the trash": "Đã khôi phục từ thùng rác",
+  "Start timer": "Bắt đầu hẹn giờ",
+  "Stop timer": "Dừng hẹn giờ",
+  "The tasks in it will be gone for good.": "Các việc trong đó sẽ bị xóa vĩnh viễn.",
+  "The trash is empty.": "Thùng rác trống.",
+  "Time spent": "Thời gian đã dùng",
+  "Trash": "Thùng rác",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "còn {n} ngày"
+  ],
+  "{n} subtasks": [
+    "{n} việc con"
   ]
 }

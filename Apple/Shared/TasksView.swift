@@ -157,6 +157,11 @@ struct TasksView: View {
                     }
                 } label: { Label(T("Add pasted tasks"), systemImage: "doc.on.clipboard") }
             }
+            if !listId.hasPrefix("page:") {
+                Button { printList(model: model, listId: listId, showCompleted: showCompleted) } label: {
+                    Label(T("Print or save as PDF…"), systemImage: "printer")
+                }
+            }
             #if os(iOS)
             Divider()
             Button { model.undo() } label: { Label(T("Undo"), systemImage: "arrow.uturn.backward") }
@@ -615,7 +620,7 @@ struct TaskMeta: View {
     var body: some View {
         let has = row.dueLabel != nil || !row.projectName.isEmpty || !row.tags.isEmpty || row.assignee != nil || row.recurring
             || row.hasLocation || row.hasNotes || row.subtasksTotal > 0 || row.deadlineLabel != nil
-            || row.cancelled || row.blockedLabel != nil || row.startLabel != nil
+            || row.cancelled || row.blockedLabel != nil || row.startLabel != nil || row.spentLabel != nil
         if has {
             HStack(spacing: 8) {
                 if let due = row.dueLabel {
@@ -630,6 +635,10 @@ struct TaskMeta: View {
                 if row.recurring { Image(systemName: "repeat") }
                 if let deadline = row.deadlineLabel { Label(deadline, systemImage: "flag") }
                 if row.subtasksTotal > 0 { Text("\(row.subtasksDone)/\(row.subtasksTotal)") }
+                if let spent = row.spentLabel {
+                    Label(spent, systemImage: row.timerRunning ? "stopwatch.fill" : "stopwatch")
+                        .foregroundColor(row.timerRunning || row.overEstimate ? .brand : .secondary)
+                }
                 if row.hasLocation { Image(systemName: "location") }
                 if row.hasNotes { Image(systemName: "note.text") }
                 if let name = row.assignee { Text("+" + name).foregroundColor(.purple) }

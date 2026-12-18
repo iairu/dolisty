@@ -1421,5 +1421,45 @@
   ],
   "{n} overdue": [
     "{n} 件期限切れ"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Dolisty が印刷できるようにポップアップを許可してください。",
+  "Clear logged time": "記録した時間を消去",
+  "Could not open the browser to print.": "印刷用のブラウザを開けませんでした。",
+  "Create": "作成",
+  "Delete for good": "完全に削除",
+  "Deleted tasks stay here for {days} days, then go for good.": "削除したタスクはここに {days} 日間残り、その後完全に消えます。",
+  "Empty the trash?": "ゴミ箱を空にしますか？",
+  "Empty trash": "ゴミ箱を空にする",
+  "Focus sessions for this task still count": "このタスクの集中セッションは引き続き数えられます",
+  "It cannot be brought back": "元に戻せません",
+  "Link to": "リンク先",
+  "Linked from": "リンク元",
+  "Log time": "時間を記録",
+  "Log time: 15m, 1h 30m": "時間を記録: 15m, 1h 30m",
+  "Logged {time}": "{time} を記録しました",
+  "No task has this title": "このタイトルのタスクはありません",
+  "Nothing to print": "印刷するものがありません",
+  "Open this task": "このタスクを開く",
+  "Opened in your browser: print it or save it as a PDF.": "ブラウザで開きました: 印刷するか PDF として保存してください。",
+  "Print or save as PDF…": "印刷または PDF として保存…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "表示どおりにこのリストを印刷するか、PDF として保存します (Ctrl+P)",
+  "Printed {date}": "印刷日 {date}",
+  "Put it back where it was": "元の場所に戻す",
+  "Restore": "復元",
+  "Restore task": "タスクを復元",
+  "Restored": "復元しました",
+  "Restored from the trash": "ゴミ箱から復元しました",
+  "Start timer": "タイマーを開始",
+  "Stop timer": "タイマーを停止",
+  "The tasks in it will be gone for good.": "中のタスクは完全に消えます。",
+  "The trash is empty.": "ゴミ箱は空です。",
+  "Time spent": "かかった時間",
+  "Trash": "ゴミ箱",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "残り {n} 日"
+  ],
+  "{n} subtasks": [
+    "サブタスク {n} 件"
   ]
 }

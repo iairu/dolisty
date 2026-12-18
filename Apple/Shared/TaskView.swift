@@ -143,6 +143,7 @@ struct TaskView: View {
                                 .allowsHitTesting(false)
                         }
                     }
+                    LinkSuggestions(taskId: taskId, notes: $notes)
                     if editingNotes {
                         Button(T("Done")) { editingNotes = false }
                     }
@@ -161,6 +162,8 @@ struct TaskView: View {
                     model.changedSoon()
                 }
             }
+
+            TaskLinksSection(task: task)
 
             // When: the day and time, typed dates, repeat, reminders,
             // deadline, duration and Someday.
@@ -203,6 +206,7 @@ struct TaskView: View {
                 RemindersRow(task: task)
                 DeadlineRows(task: task)
                 StartRow(task: task)
+                TimeSpentRows(task: task)
                 RowWithIcon("moon.zzz", tint: task.someday ? .indigo : nil) {
                     Toggle(L("list_someday"), isOn: Binding(
                         get: { task.someday },

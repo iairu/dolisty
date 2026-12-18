@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} försenad",
     "{n} försenade"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Tillåt popup-fönster för att Dolisty ska kunna skriva ut.",
+  "Clear logged time": "Rensa loggad tid",
+  "Could not open the browser to print.": "Det gick inte att öppna webbläsaren för utskrift.",
+  "Create": "Skapa",
+  "Delete for good": "Radera för gott",
+  "Deleted tasks stay here for {days} days, then go for good.": "Raderade uppgifter ligger kvar här i {days} dagar och försvinner sedan för gott.",
+  "Empty the trash?": "Töm papperskorgen?",
+  "Empty trash": "Töm papperskorgen",
+  "Focus sessions for this task still count": "Fokuspass för den här uppgiften räknas fortfarande",
+  "It cannot be brought back": "Den går inte att få tillbaka",
+  "Link to": "Länka till",
+  "Linked from": "Länkad från",
+  "Log time": "Logga tid",
+  "Log time: 15m, 1h 30m": "Logga tid: 15m, 1h 30m",
+  "Logged {time}": "Loggade {time}",
+  "No task has this title": "Ingen uppgift har den här titeln",
+  "Nothing to print": "Inget att skriva ut",
+  "Open this task": "Öppna den här uppgiften",
+  "Opened in your browser: print it or save it as a PDF.": "Öppnad i webbläsaren: skriv ut den eller spara som PDF.",
+  "Print or save as PDF…": "Skriv ut eller spara som PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Skriv ut listan som den visas, eller spara den som PDF (Ctrl+P)",
+  "Printed {date}": "Utskriven {date}",
+  "Put it back where it was": "Lägg tillbaka den där den var",
+  "Restore": "Återställ",
+  "Restore task": "Återställ uppgift",
+  "Restored": "Återställd",
+  "Restored from the trash": "Återställd från papperskorgen",
+  "Start timer": "Starta timer",
+  "Stop timer": "Stoppa timer",
+  "The tasks in it will be gone for good.": "Uppgifterna i den försvinner för gott.",
+  "The trash is empty.": "Papperskorgen är tom.",
+  "Time spent": "Tid lagd",
+  "Trash": "Papperskorg",
+  "{spent} of {estimate}": "{spent} av {estimate}",
+  "{n} days left": [
+    "{n} dag kvar",
+    "{n} dagar kvar"
+  ],
+  "{n} subtasks": [
+    "{n} deluppgift",
+    "{n} deluppgifter"
   ]
 }

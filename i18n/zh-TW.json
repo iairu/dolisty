@@ -1421,5 +1421,45 @@
   ],
   "{n} overdue": [
     "{n} 個逾期"
+  ],
+  "Allow pop-ups for Dolisty to print.": "請允許彈出式視窗，讓 Dolisty 可以列印。",
+  "Clear logged time": "清除記錄的時間",
+  "Could not open the browser to print.": "無法開啟瀏覽器進行列印。",
+  "Create": "建立",
+  "Delete for good": "永久刪除",
+  "Deleted tasks stay here for {days} days, then go for good.": "刪除的任務會在這裡保留 {days} 天，之後永久刪除。",
+  "Empty the trash?": "清空垃圾桶？",
+  "Empty trash": "清空垃圾桶",
+  "Focus sessions for this task still count": "此任務的專注時段仍會計入",
+  "It cannot be brought back": "無法復原",
+  "Link to": "連結到",
+  "Linked from": "被連結自",
+  "Log time": "記錄時間",
+  "Log time: 15m, 1h 30m": "記錄時間：15m、1h 30m",
+  "Logged {time}": "已記錄 {time}",
+  "No task has this title": "沒有任務使用這個標題",
+  "Nothing to print": "沒有可列印的內容",
+  "Open this task": "開啟此任務",
+  "Opened in your browser: print it or save it as a PDF.": "已在瀏覽器中開啟：列印或儲存為 PDF。",
+  "Print or save as PDF…": "列印或儲存為 PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "依顯示的樣子列印此清單，或儲存為 PDF (Ctrl+P)",
+  "Printed {date}": "列印於 {date}",
+  "Put it back where it was": "放回原處",
+  "Restore": "還原",
+  "Restore task": "還原任務",
+  "Restored": "已還原",
+  "Restored from the trash": "已從垃圾桶還原",
+  "Start timer": "開始計時",
+  "Stop timer": "停止計時",
+  "The tasks in it will be gone for good.": "其中的任務將被永久刪除。",
+  "The trash is empty.": "垃圾桶是空的。",
+  "Time spent": "花費時間",
+  "Trash": "垃圾桶",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "剩餘 {n} 天"
+  ],
+  "{n} subtasks": [
+    "{n} 個子任務"
   ]
 }

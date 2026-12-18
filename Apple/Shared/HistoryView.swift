@@ -60,6 +60,7 @@ struct HistoryView: View {
         case "completed": return T("Completed")
         case "uncompleted": return T("Reopened")
         case "deleted": return T("Deleted")
+        case "restored": return T("Restored")
         case "updated": return T("Updated")
         case "renamed": return T("Renamed")
         case "moved": return T("Moved")

@@ -29,6 +29,7 @@ enum Glyph {
     Focus,
     Habits,
     Logbook,
+    Trash,
     Stats,
     Templates,
     Integrations,
@@ -144,6 +145,20 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
                     centre + vec2(-5.5, 0.0),
                     centre + vec2(-1.5, 4.0),
                     centre + vec2(5.5, -4.5),
+                ],
+                stroke,
+            );
+        }
+        Glyph::Trash => {
+            // A bin: lid, body narrowing to the bottom.
+            painter.hline((centre.x - 5.5)..=(centre.x + 5.5), centre.y - 4.0, stroke);
+            painter.hline((centre.x - 1.5)..=(centre.x + 1.5), centre.y - 5.8, stroke);
+            painter.line(
+                vec![
+                    centre + vec2(-4.2, -4.0),
+                    centre + vec2(-3.2, 5.5),
+                    centre + vec2(3.2, 5.5),
+                    centre + vec2(4.2, -4.0),
                 ],
                 stroke,
             );
@@ -869,6 +884,7 @@ impl App {
                     (review_label.as_str(), Glyph::Review, Page::Review),
                     (t("Habits"), Glyph::Habits, Page::Habits),
                     (t("Logbook"), Glyph::Logbook, Page::Logbook),
+                    (t("Trash"), Glyph::Trash, Page::Trash),
                     (t("Statistics"), Glyph::Stats, Page::Stats),
                     (t("Templates"), Glyph::Templates, Page::Templates),
                 ] {

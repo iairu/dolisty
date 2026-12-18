@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} scaduta",
     "{n} scadute"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Consenti i pop-up a Dolisty per poter stampare.",
+  "Clear logged time": "Cancella il tempo registrato",
+  "Could not open the browser to print.": "Impossibile aprire il browser per stampare.",
+  "Create": "Crea",
+  "Delete for good": "Elimina definitivamente",
+  "Deleted tasks stay here for {days} days, then go for good.": "Le attività eliminate restano qui per {days} giorni, poi spariscono definitivamente.",
+  "Empty the trash?": "Svuotare il cestino?",
+  "Empty trash": "Svuota cestino",
+  "Focus sessions for this task still count": "Le sessioni di concentrazione per questa attività contano comunque",
+  "It cannot be brought back": "Non si potrà recuperare",
+  "Link to": "Collega a",
+  "Linked from": "Collegata da",
+  "Log time": "Registra tempo",
+  "Log time: 15m, 1h 30m": "Registra tempo: 15m, 1h 30m",
+  "Logged {time}": "Registrato {time}",
+  "No task has this title": "Nessuna attività ha questo titolo",
+  "Nothing to print": "Niente da stampare",
+  "Open this task": "Apri questa attività",
+  "Opened in your browser: print it or save it as a PDF.": "Aperto nel browser: stampalo o salvalo come PDF.",
+  "Print or save as PDF…": "Stampa o salva come PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Stampa questa lista così come appare, o salvala come PDF (Ctrl+P)",
+  "Printed {date}": "Stampato il {date}",
+  "Put it back where it was": "Rimettila dov’era",
+  "Restore": "Ripristina",
+  "Restore task": "Ripristina attività",
+  "Restored": "Ripristinata",
+  "Restored from the trash": "Ripristinata dal cestino",
+  "Start timer": "Avvia timer",
+  "Stop timer": "Ferma timer",
+  "The tasks in it will be gone for good.": "Le attività al suo interno spariranno definitivamente.",
+  "The trash is empty.": "Il cestino è vuoto.",
+  "Time spent": "Tempo impiegato",
+  "Trash": "Cestino",
+  "{spent} of {estimate}": "{spent} su {estimate}",
+  "{n} days left": [
+    "{n} giorno rimasto",
+    "{n} giorni rimasti"
+  ],
+  "{n} subtasks": [
+    "{n} sottoattività",
+    "{n} sottoattività"
   ]
 }

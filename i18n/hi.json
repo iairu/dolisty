@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} बकाया",
     "{n} बकाया"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Dolisty को प्रिंट करने देने के लिए पॉप-अप की अनुमति दें।",
+  "Clear logged time": "दर्ज किया गया समय हटाएँ",
+  "Could not open the browser to print.": "प्रिंट करने के लिए ब्राउज़र नहीं खुल सका।",
+  "Create": "बनाएँ",
+  "Delete for good": "हमेशा के लिए हटाएँ",
+  "Deleted tasks stay here for {days} days, then go for good.": "हटाए गए कार्य {days} दिन तक यहाँ रहते हैं, फिर हमेशा के लिए चले जाते हैं।",
+  "Empty the trash?": "ट्रैश खाली करें?",
+  "Empty trash": "ट्रैश खाली करें",
+  "Focus sessions for this task still count": "इस कार्य के फ़ोकस सत्र अब भी गिने जाते हैं",
+  "It cannot be brought back": "इसे वापस नहीं लाया जा सकता",
+  "Link to": "इससे लिंक करें",
+  "Linked from": "यहाँ लिंक करने वाले",
+  "Log time": "समय दर्ज करें",
+  "Log time: 15m, 1h 30m": "समय दर्ज करें: 15m, 1h 30m",
+  "Logged {time}": "{time} दर्ज किया गया",
+  "No task has this title": "इस शीर्षक का कोई कार्य नहीं है",
+  "Nothing to print": "प्रिंट करने के लिए कुछ नहीं",
+  "Open this task": "यह कार्य खोलें",
+  "Opened in your browser: print it or save it as a PDF.": "ब्राउज़र में खोला गया: इसे प्रिंट करें या PDF के रूप में सहेजें।",
+  "Print or save as PDF…": "प्रिंट करें या PDF के रूप में सहेजें…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "इस सूची को जैसी दिख रही है वैसी प्रिंट करें, या PDF के रूप में सहेजें (Ctrl+P)",
+  "Printed {date}": "प्रिंट किया गया {date}",
+  "Put it back where it was": "जहाँ था वहीं वापस रखें",
+  "Restore": "पुनर्स्थापित करें",
+  "Restore task": "कार्य पुनर्स्थापित करें",
+  "Restored": "पुनर्स्थापित",
+  "Restored from the trash": "ट्रैश से पुनर्स्थापित",
+  "Start timer": "टाइमर शुरू करें",
+  "Stop timer": "टाइमर रोकें",
+  "The tasks in it will be gone for good.": "इसमें के कार्य हमेशा के लिए चले जाएँगे।",
+  "The trash is empty.": "ट्रैश खाली है।",
+  "Time spent": "लगा समय",
+  "Trash": "ट्रैश",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "{n} दिन बाकी",
+    "{n} दिन बाकी"
+  ],
+  "{n} subtasks": [
+    "{n} उप-कार्य",
+    "{n} उप-कार्य"
   ]
 }
