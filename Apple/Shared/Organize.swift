@@ -68,6 +68,14 @@ extension AppModel {
         }
     }
 
+    /// Put a finished project away (out of the lists and reminders), or bring it back.
+    func archiveProject(_ id: String, _ archived: Bool) {
+        if core.archiveProject(id: id, archived: archived) {
+            toast(archived ? T("Archive project") : T("Unarchive project"))
+            changed()
+        }
+    }
+
     func deleteGroup(_ id: String) {
         remove("group", id, label: T("Delete group"))
     }

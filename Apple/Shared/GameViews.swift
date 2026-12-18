@@ -529,6 +529,7 @@ struct StatsView: View {
                     tile(T("ON TIME"), s.withDue == 0 ? "–" : String(format: "%.0f%%", 100 * Double(s.onTime) / Double(s.withDue)))
                     tile(T("OPEN"), T("{open} ({late} late)", ["open": String(s.open), "late": String(s.overdue)]))
                     tile(T("FOCUS"), hoursMinutes(Int(s.focusMinutes)))
+                    if s.cancelled > 0 { tile(T("WON'T DO"), "\(s.cancelled)") }
                 }
                 .padding(.vertical, 6)
             }

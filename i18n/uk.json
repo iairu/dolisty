@@ -1442,5 +1442,31 @@
   "Skipped. Next: {date}": "Пропущено. Наступна: {date}",
   "This repeat has no next date.": "Цей повтор більше не має наступної дати.",
   "Count from the due date, not from completion": "Рахувати від терміну, а не від виконання",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Увімк.: сталий графік, наприклад оренда 1-го числа. Вимк.: наступна настає через заданий час після позначки."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Увімк.: сталий графік, наприклад оренда 1-го числа. Вимк.: наступна настає через заданий час після позначки.",
+  "\"{name}\" is archived. Find it under Archived projects.": "«{name}» в архіві. Шукайте в розділі «Архівні проєкти».",
+  "\"{name}\" is back in the sidebar.": "«{name}» знову на бічній панелі.",
+  "Archive project": "Архівувати проєкт",
+  "Archived projects": "Архівні проєкти",
+  "Blocked": "Заблоковано",
+  "Blocked by": "Заблоковано задачами",
+  "Blocks": "Блокує",
+  "Close it without doing it: no karma, not counted as done": "Закрити без виконання: без карми, не рахується виконаною",
+  "Hidden from the lists until then": "До того часу прихована у списках",
+  "It no longer waits on this task": "Більше не чекає на цю задачу",
+  "No open task matches.": "Немає відповідних відкритих задач.",
+  "Put it away: out of the sidebar and the other lists": "Прибрати: з бічної панелі та інших списків",
+  "Remove the start date": "Прибрати дату початку",
+  "Search a task it waits on": "Знайдіть задачу, на яку вона чекає",
+  "Starts": "Початок",
+  "Starts {day}": "Початок {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Проєкт в архіві: його задачі не видно в інших списках і вони не нагадують.",
+  "Unarchive project": "Повернути з архіву",
+  "Waits on: {tasks}": "Чекає на: {tasks}",
+  "WON'T DO": "НЕ БУДЕ ЗРОБЛЕНО",
+  "Won't do": "Не буде зроблено",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} задачу позначено як «не буде зроблено». Ctrl+Z поверне її.",
+    "{n} задачі позначено як «не буде зроблено». Ctrl+Z поверне їх.",
+    "{n} задач позначено як «не буде зроблено». Ctrl+Z поверне їх."
+  ]
 }

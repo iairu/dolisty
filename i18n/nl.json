@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "Overgeslagen. Volgende: {date}",
   "This repeat has no next date.": "Deze herhaling heeft geen volgende datum.",
   "Count from the due date, not from completion": "Tellen vanaf de deadline, niet vanaf het afronden",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Aan: een vast schema, zoals huur op de 1e. Uit: de volgende komt een vaste tijd na het afvinken."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Aan: een vast schema, zoals huur op de 1e. Uit: de volgende komt een vaste tijd na het afvinken.",
+  "\"{name}\" is archived. Find it under Archived projects.": "‘{name}’ is gearchiveerd. Je vindt het onder Gearchiveerde projecten.",
+  "\"{name}\" is back in the sidebar.": "‘{name}’ staat weer in de zijbalk.",
+  "Archive project": "Project archiveren",
+  "Archived projects": "Gearchiveerde projecten",
+  "Blocked": "Geblokkeerd",
+  "Blocked by": "Geblokkeerd door",
+  "Blocks": "Blokkeert",
+  "Close it without doing it: no karma, not counted as done": "Sluiten zonder te doen: geen karma, telt niet als gedaan",
+  "Hidden from the lists until then": "Tot dan verborgen in de lijsten",
+  "It no longer waits on this task": "Wacht niet meer op deze taak",
+  "No open task matches.": "Geen open taak komt overeen.",
+  "Put it away: out of the sidebar and the other lists": "Opbergen: uit de zijbalk en de andere lijsten",
+  "Remove the start date": "Startdatum verwijderen",
+  "Search a task it waits on": "Zoek een taak waarop ze wacht",
+  "Starts": "Begint",
+  "Starts {day}": "Begint {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Dit project is gearchiveerd: de taken blijven uit de andere lijsten en herinneren niet.",
+  "Unarchive project": "Project dearchiveren",
+  "Waits on: {tasks}": "Wacht op: {tasks}",
+  "WON'T DO": "GAAT NIET GEBEUREN",
+  "Won't do": "Gaat niet gebeuren",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} taak gemarkeerd als gaat niet gebeuren. Ctrl+Z zet hem terug.",
+    "{n} taken gemarkeerd als gaat niet gebeuren. Ctrl+Z zet ze terug."
+  ]
 }

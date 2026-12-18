@@ -25,6 +25,8 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.HourglassEmpty
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.automirrored.outlined.Label
@@ -161,6 +163,14 @@ fun TaskScreen(state: AppState, id: String) {
                     textStyle = MaterialTheme.typography.titleMedium,
                 )
             }
+            WontDoRow(state, task)
+            if (task.archivedProject) {
+                Text(
+                    T("This project is archived: its tasks stay out of the other lists and do not remind."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.height(8.dp))
             if (preview && notes.isNotBlank()) {
                 Column(Modifier.fillMaxWidth().clickable { preview = false }.padding(4.dp)) { MarkdownText(notes) }
@@ -210,6 +220,14 @@ fun TaskScreen(state: AppState, id: String) {
 
             Field(Icons.Outlined.Flag, T("Deadline") + " · " + T("Duration")) {
                 DeadlineAndDuration(state, task)
+            }
+
+            Field(Icons.Outlined.HourglassEmpty, T("Starts")) {
+                StartDateField(state, task)
+            }
+
+            Field(Icons.Outlined.Lock, T("Blocked by")) {
+                BlockersField(state, task)
             }
 
             Field(Icons.Outlined.Repeat, stringResource(R.string.repeat)) {

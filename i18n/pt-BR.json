@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "Pulada. Próxima: {date}",
   "This repeat has no next date.": "Esta repetição não tem próxima data.",
   "Count from the due date, not from completion": "Contar a partir do vencimento, não da conclusão",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Ligado: uma agenda fixa, como o aluguel no dia 1. Desligado: a próxima vem um tempo fixo depois de marcar."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Ligado: uma agenda fixa, como o aluguel no dia 1. Desligado: a próxima vem um tempo fixo depois de marcar.",
+  "\"{name}\" is archived. Find it under Archived projects.": "“{name}” foi arquivado. Encontre-o em Projetos arquivados.",
+  "\"{name}\" is back in the sidebar.": "“{name}” voltou à barra lateral.",
+  "Archive project": "Arquivar projeto",
+  "Archived projects": "Projetos arquivados",
+  "Blocked": "Bloqueada",
+  "Blocked by": "Bloqueada por",
+  "Blocks": "Bloqueia",
+  "Close it without doing it: no karma, not counted as done": "Fechar sem fazer: sem karma, não conta como concluída",
+  "Hidden from the lists until then": "Oculta das listas até lá",
+  "It no longer waits on this task": "Não espera mais por esta tarefa",
+  "No open task matches.": "Nenhuma tarefa aberta corresponde.",
+  "Put it away: out of the sidebar and the other lists": "Guardar: fora da barra lateral e das outras listas",
+  "Remove the start date": "Remover a data de início",
+  "Search a task it waits on": "Busque uma tarefa pela qual ela espera",
+  "Starts": "Começa",
+  "Starts {day}": "Começa {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Este projeto está arquivado: suas tarefas ficam fora das outras listas e não lembram.",
+  "Unarchive project": "Desarquivar projeto",
+  "Waits on: {tasks}": "Espera por: {tasks}",
+  "WON'T DO": "NÃO SERÁ FEITA",
+  "Won't do": "Não será feita",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} tarefa marcada como não será feita. Ctrl+Z a traz de volta.",
+    "{n} tarefas marcadas como não serão feitas. Ctrl+Z as traz de volta."
+  ]
 }

@@ -44,6 +44,12 @@ pub(crate) struct Row {
     pub duration: Option<u32>,
     /// The project's colour; `None` outside any project.
     pub project_colour: Option<Color32>,
+    /// Closed as "won't do".
+    pub cancelled: bool,
+    /// The open tasks it waits on, by title.
+    pub blocked_by: Vec<String>,
+    /// The day it starts, while that is still ahead.
+    pub starts: Option<NaiveDate>,
 }
 
 impl App {
@@ -84,7 +90,43 @@ impl App {
                 .as_deref()
                 .and_then(|id| self.data.project(id))
                 .and_then(|pr| theme::parse_hex(&pr.color)),
+            cancelled: t.cancelled,
+            blocked_by: self
+                .data
+                .blockers(t)
+                .iter()
+                .map(|b| b.display_title().to_string())
+                .collect(),
+            starts: t.start_date.filter(|_| t.not_started(self.today())),
         }
+    }
+
+    /// The chips every task shows for the features beside its dates: won't
+    /// do, blocked, and a start date still ahead.
+    pub(crate) fn state_chips(&self, row: &Row) -> Vec<(String, Color32)> {
+        let p = self.pal;
+        let mut chips = Vec::new();
+        if row.cancelled {
+            chips.push((t("Won't do").to_string(), p.muted));
+        }
+        if !row.blocked_by.is_empty() {
+            chips.push((t("Blocked").to_string(), p.p2));
+        }
+        if let Some(day) = row.starts {
+            chips.push((
+                tf!(
+                    "Starts {day}",
+                    day = ops::day_label(day, self.today()).to_lowercase()
+                ),
+                p.p3,
+            ));
+        }
+        chips
+    }
+
+    /// "Waits on: Get the quote, Sign the contract".
+    pub(crate) fn blocked_hint(row: &Row) -> String {
+        tf!("Waits on: {tasks}", tasks = row.blocked_by.join(", "))
     }
 
     /// Whether tasks are coloured by priority rather than by project, as
@@ -243,6 +285,22 @@ impl App {
                     self.load_note = None;
                 }
             });
+        }
+        if let View::Project(id) = self.view.clone() {
+            if self.data.is_archived(Some(&id)) {
+                ui.horizontal(|ui| {
+                    ui.add_space(20.0);
+                    ui.label(
+                        egui::RichText::new(t(
+                            "This project is archived: its tasks stay out of the other lists and do not remind.",
+                        ))
+                        .color(self.pal.muted),
+                    );
+                    if widgets::quiet_button(ui, &self.pal, t("Unarchive project")).clicked() {
+                        self.act(Action::ArchiveProject(id.clone(), false));
+                    }
+                });
+            }
         }
         if !self.selected.is_empty() {
             self.bulk_bar(ui);
@@ -854,6 +912,18 @@ impl App {
             self.act(Action::Toggle(row.id.clone(), None));
             ui.close();
         }
+        if !row.note
+            && !row.checked
+            && ui
+                .button(t("Won't do"))
+                .on_hover_text(t(
+                    "Close it without doing it: no karma, not counted as done",
+                ))
+                .clicked()
+        {
+            self.act(Action::Cancel(ids.clone()));
+            ui.close();
+        }
         ui.menu_button(t("Priority"), |ui| self.priority_menu(ui, &ids));
         ui.menu_button(t("Date"), |ui| self.date_menu(ui, &ids));
         ui.menu_button(t("Move to"), |ui| self.move_menu(ui, &ids));
@@ -1311,7 +1381,11 @@ impl App {
 
             // Left side: title, then chips while there is room.
             let mut x = check_rect.right() + 6.0;
-            let colour = if row.checked { p.muted } else { p.text };
+            let colour = if row.checked || !row.blocked_by.is_empty() || row.starts.is_some() {
+                p.muted
+            } else {
+                p.text
+            };
             let title = widgets::fit(
                 painter,
                 &row.title,
@@ -1331,7 +1405,7 @@ impl App {
                 colour,
             );
             x += title_width + 10.0;
-            let mut chips: Vec<(String, Color32)> = Vec::new();
+            let mut chips: Vec<(String, Color32)> = self.state_chips(row);
             if row.progress.1 > 0 {
                 chips.push((format!("{}/{}", row.progress.0, row.progress.1), p.muted));
             }
@@ -1374,6 +1448,11 @@ impl App {
         if switched {
             self.shown_rows.push(row.id.clone());
         }
+        let response = if row.blocked_by.is_empty() {
+            response
+        } else {
+            response.on_hover_text(Self::blocked_hint(row))
+        };
         if response.clicked() {
             self.click_task(ui, &row.id);
         }
@@ -1544,7 +1623,11 @@ impl App {
         let p = self.pal;
         let check_colour = self.check_colour(row);
         let width = ui.available_width();
-        let colour = if row.checked { p.muted } else { p.text };
+        let colour = if row.checked || !row.blocked_by.is_empty() {
+            p.muted
+        } else {
+            p.text
+        };
         let title = {
             let mut job = egui::text::LayoutJob::simple(
                 row.title.clone(),
@@ -1555,7 +1638,7 @@ impl App {
             job.wrap.max_rows = 3;
             ui.painter().layout_job(job)
         };
-        let mut meta: Vec<(String, Color32)> = Vec::new();
+        let mut meta: Vec<(String, Color32)> = self.state_chips(row);
         if let Some(due) = self.due_text(row.due, row.time.as_deref(), row.checked) {
             meta.push(due);
         }
@@ -1639,6 +1722,11 @@ impl App {
             self.act(Action::Toggle(row.id.clone(), Some(check_rect.center())));
         }
         self.shown_rows.push(row.id.clone());
+        let response = if row.blocked_by.is_empty() {
+            response
+        } else {
+            response.on_hover_text(Self::blocked_hint(row))
+        };
         if response.clicked() {
             self.click_task(ui, &row.id);
         }

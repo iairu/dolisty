@@ -56,7 +56,8 @@ pub struct ListItem {
     /// `filter:<id>` or `tag:<name>`.
     pub id: String,
     pub name: String,
-    /// `smart`, `project`, `filter` or `tag`.
+    /// `smart`, `project`, `archived` (an archived project), `filter` or
+    /// `tag`.
     pub kind: String,
     /// `#RRGGBB`, empty for smart lists.
     pub color: String,
@@ -102,6 +103,21 @@ pub struct TaskRow {
     pub project_id: Option<String>,
     pub section_id: Option<String>,
     pub parent_id: Option<String>,
+    /// Closed as "won't do".
+    pub cancelled: bool,
+    /// "Waits on: Get the quote", while an open task blocks it.
+    pub blocked_label: Option<String>,
+    /// "Starts Friday", while its start date is ahead.
+    pub start_label: Option<String>,
+}
+
+/// Another task named on a task's screen: one it waits on, or one that
+/// waits on it.
+#[derive(uniffi::Record, Clone, Debug, PartialEq)]
+pub struct TaskLink {
+    pub id: String,
+    pub title: String,
+    pub done: bool,
 }
 
 /// A headed part of a list ("Overdue", "Today", a section).
@@ -191,6 +207,17 @@ pub struct TaskDetail {
     pub someday: bool,
     pub parent_id: Option<String>,
     pub subtasks: Vec<TaskRow>,
+    /// Closed as "won't do".
+    pub cancelled: bool,
+    /// `YYYY-MM-DD`: hidden from the lists until then.
+    pub start_date: Option<String>,
+    pub start_label: Option<String>,
+    /// The tasks it waits on.
+    pub blocked_by: Vec<TaskLink>,
+    /// The tasks that wait on it.
+    pub blocking: Vec<TaskLink>,
+    /// Its project is archived.
+    pub archived_project: bool,
 }
 
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
@@ -486,6 +513,16 @@ impl State {
             project_id: t.project_id.clone(),
             section_id: t.section_id.clone(),
             parent_id: t.parent_id.clone(),
+            cancelled: t.cancelled,
+            blocked_label: {
+                let blockers: Vec<&str> = d.blockers(t).iter().map(|b| b.display_title()).collect();
+                (!blockers.is_empty())
+                    .then(|| tf!("Waits on: {tasks}", tasks = blockers.join(", ")))
+            },
+            start_label: t
+                .start_date
+                .filter(|_| t.not_started(today))
+                .map(|day| tf!("Starts {day}", day = ops::day_label(day, today).to_lowercase())),
         }
     }
 
@@ -566,7 +603,7 @@ impl State {
         let mut loose: Vec<_> = d
             .projects
             .iter()
-            .filter(|p| !listed.contains(&format!("project:{}", p.id)))
+            .filter(|p| !p.archived && !listed.contains(&format!("project:{}", p.id)))
             .collect();
         loose.sort_by(|a, b| a.sort_order.total_cmp(&b.sort_order));
         for p in loose {
@@ -576,6 +613,16 @@ impl State {
                 kind: "project".into(),
                 color: p.color.clone(),
                 count: d.count(&View::Project(p.id.clone()), today) as u32,
+            });
+        }
+        // Archived projects come last, apart from the others.
+        for p in d.archived_projects() {
+            out.push(ListItem {
+                id: format!("project:{}", p.id),
+                name: p.name.clone(),
+                kind: "archived".into(),
+                color: p.color.clone(),
+                count: 0,
             });
         }
         let mut filters: Vec<_> = d.filters.iter().collect();
@@ -738,7 +785,26 @@ impl State {
             someday: t.someday,
             parent_id: t.parent_id.clone(),
             subtasks,
+            cancelled: t.cancelled,
+            start_date: t.start_date.map(|day| day.format("%Y-%m-%d").to_string()),
+            start_label: t.start_date.map(|day| ops::day_label(day, today)),
+            blocked_by: t
+                .blocked_by
+                .iter()
+                .filter_map(|id| d.task(id))
+                .map(link)
+                .collect(),
+            blocking: d.blocking(&t.id).into_iter().map(link).collect(),
+            archived_project: d.is_archived(t.project_id.as_deref()),
         })
+    }
+}
+
+fn link(t: &Task) -> TaskLink {
+    TaskLink {
+        id: t.id.clone(),
+        title: t.display_title().to_string(),
+        done: t.is_checked,
     }
 }
 
@@ -892,6 +958,7 @@ impl Dolisty {
             .data
             .projects
             .iter()
+            .filter(|p| !p.archived)
             .map(|p| ProjectItem {
                 id: p.id.clone(),
                 name: p.name.clone(),
@@ -962,6 +1029,9 @@ impl Dolisty {
         }
         if let Some(minutes) = p.duration {
             chips.push(parser::format_duration(minutes));
+        }
+        if let Some(day) = p.start_date {
+            chips.push(tf!("Starts {day}", day = ops::day_label(day, today).to_lowercase()));
         }
         chips
     }
@@ -1151,6 +1221,7 @@ impl Dolisty {
             t.due_date = task.due_date;
             t.due_time = task.due_time.clone();
             t.deadline = task.deadline;
+            t.start_date = task.start_date;
         });
         let label = s.data.task(&id).and_then(|t| due_label(t, ops::today()));
         s.commit();
@@ -1165,6 +1236,92 @@ impl Dolisty {
                 rule.from_due_date = from_due;
             }
         })
+    }
+
+    /// The day the task starts (`YYYY-MM-DD`); until then the lists leave
+    /// it out. `None` clears it.
+    pub fn set_start(&self, id: String, date: Option<String>) -> bool {
+        let date = date.as_deref().and_then(parse_day);
+        self.edit(&id, "startDate", |t| t.start_date = date)
+    }
+
+    /// Close a task without doing it ("won't do"): it leaves the lists but
+    /// earns no karma. Toggling it reopens it.
+    pub fn cancel(&self, id: String) -> Toggled {
+        let mut s = self.lock();
+        s.checkpoint(text("Won't do"));
+        let result = s.data.cancel(&id, ops::now());
+        let today = ops::today();
+        let next_due = result
+            .next_id
+            .as_deref()
+            .and_then(|next| s.data.task(next))
+            .and_then(|t| due_label(t, today));
+        s.commit();
+        Toggled {
+            completed: false,
+            next_due,
+        }
+    }
+
+    /// Make `id` wait on `blocker`. Refuses itself and loops.
+    pub fn add_blocker(&self, id: String, blocker: String) -> bool {
+        let mut s = self.lock();
+        if !s.data.can_block(&id, &blocker) {
+            return false;
+        }
+        s.checkpoint(text("Blocked by"));
+        if s.data.add_blocker(&id, &blocker) {
+            s.commit();
+            true
+        } else {
+            s.history.discard();
+            false
+        }
+    }
+
+    pub fn remove_blocker(&self, id: String, blocker: String) -> bool {
+        let mut s = self.lock();
+        s.checkpoint(text("Blocked by"));
+        if s.data.remove_blocker(&id, &blocker) {
+            s.commit();
+            true
+        } else {
+            s.history.discard();
+            false
+        }
+    }
+
+    /// Open tasks `id` could wait on, matching `query` (all when empty).
+    pub fn blocker_candidates(&self, id: String, query: String) -> Vec<TaskLink> {
+        let s = self.lock();
+        s.data
+            .blocker_candidates(&id, &query, 30)
+            .into_iter()
+            .map(link)
+            .collect()
+    }
+
+    /// Put a finished project away (out of the drawer and the other lists,
+    /// no reminders), or bring it back.
+    pub fn archive_project(&self, id: String, archived: bool) -> bool {
+        let mut s = self.lock();
+        if s.data.project(&id).is_none_or(|p| p.archived == archived) {
+            return false;
+        }
+        s.checkpoint(if archived {
+            text("Archive project")
+        } else {
+            text("Unarchive project")
+        });
+        s.data.archive_project(&id, archived);
+        s.commit();
+        true
+    }
+
+    /// Whether a project is archived.
+    pub fn project_archived(&self, id: String) -> bool {
+        self.lock().data.is_archived(Some(&id))
     }
 
     /// "every week", "weekdays", "every monday and friday"; `None` or text

@@ -1023,3 +1023,57 @@ fn calendar_sync_both_ways() {
     assert!(app.calendar_syncs().is_empty());
     assert!(app.task(id).is_some());
 }
+
+#[test]
+fn wont_do_blockers_start_dates_and_archived_projects() {
+    let (_d, app) = open();
+    let quote = app.add("Get the quote".into(), "inbox".into(), None).unwrap();
+    let sign = app.add("Sign the contract".into(), "inbox".into(), None).unwrap();
+    assert!(app.add_blocker(sign.clone(), quote.clone()));
+    assert!(!app.add_blocker(quote.clone(), sign.clone()), "a loop");
+    let row = |id: &str| {
+        app.tasks("inbox".into(), false)
+            .into_iter()
+            .flat_map(|g| g.tasks)
+            .find(|t| t.id == id)
+    };
+    assert_eq!(
+        row(&sign).unwrap().blocked_label.as_deref(),
+        Some("Waits on: Get the quote")
+    );
+    let detail = app.task(sign.clone()).unwrap();
+    assert_eq!(detail.blocked_by[0].title, "Get the quote");
+    assert_eq!(app.task(quote.clone()).unwrap().blocking[0].id, sign);
+    assert!(app.blocker_candidates(quote.clone(), String::new()).is_empty());
+
+    // Won't do: out of the list, in the logbook, no karma.
+    app.cancel(quote.clone());
+    assert!(row(&quote).is_none());
+    assert!(row(&sign).unwrap().blocked_label.is_none());
+    assert!(app.tasks("logbook".into(), false)[0].tasks[0].cancelled);
+    assert_eq!(app.stats(7).completed, 0);
+    assert_eq!(app.stats(7).cancelled, 1);
+
+    // A start date ahead hides it until then.
+    let later = (ops::today() + Duration::days(3)).format("%Y-%m-%d").to_string();
+    assert!(app.set_start(sign.clone(), Some(later.clone())));
+    assert!(row(&sign).is_none());
+    assert!(app
+        .tasks("upcoming".into(), false)
+        .into_iter()
+        .flat_map(|g| g.tasks)
+        .any(|t| t.id == sign && t.start_label.is_some()));
+    assert_eq!(app.task(sign.clone()).unwrap().start_date, Some(later));
+
+    // Archiving a project moves it to the end of the drawer.
+    let moving = app.add("Pack boxes #Move".into(), "inbox".into(), None).unwrap();
+    let project = app.task(moving.clone()).unwrap().project_id.unwrap();
+    assert!(app.archive_project(project.clone(), true));
+    assert!(app.project_archived(project.clone()));
+    let lists = app.lists();
+    assert!(lists.iter().any(|l| l.kind == "archived" && l.name == "Move"));
+    assert!(!lists.iter().any(|l| l.kind == "project" && l.name == "Move"));
+    assert!(app.projects().is_empty());
+    assert!(app.task(moving).unwrap().archived_project);
+    assert!(app.archive_project(project, false));
+}

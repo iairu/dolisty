@@ -42,6 +42,11 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.HourglassEmpty
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.BarChart
@@ -253,6 +258,20 @@ private fun TasksArea(state: AppState, listId: String, searching: String?) {
                     QuickAdd(state, listId, parentId = null, text = state.quickText, onText = { state.quickText = it }, top = true)
                 }
                 HorizontalDivider()
+                val archivedProject = if (isProject && searching == null) remember(rev, listId) { state.core.projectArchived(listId.removePrefix("project:")) } else false
+                if (archivedProject) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Outlined.Archive, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            T("This project is archived: its tasks stay out of the other lists and do not remind."),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = { state.archiveProject(listId.removePrefix("project:"), false) }) { Text(T("Unarchive project")) }
+                    }
+                }
             }
         }
         Box(Modifier.weight(1f)) {
@@ -578,7 +597,45 @@ private fun Drawer(state: AppState, lists: List<ListItem>, pick: (String) -> Uni
                             }
                         }
                         DropdownMenuItem(text = { Text(T("Save as template")) }, onClick = { close(); state.saveTemplate("project", p.id, p.name) })
+                        DropdownMenuItem(text = { Text(T("Archive project")) }, leadingIcon = { Icon(Icons.Outlined.Archive, null) }, onClick = { close(); state.archiveProject(p.id, true) })
                         DropdownMenuItem(text = { Text(T("Delete project")) }, onClick = { close(); state.deleteProject(p.id) })
+                    }
+                }
+            }
+        }
+        val archived = lists.filter { it.kind == "archived" }
+        if (archived.isNotEmpty()) {
+            item(key = "archived") {
+                Column {
+                    HorizontalDivider(Modifier.padding(vertical = 6.dp))
+                    Row(
+                        Modifier.fillMaxWidth().height(36.dp).clickable { state.showArchived = !state.showArchived },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            T("Archived projects") + " (" + archived.size + ")",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f).padding(start = 16.dp),
+                        )
+                        Icon(
+                            if (state.showArchived) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            if (state.showArchived) {
+                items(archived, key = { "a:" + it.id }) { item ->
+                    DrawerRow(
+                        state, item.id, item.name,
+                        { Box(Modifier.size(12.dp).background(parseColor(item.color).copy(alpha = 0.5f), CircleShape)) },
+                        0, pick,
+                    ) { close ->
+                        val pid = item.id.removePrefix("project:")
+                        DropdownMenuItem(text = { Text(T("Unarchive project")) }, leadingIcon = { Icon(Icons.Outlined.Unarchive, null) }, onClick = { close(); state.archiveProject(pid, false) })
+                        DropdownMenuItem(text = { Text(T("Delete project")) }, onClick = { close(); state.deleteProject(pid) })
                     }
                 }
             }
@@ -814,7 +871,7 @@ fun TaskRowView(
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (row.isNote) FontWeight.SemiBold else FontWeight.Normal,
                         textDecoration = if (row.checked) TextDecoration.LineThrough else null,
-                        color = if (row.checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                        color = if (row.checked || row.blockedLabel != null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -828,7 +885,7 @@ fun TaskRowView(
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = if (row.isNote) FontWeight.SemiBold else FontWeight.Normal,
                         textDecoration = if (row.checked) TextDecoration.LineThrough else null,
-                        color = if (row.checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                        color = if (row.checked || row.blockedLabel != null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                     )
                     TaskMeta(row)
                 }
@@ -884,6 +941,9 @@ private fun CompactMeta(row: TaskRow) {
                 Text(it, style = small, color = muted, maxLines = 1)
             }
         }
+        if (row.cancelled) Icon(Icons.Outlined.Block, T("Won't do"), Modifier.size(12.dp), tint = muted)
+        if (row.blockedLabel != null) Icon(Icons.Outlined.Lock, row.blockedLabel, Modifier.size(12.dp), tint = muted)
+        if (row.startLabel != null) Icon(Icons.Outlined.HourglassEmpty, row.startLabel, Modifier.size(12.dp), tint = muted)
         if (row.recurring) Icon(Icons.Outlined.Repeat, stringResource(R.string.repeats), Modifier.size(12.dp), tint = muted)
         if (row.subtasksTotal > 0u) Text("${row.subtasksDone}/${row.subtasksTotal}", style = small, color = muted)
         if (row.projectName.isNotEmpty()) {
@@ -896,7 +956,8 @@ private fun CompactMeta(row: TaskRow) {
 @Composable
 fun TaskMeta(row: TaskRow) {
     val has = row.dueLabel != null || row.projectName.isNotEmpty() || row.tags.isNotEmpty() || row.assignee != null || row.recurring ||
-        row.hasLocation || row.hasNotes || row.subtasksTotal > 0u || row.deadlineLabel != null
+        row.hasLocation || row.hasNotes || row.subtasksTotal > 0u || row.deadlineLabel != null ||
+        row.cancelled || row.blockedLabel != null || row.startLabel != null
     if (!has) return
     val small = MaterialTheme.typography.labelMedium
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
@@ -905,6 +966,18 @@ fun TaskMeta(row: TaskRow) {
             val c = if (row.overdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
             Icon(if (row.hasReminder) Icons.Outlined.Alarm else Icons.Outlined.CalendarMonth, null, Modifier.size(13.dp), tint = c)
             Text(it, style = small, color = c, maxLines = 1)
+        }
+        if (row.cancelled) {
+            Icon(Icons.Outlined.Block, null, Modifier.size(13.dp), tint = muted)
+            Text(T("Won't do"), style = small, color = muted, maxLines = 1)
+        }
+        row.blockedLabel?.let {
+            Icon(Icons.Outlined.Lock, it, Modifier.size(13.dp), tint = MaterialTheme.colorScheme.tertiary)
+            Text(T("Blocked"), style = small, color = MaterialTheme.colorScheme.tertiary, maxLines = 1)
+        }
+        row.startLabel?.let {
+            Icon(Icons.Outlined.HourglassEmpty, null, Modifier.size(13.dp), tint = muted)
+            Text(it, style = small, color = muted, maxLines = 1)
         }
         if (row.recurring) Icon(Icons.Outlined.Repeat, stringResource(R.string.repeats), Modifier.size(14.dp), tint = muted)
         row.deadlineLabel?.let {
@@ -965,6 +1038,9 @@ fun TaskMenu(
             }
             else -> {
                 DropdownMenuItem(text = { Text(stringResource(R.string.done)) }, leadingIcon = { Icon(Icons.Filled.Check, null) }, onClick = { done(); state.toggle(row.id) })
+                if (!row.checked && !row.isNote) {
+                    DropdownMenuItem(text = { Text(T("Won't do")) }, leadingIcon = { Icon(Icons.Outlined.Block, null) }, onClick = { done(); state.cancel(row.id) })
+                }
                 DropdownMenuItem(text = { Text(T("Priority")) }, leadingIcon = { Icon(Icons.Outlined.Flag, null) }, onClick = { sub = "priority" })
                 DropdownMenuItem(text = { Text(T("Move to")) }, leadingIcon = { Icon(Icons.Outlined.Folder, null) }, onClick = { sub = "move" })
                 if (moveUp != null) DropdownMenuItem(text = { Text(T("Move up")) }, onClick = { done(); moveUp() })
@@ -1008,6 +1084,7 @@ private fun BulkBar(state: AppState, selection: Set<String>, done: () -> Unit) {
     ) {
         Text(T("{n} selected", "n" to selection.size.toString()), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
         IconButton(onClick = { apply("complete") }, enabled = enabled) { Icon(Icons.Outlined.TaskAlt, T("Complete")) }
+        IconButton(onClick = { apply("cancel"); done() }, enabled = enabled) { Icon(Icons.Outlined.Block, T("Won't do")) }
         Box {
             IconButton(onClick = { menu = "date" }, enabled = enabled) { Icon(Icons.Outlined.CalendarMonth, T("Date")) }
             DropdownMenu(expanded = menu == "date", onDismissRequest = { menu = null }) {

@@ -1442,5 +1442,31 @@
   "Skipped. Next: {date}": "Preskočené. Ďalej: {date}",
   "This repeat has no next date.": "Toto opakovanie už nemá ďalší termín.",
   "Count from the due date, not from completion": "Počítať od termínu, nie od dokončenia",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Zapnuté: pevný rozvrh, napríklad nájom k 1. dňu. Vypnuté: ďalšie príde určený čas po odškrtnutí."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Zapnuté: pevný rozvrh, napríklad nájom k 1. dňu. Vypnuté: ďalšie príde určený čas po odškrtnutí.",
+  "\"{name}\" is archived. Find it under Archived projects.": "„{name}“ je archivovaný. Nájdete ho v Archivovaných projektoch.",
+  "\"{name}\" is back in the sidebar.": "„{name}“ je späť v bočnom paneli.",
+  "Archive project": "Archivovať projekt",
+  "Archived projects": "Archivované projekty",
+  "Blocked": "Blokovaná",
+  "Blocked by": "Blokuje ju",
+  "Blocks": "Blokuje",
+  "Close it without doing it: no karma, not counted as done": "Uzavrieť bez urobenia: bez karmy, nepočíta sa ako hotová",
+  "Hidden from the lists until then": "Dovtedy skrytá v zoznamoch",
+  "It no longer waits on this task": "Už nečaká na túto úlohu",
+  "No open task matches.": "Žiadna otvorená úloha nezodpovedá.",
+  "Put it away: out of the sidebar and the other lists": "Odložiť: preč z bočného panela a ostatných zoznamov",
+  "Remove the start date": "Odstrániť dátum začiatku",
+  "Search a task it waits on": "Hľadať úlohu, na ktorú čaká",
+  "Starts": "Začína",
+  "Starts {day}": "Začína {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Tento projekt je archivovaný: jeho úlohy sú mimo ostatných zoznamov a nepripomínajú sa.",
+  "Unarchive project": "Obnoviť z archívu",
+  "Waits on: {tasks}": "Čaká na: {tasks}",
+  "WON'T DO": "NEUROBÍ SA",
+  "Won't do": "Neurobí sa",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} úloha označená ako neurobí sa. Ctrl+Z ju vráti.",
+    "{n} úlohy označené ako neurobí sa. Ctrl+Z ich vráti.",
+    "{n} úloh označených ako neurobí sa. Ctrl+Z ich vráti."
+  ]
 }

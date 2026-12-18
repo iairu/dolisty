@@ -1442,5 +1442,31 @@
   "Skipped. Next: {date}": "Sărită. Următoarea: {date}",
   "This repeat has no next date.": "Această repetare nu mai are o dată următoare.",
   "Count from the due date, not from completion": "Numără de la termen, nu de la finalizare",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Pornit: un program fix, cum ar fi chiria pe 1. Oprit: următoarea vine la un timp fix după ce o bifezi."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Pornit: un program fix, cum ar fi chiria pe 1. Oprit: următoarea vine la un timp fix după ce o bifezi.",
+  "\"{name}\" is archived. Find it under Archived projects.": "„{name}” e arhivat. Îl găsești la Proiecte arhivate.",
+  "\"{name}\" is back in the sidebar.": "„{name}” e din nou în bara laterală.",
+  "Archive project": "Arhivează proiectul",
+  "Archived projects": "Proiecte arhivate",
+  "Blocked": "Blocată",
+  "Blocked by": "Blocată de",
+  "Blocks": "Blochează",
+  "Close it without doing it: no karma, not counted as done": "Închide-o fără s-o faci: fără karma, nu contează ca făcută",
+  "Hidden from the lists until then": "Ascunsă din liste până atunci",
+  "It no longer waits on this task": "Nu mai așteaptă această sarcină",
+  "No open task matches.": "Nicio sarcină deschisă nu se potrivește.",
+  "Put it away: out of the sidebar and the other lists": "Pune-l deoparte: afară din bara laterală și din celelalte liste",
+  "Remove the start date": "Elimină data de început",
+  "Search a task it waits on": "Caută o sarcină pe care o așteaptă",
+  "Starts": "Începe",
+  "Starts {day}": "Începe {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Acest proiect e arhivat: sarcinile lui stau în afara celorlalte liste și nu amintesc.",
+  "Unarchive project": "Dezarhivează proiectul",
+  "Waits on: {tasks}": "Așteaptă: {tasks}",
+  "WON'T DO": "NU SE VA FACE",
+  "Won't do": "Nu se va face",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} sarcină marcată ca nu se va face. Ctrl+Z o readuce.",
+    "{n} sarcini marcate ca nu se vor face. Ctrl+Z le readuce.",
+    "{n} de sarcini marcate ca nu se vor face. Ctrl+Z le readuce."
+  ]
 }

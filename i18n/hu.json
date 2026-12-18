@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "Kihagyva. Következő: {date}",
   "This repeat has no next date.": "Ennek az ismétlésnek nincs több időpontja.",
   "Count from the due date, not from completion": "A határidőtől számoljon, ne a teljesítéstől",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Be: rögzített ütemezés, például a bérleti díj 1-jén. Ki: a következő a kipipálás után meghatározott idővel jön."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Be: rögzített ütemezés, például a bérleti díj 1-jén. Ki: a következő a kipipálás után meghatározott idővel jön.",
+  "\"{name}\" is archived. Find it under Archived projects.": "„{name}” archiválva. Az Archivált projektek alatt találod.",
+  "\"{name}\" is back in the sidebar.": "„{name}” újra az oldalsávban van.",
+  "Archive project": "Projekt archiválása",
+  "Archived projects": "Archivált projektek",
+  "Blocked": "Blokkolva",
+  "Blocked by": "Blokkolja",
+  "Blocks": "Blokkolja ezeket",
+  "Close it without doing it: no karma, not counted as done": "Lezárás elvégzés nélkül: nincs karma, nem számít elvégzettnek",
+  "Hidden from the lists until then": "Addig rejtve a listákban",
+  "It no longer waits on this task": "Már nem vár erre a feladatra",
+  "No open task matches.": "Nincs egyező nyitott feladat.",
+  "Put it away: out of the sidebar and the other lists": "Elrakás: ki az oldalsávból és a többi listából",
+  "Remove the start date": "Kezdő dátum törlése",
+  "Search a task it waits on": "Keress egy feladatot, amelyre vár",
+  "Starts": "Kezdődik",
+  "Starts {day}": "Kezdődik: {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Ez a projekt archiválva van: a feladatai kimaradnak a többi listából, és nem emlékeztetnek.",
+  "Unarchive project": "Archiválás visszavonása",
+  "Waits on: {tasks}": "Erre vár: {tasks}",
+  "WON'T DO": "NEM LESZ ELVÉGEZVE",
+  "Won't do": "Nem lesz elvégezve",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} feladat megjelölve: nem lesz elvégezve. A Ctrl+Z visszahozza.",
+    "{n} feladat megjelölve: nem lesz elvégezve. A Ctrl+Z visszahozza őket."
+  ]
 }
