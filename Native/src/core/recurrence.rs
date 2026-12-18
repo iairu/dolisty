@@ -214,6 +214,9 @@ pub fn skip(task: &mut Task) -> Option<NaiveDate> {
     if let (Some(deadline), Some(old)) = (task.deadline, task.due_date) {
         task.deadline = Some(next.date() + (deadline - old));
     }
+    if let (Some(start), Some(old)) = (task.start_date, task.due_date) {
+        task.start_date = Some(next.date() - (old - start));
+    }
     task.due_date = Some(next.date());
     if is_hourly(&rule) {
         task.due_time = Some(next.format("%H:%M").to_string());

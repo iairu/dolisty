@@ -1221,6 +1221,7 @@ impl Dolisty {
             t.due_date = task.due_date;
             t.due_time = task.due_time.clone();
             t.deadline = task.deadline;
+            t.start_date = task.start_date;
         });
         let label = s.data.task(&id).and_then(|t| due_label(t, ops::today()));
         s.commit();
