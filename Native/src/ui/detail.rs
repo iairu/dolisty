@@ -335,17 +335,47 @@ impl App {
                         p.p3,
                         p.p3.gamma_multiply(0.14),
                     );
+                    if task.due_date.is_some()
+                        && widgets::quiet_button(ui, &p, t("Skip this one"))
+                            .on_hover_text(t("Move it to the next date without ticking it off"))
+                            .clicked()
+                    {
+                        let mut skipped = None;
+                        self.edit_task(&task.id, "dueDate", |t| skipped = recurrence::skip(t));
+                        match skipped {
+                            Some(date) => self.toast(tf!(
+                                "Skipped. Next: {date}",
+                                date = date.lformat(t("%b %-d, %Y"))
+                            )),
+                            None => self.toast(t("This repeat has no next date.")),
+                        }
+                    }
                     if widgets::quiet_button(ui, &p, t("Stop repeating")).clicked() {
                         self.edit_task(&task.id, "recurrence", |t| {
                             t.is_recurring = false;
                             t.recurrence_rule = None;
                         });
                     }
+                    ui.end_row();
+                    let mut fixed = rule.from_due_date;
+                    if ui
+                        .checkbox(&mut fixed, t("Count from the due date, not from completion"))
+                        .on_hover_text(t(
+                            "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.",
+                        ))
+                        .changed()
+                    {
+                        self.edit_task(&task.id, "recurrence", |t| {
+                            if let Some(rule) = t.recurrence_rule.as_mut() {
+                                rule.from_due_date = fixed;
+                            }
+                        });
+                    }
                 }
                 None => {
                     let edit = ui.add(
                         egui::TextEdit::singleline(&mut d.repeat_input)
-                            .hint_text("every 2 weeks, weekdays…")
+                            .hint_text(t("every 2 weeks, every 2nd tuesday, every last workday…"))
                             .desired_width(full)
                             .id(Id::unique("detail-repeat")),
                     );
@@ -358,10 +388,10 @@ impl App {
                                 rule.time = task.due_time.clone();
                                 self.edit_task(&task.id, "recurrence", |t| {
                                     t.is_recurring = true;
-                                    t.recurrence_rule = Some(rule);
                                     if t.due_date.is_none() {
-                                        t.due_date = Some(today);
+                                        t.due_date = Some(recurrence::first_on_or_after(&rule, today));
                                     }
+                                    t.recurrence_rule = Some(rule);
                                 });
                                 d.repeat_input.clear();
                             }

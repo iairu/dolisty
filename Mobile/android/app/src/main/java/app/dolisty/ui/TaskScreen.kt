@@ -232,6 +232,27 @@ fun TaskScreen(state: AppState, id: String) {
                     }
                 }
                 CustomRepeatField(state, task)
+                if (task.repeat != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                        Switch(
+                            checked = task.repeatFromDue,
+                            onCheckedChange = { on -> edit { core.setRepeatFromDue(id, on) } },
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            T("Count from the due date, not from completion"),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (task.dueDate != null) {
+                        TextButton(onClick = {
+                            val next = core.skipOccurrence(id)
+                            state.changed()
+                            state.toast(next?.let { T("Skipped. Next: {date}", "date" to it) } ?: T("This repeat has no next date."))
+                        }) { Text(T("Skip this one")) }
+                    }
+                }
             }
 
             Field(Icons.Outlined.LowPriority, stringResource(R.string.priority)) {

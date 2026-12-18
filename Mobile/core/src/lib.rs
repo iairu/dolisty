@@ -10,14 +10,14 @@
 //! which copy is newer), saved at once and handed to sync.
 
 use chrono::{Duration, Local, NaiveDate, NaiveDateTime, TimeZone};
+use dolisty::cloud::shares::Shares;
+use dolisty::cloud::{self, Backend, Pkce};
+use dolisty::core::history::History;
+use dolisty::core::model::CloudSettings;
 use dolisty::core::model::{AppData, LocationReminder, Task};
 use dolisty::core::ops::{self, AddContext, GroupBy, SortBy, View};
 use dolisty::core::store::Store;
-use dolisty::cloud::shares::Shares;
-use dolisty::cloud::{self, Backend, Pkce};
-use dolisty::core::model::CloudSettings;
 use dolisty::core::sync::{self, Tracker};
-use dolisty::core::history::History;
 use dolisty::core::{karma, parser, recurrence};
 use dolisty::i18n::t as text;
 use dolisty::net;
@@ -31,8 +31,8 @@ pub use calendar::*;
 mod more;
 mod share;
 pub use share::*;
-mod plan;
 mod assistant;
+mod plan;
 pub use assistant::*;
 pub use plan::*;
 mod organize;
@@ -183,6 +183,9 @@ pub struct TaskDetail {
     pub reminders: Vec<ReminderItem>,
     /// "Every week", "Every Monday and Friday".
     pub repeat: Option<String>,
+    /// The repeat counts from the due date (a fixed schedule), not from
+    /// when it is ticked off.
+    pub repeat_from_due: bool,
     pub location: Option<Place>,
     pub location_label: Option<String>,
     pub someday: bool,
@@ -337,8 +340,7 @@ impl State {
             cloud.publish(&self.data);
         }
         self.shares.publish(&self.data);
-        self.calendar
-            .publish(&self.data, Local::now().date_naive());
+        self.calendar.publish(&self.data, Local::now().date_naive());
         if let Err(e) = self.store.save(&self.data) {
             self.note = Some(tf!("Could not save: {error}", error = e));
         }
@@ -403,7 +405,12 @@ impl State {
             }
         }
         let mut docs = self.sync.as_ref().map(|s| s.received()).unwrap_or_default();
-        docs.extend(self.cloud.as_ref().map(|s| s.received()).unwrap_or_default());
+        docs.extend(
+            self.cloud
+                .as_ref()
+                .map(|s| s.received())
+                .unwrap_or_default(),
+        );
         let mut changed = false;
         for doc in docs {
             self.tracker.stamp(&mut self.data);
@@ -434,8 +441,7 @@ impl State {
                 cloud.publish(&self.data);
             }
             self.shares.publish(&self.data);
-            self.calendar
-                .publish(&self.data, Local::now().date_naive());
+            self.calendar.publish(&self.data, Local::now().date_naive());
             if let Err(e) = self.store.save(&self.data) {
                 self.note = Some(tf!("Could not save: {error}", error = e));
             }
@@ -509,7 +515,15 @@ impl State {
             .collect();
         kids.sort_by(|a, b| a.kanban_order.total_cmp(&b.kanban_order));
         for kid in kids {
-            self.rows_with_children(kid, depth + 1, list_project, today, show_completed, out, seen);
+            self.rows_with_children(
+                kid,
+                depth + 1,
+                list_project,
+                today,
+                show_completed,
+                out,
+                seen,
+            );
         }
     }
 
@@ -605,9 +619,7 @@ impl State {
             _ => None,
         };
         let mut seen = HashSet::new();
-        let groups = self
-            .data
-            .grouped(&view, group, sort, today, show_completed);
+        let groups = self.data.grouped(&view, group, sort, today, show_completed);
         let mut out = Vec::new();
         for g in groups {
             let mut rows = Vec::new();
@@ -717,6 +729,10 @@ impl State {
                 .as_ref()
                 .filter(|_| t.is_recurring)
                 .map(recurrence::describe),
+            repeat_from_due: t
+                .recurrence_rule
+                .as_ref()
+                .is_some_and(|r| t.is_recurring && r.from_due_date),
             location: t.location.as_ref().map(Place::from),
             location_label: t.location.as_ref().map(|l| l.describe()),
             someday: t.someday,
@@ -993,8 +1009,17 @@ impl Dolisty {
     /// Inbox (see `dolisty::core::capture`). A subject or page title is the
     /// title as it is; without one the text's first line is read like quick
     /// add. The rest of the text and the link go to the notes.
-    pub fn capture(&self, title: Option<String>, text: Option<String>, url: Option<String>) -> Option<String> {
-        let c = dolisty::core::capture::Capture::from_parts(title.as_deref(), text.as_deref(), url.as_deref())?;
+    pub fn capture(
+        &self,
+        title: Option<String>,
+        text: Option<String>,
+        url: Option<String>,
+    ) -> Option<String> {
+        let c = dolisty::core::capture::Capture::from_parts(
+            title.as_deref(),
+            text.as_deref(),
+            url.as_deref(),
+        )?;
         let mut s = self.lock();
         s.checkpoint(dolisty::i18n::t("Save to Dolisty"));
         let Some(id) = c.add(&mut s.data, &AddContext::default(), ops::now()) else {
@@ -1114,6 +1139,34 @@ impl Dolisty {
         self.edit(&id, "deadline", |t| t.deadline = date)
     }
 
+    /// Move a repeating task on to its next date without ticking it off.
+    /// Returns the new date in words ("Monday"), or `None` when it does not
+    /// repeat or its repeat has ended.
+    pub fn skip_occurrence(&self, id: String) -> Option<String> {
+        let mut s = self.lock();
+        let mut task = s.data.task(&id)?.clone();
+        recurrence::skip(&mut task)?;
+        s.checkpoint(&tf!("Edit {field}", field = "dueDate"));
+        s.data.edit(&id, "dueDate", |t| {
+            t.due_date = task.due_date;
+            t.due_time = task.due_time.clone();
+            t.deadline = task.deadline;
+        });
+        let label = s.data.task(&id).and_then(|t| due_label(t, ops::today()));
+        s.commit();
+        label
+    }
+
+    /// Whether the repeat counts from the due date (a fixed schedule, such
+    /// as rent on the 1st) or from when the task is ticked off.
+    pub fn set_repeat_from_due(&self, id: String, from_due: bool) -> bool {
+        self.edit(&id, "recurrence", |t| {
+            if let Some(rule) = t.recurrence_rule.as_mut() {
+                rule.from_due_date = from_due;
+            }
+        })
+    }
+
     /// "every week", "weekdays", "every monday and friday"; `None` or text
     /// that is not a repeat stops it repeating. Returns whether it repeats.
     pub fn set_repeat(&self, id: String, text: Option<String>) -> bool {
@@ -1130,8 +1183,8 @@ impl Dolisty {
             } else {
                 t.recurrence_rule = rule;
             }
-            if repeats && t.due_date.is_none() {
-                t.due_date = Some(today);
+            if let (true, None, Some(rule)) = (repeats, t.due_date, t.recurrence_rule.as_ref()) {
+                t.due_date = Some(recurrence::first_on_or_after(rule, today));
             }
         }) && repeats
     }
@@ -1219,13 +1272,19 @@ impl Dolisty {
     /// Places the user picked before, newest first, for picking again.
     pub fn recent_places(&self) -> Vec<Place> {
         let s = self.lock();
-        let mut tasks: Vec<&Task> = s.data.tasks.iter().filter(|t| t.location.is_some()).collect();
+        let mut tasks: Vec<&Task> = s
+            .data
+            .tasks
+            .iter()
+            .filter(|t| t.location.is_some())
+            .collect();
         tasks.sort_by(|a, b| b.updated_at.cmp(&a.updated_at));
         let mut out: Vec<Place> = Vec::new();
         for t in tasks {
             let p = Place::from(t.location.as_ref().unwrap());
             let near = |q: &Place| {
-                (q.latitude - p.latitude).abs() < 0.0005 && (q.longitude - p.longitude).abs() < 0.0005
+                (q.latitude - p.latitude).abs() < 0.0005
+                    && (q.longitude - p.longitude).abs() < 0.0005
             };
             if !out.iter().any(near) {
                 out.push(p);
@@ -1309,8 +1368,8 @@ impl Dolisty {
         let st = &mut s.data.settings;
         st.notifications = prefs.notifications;
         st.skip_done_reminders = prefs.skip_done_reminders;
-        st.default_reminder_time = recurrence::parse_time(&prefs.default_reminder_time)
-            .unwrap_or_default();
+        st.default_reminder_time =
+            recurrence::parse_time(&prefs.default_reminder_time).unwrap_or_default();
         st.show_completed = prefs.show_completed;
         st.game_mode = prefs.game_mode;
         st.first_day_of_week = prefs.first_day_of_week.min(1);
@@ -1438,7 +1497,9 @@ impl Dolisty {
         let mut s = self.lock();
         let c = &s.data.settings.cloud;
         if c.enabled && !c.dropbox_token.is_empty() && c.dropbox_app_key != key {
-            return Some(text("Turn cloud sync off first, then sign in with the other app.").into());
+            return Some(
+                text("Turn cloud sync off first, then sign in with the other app.").into(),
+            );
         }
         s.data.settings.cloud.dropbox_app_key = key;
         s.commit();

@@ -866,6 +866,12 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func setRepeat(id: String, text: String?)  -> Bool
     
+    /**
+     * Whether the repeat counts from the due date (a fixed schedule, such
+     * as rent on the 1st) or from when the task is ticked off.
+     */
+    func setRepeatFromDue(id: String, fromDue: Bool)  -> Bool
+    
     func setSomeday(id: String, someday: Bool)  -> Bool
     
     func setSync(enabled: Bool, code: String, deviceName: String, peers: [String]) 
@@ -873,6 +879,13 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func setTags(id: String, tags: [String])  -> Bool
     
     func setTitle(id: String, title: String)  -> Bool
+    
+    /**
+     * Move a repeating task on to its next date without ticking it off.
+     * Returns the new date in words ("Monday"), or `None` when it does not
+     * repeat or its repeat has ended.
+     */
+    func skipOccurrence(id: String)  -> String?
     
     func syncInfo()  -> SyncInfo
     
@@ -1907,6 +1920,21 @@ open func setRepeat(id: String, text: String?) -> Bool  {
 })
 }
     
+    /**
+     * Whether the repeat counts from the due date (a fixed schedule, such
+     * as rent on the 1st) or from when the task is ticked off.
+     */
+open func setRepeatFromDue(id: String, fromDue: Bool) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_repeat_from_due(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterBool.lower(fromDue),uniffiCallStatus
+    )
+})
+}
+    
 open func setSomeday(id: String, someday: Bool) -> Bool  {
     return try!  FfiConverterBool.lift(try! rustCall() {
         uniffiCallStatus in
@@ -1948,6 +1976,21 @@ open func setTitle(id: String, title: String) -> Bool  {
             self.uniffiCloneHandle(),
         FfiConverterString.lower(id),
         FfiConverterString.lower(title),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Move a repeating task on to its next date without ticking it off.
+     * Returns the new date in words ("Monday"), or `None` when it does not
+     * repeat or its repeat has ended.
+     */
+open func skipOccurrence(id: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_skip_occurrence(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
     )
 })
 }
@@ -5352,6 +5395,11 @@ public struct TaskDetail: Equatable, Hashable {
      * "Every week", "Every Monday and Friday".
      */
     public var `repeat`: String?
+    /**
+     * The repeat counts from the due date (a fixed schedule), not from
+     * when it is ticked off.
+     */
+    public var repeatFromDue: Bool
     public var location: Place?
     public var locationLabel: String?
     public var someday: Bool
@@ -5375,7 +5423,11 @@ public struct TaskDetail: Equatable, Hashable {
          */assignee: String?, reminders: [ReminderItem], 
         /**
          * "Every week", "Every Monday and Friday".
-         */`repeat`: String?, location: Place?, locationLabel: String?, someday: Bool, parentId: String?, subtasks: [TaskRow]) {
+         */`repeat`: String?, 
+        /**
+         * The repeat counts from the due date (a fixed schedule), not from
+         * when it is ticked off.
+         */repeatFromDue: Bool, location: Place?, locationLabel: String?, someday: Bool, parentId: String?, subtasks: [TaskRow]) {
         self.id = id
         self.title = title
         self.notes = notes
@@ -5392,6 +5444,7 @@ public struct TaskDetail: Equatable, Hashable {
         self.assignee = assignee
         self.reminders = reminders
         self.`repeat` = `repeat`
+        self.repeatFromDue = repeatFromDue
         self.location = location
         self.locationLabel = locationLabel
         self.someday = someday
@@ -5431,6 +5484,7 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
                 assignee: FfiConverterOptionString.read(from: &buf), 
                 reminders: FfiConverterSequenceTypeReminderItem.read(from: &buf), 
                 repeat: FfiConverterOptionString.read(from: &buf), 
+                repeatFromDue: FfiConverterBool.read(from: &buf), 
                 location: FfiConverterOptionTypePlace.read(from: &buf), 
                 locationLabel: FfiConverterOptionString.read(from: &buf), 
                 someday: FfiConverterBool.read(from: &buf), 
@@ -5456,6 +5510,7 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.assignee, into: &buf)
         FfiConverterSequenceTypeReminderItem.write(value.reminders, into: &buf)
         FfiConverterOptionString.write(value.`repeat`, into: &buf)
+        FfiConverterBool.write(value.repeatFromDue, into: &buf)
         FfiConverterOptionTypePlace.write(value.location, into: &buf)
         FfiConverterOptionString.write(value.locationLabel, into: &buf)
         FfiConverterBool.write(value.someday, into: &buf)
@@ -6994,6 +7049,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat() != 19740) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat_from_due() != 64289) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_someday() != 3815) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -7004,6 +7062,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_title() != 56558) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_skip_occurrence() != 21196) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_sync_info() != 59663) {
