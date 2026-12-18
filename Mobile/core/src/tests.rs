@@ -845,6 +845,38 @@ fn tasks_are_assigned_by_name() {
 }
 
 #[test]
+fn projects_are_shared_and_joined_by_invitation() {
+    let (_d, app) = open();
+    app.set_your_name("Ondrej".into());
+    app.add("Book venue #Party".into(), "inbox".into(), None).unwrap();
+    let party = app
+        .projects()
+        .into_iter()
+        .find(|p| p.name == "Party")
+        .unwrap()
+        .id;
+    assert!(app.invite_to_project("nope".into()).is_none());
+    let link = app.invite_to_project(party.clone()).unwrap();
+    assert!(link.starts_with("https://dolisty.app/join#"));
+    assert_eq!(app.invite_to_project(party.clone()), Some(link.clone()), "the same link again");
+    let shares = app.shares();
+    assert_eq!(shares.len(), 1);
+    assert_eq!(shares[0].invitation.as_deref(), Some(link.as_str()));
+    assert!(shares[0].members.contains(&"Ondrej".to_string()));
+
+    let (_d2, other) = open();
+    assert!(!other.is_invitation("hello".into()));
+    assert!(other.is_invitation(format!("Join us: {link}")));
+    assert!(other.join_invitation("hello".into()).is_some());
+    assert_eq!(other.join_invitation(link.clone()), None);
+    assert!(other.join_invitation(link).is_some(), "only once");
+    assert_eq!(other.shares().len(), 1);
+    other.stop_share(String::new());
+    app.stop_share(party);
+    assert!(app.shares().is_empty());
+}
+
+#[test]
 fn organizing_follows_the_desktop_rules_and_undoes_in_one_step() {
     let (_dir, app) = open();
     let g = app.new_group("Work".into()).unwrap();

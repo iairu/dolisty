@@ -51,6 +51,20 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
+            <!-- An invitation to a shared project: https://dolisty.app/join#... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="dolisty.app" android:path="/join" />
+            </intent-filter>
+            <!-- The same from the join page's "Open in the Dolisty app": dolisty://join#... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dolisty" android:host="join" />
+            </intent-filter>
         </activity>
 
         <!-- The home-screen widget: today's tasks -->

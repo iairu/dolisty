@@ -1442,5 +1442,17 @@
   "Skipped. Next: {date}": "Preskočené. Ďalej: {date}",
   "This repeat has no next date.": "Toto opakovanie už nemá ďalší termín.",
   "Count from the due date, not from completion": "Počítať od termínu, nie od dokončenia",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Zapnuté: pevný rozvrh, napríklad nájom k 1. dňu. Vypnuté: ďalšie príde určený čas po odškrtnutí."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Zapnuté: pevný rozvrh, napríklad nájom k 1. dňu. Vypnuté: ďalšie príde určený čas po odškrtnutí.",
+  "Anyone with this link can open this project and change its tasks. Send it only to the people you want in it. The tasks are encrypted with the secret in the link; the relay on dolisty.app keeps only that encrypted copy.": "Ktokoľvek s týmto odkazom môže otvoriť tento projekt a meniť jeho úlohy. Pošlite ho len ľuďom, ktorých v ňom chcete mať. Úlohy sú šifrované tajomstvom v odkaze; sprostredkovateľ na dolisty.app uchováva len túto šifrovanú kópiu.",
+  "Create a link and send it to the people you want in this project. Whoever opens it sees its tasks and sections and can change them; your other projects are not shared. The tasks are encrypted on your device with a secret that only the link holds.": "Vytvorte odkaz a pošlite ho ľuďom, ktorých chcete mať v tomto projekte. Kto ho otvorí, uvidí jeho úlohy a sekcie a môže ich meniť; vaše ostatné projekty sa nezdieľajú. Úlohy sa šifrujú vo vašom zariadení tajomstvom, ktoré má len odkaz.",
+  "Create invitation link": "Vytvoriť odkaz s pozvánkou",
+  "Invitation link": "Odkaz s pozvánkou",
+  "Invitation link copied. Send it to the people you want in this project.": "Odkaz s pozvánkou je skopírovaný. Pošlite ho ľuďom, ktorých chcete mať v tomto projekte.",
+  "Join through a WebDAV folder instead…": "Radšej sa pripojiť cez priečinok WebDAV…",
+  "Link copied.": "Odkaz je skopírovaný.",
+  "Paste the invitation link someone sent you.": "Vložte odkaz s pozvánkou, ktorý vám niekto poslal.",
+  "Send link": "Poslať odkaz",
+  "That is not a Dolisty invitation link.": "To nie je odkaz s pozvánkou do Dolisty.",
+  "Use your own WebDAV folder instead…": "Radšej použiť vlastný priečinok WebDAV…",
+  "You are already in this shared project.": "V tomto zdieľanom projekte už ste."
 }

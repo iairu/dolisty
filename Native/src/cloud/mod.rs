@@ -23,6 +23,7 @@ pub mod google;
 pub(crate) mod http;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod imap;
+pub mod invite;
 pub mod shares;
 
 use crate::core::model::AppData;

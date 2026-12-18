@@ -8,6 +8,22 @@
   },
   "ignoreCommand": "node ../Scripts/vercel_ignore_build.mjs",
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/share/:id/:file",
+      "destination": "/api/share?id=:id&file=:file"
+    },
+    {
+      "source": "/api/share/:id",
+      "destination": "/api/share?id=:id"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/share-cleanup",
+      "schedule": "17 3 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/app/(.*)\\.(wasm|js)",

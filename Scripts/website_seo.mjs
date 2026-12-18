@@ -394,6 +394,42 @@ ${footer}
 </html>
 `);
 
+// ---- 5b. joining a shared project by invitation ----
+// The link the apps make is /join#<id>.<secret>. The part after "#" never
+// reaches the server; this page only hands it to the web app or tells how to
+// paste it into the other apps (Native/src/cloud/invite.rs).
+writeFileSync(join(ROOT, "join.html"), head({ title: "Join a shared project · Dolisty", desc: "Someone invited you to a shared project in Dolisty, the free, open-source to-do app.", robots: "noindex, nofollow" }) + header("") + `
+<main><div class="wrap"><section class="hero" style="min-height:52vh;justify-content:center">
+  <div class="eyebrow">Invitation</div>
+  <h1>You're invited to a shared project.</h1>
+  <p class="lead" id="join-lead">On your phone, open it in the Dolisty app. On a computer, copy this page's link and paste it in Dolisty under <b>Settings → Shared projects → Join a shared project</b>, or open it in the web app.</p>
+  <div class="ctas"><a class="btn primary" id="join-app" href="dolisty://join">Open in the Dolisty app</a><a class="btn ghost" id="join-web" href="/app/">Open in the web app</a><button class="btn ghost" id="join-copy" type="button">Copy the invitation link</button><a class="btn ghost" href="/#download">Get Dolisty</a></div>
+  <p class="lead" style="font-size:15px">The tasks are encrypted on each device with the secret in this link. The relay on dolisty.app keeps only an encrypted copy it cannot read. Anyone with the link can join, so keep it among the people you mean.</p>
+</section></div></main>
+<script>
+(function () {
+  var code = location.hash.replace(/^#/, "");
+  var ok = /^[A-Za-z0-9_-]{16,86}\\.[A-Za-z0-9_-]{32,86}$/.test(code);
+  if (!ok) {
+    document.getElementById("join-lead").textContent = "This invitation link is incomplete. Ask for the whole link again: it ends with a long code after the # sign.";
+    document.getElementById("join-web").style.display = "none";
+    document.getElementById("join-app").style.display = "none";
+    document.getElementById("join-copy").style.display = "none";
+    return;
+  }
+  document.getElementById("join-web").href = "/app/#join=" + code;
+  document.getElementById("join-app").href = "dolisty://join#" + code;
+  document.getElementById("join-copy").addEventListener("click", function () {
+    var b = this;
+    navigator.clipboard.writeText(location.href).then(function () { b.textContent = "Copied"; });
+  });
+})();
+</script>
+${footer}
+</body>
+</html>
+`);
+
 // ---- 6. the translated pages ----
 // The home page, feature gaps and the letters in every language of website-i18n/ (Scripts/website_i18n.mjs).
 buildTranslations();

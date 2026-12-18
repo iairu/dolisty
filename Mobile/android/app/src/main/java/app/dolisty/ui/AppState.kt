@@ -58,6 +58,8 @@ class AppState(val app: DolistyApp) {
     var organize by mutableStateOf<Organize?>(null)
     /** The Share dialog: a project's id, or empty to join one. */
     var sharing by mutableStateOf<String?>(null)
+    /** An invitation link to join with, filled into the Join dialog. */
+    var invitation by mutableStateOf("")
     var planning by mutableStateOf(false)
     /** A task opened on its mind map (for the store screenshots). */
     var mindMapFirst = false

@@ -408,6 +408,20 @@ pub fn start() {
             .find_map(|kv| kv.strip_prefix("page="))
             .map(str::to_string);
         let mut sign_in = take_sign_in(&query);
+        // An invitation to a shared project, from dolisty.app/join
+        // (`/app/#join=<code>`): the code stays in the "#" part, off the server.
+        let mut join = window()
+            .and_then(|w| w.location().hash().ok())
+            .and_then(|h| h.strip_prefix("#join=").map(str::to_string))
+            .filter(|code| !demo && crate::cloud::invite::parse(code).is_some());
+        if join.is_some() {
+            if let Some(w) = window() {
+                if let Ok(history) = w.history() {
+                    let _ =
+                        history.replace_state_with_url(&JsValue::NULL, "", Some(&page_address()));
+                }
+            }
+        }
         // A page sent with the bookmarklet, or shared to the installed app.
         let mut capture = crate::core::capture::Capture::from_link(&query).filter(|_| !demo);
         if capture.is_some() {
@@ -431,6 +445,13 @@ pub fn start() {
                     }
                     if let Some(c) = capture.take() {
                         app.capture(c);
+                    }
+                    if let Some(code) = join.take() {
+                        app.share_ui = crate::ui::share::ShareUi {
+                            open: Some(String::new()),
+                            invitation: code,
+                            ..Default::default()
+                        };
                     }
                     if let Some((code, state)) = sign_in.take() {
                         app.finish_cloud_redirect(code, state, page_address());

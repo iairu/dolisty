@@ -82,9 +82,16 @@ enum DeepLink {
         let model = AppModel.shared
         var rest = Substring(url.absoluteString.dropFirst("dolisty:".count))
         while rest.hasPrefix("/") { rest = rest.dropFirst() }
-        let path = rest.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""
+        let path = rest.prefix { $0 != "?" && $0 != "#" }
         let parts = path.split(separator: "/").map { String($0).removingPercentEncoding ?? String($0) }
         switch parts.first?.lowercased() {
+        case "join":
+            // An invitation to a shared project: dolisty://join#<code>, from
+            // the dolisty.app/join page.
+            let code = url.fragment ?? ""
+            if model.core.isInvitation(text: code) {
+                model.joining = ShareTarget(id: "", invitation: "https://dolisty.app/join#" + code)
+            }
         case "task":
             if parts.count > 1, model.core.task(id: parts[1]) != nil {
                 model.open(task: parts[1])

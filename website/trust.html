@@ -155,7 +155,7 @@ footer a:hover { color: var(--ink); }
   .wrap { padding: 0 14px; }
 }
 </style>
-<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dolisty.app/trust#webpage","url":"https://dolisty.app/trust","name":"Privacy policy and trust center · Dolisty","description":"How Dolisty handles your data: it stays on your devices. Our GDPR and CCPA privacy notice, your rights and how to use them, and an honest SOC 2 readiness report.","inLanguage":"en","isPartOf":{"@id":"https://dolisty.app/#website"},"about":{"@id":"https://dolisty.app/#app"},"primaryImageOfPage":"https://dolisty.app/assets/og/trust.png","breadcrumb":{"@id":"https://dolisty.app/trust#crumbs"},"datePublished":"2026-12-08","dateModified":"2026-12-11"},{"@type":"BreadcrumbList","@id":"https://dolisty.app/trust#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Privacy and trust","item":"https://dolisty.app/trust"}]}]}</script>
+<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dolisty.app/trust#webpage","url":"https://dolisty.app/trust","name":"Privacy policy and trust center · Dolisty","description":"How Dolisty handles your data: it stays on your devices. Our GDPR and CCPA privacy notice, your rights and how to use them, and an honest SOC 2 readiness report.","inLanguage":"en","isPartOf":{"@id":"https://dolisty.app/#website"},"about":{"@id":"https://dolisty.app/#app"},"primaryImageOfPage":"https://dolisty.app/assets/og/trust.png","breadcrumb":{"@id":"https://dolisty.app/trust#crumbs"},"datePublished":"2026-12-08","dateModified":"2026-12-18"},{"@type":"BreadcrumbList","@id":"https://dolisty.app/trust#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Privacy and trust","item":"https://dolisty.app/trust"}]}]}</script>
 </head>
 <body>
 
@@ -202,7 +202,7 @@ footer a:hover { color: var(--ink); }
       <div class="card">
         <span class="badge ok">Built to comply</span>
         <h3>GDPR</h3>
-        <p>Your app data never reaches us, so we hold none of it. The website keeps only the short-lived server logs any site needs, through our host. You can see, export and erase everything yourself, in the app.</p>
+        <p>Your app data never reaches us in a form we can read: the only thing we hold is the encrypted file of a project you share by invitation, sealed on your devices. The website keeps only the short-lived server logs any site needs, through our host. You can see, export and erase everything yourself, in the app.</p>
         <a class="more" href="#privacy">Privacy notice →</a>
       </div>
       <div class="card">
@@ -219,7 +219,7 @@ footer a:hover { color: var(--ink); }
       </div>
     </div>
 
-    <p class="updated">Last updated 8 December 2026 · <a href="https://github.com/iairu/dolisty/commits/master/website/trust.html">Change history</a></p>
+    <p class="updated">Last updated 18 December 2026 · <a href="https://github.com/iairu/dolisty/commits/master/website/trust.html">Change history</a></p>
     <nav class="toc" aria-label="On this page">
       <a href="#data">What data exists</a>
       <a href="#privacy">Privacy notice</a>
@@ -267,6 +267,13 @@ footer a:hover { color: var(--ink); }
           <td data-label="Who can see it">Only devices that know your pairing code</td>
           <td data-label="How long">Nothing is stored in transit; each device keeps its own copy</td>
           <td data-label="How to remove it">Turn off sync; delete data on each device. Delete all data turns sync off so other devices cannot send the deleted tasks back.</td>
+        </tr>
+        <tr>
+          <td>Project shared by invitation (optional)</td>
+          <td data-label="Where it is kept">Only if you share a project by invitation link, or join one. One file per shared project, holding that project's tasks, sections and comments and the members' names, kept by the relay on dolisty.app (stored with Vercel Blob). It is encrypted on each device with the secret in the link (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305). The secret sits after the <code>#</code> in the link, which browsers never send to a server; the apps show the relay only a token derived from it (SHA-256), which finds the file but cannot open it.</td>
+          <td data-label="Who can see it">Anyone who has the link. We, and Vercel, hold only encrypted bytes and see the file's size, when it changes and the IP address of each device that reads or writes it, in the short-lived server logs.</td>
+          <td data-label="How long">While the project is in use: a file nobody has changed for 12 months is deleted automatically</td>
+          <td data-label="How to remove it">Stop sharing on each device; the tasks stay there. Ask us (see Contact) with the link to delete the file sooner.</td>
         </tr>
         <tr>
           <td>Cloud sync (optional)</td>
@@ -335,13 +342,14 @@ footer a:hover { color: var(--ink); }
     <h3>What we process and why</h3>
     <ul>
       <li><strong>Server logs of this website</strong> (IP address, time, requested page, browser and referrer), to deliver the site and keep it secure. Legal basis: our legitimate interest in running a working, secure website (GDPR Art. 6(1)(f)).</li>
+      <li><strong>Encrypted files of projects shared by invitation</strong>, kept so the members' apps can exchange them. We cannot read them: the key never reaches us. Legal basis: performing the service you asked for by sharing (Art. 6(1)(b)).</li>
       <li><strong>Messages, bug reports and requests you send us</strong>, to answer them. Legal basis: legitimate interest, or our legal obligation (Art. 6(1)(c)) when it is a request about your rights.</li>
     </ul>
-    <p>We do not process app data, we do not profile anyone, we make no automated decisions with legal or similar effects, and we never sell, rent or share personal information for advertising.</p>
+    <p>We cannot read any app data, we do not profile anyone, we make no automated decisions with legal or similar effects, and we never sell, rent or share personal information for advertising.</p>
 
     <h3>Who else receives data</h3>
     <ul>
-      <li><strong>Vercel Inc.</strong> hosts this website and processes the server logs on our behalf. <a href="https://vercel.com/legal/privacy">Vercel privacy notice</a>.</li>
+      <li><strong>Vercel Inc.</strong> hosts this website, processes the server logs and stores the encrypted files of shared projects on our behalf. <a href="https://vercel.com/legal/privacy">Vercel privacy notice</a>.</li>
       <li><strong>GitHub, Inc.</strong> hosts the source code, releases, issues and security reports. When this site loads, your browser asks GitHub's public API for the newest release, and downloads come from GitHub. GitHub handles those requests as its own controller. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
       <li><strong>Dropbox, or your WebDAV server</strong>, only if you turn on cloud sync. You sign in with your own account and are that provider's customer under its own terms; we have no access to your account or your file, and the file is encrypted before it is uploaded, so the provider cannot read your tasks. <a href="https://www.dropbox.com/privacy">Dropbox privacy policy</a>.</li>
       <li><strong>Ollama</strong> is software you install and run yourself. Dolisty talks to the Ollama server you point it at; it is not a service we operate.</li>
@@ -351,7 +359,7 @@ footer a:hover { color: var(--ink); }
     <p>Vercel and GitHub are based in the United States. Both are certified under the EU-U.S. Data Privacy Framework (with the UK Extension and the Swiss-U.S. framework), which the European Commission recognises as giving adequate protection (GDPR Art. 45). App data is never transferred anywhere by us. If you turn on cloud sync with Dropbox (a U.S. company), your encrypted file is stored under your own agreement with Dropbox.</p>
 
     <h3>How long we keep it</h3>
-    <p>Server logs are kept only for Vercel's standard log retention on our plan and are then deleted automatically; we keep no copies. Messages and issues stay on GitHub until they are deleted.</p>
+    <p>Server logs are kept only for Vercel's standard log retention on our plan and are then deleted automatically; we keep no copies. Encrypted files of shared projects are deleted automatically 12 months after their last change. Messages and issues stay on GitHub until they are deleted.</p>
 
     <h3>Cookies and similar technology</h3>
     <p>This website sets no cookies and uses no local storage, analytics, pixels or fingerprinting, so there is nothing to consent to and no cookie banner. Fonts and images are served from this site itself. The web app stores your list (and, with cloud sync on, your storage sign-in) in your browser's local storage only because you asked it to keep your list; that storage never leaves your device (ePrivacy "strictly necessary" exemption).</p>

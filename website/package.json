@@ -1,0 +1,9 @@
+{
+  "name": "dolisty-website",
+  "private": true,
+  "type": "module",
+  "description": "dolisty.app: static pages, plus the invitation relay in api/ (see api/share/[...path].js)",
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}
