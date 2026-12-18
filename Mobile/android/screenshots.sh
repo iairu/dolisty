@@ -3,7 +3,7 @@
 # emulator CI starts: Today, a task and its mind map, the board, calendar,
 # matrix and timeline, the game pages, settings, a theme, and the dark look.
 set -e
-DOLISTY_ABIS=x86_64 ./gradlew installDebug --console=plain
+DOLISTY_ABIS=x86_64 ./gradlew :app:installDebug --console=plain
 adb shell pm grant app.dolisty android.permission.POST_NOTIFICATIONS || true
 mkdir -p build/shots
 shot() { # name, extra am arguments

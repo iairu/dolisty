@@ -21,6 +21,7 @@ Apple/
   Shared/             the screens and logic both apps share
   iOS/                the iPhone/iPad app's entry point, voice capture, Shortcuts, Info.plist, icon
   Widget/             the Home Screen and Lock Screen widget extension
+  Watch/              the Apple Watch app (watchOS 9 and newer)
   macOS/              the Mac app's entry point (three columns, menus, Settings window)
   Core/               the Swift bindings of the Rust core (written by UniFFI, committed)
   Resources/          Localizable.strings for the 23 languages
@@ -56,6 +57,22 @@ xcodebuild -scheme "Dolisty macOS" -configuration Release build
 xcodebuild -scheme "Dolisty iOS" -destination 'platform=iOS Simulator,name=iPhone 14' test   # any simulator you have
 Scripts/make-dmg.sh          # the Mac app in a branded .dmg, in Apple/build/
 ```
+
+## Apple Watch
+
+The **Dolisty Watch** scheme is the watch app: today's tasks, a tap to
+complete one, and "Add a task" to dictate one (or write it with Scribble or
+the keyboard). It keeps no data of its own: the iPhone app sends it today's
+tasks after every change over WatchConnectivity (`iOS/WatchLink.swift`),
+and does what was ticked or dictated on the watch, so it syncs on from the
+iPhone. What is done while the iPhone is out of reach is delivered once it
+is back.
+
+The project does not embed the watch app in the iPhone app, so the iPhone
+app builds without the watchOS platform. In Xcode, run the Dolisty Watch
+scheme on the watch paired with your iPhone. CI builds it on its own and
+puts it into the release's `.ipa` (under `Dolisty.app/Watch/`) when it
+builds; the iPhone then offers it in the Watch app.
 
 ## Installing without building
 

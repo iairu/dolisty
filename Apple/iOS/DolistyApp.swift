@@ -22,6 +22,8 @@ struct DolistyApp: App {
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         NotificationDelegate.shared.start()
+        // The Apple Watch app's link to the data (iOS/WatchLink.swift).
+        WatchLink.shared.start()
         return true
     }
 }
