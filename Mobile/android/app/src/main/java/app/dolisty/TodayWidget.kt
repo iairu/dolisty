@@ -37,6 +37,8 @@ class TodayWidget : AppWidgetProvider() {
         /** Open (not done) tasks for today, overdue first, as the Today list shows them. */
         fun today(context: Context): List<TaskRow> {
             val core = DolistyApp.of(context).core
+            // With app lock on, the Home Screen shows no tasks.
+            if (core.lockEnabled() || DolistyApp.of(context).needsPasscode) return emptyList()
             return core.tasks("today", false)
                 .flatMap { it.tasks }
                 .filter { !it.checked && it.depth == 0u }

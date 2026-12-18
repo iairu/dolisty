@@ -12,6 +12,15 @@ struct DolistyApp: App {
             RootView()
                 .environmentObject(model)
                 .themed(model)
+                .overlay {
+                    // App lock: the passcode screen, and a blank cover in the
+                    // app switcher.
+                    if model.locked {
+                        LockView().environmentObject(model).themed(model)
+                    } else if phase != .active && (model.core.lockEnabled() || model.needsPasscode) {
+                        ThemeState.color { $0.bg }.ignoresSafeArea()
+                    }
+                }
         }
         .onChange(of: phase) { now in
             model.setActive(now == .active)

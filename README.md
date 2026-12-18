@@ -84,7 +84,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Type it the way you'd say it.** `Weekly review every friday 16:00 p2 #Work @planning` becomes a task with a date, time, priority, project, tag and repeat. No forms.
 * **Subtasks all the way down**, each with its own notes, files, comments and a mind map.
 * **Six ways to look at one list:** list, board, calendar (month and week timetable), Eisenhower priority matrix, five-week timeline, and the task window.
-* **Planning built in:** deadlines apart from due dates, start dates that keep a task hidden until its day, dependencies ("blocked by"), "won't do" kept apart from done in karma and statistics, archived projects, durations, multiple reminders, Someday, saved filters with a query language, and "Plan my day".
+* **Planning built in:** deadlines apart from due dates, start dates that keep a task hidden until its day, dependencies ("blocked by"), "won't do" kept apart from done in karma and statistics, archived projects, durations, multiple reminders, Someday, saved filters with a query language, "Plan my day" and a guided weekly review.
 * **Game mode:** karma, levels, daily streaks and 12 achievements. Uncheck a task and the points go back. One switch turns it off.
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
 * **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
@@ -428,6 +428,7 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Reminders in their own window** in the corner of the screen: complete the task, open it, or snooze for 10, 30 or 60 minutes. Several reminders per task, a default reminder time, optional sound, and a choice of closing after 8 seconds or staying until closed.
 * **Location reminders:** "remind me when I arrive at / leave a place", fired by the phone apps and by the web app while it is open. The desktop keeps and shows them.
 * **Plan my day** walks through overdue and unscheduled tasks and lets you send each one to today, tomorrow, next week or Someday in one click.
+* **Weekly review**, a guided walk through everything once a week (Getting Things Done style): empty the Inbox, look back at what you finished, catch up on overdue tasks, look at the next two weeks, check that every project has a next step, go through Someday, and mark the week reviewed. Pick its day; the sidebar marks it when it is due. `G W` opens it on the desktop.
 
 ### Focus and game mode
 
@@ -675,7 +676,9 @@ Everything lives in one JSON file you can back up, version, or read with any too
 | Linux | `~/.local/share/Dolisty/data.json` |
 | macOS | `~/Library/Application Support/Dolisty/data.json` |
 
-Set `DOLISTY_HOME` to keep it somewhere else. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
+Set `DOLISTY_HOME` to keep it somewhere else.
+
+**App lock.** Settings → App lock locks Dolisty with a passcode, on every platform. The data file is then encrypted with it (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), and Dolisty asks for it when it starts and after you have been away for the minutes you pick (Ctrl+Shift+L locks at once on the desktop). On Android and iPhone a fingerprint, Face ID or Touch ID can open it, the passcode is kept in the phone's keychain so reminders still come, and the widget shows no tasks while the lock is on. The command line and the MCP server read a locked file when `DOLISTY_PASSCODE` holds the passcode. A forgotten passcode cannot be recovered. Exports, auto export, .ics copies and attached files are not encrypted. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
 
 Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
 

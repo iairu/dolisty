@@ -1,5 +1,6 @@
 //! Where the data lives on disk, and the JSON and CSV that go in and out.
 
+use super::lock::{self, LockKey};
 use super::model::*;
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
@@ -29,15 +30,138 @@ pub fn data_dir() -> PathBuf {
 
 pub struct Store {
     pub dir: PathBuf,
+    /// The key the data file is locked with (see `core::lock`); `None`
+    /// while it is plain JSON, or locked and not opened yet.
+    key: Option<LockKey>,
+    /// A new passcode (or none) is being written over the opened file.
+    rekeying: bool,
 }
+
+/// What the note says when a locked data file was not opened.
+pub const LOCKED_NOTE: &str = "Dolisty's data is locked with a passcode.";
+
+/// The passcode the command line, the MCP server and other helpers open a
+/// locked data file with.
+pub const PASSCODE_ENV: &str = "DOLISTY_PASSCODE";
 
 /// The key prefix for attachments kept in the browser's storage.
 #[cfg(target_arch = "wasm32")]
 const WEB_ATTACHMENT: &str = "dolisty.attachment.";
 
 impl Store {
+    /// The store in `dir`. A locked data file opens with the passcode in
+    /// `DOLISTY_PASSCODE`, when that is set and right.
     pub fn new(dir: PathBuf) -> Store {
-        Store { dir }
+        #[allow(unused_mut)]
+        let mut store = Store {
+            dir,
+            key: None,
+            rekeying: false,
+        };
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(code) = std::env::var_os(PASSCODE_ENV).filter(|v| !v.is_empty()) {
+            if store.file_locked() {
+                store.unlock(&code.to_string_lossy());
+            }
+        }
+        store
+    }
+
+    /// The data file is locked with a passcode, and opened.
+    pub fn is_locked(&self) -> bool {
+        self.key.is_some()
+    }
+
+    /// The saved data file is locked: it needs the passcode to be read.
+    pub fn file_locked(&self) -> bool {
+        self.read_raw().is_some_and(|b| lock::is_locked(&b))
+    }
+
+    /// The data file is locked and the passcode has not been given yet.
+    pub fn needs_passcode(&self) -> bool {
+        self.key.is_none() && self.file_locked()
+    }
+
+    /// Open a locked data file with its passcode. Returns whether it was
+    /// right (a file that is not locked opens with anything).
+    pub fn unlock(&mut self, passcode: &str) -> bool {
+        let Some(bytes) = self.read_raw() else {
+            return true;
+        };
+        if !lock::is_locked(&bytes) {
+            return true;
+        }
+        match LockKey::for_file(passcode, &bytes) {
+            Ok(key) => {
+                self.key = Some(key);
+                true
+            }
+            Err(_) => false,
+        }
+    }
+
+    /// Whether a passcode is the one the data is locked with.
+    pub fn check_passcode(&self, passcode: &str) -> bool {
+        self.key.as_ref().is_some_and(|k| k.matches(passcode))
+    }
+
+    /// Lock the data file with a new passcode, or (`None`) save it as plain
+    /// JSON again, and save the data that way at once.
+    pub fn set_passcode(&mut self, passcode: Option<&str>, data: &AppData) -> io::Result<()> {
+        self.set_passcode_rounds(passcode, data, lock::ROUNDS)
+    }
+
+    /// The same with a number of PBKDF2 rounds (tests).
+    pub fn set_passcode_rounds(
+        &mut self,
+        passcode: Option<&str>,
+        data: &AppData,
+        rounds: u32,
+    ) -> io::Result<()> {
+        if self.needs_passcode() {
+            return Err(io::Error::other(crate::i18n::t(LOCKED_NOTE)));
+        }
+        let before = self.key.take();
+        self.key = passcode.map(|p| LockKey::with_rounds(p, rounds));
+        self.rekeying = true;
+        let saved = self.save(data);
+        self.rekeying = false;
+        if saved.is_err() {
+            self.key = before;
+        }
+        saved
+    }
+
+    /// The data as it goes into the file: JSON, sealed when locked.
+    fn encode(&self, data: &AppData, pretty: bool) -> io::Result<Vec<u8>> {
+        if !self.rekeying && self.needs_passcode() {
+            // Never write over a locked file that was not opened.
+            return Err(io::Error::other(crate::i18n::t(LOCKED_NOTE)));
+        }
+        let json = if pretty {
+            serde_json::to_vec_pretty(data)
+        } else {
+            serde_json::to_vec(data)
+        }
+        .map_err(io::Error::other)?;
+        Ok(match &self.key {
+            Some(key) => key.seal(&json),
+            None => json,
+        })
+    }
+
+    /// The text of the saved file, opened with the key when it is locked.
+    /// `Err` holds the note to show when it is locked and cannot be opened.
+    fn decode(&self, bytes: Vec<u8>) -> Result<String, String> {
+        if !lock::is_locked(&bytes) {
+            return Ok(String::from_utf8_lossy(&bytes).into_owned());
+        }
+        let Some(key) = &self.key else {
+            return Err(crate::i18n::t(LOCKED_NOTE).to_string());
+        };
+        key.open(&bytes)
+            .map(|plain| String::from_utf8_lossy(&plain).into_owned())
+            .map_err(|_| crate::i18n::t("The passcode does not open the data file.").to_string())
     }
     pub fn file(&self) -> PathBuf {
         self.dir.join("data.json")
@@ -71,15 +195,31 @@ impl Store {
 
 #[cfg(target_arch = "wasm32")]
 impl Store {
+    /// The saved file's bytes (a locked one as its sealed bytes).
+    fn read_raw(&self) -> Option<Vec<u8>> {
+        let text = crate::web::read_data()?;
+        Some(lock::from_text(&text).unwrap_or_else(|| text.into_bytes()))
+    }
+
     pub fn load(&self) -> (AppData, Option<String>) {
-        let Some(text) = crate::web::read_data() else {
+        let Some(raw) = self.read_raw() else {
             return (AppData::default(), None);
+        };
+        let locked = lock::is_locked(&raw);
+        let text = match self.decode(raw) {
+            Ok(text) => text,
+            Err(note) => return (AppData::default(), Some(note)),
         };
         match Store::parse(&text) {
             Ok(data) => (data, None),
             Err(e) => {
                 let aside = format!("dolisty.data.broken-{}", Utc::now().format("%Y%m%d-%H%M%S"));
-                let note = if crate::web::keep_aside(&aside, &text) {
+                let kept = if locked {
+                    crate::web::read_data().unwrap_or_default()
+                } else {
+                    text.clone()
+                };
+                let note = if crate::web::keep_aside(&aside, &kept) {
                     format!("The saved tasks could not be read ({e}). They were kept in the browser's storage as {aside} and Dolisty started empty.")
                 } else {
                     format!("The saved tasks could not be read ({e}).")
@@ -90,7 +230,12 @@ impl Store {
     }
 
     pub fn save(&self, data: &AppData) -> io::Result<()> {
-        let text = serde_json::to_string(data).map_err(io::Error::other)?;
+        let bytes = self.encode(data, false)?;
+        let text = if self.key.is_some() {
+            lock::to_text(&bytes)
+        } else {
+            String::from_utf8(bytes).map_err(io::Error::other)?
+        };
         crate::web::write_data(&text).map_err(io::Error::other)
     }
 
@@ -123,10 +268,15 @@ impl Store {
     /// Read the saved data. A missing file is a first start. A file that
     /// cannot be read is set aside as `data.broken-<time>.json`, never
     /// overwritten, and the message says so.
+    /// The saved file's bytes.
+    fn read_raw(&self) -> Option<Vec<u8>> {
+        fs::read(self.file()).ok()
+    }
+
     pub fn load(&self) -> (AppData, Option<String>) {
         let path = self.file();
-        let text = match fs::read_to_string(&path) {
-            Ok(text) => text,
+        let raw = match fs::read(&path) {
+            Ok(raw) => raw,
             Err(e) if e.kind() == io::ErrorKind::NotFound => return (AppData::default(), None),
             Err(e) => {
                 return (
@@ -138,6 +288,10 @@ impl Store {
                     )),
                 )
             }
+        };
+        let text = match self.decode(raw) {
+            Ok(text) => text,
+            Err(note) => return (AppData::default(), Some(note)),
         };
         match Store::parse(&text) {
             Ok(data) => (data, None),
@@ -161,11 +315,9 @@ impl Store {
     /// half-written data file.
     pub fn save(&self, data: &AppData) -> io::Result<()> {
         fs::create_dir_all(&self.dir)?;
+        let bytes = self.encode(data, true)?;
         let tmp = self.dir.join("data.json.tmp");
-        fs::write(
-            &tmp,
-            serde_json::to_vec_pretty(data).map_err(io::Error::other)?,
-        )?;
+        fs::write(&tmp, bytes)?;
         fs::rename(&tmp, self.file())
     }
 
@@ -486,6 +638,45 @@ mod tests {
         assert_eq!(back.tasks[0].title, "Persist me");
         assert_eq!(back.settings.theme, "dark");
         assert!(!dir.path().join("nested/data.json.tmp").exists());
+    }
+
+    #[test]
+    fn a_locked_file_needs_its_passcode() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut store = Store::new(dir.path().to_path_buf());
+        let mut data = AppData::default();
+        data.tasks.push(Task::new("Secret plan"));
+        store.save(&data).unwrap();
+        store.set_passcode_rounds(Some("2468"), &data, 10).unwrap();
+        assert!(store.is_locked());
+        let bytes = fs::read(store.file()).unwrap();
+        assert!(crate::core::lock::is_locked(&bytes));
+        assert!(!String::from_utf8_lossy(&bytes).contains("Secret plan"));
+        // The same store still reads and writes it.
+        let (back, note) = store.load();
+        assert!(note.is_none());
+        assert_eq!(back.tasks[0].title, "Secret plan");
+        assert!(store.check_passcode("2468") && !store.check_passcode("0000"));
+
+        // A new store (the next start) cannot read it without the passcode,
+        // and never writes over it.
+        let mut other = Store::new(dir.path().to_path_buf());
+        assert!(other.needs_passcode());
+        let (empty, note) = other.load();
+        assert!(empty.tasks.is_empty());
+        assert_eq!(note.as_deref(), Some(LOCKED_NOTE));
+        assert!(other.save(&AppData::default()).is_err());
+        assert_eq!(fs::read(other.file()).unwrap(), bytes);
+        assert!(!other.unlock("1111"));
+        assert!(other.unlock("2468"));
+        assert_eq!(other.load().0.tasks[0].title, "Secret plan");
+
+        // Turning the lock off writes plain JSON again.
+        other.set_passcode(None, &back).unwrap();
+        assert!(!other.is_locked());
+        let text = fs::read_to_string(other.file()).unwrap();
+        assert!(text.contains("Secret plan"));
+        assert!(!Store::new(dir.path().to_path_buf()).needs_passcode());
     }
 
     #[test]

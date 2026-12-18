@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import Security
 import SwiftUI
 
 /// What the screens share. The data lives in the Rust core; `rev` goes up
@@ -8,7 +9,17 @@ import SwiftUI
 final class AppModel: ObservableObject {
     static let shared = AppModel()
 
-    let core: Dolisty
+    private(set) var core: Dolisty
+    /// App lock: the passcode (or Face ID) is being asked for.
+    @Published var locked = false
+    /// The data file is locked and its passcode is not in this device's
+    /// keychain (a restored backup): `core` is an empty stand-in until
+    /// `unlock(_:)`.
+    private(set) var needsPasscode = false
+    /// When the app last went into the background, and was last unlocked.
+    private var backgroundAt: Date?
+    private var unlockedAt = Date.distantPast
+    private let dir: URL
     @Published private(set) var rev = 0
     @Published var message: String?
     /// The list on screen: Today when Dolisty opens.
@@ -47,7 +58,20 @@ final class AppModel: ObservableObject {
         #else
         let discovery = true
         #endif
-        core = Dolisty.open(dir: dir.path, deviceName: Platform.deviceName, discovery: discovery)
+        self.dir = dir
+        if dataLocked(dir: dir.path) {
+            if let code = Passcode.load(), let opened = openLocked(dir: dir.path, deviceName: Platform.deviceName, discovery: discovery, passcode: code) {
+                core = opened
+            } else {
+                needsPasscode = true
+                let stand = FileManager.default.temporaryDirectory.appendingPathComponent("DolistyLocked", isDirectory: true)
+                try? FileManager.default.createDirectory(at: stand, withIntermediateDirectories: true)
+                core = Dolisty.open(dir: stand.path, deviceName: Platform.deviceName, discovery: false)
+            }
+        } else {
+            core = Dolisty.open(dir: dir.path, deviceName: Platform.deviceName, discovery: discovery)
+        }
+        locked = needsPasscode || core.lockEnabled()
         message = core.takeNote()
         if Demo.requested, let id = Demo.seed(core) {
             rev += 1
@@ -66,6 +90,8 @@ final class AppModel: ObservableObject {
     func changed() {
         rev += 1
         ThemeState.update(data.prefs)
+        // The stand-in for locked data must not clear the real reminders.
+        guard !needsPasscode else { return }
         Reminders.schedule(core)
         #if os(iOS)
         WidgetFeedWriter.update(core)
@@ -106,7 +132,53 @@ final class AppModel: ObservableObject {
     }
 
     /// On screen, sync runs and is polled; off screen, it stops.
+    // MARK: App lock
+
+    /// Open the locked data with its passcode (when it is not in the
+    /// keychain), or check it. Returns whether it was right.
+    func unlock(_ passcode: String) -> Bool {
+        if needsPasscode {
+            #if os(iOS)
+            let discovery = false
+            #else
+            let discovery = true
+            #endif
+            guard let opened = openLocked(dir: dir.path, deviceName: Platform.deviceName, discovery: discovery, passcode: passcode) else {
+                return false
+            }
+            core = opened
+            needsPasscode = false
+            Passcode.save(passcode)
+            if let note = core.takeNote() { message = note }
+            unlocked()
+            setActive(true)
+            changed()
+            return true
+        }
+        guard core.checkPasscode(passcode: passcode) else { return false }
+        unlocked()
+        return true
+    }
+
+    /// Face ID (or Touch ID, or the Mac's password) took the place of the passcode.
+    func unlocked() {
+        locked = false
+        unlockedAt = Date()
+    }
+
+    func lockNow() {
+        guard core.lockEnabled() || needsPasscode else { return }
+        sheetTask = nil
+        planning = false
+        locked = true
+    }
+
     func setActive(_ active: Bool) {
+        if !active {
+            backgroundAt = Date()
+        } else if let away = backgroundAt, away > unlockedAt, !locked, core.lockEnabled() || needsPasscode {
+            if Date().timeIntervalSince(away) >= Double(core.lockAfterMinutes()) * 60 { lockNow() }
+        }
         timer?.invalidate()
         timer = nil
         let core = core
@@ -116,7 +188,7 @@ final class AppModel: ObservableObject {
             if core.planDayDue() { planning = true }
             #if os(iOS)
             // Tasks completed in the widget, and a widget up to date.
-            WidgetFeedWriter.applyQueued()
+            if !needsPasscode { WidgetFeedWriter.applyQueued() }
             #endif
             FocusClock.shared.catchUp()
             timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
@@ -129,7 +201,7 @@ final class AppModel: ObservableObject {
                     }
                 }
             }
-        } else {
+        } else if !needsPasscode {
             Reminders.schedule(core)
         }
     }
@@ -201,3 +273,36 @@ final class AppModel: ObservableObject {
     }
 }
 
+/// The app lock's passcode in this device's keychain, so reminders, the
+/// widget and Face ID can open the encrypted data without typing it. It
+/// stays on this device (not in backups or iCloud Keychain).
+enum Passcode {
+    private static let service = "app.dolisty.passcode"
+
+    private static var query: [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword,
+         kSecAttrService as String: service,
+         kSecAttrAccount as String: "data"]
+    }
+
+    static func save(_ passcode: String) {
+        forget()
+        var add = query
+        add[kSecValueData as String] = Data(passcode.utf8)
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        SecItemAdd(add as CFDictionary, nil)
+    }
+
+    static func load() -> String? {
+        var ask = query
+        ask[kSecReturnData as String] = true
+        ask[kSecMatchLimit as String] = kSecMatchLimitOne
+        var out: CFTypeRef?
+        guard SecItemCopyMatching(ask as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    static func forget() {
+        SecItemDelete(query as CFDictionary)
+    }
+}

@@ -1704,3 +1704,53 @@ fn a_task_waits_on_another_picked_in_its_window() {
     assert_eq!(t.task("Finish the brand book").blocked_by, vec![dentist]);
     assert!(t.has_text("Book dentist appointment"));
 }
+
+#[test]
+fn a_locked_data_file_opens_with_its_passcode() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut store = Store::new(dir.path().to_path_buf());
+    let mut data = AppData::default();
+    data.tasks
+        .push(dolisty::core::model::Task::new("Secret plan"));
+    store.set_passcode_rounds(Some("2468"), &data, 10).unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(store.needs_passcode());
+    let (data, _) = store.load();
+    let mut t = harness(App::new(data, Some(store)));
+    assert!(t.has("Dolisty is locked"));
+    assert!(!t.has_text("Secret plan"));
+    let field = |t: &mut T| {
+        t.h.get_by(|n| n.role() == Role::PasswordInput || (n.is_focused() && n.role() == Role::TextInput))
+            .type_text("1111");
+    };
+    field(&mut t);
+    t.steps();
+    t.click("Unlock");
+    assert!(t.has("That is not the passcode."));
+    t.h.get_by(|n| n.role() == Role::PasswordInput || (n.is_focused() && n.role() == Role::TextInput))
+        .type_text("2468");
+    t.steps();
+    t.click("Unlock");
+    t.steps();
+    assert!(!t.has("Dolisty is locked"));
+    assert!(t.app().data.tasks.iter().any(|x| x.title == "Secret plan"));
+    // Locking again hides the tasks until the passcode is typed.
+    t.app().lock_now();
+    t.steps();
+    assert!(t.has("Dolisty is locked"));
+}
+
+#[test]
+fn the_weekly_review_walks_its_steps_and_finishes() {
+    let mut t = start();
+    t.app().act(Action::GoPage(Page::Review));
+    t.steps();
+    assert!(t.has_text("Step 1 of 7"));
+    for _ in 0..6 {
+        t.click("Next step");
+    }
+    assert!(t.has_text("Step 7 of 7"));
+    t.click("Finish the review");
+    assert_eq!(t.app().data.settings.last_review, "2026-12-07");
+    assert!(!dolisty::core::review::due(&t.app().data, NaiveDate::from_ymd_opt(2026, 12, 7).unwrap()));
+}

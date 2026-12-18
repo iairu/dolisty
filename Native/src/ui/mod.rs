@@ -15,6 +15,7 @@ pub mod demo;
 mod detail;
 mod flow;
 mod integrations;
+mod lock;
 mod mailbox;
 mod mirror;
 mod more;
@@ -24,6 +25,7 @@ mod places;
 mod planning;
 mod preview;
 pub mod reminder;
+mod review;
 pub mod share;
 mod sidebar;
 mod syncing;
@@ -399,6 +401,7 @@ pub fn open_page(app: &mut App, page: &str) {
         }
         "stats" => app.page = crate::ui::Page::Stats,
         "habits" => app.page = crate::ui::Page::Habits,
+        "review" => app.page = crate::ui::Page::Review,
         "focus" => app.page = crate::ui::Page::Focus,
         "logbook" => app.page = crate::ui::Page::Logbook,
         "templates" => app.page = crate::ui::Page::Templates,

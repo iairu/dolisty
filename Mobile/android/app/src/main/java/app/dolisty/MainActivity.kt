@@ -3,12 +3,14 @@ package app.dolisty
 import android.content.Intent
 import android.net.wifi.WifiManager
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import app.dolisty.ui.AppState
 import app.dolisty.ui.DolistyRoot
 import app.dolisty.ui.DolistyTheme
+import app.dolisty.ui.LockScreen
 import app.dolisty.ui.Screen
 
 class MainActivity : ComponentActivity() {
@@ -24,7 +26,7 @@ class MainActivity : ComponentActivity() {
         handle(intent)
         setContent {
             DolistyTheme(state) {
-                DolistyRoot(state)
+                if (AppLock.locked) LockScreen(state, this) else DolistyRoot(state)
             }
         }
     }
@@ -90,6 +92,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        val core = state.app.core
+        val locking = core.lockEnabled() || state.app.needsPasscode
+        AppLock.resumed(core.lockAfterMinutes().toInt(), locking)
+        // With app lock on, the app's screens stay out of the recent apps
+        // list and screenshots.
+        if (locking) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
         // Phones drop broadcasts unless an app holds a multicast lock; sync
         // discovery needs them.
         if (multicast == null) {
@@ -102,6 +114,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        AppLock.paused()
         state.setActive(false)
         runCatching { multicast?.release() }
         DolistyApp.of(this).refreshSystem()

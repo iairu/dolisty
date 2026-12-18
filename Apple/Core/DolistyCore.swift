@@ -1357,6 +1357,49 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func weekStart(day: String)  -> String
     
     /**
+     * Whether a passcode is the one the data is locked with.
+     */
+    func checkPasscode(passcode: String)  -> Bool
+    
+    /**
+     * Mark the week reviewed. Returns the line to show.
+     */
+    func finishReview()  -> String
+    
+    /**
+     * The choices for [`Self::set_lock_after_minutes`].
+     */
+    func lockAfterChoices()  -> [UInt32]
+    
+    /**
+     * Minutes in the background before the passcode is asked for again.
+     */
+    func lockAfterMinutes()  -> UInt32
+    
+    /**
+     * The data file is locked with a passcode.
+     */
+    func lockEnabled()  -> Bool
+    
+    func review()  -> ReviewInfo
+    
+    /**
+     * The weekly review's day has come and it is not done yet.
+     */
+    func reviewDue()  -> Bool
+    
+    func setLockAfterMinutes(minutes: UInt32) 
+    
+    /**
+     * Turn the lock on (`current` empty), change its passcode, or turn it
+     * off (`passcode` = `None`). Returns what went wrong, or `None` when it
+     * is done.
+     */
+    func setPasscode(current: String?, passcode: String?)  -> String?
+    
+    func setReviewDay(day: UInt8) 
+    
+    /**
      * Share a project by invitation: no WebDAV folder, only a link to send
      * (kept, encrypted, by the relay on dolisty.app). Returns the link; an
      * already shared project gives its current one.
@@ -3350,6 +3393,122 @@ open func weekStart(day: String) -> String  {
 }
     
     /**
+     * Whether a passcode is the one the data is locked with.
+     */
+open func checkPasscode(passcode: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_check_passcode(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(passcode),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Mark the week reviewed. Returns the line to show.
+     */
+open func finishReview() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_finish_review(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The choices for [`Self::set_lock_after_minutes`].
+     */
+open func lockAfterChoices() -> [UInt32]  {
+    return try!  FfiConverterSequenceUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_lock_after_choices(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Minutes in the background before the passcode is asked for again.
+     */
+open func lockAfterMinutes() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_lock_after_minutes(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The data file is locked with a passcode.
+     */
+open func lockEnabled() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_lock_enabled(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func review() -> ReviewInfo  {
+    return try!  FfiConverterTypeReviewInfo_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_review(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The weekly review's day has come and it is not done yet.
+     */
+open func reviewDue() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_review_due(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func setLockAfterMinutes(minutes: UInt32)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_lock_after_minutes(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(minutes),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Turn the lock on (`current` empty), change its passcode, or turn it
+     * off (`passcode` = `None`). Returns what went wrong, or `None` when it
+     * is done.
+     */
+open func setPasscode(current: String?, passcode: String?) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_passcode(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionString.lower(current),
+        FfiConverterOptionString.lower(passcode),uniffiCallStatus
+    )
+})
+}
+    
+open func setReviewDay(day: UInt8)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_review_day(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt8.lower(day),uniffiCallStatus
+    )
+}
+}
+    
+    /**
      * Share a project by invitation: no WebDAV folder, only a link to send
      * (kept, encrypted, by the relay on dolisty.app). Returns the link; an
      * already shared project gives its current one.
@@ -5128,6 +5287,279 @@ public func FfiConverterTypeReminderItem_lift(_ buf: RustBuffer) throws -> Remin
 
 
 /**
+ * The weekly review as it stands today.
+ */
+public struct ReviewInfo: Equatable, Hashable {
+    /**
+     * Its day has come and it is not done yet.
+     */
+    public var due: Bool
+    /**
+     * "Last done Monday" or "Not done yet."
+     */
+    public var lastDone: String
+    /**
+     * 0 = Sunday … 6 = Saturday.
+     */
+    public var reviewDay: UInt8
+    /**
+     * The seven day names, Sunday first, for picking the review day.
+     */
+    public var dayNames: [String]
+    public var steps: [ReviewStep]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Its day has come and it is not done yet.
+         */due: Bool, 
+        /**
+         * "Last done Monday" or "Not done yet."
+         */lastDone: String, 
+        /**
+         * 0 = Sunday … 6 = Saturday.
+         */reviewDay: UInt8, 
+        /**
+         * The seven day names, Sunday first, for picking the review day.
+         */dayNames: [String], steps: [ReviewStep]) {
+        self.due = due
+        self.lastDone = lastDone
+        self.reviewDay = reviewDay
+        self.dayNames = dayNames
+        self.steps = steps
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ReviewInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeReviewInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ReviewInfo {
+        return
+            try ReviewInfo(
+                due: FfiConverterBool.read(from: &buf), 
+                lastDone: FfiConverterString.read(from: &buf), 
+                reviewDay: FfiConverterUInt8.read(from: &buf), 
+                dayNames: FfiConverterSequenceString.read(from: &buf), 
+                steps: FfiConverterSequenceTypeReviewStep.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ReviewInfo, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.due, into: &buf)
+        FfiConverterString.write(value.lastDone, into: &buf)
+        FfiConverterUInt8.write(value.reviewDay, into: &buf)
+        FfiConverterSequenceString.write(value.dayNames, into: &buf)
+        FfiConverterSequenceTypeReviewStep.write(value.steps, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeReviewInfo_lift(_ buf: RustBuffer) throws -> ReviewInfo {
+    return try FfiConverterTypeReviewInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeReviewInfo_lower(_ value: ReviewInfo) -> RustBuffer {
+    return FfiConverterTypeReviewInfo.lower(value)
+}
+
+
+/**
+ * A project as the review's projects step shows it.
+ */
+public struct ReviewProject: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var color: String
+    public var `open`: UInt32
+    public var overdue: UInt32
+    /**
+     * The next step's title; `None`: the project has no next step.
+     */
+    public var next: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, color: String, `open`: UInt32, overdue: UInt32, 
+        /**
+         * The next step's title; `None`: the project has no next step.
+         */next: String?) {
+        self.id = id
+        self.name = name
+        self.color = color
+        self.`open` = `open`
+        self.overdue = overdue
+        self.next = next
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ReviewProject: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeReviewProject: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ReviewProject {
+        return
+            try ReviewProject(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                color: FfiConverterString.read(from: &buf), 
+                open: FfiConverterUInt32.read(from: &buf), 
+                overdue: FfiConverterUInt32.read(from: &buf), 
+                next: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ReviewProject, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.color, into: &buf)
+        FfiConverterUInt32.write(value.`open`, into: &buf)
+        FfiConverterUInt32.write(value.overdue, into: &buf)
+        FfiConverterOptionString.write(value.next, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeReviewProject_lift(_ buf: RustBuffer) throws -> ReviewProject {
+    return try FfiConverterTypeReviewProject.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeReviewProject_lower(_ value: ReviewProject) -> RustBuffer {
+    return FfiConverterTypeReviewProject.lower(value)
+}
+
+
+/**
+ * One step of the weekly review.
+ */
+public struct ReviewStep: Equatable, Hashable {
+    /**
+     * `inbox`, `done`, `overdue`, `upcoming`, `projects`, `someday`, `finish`.
+     */
+    public var id: String
+    public var title: String
+    public var hint: String
+    /**
+     * What to show when the step holds nothing.
+     */
+    public var empty: String
+    /**
+     * The step's tasks, each with its subtasks under it.
+     */
+    public var tasks: [TaskRow]
+    public var projects: [ReviewProject]
+    /**
+     * Top-level tasks or projects in it.
+     */
+    public var count: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * `inbox`, `done`, `overdue`, `upcoming`, `projects`, `someday`, `finish`.
+         */id: String, title: String, hint: String, 
+        /**
+         * What to show when the step holds nothing.
+         */empty: String, 
+        /**
+         * The step's tasks, each with its subtasks under it.
+         */tasks: [TaskRow], projects: [ReviewProject], 
+        /**
+         * Top-level tasks or projects in it.
+         */count: UInt32) {
+        self.id = id
+        self.title = title
+        self.hint = hint
+        self.empty = empty
+        self.tasks = tasks
+        self.projects = projects
+        self.count = count
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ReviewStep: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeReviewStep: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ReviewStep {
+        return
+            try ReviewStep(
+                id: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                hint: FfiConverterString.read(from: &buf), 
+                empty: FfiConverterString.read(from: &buf), 
+                tasks: FfiConverterSequenceTypeTaskRow.read(from: &buf), 
+                projects: FfiConverterSequenceTypeReviewProject.read(from: &buf), 
+                count: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ReviewStep, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterString.write(value.hint, into: &buf)
+        FfiConverterString.write(value.empty, into: &buf)
+        FfiConverterSequenceTypeTaskRow.write(value.tasks, into: &buf)
+        FfiConverterSequenceTypeReviewProject.write(value.projects, into: &buf)
+        FfiConverterUInt32.write(value.count, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeReviewStep_lift(_ buf: RustBuffer) throws -> ReviewStep {
+    return try FfiConverterTypeReviewStep.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeReviewStep_lower(_ value: ReviewStep) -> RustBuffer {
+    return FfiConverterTypeReviewStep.lower(value)
+}
+
+
+/**
  * A shared project, as Settings and the project screen show it.
  */
 public struct ShareInfo: Equatable, Hashable {
@@ -6590,6 +7022,30 @@ fileprivate struct FfiConverterOptionString: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeDolisty: FfiConverterRustBuffer {
+    typealias SwiftType = Dolisty?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeDolisty.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeDolisty.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypePlace: FfiConverterRustBuffer {
     typealias SwiftType = Place?
 
@@ -6632,6 +7088,31 @@ fileprivate struct FfiConverterOptionTypeTaskDetail: FfiConverterRustBuffer {
         case 1: return try FfiConverterTypeTaskDetail.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceUInt32: FfiConverterRustBuffer {
+    typealias SwiftType = [UInt32]
+
+    public static func write(_ value: [UInt32], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterUInt32.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [UInt32] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [UInt32]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterUInt32.read(from: &buf))
+        }
+        return seq
     }
 }
 
@@ -7063,6 +7544,56 @@ fileprivate struct FfiConverterSequenceTypeReminderItem: FfiConverterRustBuffer 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeReviewProject: FfiConverterRustBuffer {
+    typealias SwiftType = [ReviewProject]
+
+    public static func write(_ value: [ReviewProject], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeReviewProject.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ReviewProject] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ReviewProject]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeReviewProject.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeReviewStep: FfiConverterRustBuffer {
+    typealias SwiftType = [ReviewStep]
+
+    public static func write(_ value: [ReviewStep], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeReviewStep.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ReviewStep] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ReviewStep]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeReviewStep.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeShareInfo: FfiConverterRustBuffer {
     typealias SwiftType = [ShareInfo]
 
@@ -7260,6 +7791,31 @@ fileprivate struct FfiConverterSequenceTypeTimelineBar: FfiConverterRustBuffer {
     }
 }
 /**
+ * Whether the data file in `dir` is locked with a passcode.
+ */
+public func dataLocked(dir: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_func_data_locked(
+        FfiConverterString.lower(dir),uniffiCallStatus
+    )
+})
+}
+/**
+ * Open a locked data file with its passcode. `None`: the passcode is wrong.
+ */
+public func openLocked(dir: String, deviceName: String, discovery: Bool, passcode: String) -> Dolisty?  {
+    return try!  FfiConverterOptionTypeDolisty.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_func_open_locked(
+        FfiConverterString.lower(dir),
+        FfiConverterString.lower(deviceName),
+        FfiConverterBool.lower(discovery),
+        FfiConverterString.lower(passcode),uniffiCallStatus
+    )
+})
+}
+/**
  * The theme on screen for the settings: `id` is the theme setting
  * (`system` follows the device between the `light` and `dark` themes
  * picked last).
@@ -7312,6 +7868,12 @@ private let initializationResult: InitializationResult = {
     let scaffolding_contract_version = ffi_dolisty_mobile_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_func_data_locked() != 47261) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_func_open_locked() != 50106) {
+        return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_func_theme_for() != 34723) {
         return InitializationResult.apiChecksumMismatch
@@ -7743,6 +8305,36 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_week_start() != 54682) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_check_passcode() != 30820) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_finish_review() != 64704) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_lock_after_choices() != 1812) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_lock_after_minutes() != 32079) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_lock_enabled() != 1883) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_review() != 47608) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_review_due() != 64258) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_lock_after_minutes() != 34651) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_passcode() != 34018) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_review_day() != 38918) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_invite_to_project() != 49890) {

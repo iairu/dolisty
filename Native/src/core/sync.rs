@@ -53,6 +53,7 @@ pub const DEVICE_ONLY: &[&str] = &[
     "assistant",
     "mcp",
     "planDayLast",
+    "lockAfterMinutes",
     "updatedAt",
     "globalHotkey",
     "closeToTray",
