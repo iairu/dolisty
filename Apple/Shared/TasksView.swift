@@ -537,7 +537,7 @@ struct TaskRowView: View {
         Text(row.title)
             .fontWeight(row.isNote ? .semibold : .regular)
             .strikethrough(row.checked)
-            .foregroundColor(row.checked ? .secondary : .primary)
+            .foregroundColor(row.checked || row.blockedLabel != nil ? .secondary : .primary)
     }
 }
 
@@ -556,6 +556,9 @@ struct CompactMeta: View {
             } else if let deadline = row.deadlineLabel {
                 Label(deadline, systemImage: "flag").labelStyle(.titleAndIcon)
             }
+            if row.cancelled { Image(systemName: "nosign").accessibilityLabel(T("Won't do")) }
+            if let blocked = row.blockedLabel { Image(systemName: "lock").accessibilityLabel(blocked) }
+            if let start = row.startLabel { Image(systemName: "hourglass").accessibilityLabel(start) }
             if row.recurring { Image(systemName: "repeat") }
             if row.subtasksTotal > 0 { Text("\(row.subtasksDone)/\(row.subtasksTotal)") }
             if !row.projectName.isEmpty {
@@ -612,12 +615,18 @@ struct TaskMeta: View {
     var body: some View {
         let has = row.dueLabel != nil || !row.projectName.isEmpty || !row.tags.isEmpty || row.assignee != nil || row.recurring
             || row.hasLocation || row.hasNotes || row.subtasksTotal > 0 || row.deadlineLabel != nil
+            || row.cancelled || row.blockedLabel != nil || row.startLabel != nil
         if has {
             HStack(spacing: 8) {
                 if let due = row.dueLabel {
                     Label(due, systemImage: row.hasReminder ? "alarm" : "calendar")
                         .foregroundColor(row.overdue ? .brand : .brand.opacity(0.85))
                 }
+                if row.cancelled { Label(T("Won't do"), systemImage: "nosign") }
+                if let blocked = row.blockedLabel {
+                    Label(T("Blocked"), systemImage: "lock").foregroundColor(.orange).accessibilityLabel(blocked)
+                }
+                if let start = row.startLabel { Label(start, systemImage: "hourglass") }
                 if row.recurring { Image(systemName: "repeat") }
                 if let deadline = row.deadlineLabel { Label(deadline, systemImage: "flag") }
                 if row.subtasksTotal > 0 { Text("\(row.subtasksDone)/\(row.subtasksTotal)") }
@@ -647,6 +656,9 @@ struct TaskMenu: View {
 
     var body: some View {
         Button { model.toggle(row.id) } label: { Label(L("done"), systemImage: "checkmark") }
+        if !row.checked && !row.isNote {
+            Button { model.cancel(row.id) } label: { Label(T("Won't do"), systemImage: "nosign") }
+        }
         Menu {
             ForEach(1...4, id: \.self) { p in
                 Button {
