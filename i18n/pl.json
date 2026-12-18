@@ -1442,5 +1442,31 @@
   "Skipped. Next: {date}": "Pominięto. Następny: {date}",
   "This repeat has no next date.": "To powtarzanie nie ma już kolejnego terminu.",
   "Count from the due date, not from completion": "Licz od terminu, nie od wykonania",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Włączone: stały harmonogram, np. czynsz 1. dnia miesiąca. Wyłączone: kolejne przychodzi określony czas po odhaczeniu."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Włączone: stały harmonogram, np. czynsz 1. dnia miesiąca. Wyłączone: kolejne przychodzi określony czas po odhaczeniu.",
+  "\"{name}\" is archived. Find it under Archived projects.": "„{name}” jest zarchiwizowany. Znajdziesz go w Zarchiwizowanych projektach.",
+  "\"{name}\" is back in the sidebar.": "„{name}” wrócił na pasek boczny.",
+  "Archive project": "Archiwizuj projekt",
+  "Archived projects": "Zarchiwizowane projekty",
+  "Blocked": "Zablokowane",
+  "Blocked by": "Blokowane przez",
+  "Blocks": "Blokuje",
+  "Close it without doing it: no karma, not counted as done": "Zamknij bez wykonania: bez karmy, nie liczy się jako zrobione",
+  "Hidden from the lists until then": "Do tego czasu ukryte na listach",
+  "It no longer waits on this task": "Już nie czeka na to zadanie",
+  "No open task matches.": "Żadne otwarte zadanie nie pasuje.",
+  "Put it away: out of the sidebar and the other lists": "Odłóż: poza pasek boczny i inne listy",
+  "Remove the start date": "Usuń datę rozpoczęcia",
+  "Search a task it waits on": "Szukaj zadania, na które czeka",
+  "Starts": "Zaczyna się",
+  "Starts {day}": "Zaczyna się {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Ten projekt jest zarchiwizowany: jego zadania są poza innymi listami i nie przypominają.",
+  "Unarchive project": "Przywróć z archiwum",
+  "Waits on: {tasks}": "Czeka na: {tasks}",
+  "WON'T DO": "NIE ZOSTANIE ZROBIONE",
+  "Won't do": "Nie zostanie zrobione",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} zadanie oznaczone jako niezrobione. Ctrl+Z je przywraca.",
+    "{n} zadania oznaczone jako niezrobione. Ctrl+Z je przywraca.",
+    "{n} zadań oznaczonych jako niezrobione. Ctrl+Z je przywraca."
+  ]
 }

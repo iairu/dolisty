@@ -1442,5 +1442,31 @@
   "Skipped. Next: {date}": "Пропущено. Следующая: {date}",
   "This repeat has no next date.": "У этого повтора больше нет следующей даты.",
   "Count from the due date, not from completion": "Считать от срока, а не от выполнения",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Вкл.: твёрдый график, например аренда 1-го числа. Выкл.: следующая наступает через заданное время после отметки."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Вкл.: твёрдый график, например аренда 1-го числа. Выкл.: следующая наступает через заданное время после отметки.",
+  "\"{name}\" is archived. Find it under Archived projects.": "«{name}» в архиве. Ищите в разделе «Архивные проекты».",
+  "\"{name}\" is back in the sidebar.": "«{name}» снова на боковой панели.",
+  "Archive project": "Архивировать проект",
+  "Archived projects": "Архивные проекты",
+  "Blocked": "Заблокирована",
+  "Blocked by": "Заблокирована задачами",
+  "Blocks": "Блокирует",
+  "Close it without doing it: no karma, not counted as done": "Закрыть, не выполняя: без кармы, не считается выполненной",
+  "Hidden from the lists until then": "До тех пор скрыта в списках",
+  "It no longer waits on this task": "Больше не ждёт эту задачу",
+  "No open task matches.": "Нет подходящих открытых задач.",
+  "Put it away: out of the sidebar and the other lists": "Убрать: из боковой панели и других списков",
+  "Remove the start date": "Убрать дату начала",
+  "Search a task it waits on": "Найдите задачу, которую она ждёт",
+  "Starts": "Начало",
+  "Starts {day}": "Начало {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Проект в архиве: его задачи не видны в других списках и не напоминают.",
+  "Unarchive project": "Вернуть из архива",
+  "Waits on: {tasks}": "Ждёт: {tasks}",
+  "WON'T DO": "НЕ БУДЕТ СДЕЛАНО",
+  "Won't do": "Не будет сделано",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} задача отмечена как «не будет сделано». Ctrl+Z вернёт её.",
+    "{n} задачи отмечены как «не будет сделано». Ctrl+Z вернёт их.",
+    "{n} задач отмечено как «не будет сделано». Ctrl+Z вернёт их."
+  ]
 }

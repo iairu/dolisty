@@ -1322,5 +1322,29 @@
   "Skipped. Next: {date}": "Dilewati. Berikutnya: {date}",
   "This repeat has no next date.": "Pengulangan ini tidak punya tanggal berikutnya.",
   "Count from the due date, not from completion": "Hitung dari tanggal jatuh tempo, bukan dari saat selesai",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Aktif: jadwal tetap, seperti sewa tiap tanggal 1. Nonaktif: berikutnya datang selang waktu tetap setelah dicentang."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Aktif: jadwal tetap, seperti sewa tiap tanggal 1. Nonaktif: berikutnya datang selang waktu tetap setelah dicentang.",
+  "\"{name}\" is archived. Find it under Archived projects.": "“{name}” diarsipkan. Temukan di Proyek yang diarsipkan.",
+  "\"{name}\" is back in the sidebar.": "“{name}” kembali di bilah samping.",
+  "Archive project": "Arsipkan proyek",
+  "Archived projects": "Proyek yang diarsipkan",
+  "Blocked": "Terblokir",
+  "Blocked by": "Diblokir oleh",
+  "Blocks": "Memblokir",
+  "Close it without doing it: no karma, not counted as done": "Tutup tanpa dikerjakan: tanpa karma, tidak dihitung selesai",
+  "Hidden from the lists until then": "Disembunyikan dari daftar sampai saat itu",
+  "It no longer waits on this task": "Tidak lagi menunggu tugas ini",
+  "No open task matches.": "Tidak ada tugas terbuka yang cocok.",
+  "Put it away: out of the sidebar and the other lists": "Simpan: keluar dari bilah samping dan daftar lain",
+  "Remove the start date": "Hapus tanggal mulai",
+  "Search a task it waits on": "Cari tugas yang ditunggunya",
+  "Starts": "Mulai",
+  "Starts {day}": "Mulai {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Proyek ini diarsipkan: tugasnya tidak muncul di daftar lain dan tidak mengingatkan.",
+  "Unarchive project": "Batalkan arsip proyek",
+  "Waits on: {tasks}": "Menunggu: {tasks}",
+  "WON'T DO": "TIDAK DIKERJAKAN",
+  "Won't do": "Tidak dikerjakan",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} tugas ditandai tidak dikerjakan. Ctrl+Z mengembalikannya."
+  ]
 }

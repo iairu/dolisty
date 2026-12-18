@@ -1442,5 +1442,31 @@
   "Skipped. Next: {date}": "Přeskočeno. Další: {date}",
   "This repeat has no next date.": "Toto opakování už nemá další termín.",
   "Count from the due date, not from completion": "Počítat od termínu, ne od dokončení",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Zapnuto: pevný rozvrh, například nájem k 1. dni. Vypnuto: další přijde určenou dobu po odškrtnutí."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Zapnuto: pevný rozvrh, například nájem k 1. dni. Vypnuto: další přijde určenou dobu po odškrtnutí.",
+  "\"{name}\" is archived. Find it under Archived projects.": "„{name}“ je archivován. Najdete ho v Archivovaných projektech.",
+  "\"{name}\" is back in the sidebar.": "„{name}“ je zpět v postranním panelu.",
+  "Archive project": "Archivovat projekt",
+  "Archived projects": "Archivované projekty",
+  "Blocked": "Blokováno",
+  "Blocked by": "Blokuje ji",
+  "Blocks": "Blokuje",
+  "Close it without doing it: no karma, not counted as done": "Uzavřít bez provedení: bez karmy, nepočítá se jako hotové",
+  "Hidden from the lists until then": "Do té doby skrytá v seznamech",
+  "It no longer waits on this task": "Už nečeká na tento úkol",
+  "No open task matches.": "Žádný otevřený úkol neodpovídá.",
+  "Put it away: out of the sidebar and the other lists": "Odložit: pryč z postranního panelu a ostatních seznamů",
+  "Remove the start date": "Odebrat datum začátku",
+  "Search a task it waits on": "Hledat úkol, na který čeká",
+  "Starts": "Začíná",
+  "Starts {day}": "Začíná {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Tento projekt je archivován: jeho úkoly jsou mimo ostatní seznamy a nepřipomínají se.",
+  "Unarchive project": "Obnovit z archivu",
+  "Waits on: {tasks}": "Čeká na: {tasks}",
+  "WON'T DO": "NEUDĚLÁ SE",
+  "Won't do": "Neudělá se",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} úkol označen jako neudělá se. Ctrl+Z ho vrátí.",
+    "{n} úkoly označeny jako neudělá se. Ctrl+Z je vrátí.",
+    "{n} úkolů označeno jako neudělá se. Ctrl+Z je vrátí."
+  ]
 }

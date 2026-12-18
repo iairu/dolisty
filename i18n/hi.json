@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "छोड़ा गया। अगली: {date}",
   "This repeat has no next date.": "इस दोहराव की कोई अगली तारीख़ नहीं है।",
   "Count from the due date, not from completion": "पूरा करने से नहीं, नियत तारीख़ से गिनें",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "चालू: तय समय-सारणी, जैसे हर महीने की 1 तारीख़ को किराया। बंद: अगला, पूरा करने के तय समय बाद आता है।"
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "चालू: तय समय-सारणी, जैसे हर महीने की 1 तारीख़ को किराया। बंद: अगला, पूरा करने के तय समय बाद आता है।",
+  "\"{name}\" is archived. Find it under Archived projects.": "“{name}” संग्रहित है। इसे संग्रहित प्रोजेक्ट में पाएँ।",
+  "\"{name}\" is back in the sidebar.": "“{name}” फिर से साइडबार में है।",
+  "Archive project": "प्रोजेक्ट संग्रहित करें",
+  "Archived projects": "संग्रहित प्रोजेक्ट",
+  "Blocked": "रुका हुआ",
+  "Blocked by": "इनसे रुका",
+  "Blocks": "इन्हें रोकता है",
+  "Close it without doing it: no karma, not counted as done": "बिना किए बंद करें: कोई कर्म नहीं, पूरा नहीं गिना जाता",
+  "Hidden from the lists until then": "तब तक सूचियों से छिपा",
+  "It no longer waits on this task": "अब इस कार्य का इंतज़ार नहीं",
+  "No open task matches.": "कोई खुला कार्य मेल नहीं खाता।",
+  "Put it away: out of the sidebar and the other lists": "हटा दें: साइडबार और बाकी सूचियों से बाहर",
+  "Remove the start date": "शुरू की तारीख हटाएँ",
+  "Search a task it waits on": "वह कार्य खोजें जिसका इंतज़ार है",
+  "Starts": "शुरू",
+  "Starts {day}": "{day} शुरू",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "यह प्रोजेक्ट संग्रहित है: इसके कार्य बाकी सूचियों में नहीं दिखते और याद नहीं दिलाते।",
+  "Unarchive project": "संग्रह से निकालें",
+  "Waits on: {tasks}": "इंतज़ार: {tasks}",
+  "WON'T DO": "नहीं करेंगे",
+  "Won't do": "नहीं करेंगे",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} कार्य को नहीं करेंगे चिह्नित किया गया। Ctrl+Z से वापस लाएँ।",
+    "{n} कार्यों को नहीं करेंगे चिह्नित किया गया। Ctrl+Z से वापस लाएँ।"
+  ]
 }

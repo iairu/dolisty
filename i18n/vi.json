@@ -1322,5 +1322,29 @@
   "Skipped. Next: {date}": "Đã bỏ qua. Tiếp theo: {date}",
   "This repeat has no next date.": "Lặp lại này không còn ngày tiếp theo.",
   "Count from the due date, not from completion": "Tính từ ngày đến hạn, không phải từ lúc hoàn thành",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Bật: lịch cố định, như tiền nhà vào ngày 1. Tắt: lần tiếp theo đến sau một khoảng thời gian cố định kể từ khi đánh dấu."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Bật: lịch cố định, như tiền nhà vào ngày 1. Tắt: lần tiếp theo đến sau một khoảng thời gian cố định kể từ khi đánh dấu.",
+  "\"{name}\" is archived. Find it under Archived projects.": "Đã lưu trữ “{name}”. Tìm trong Dự án đã lưu trữ.",
+  "\"{name}\" is back in the sidebar.": "“{name}” đã trở lại thanh bên.",
+  "Archive project": "Lưu trữ dự án",
+  "Archived projects": "Dự án đã lưu trữ",
+  "Blocked": "Bị chặn",
+  "Blocked by": "Bị chặn bởi",
+  "Blocks": "Đang chặn",
+  "Close it without doing it: no karma, not counted as done": "Đóng mà không làm: không có karma, không tính là đã xong",
+  "Hidden from the lists until then": "Ẩn khỏi danh sách cho đến lúc đó",
+  "It no longer waits on this task": "Không còn chờ việc này",
+  "No open task matches.": "Không có việc đang mở nào khớp.",
+  "Put it away: out of the sidebar and the other lists": "Cất đi: ra khỏi thanh bên và các danh sách khác",
+  "Remove the start date": "Xóa ngày bắt đầu",
+  "Search a task it waits on": "Tìm việc mà nó đang chờ",
+  "Starts": "Bắt đầu",
+  "Starts {day}": "Bắt đầu {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Dự án này đã lưu trữ: các việc của nó không hiện ở danh sách khác và không nhắc.",
+  "Unarchive project": "Bỏ lưu trữ dự án",
+  "Waits on: {tasks}": "Đang chờ: {tasks}",
+  "WON'T DO": "SẼ KHÔNG LÀM",
+  "Won't do": "Sẽ không làm",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "Đã đánh dấu {n} việc là sẽ không làm. Ctrl+Z để khôi phục."
+  ]
 }

@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "Übersprungen. Nächster Termin: {date}",
   "This repeat has no next date.": "Diese Wiederholung hat keinen nächsten Termin.",
   "Count from the due date, not from completion": "Ab Fälligkeit zählen, nicht ab Erledigung",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "An: fester Plan, etwa die Miete zum 1. Aus: die nächste kommt eine feste Zeit nach dem Abhaken."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "An: fester Plan, etwa die Miete zum 1. Aus: die nächste kommt eine feste Zeit nach dem Abhaken.",
+  "\"{name}\" is archived. Find it under Archived projects.": "„{name}“ ist archiviert. Du findest es unter Archivierte Projekte.",
+  "\"{name}\" is back in the sidebar.": "„{name}“ ist wieder in der Seitenleiste.",
+  "Archive project": "Projekt archivieren",
+  "Archived projects": "Archivierte Projekte",
+  "Blocked": "Blockiert",
+  "Blocked by": "Blockiert durch",
+  "Blocks": "Blockiert",
+  "Close it without doing it: no karma, not counted as done": "Ohne Erledigen schließen: kein Karma, zählt nicht als erledigt",
+  "Hidden from the lists until then": "Bis dahin in den Listen ausgeblendet",
+  "It no longer waits on this task": "Wartet nicht mehr auf diese Aufgabe",
+  "No open task matches.": "Keine offene Aufgabe passt.",
+  "Put it away: out of the sidebar and the other lists": "Weglegen: aus der Seitenleiste und den anderen Listen",
+  "Remove the start date": "Startdatum entfernen",
+  "Search a task it waits on": "Aufgabe suchen, auf die sie wartet",
+  "Starts": "Beginnt",
+  "Starts {day}": "Beginnt {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Dieses Projekt ist archiviert: Seine Aufgaben bleiben aus den anderen Listen heraus und erinnern nicht.",
+  "Unarchive project": "Archivierung aufheben",
+  "Waits on: {tasks}": "Wartet auf: {tasks}",
+  "WON'T DO": "NICHT ERLEDIGT",
+  "Won't do": "Wird nicht erledigt",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} Aufgabe als „wird nicht erledigt“ markiert. Strg+Z holt sie zurück.",
+    "{n} Aufgaben als „wird nicht erledigt“ markiert. Strg+Z holt sie zurück."
+  ]
 }

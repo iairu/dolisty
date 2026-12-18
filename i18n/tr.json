@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "Atlandı. Sonraki: {date}",
   "This repeat has no next date.": "Bu tekrarın sonraki tarihi yok.",
   "Count from the due date, not from completion": "Tamamlanmadan değil, son tarihten say",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Açık: sabit bir takvim, örneğin ayın 1'indeki kira. Kapalı: bir sonraki, işaretledikten belirli bir süre sonra gelir."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Açık: sabit bir takvim, örneğin ayın 1'indeki kira. Kapalı: bir sonraki, işaretledikten belirli bir süre sonra gelir.",
+  "\"{name}\" is archived. Find it under Archived projects.": "“{name}” arşivlendi. Arşivlenmiş projeler altında bulabilirsin.",
+  "\"{name}\" is back in the sidebar.": "“{name}” yan çubuğa geri döndü.",
+  "Archive project": "Projeyi arşivle",
+  "Archived projects": "Arşivlenmiş projeler",
+  "Blocked": "Engellendi",
+  "Blocked by": "Engelleyen",
+  "Blocks": "Engelliyor",
+  "Close it without doing it: no karma, not counted as done": "Yapmadan kapat: karma yok, tamamlandı sayılmaz",
+  "Hidden from the lists until then": "O zamana kadar listelerde gizli",
+  "It no longer waits on this task": "Artık bu görevi beklemiyor",
+  "No open task matches.": "Eşleşen açık görev yok.",
+  "Put it away: out of the sidebar and the other lists": "Kaldır: yan çubuğun ve diğer listelerin dışına",
+  "Remove the start date": "Başlangıç tarihini kaldır",
+  "Search a task it waits on": "Beklediği bir görevi ara",
+  "Starts": "Başlıyor",
+  "Starts {day}": "{day} başlıyor",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Bu proje arşivlendi: görevleri diğer listelerde görünmez ve hatırlatma yapmaz.",
+  "Unarchive project": "Arşivden çıkar",
+  "Waits on: {tasks}": "Bekliyor: {tasks}",
+  "WON'T DO": "YAPILMAYACAK",
+  "Won't do": "Yapılmayacak",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} görev yapılmayacak olarak işaretlendi. Ctrl+Z geri getirir.",
+    "{n} görev yapılmayacak olarak işaretlendi. Ctrl+Z geri getirir."
+  ]
 }
