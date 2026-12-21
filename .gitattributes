@@ -1,0 +1,7 @@
+# GitHub Linguist: keep the language bar about the app's code.
+# The website and the documentation are mostly generated HTML (one copy per
+# language), which otherwise outweighs the Rust core many times over.
+docs/** linguist-documentation
+website/** linguist-documentation
+# Built output of the web app (trunk build of Native/web).
+website/app/** linguist-generated
