@@ -77,9 +77,12 @@ impl App {
             if let Some(config) = want {
                 self.stamp_changes();
                 let wake = ctx.clone();
-                self.sync = Some(net::Sync::start(config, &self.data, move || {
-                    wake.request_repaint()
-                }));
+                self.sync = Some(net::Sync::start_with_files(
+                    config,
+                    &self.data,
+                    self.files.clone(),
+                    move || wake.request_repaint(),
+                ));
             }
         }
         let docs = self.sync.as_ref().map(|s| s.received()).unwrap_or_default();

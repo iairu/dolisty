@@ -32,7 +32,7 @@ description: Synka Dolisty var som helst via din egen Dropbox- eller WebDAV-lagr
 <li>Dolisty har en enda fil, <code>dolisty.sync</code>, i den mappen.</li>
 <li>Varje enhet läser filen var 30:e sekund och några sekunder efter att du har ändrat något, sammanfogar den med sina egna uppgifter (den senaste ändringen av varje post vinner) och skriver tillbaka den bara om ingen annan har skrivit under tiden.</li>
 <li>En enhet med fel lösenfras vägrar ta emot filen och skriver aldrig över den.</li>
-<li>Inställningar och bifogade filer synkas inte. Inloggningen sparas i den enhetens inställningar.</li>
+<li>Bifogade filer synkas också, krypterade, i mappen <code>dolisty.files</code>. Inloggningen sparas i den enhetens inställningar.</li>
 <li><span class="path">Stäng av och logga ut</span> slutar synka och glömmer inloggningen; dina uppgifter finns kvar på enheten.</li>
 </ul>
 

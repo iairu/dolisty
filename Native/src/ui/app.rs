@@ -341,6 +341,8 @@ pub struct App {
     pub(crate) sync: Option<crate::net::Sync>,
     /// Sync through Dropbox or WebDAV, while it is switched on.
     pub(crate) cloud: Option<crate::cloud::Sync>,
+    /// The attached files on their way to and from other devices.
+    pub files: Option<crate::core::files::Files>,
     /// The calendar feed in the cloud storage, while it is switched on.
     pub(crate) feed: Option<crate::cloud::feed::Feed>,
     pub cloud_ui: super::cloud::CloudUi,
@@ -405,10 +407,18 @@ pub struct App {
     pub(crate) review_step: usize,
 }
 
+/// The web app keeps little in the browser's storage, so there a file is
+/// fetched only when it is asked for.
+pub(crate) fn attached_files(store: &Store) -> crate::core::files::Files {
+    let limit = if crate::WEB { 0 } else { u64::MAX };
+    crate::core::files::Files::with_limit(store.dir.clone(), limit)
+}
+
 impl App {
     pub fn new(data: AppData, store: Option<Store>) -> App {
         let today = ops::today();
         let settings = data.settings.clone();
+        let files = store.as_ref().map(attached_files);
         crate::i18n::set(&settings.language);
         let store_locked = store.as_ref().is_some_and(|s| s.needs_passcode());
         App {
@@ -457,6 +467,7 @@ impl App {
             tracker: crate::core::sync::Tracker::new(&data),
             sync: None,
             cloud: None,
+            files,
             feed: None,
             cloud_ui: Default::default(),
             caldav: Vec::new(),
@@ -1644,6 +1655,7 @@ impl App {
         self.cloud_tick(ctx);
         self.caldav_tick(ctx);
         self.share_tick(ctx);
+        self.attached_tick(ctx);
         self.files_tick();
         self.hooks_tick();
         self.mail_tick(ctx);
@@ -2322,9 +2334,7 @@ impl App {
                         continue;
                     };
                     match store.attach_bytes(&picked.name, &picked.bytes) {
-                        Ok(stored) => {
-                            self.edit_task(&id, "attachments", |t| t.attachments.push(stored))
-                        }
+                        Ok(stored) => self.attached(&id, stored),
                         Err(e) => self.toast(format!("Could not attach {}: {e}", picked.name)),
                     }
                 }

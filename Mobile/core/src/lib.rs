@@ -11,6 +11,7 @@
 
 use chrono::{Duration, Local, NaiveDate, NaiveDateTime, TimeZone};
 use dolisty::cloud::shares::Shares;
+use dolisty::core::files::Files;
 use dolisty::cloud::{self, Backend, Pkce};
 use dolisty::core::history::History;
 use dolisty::core::model::CloudSettings;
@@ -351,9 +352,19 @@ pub struct Preferences {
 // The app's data
 // ---------------------------------------------------------------------------
 
+/// Bigger files in the cloud wait until they are opened, to spare the
+/// phone's data and room.
+const FETCH_LIMIT: u64 = if cfg!(target_os = "macos") {
+    u64::MAX
+} else {
+    25 << 20
+};
+
 struct State {
     data: AppData,
     store: Store,
+    /// The attached files on their way to and from other devices.
+    files: Files,
     tracker: Tracker,
     sync: Option<net::Sync>,
     cloud: Option<cloud::Sync>,
@@ -439,7 +450,12 @@ impl State {
             self.sync = None;
             if let Some(config) = want {
                 self.tracker.stamp(&mut self.data);
-                self.sync = Some(net::Sync::start(config, &self.data, || {}));
+                self.sync = Some(net::Sync::start_with_files(
+                    config,
+                    &self.data,
+                    Some(self.files.clone()),
+                    || {},
+                ));
             }
         }
         let want = self.wanted_cloud();
@@ -447,7 +463,12 @@ impl State {
             self.cloud = None;
             if let Some(config) = want {
                 self.tracker.stamp(&mut self.data);
-                self.cloud = Some(cloud::Sync::start(config, &self.data, || {}));
+                self.cloud = Some(cloud::Sync::start_with_files(
+                    config,
+                    &self.data,
+                    Some(self.files.clone()),
+                    || {},
+                ));
             }
         }
         let mut docs = self.sync.as_ref().map(|s| s.received()).unwrap_or_default();
@@ -492,7 +513,9 @@ impl State {
                 self.note = Some(tf!("Could not save: {error}", error = e));
             }
         }
-        changed | self.calendar_tick()
+        // A file that came in: the screen shows it.
+        let arrived = !self.files.take_arrived().is_empty();
+        changed | arrived | self.calendar_tick()
     }
 
     fn row(&self, t: &Task, depth: u32, list_project: Option<&str>, today: NaiveDate) -> TaskRow {
@@ -914,6 +937,7 @@ impl Dolisty {
         let tracker = Tracker::new(&data);
         let mut state = State {
             data,
+            files: Files::with_limit(store.dir.clone(), FETCH_LIMIT),
             store,
             tracker,
             sync: None,

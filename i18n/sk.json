@@ -1605,5 +1605,16 @@
     "{n} podúloha",
     "{n} podúlohy",
     "{n} podúloh"
-  ]
+  ],
+  "Downloading {percent}%": "Sťahuje sa {percent} %",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Žiadna aplikácia nedokázala otvoriť {name}. Uložte súbor cez Uložiť ako… a otvorte ho odtiaľ.",
+  "Not on this device yet": "Zatiaľ nie je v tomto zariadení",
+  "Not transferred yet: {error}": "Zatiaľ neprenesené: {error}",
+  "Save as…": "Uložiť ako…",
+  "Saved to {path}.": "Uložené do {path}.",
+  "The storage did not take the file. It may be full.": "Úložisko súbor neprijalo. Možno je plné.",
+  "Uploaded": "Nahrané",
+  "Uploading {percent}%": "Nahráva sa {percent} %",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} zatiaľ nie je v tomto zariadení. Príde sám, kým je Dolisty otvorené tu aj na zariadení, kde ste ho priložili.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} nie je v tomto zariadení. Ak ho chcete preniesť, zapnite synchronizáciu tu aj na zariadení, kde ste ho priložili."
 }

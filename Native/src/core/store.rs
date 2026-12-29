@@ -67,6 +67,15 @@ impl Store {
         store
     }
 
+    /// The folder alone, for its attached files: never opens the data file.
+    pub(crate) fn at(dir: PathBuf) -> Store {
+        Store {
+            dir,
+            key: None,
+            rekeying: false,
+        }
+    }
+
     /// The data file is locked with a passcode, and opened.
     pub fn is_locked(&self) -> bool {
         self.key.is_some()
@@ -189,6 +198,21 @@ impl Store {
         #[cfg(not(target_arch = "wasm32"))]
         {
             fs::read(self.attachment_path(stored)).ok()
+        }
+    }
+
+    /// The size of an attached file; `None` when it is not on this device.
+    pub fn attachment_size(&self, stored: &str) -> Option<u64> {
+        #[cfg(target_arch = "wasm32")]
+        {
+            self.read_attachment(stored).map(|b| b.len() as u64)
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            fs::metadata(self.attachment_path(stored))
+                .ok()
+                .filter(|m| m.is_file())
+                .map(|m| m.len())
         }
     }
 }
@@ -350,7 +374,11 @@ impl Store {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
-        self.attachments_dir().join(safe)
+        self.attachments_dir().join(if cfg!(windows) {
+            windows_name(&safe)
+        } else {
+            safe
+        })
     }
     pub fn remove_attachment(&self, stored: &str) {
         let _ = fs::remove_file(self.attachment_path(stored));
@@ -358,6 +386,24 @@ impl Store {
     /// Delete every attached file, for "Delete all data".
     pub fn remove_all_attachments(&self) {
         let _ = fs::remove_dir_all(self.attachments_dir());
+    }
+}
+
+/// A file name from a Mac, a phone or Linux as Windows can store it: some
+/// characters common there (a colon in a time) are not allowed on Windows.
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+fn windows_name(name: &str) -> String {
+    let safe: String = name
+        .chars()
+        .map(|c| match c {
+            '<' | '>' | ':' | '"' | '/' | '\\' | '|' | '?' | '*' => '_',
+            c if c.is_control() => '_',
+            c => c,
+        })
+        .collect();
+    match safe.trim_end_matches(['.', ' ']) {
+        kept if kept.len() < safe.len() => format!("{kept}_"),
+        _ => safe,
     }
 }
 
@@ -779,6 +825,16 @@ mod tests {
         );
         store.remove_attachment(&stored);
         assert!(!store.attachment_path(&stored).exists());
+    }
+
+    #[test]
+    fn names_from_other_systems_fit_windows() {
+        assert_eq!(windows_name("ab-Call 14:05?.mov"), "ab-Call 14_05_.mov");
+        assert_eq!(
+            windows_name("ab-Záznam 14.44.53.mov"),
+            "ab-Záznam 14.44.53.mov"
+        );
+        assert_eq!(windows_name("ab-odd. "), "ab-odd_");
     }
 
     #[test]

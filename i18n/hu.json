@@ -1554,5 +1554,16 @@
   "{n} subtasks": [
     "{n} részfeladat",
     "{n} részfeladat"
-  ]
+  ],
+  "Downloading {percent}%": "Letöltés: {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Egyetlen alkalmazás sem tudta megnyitni: {name}. Mentsd el a Mentés másként… gombbal, és nyisd meg onnan.",
+  "Not on this device yet": "Még nincs ezen az eszközön",
+  "Not transferred yet: {error}": "Még nincs átküldve: {error}",
+  "Save as…": "Mentés másként…",
+  "Saved to {path}.": "Mentve ide: {path}.",
+  "The storage did not take the file. It may be full.": "A tárhely nem fogadta el a fájlt. Lehet, hogy megtelt.",
+  "Uploaded": "Feltöltve",
+  "Uploading {percent}%": "Feltöltés: {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} még nincs ezen az eszközön. Magától megérkezik, amíg a Dolisty nyitva van itt és azon az eszközön, ahol csatoltad.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} nincs ezen az eszközön. Az áthozásához kapcsold be a szinkronizálást itt és azon az eszközön, ahol csatoltad."
 }

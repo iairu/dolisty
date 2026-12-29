@@ -1461,5 +1461,16 @@
   ],
   "{n} subtasks": [
     "하위 할 일 {n}개"
-  ]
+  ],
+  "Downloading {percent}%": "다운로드 중 {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "{name}을(를) 열 수 있는 앱이 없습니다. 다른 이름으로 저장…으로 저장한 뒤 거기에서 여세요.",
+  "Not on this device yet": "아직 이 기기에 없음",
+  "Not transferred yet: {error}": "아직 전송되지 않음: {error}",
+  "Save as…": "다른 이름으로 저장…",
+  "Saved to {path}.": "{path}에 저장했습니다.",
+  "The storage did not take the file. It may be full.": "저장소가 파일을 받지 않았습니다. 가득 찼을 수 있습니다.",
+  "Uploaded": "업로드됨",
+  "Uploading {percent}%": "업로드 중 {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name}이(가) 아직 이 기기에 없습니다. 여기와 파일을 첨부한 기기에서 Dolisty가 열려 있으면 자동으로 도착합니다.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name}이(가) 이 기기에 없습니다. 가져오려면 여기와 파일을 첨부한 기기에서 동기화를 켜세요."
 }

@@ -1461,5 +1461,16 @@
   ],
   "{n} subtasks": [
     "サブタスク {n} 件"
-  ]
+  ],
+  "Downloading {percent}%": "ダウンロード中 {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "{name} を開けるアプリがありませんでした。「名前を付けて保存…」で保存し、そこから開いてください。",
+  "Not on this device yet": "まだこのデバイスにありません",
+  "Not transferred yet: {error}": "まだ転送されていません: {error}",
+  "Save as…": "名前を付けて保存…",
+  "Saved to {path}.": "{path} に保存しました。",
+  "The storage did not take the file. It may be full.": "ストレージがファイルを受け付けませんでした。空き容量がない可能性があります。",
+  "Uploaded": "アップロード済み",
+  "Uploading {percent}%": "アップロード中 {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} はまだこのデバイスにありません。ここと添付したデバイスの両方で Dolisty を開いていると自動的に届きます。",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} はこのデバイスにありません。取り込むには、ここと添付したデバイスの両方で同期をオンにしてください。"
 }

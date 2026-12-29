@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/es/docs/sync/cloud-sync#page","url":"https://dolisty.app/es/docs/sync/cloud-sync","name":"Sincronización en la nube con Dropbox o WebDAV","headline":"Sincronización en la nube con Dropbox o WebDAV","description":"Sincroniza Dolisty desde cualquier lugar a través de tu propio Dropbox o WebDAV (Nextcloud, un NAS), cifrado de extremo a extremo con tu frase de contraseña. Sin cuenta.","inLanguage":"es","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/es/docs/sync/cloud-sync#page","url":"https://dolisty.app/es/docs/sync/cloud-sync","name":"Sincronización en la nube con Dropbox o WebDAV","headline":"Sincronización en la nube con Dropbox o WebDAV","description":"Sincroniza Dolisty desde cualquier lugar a través de tu propio Dropbox o WebDAV (Nextcloud, un NAS), cifrado de extremo a extremo con tu frase de contraseña. Sin cuenta.","inLanguage":"es","datePublished":"2026-12-11","dateModified":"2026-12-29","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentación","item":"https://dolisty.app/es/docs"},{"@type":"ListItem","position":3,"name":"Sincronización y proyectos compartidos","item":"https://dolisty.app/es/docs/sync"},{"@type":"ListItem","position":4,"name":"Sincronización en la nube","item":"https://dolisty.app/es/docs/sync/cloud-sync"}]}</script>
 </head>
 <body>
@@ -159,7 +159,7 @@
 <li>Dolisty guarda un solo archivo, <code>dolisty.sync</code>, en esa carpeta.</li>
 <li>Cada dispositivo lo lee cada 30 segundos y unos segundos después de que cambies algo, lo combina con sus propias tareas (gana la edición más reciente de cada registro) y solo lo vuelve a escribir si nadie más ha escrito entretanto.</li>
 <li>Un dispositivo con una frase de contraseña incorrecta rechaza el archivo y nunca lo sobrescribe.</li>
-<li>Los ajustes y los archivos adjuntos no se sincronizan. El inicio de sesión se queda en los ajustes de ese dispositivo.</li>
+<li>Los archivos adjuntos también se sincronizan, cifrados, en la carpeta <code>dolisty.files</code>. El inicio de sesión se queda en los ajustes de ese dispositivo.</li>
 <li><span class="path">Desactivar y cerrar sesión</span> detiene la sincronización y olvida el inicio de sesión; tus tareas se quedan en el dispositivo.</li>
 </ul>
 
@@ -178,7 +178,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Actualizado el 2026-12-11</span>
+        <span>Actualizado el 2026-12-29</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/es/sync/cloud-sync.html">Editar esta página en GitHub</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">¿Falta algo o hay un error? Cuéntanoslo</a>
       </div>

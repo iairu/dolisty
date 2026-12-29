@@ -32,7 +32,7 @@ description: Synchronizujte Dolisty odkiaľkoľvek cez vlastné úložisko Dropb
 <li>Dolisty uchováva v tomto priečinku jeden súbor, <code>dolisty.sync</code>.</li>
 <li>Každé zariadenie ho číta každých 30 sekúnd a pár sekúnd po tom, čo niečo zmeníte, zlúči ho s vlastnými úlohami (pri každom zázname vyhráva najnovšia úprava) a zapíše ho späť, len ak doň medzitým nezapísal nikto iný.</li>
 <li>Zariadenie s nesprávnym heslom súbor odmietne a nikdy ho neprepíše.</li>
-<li>Nastavenia a priložené súbory sa nesynchronizujú. Prihlásenie zostáva v nastaveniach daného zariadenia.</li>
+<li>Priložené súbory sa synchronizujú tiež, zašifrované, v priečinku <code>dolisty.files</code>. Prihlásenie zostáva v nastaveniach daného zariadenia.</li>
 <li><span class="path">Vypnúť a odhlásiť</span> zastaví synchronizáciu a zabudne prihlásenie; vaše úlohy v zariadení zostanú.</li>
 </ul>
 

@@ -233,3 +233,72 @@ fn share_party(share: impl Fn(&str) -> dolisty::core::model::ShareSettings) {
         .members;
     assert!(members.contains(&"Anna".to_string()), "{members:?}");
 }
+
+/// A file attached on one computer arrives on the other, in pieces the
+/// server cannot read, and leaves the server with its task.
+#[test]
+fn an_attached_file_follows_its_task() {
+    use dolisty::core::files::{Files, Transfer};
+    let Ok(folder) = std::env::var("DOLISTY_WEBDAV_TEST") else {
+        return;
+    };
+    // A folder of its own, made on the way.
+    let folder = format!("{folder}-files");
+    let config = || {
+        Config::own(
+            Backend::WebDav {
+                folder: folder.clone(),
+                user: String::new(),
+                password: String::new(),
+            },
+            "same passphrase".into(),
+        )
+    };
+    let (home_a, home_b) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+    let video: Vec<u8> = (0..9_000_000u32).map(|i| (i * 7 % 251) as u8).collect();
+    let name = "044efa49-Záznam obrazovky 2026-12-29 o 14.44.53.mov";
+    std::fs::create_dir_all(home_a.path().join("attachments")).unwrap();
+    std::fs::write(home_a.path().join("attachments").join(name), &video).unwrap();
+    let mut a = device("with a video");
+    a.tasks[0].attachments.push(name.into());
+    let files_a = Files::new(home_a.path().into());
+    let files_b = Files::new(home_b.path().into());
+    let mut sa = Sync::start_with_files(config(), &a, Some(files_a.clone()), || {});
+    wait_synced(&sa);
+    let b = AppData::default();
+    let _sb = Sync::start_with_files(config(), &b, Some(files_b.clone()), || {});
+    let mut seen = std::collections::BTreeSet::new();
+    let start = Instant::now();
+    while !files_b.has(name) {
+        assert!(start.elapsed() < Duration::from_secs(60), "too slow");
+        for (files, way) in [(&files_a, "up"), (&files_b, "down")] {
+            if let Some(f) = files.transfer(name).and_then(|t| t.fraction()) {
+                seen.insert((way, (f * 100.0) as u32));
+            }
+        }
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    assert_eq!(files_b.read(name, 0, video.len()).unwrap(), video);
+    assert_eq!(files_a.transfer(name), Some(Transfer::Sent));
+    for way in ["up", "down"] {
+        let steps = seen.iter().filter(|(w, _)| *w == way).count();
+        assert!(steps > 3, "the bar moves: {seen:?}");
+    }
+    // Off the task: the pieces go.
+    a.tasks[0].attachments.clear();
+    a.tasks[0].updated_at = chrono::Utc::now();
+    sa.publish(&a);
+    let Ok(disk) = std::env::var("DOLISTY_WEBDAV_DISK") else {
+        return;
+    };
+    let left = || {
+        std::fs::read_dir(format!("{disk}-files/dolisty.files"))
+            .unwrap()
+            .count()
+    };
+    assert!(left() > 20);
+    while left() > 0 {
+        assert!(start.elapsed() < Duration::from_secs(90), "never removed");
+        std::thread::sleep(Duration::from_millis(200));
+    }
+}

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.CheckBox
 import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.SaveAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DatePicker
@@ -40,6 +41,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -47,9 +49,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,6 +79,10 @@ import androidx.core.content.FileProvider
 import app.dolisty.R
 import app.dolisty.core.TaskDetail
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -355,10 +365,43 @@ fun Attachments(state: AppState, taskId: String) {
         }
         if (added > 0) state.changed()
     }
+    // Goes up while a file is on its way, to draw its progress.
+    var beat by remember { mutableIntStateOf(0) }
+    LaunchedEffect(taskId, stored) {
+        while (true) {
+            delay(1000)
+            if (stored.any { state.core.attachmentState(it).label != null }) beat++
+        }
+    }
+    var saving by rememberSaveable { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri: Uri? ->
+        val source = saving?.let { File(state.core.attachmentPath(it)) }
+        saving = null
+        if (uri == null || source == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val failed = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri, "wt")!!.use { out -> source.inputStream().use { it.copyTo(out) } }
+                }.exceptionOrNull()
+            }
+            failed?.let { state.toast(it.localizedMessage ?: it.toString()) }
+        }
+    }
     for (s in stored) {
         val file = File(state.core.attachmentPath(s))
+        val here = remember(s, beat, state.rev) { state.core.attachmentState(s) }
+        val name = file.name.substringAfter('-', file.name)
+        fun ifHere(action: () -> Unit) {
+            if (state.core.attachmentState(s).here) {
+                action()
+            } else {
+                state.toast(state.core.fetchAttachment(s))
+                beat++
+            }
+        }
         val ext = file.extension.lowercase()
-        val image = remember(file.path) {
+        val image = remember(file.path, here.here) {
             if (ext in listOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic")) {
                 runCatching {
                     val o = BitmapFactory.Options().apply { inSampleSize = 4 }
@@ -370,10 +413,12 @@ fun Attachments(state: AppState, taskId: String) {
         }
         Row(
             Modifier.fillMaxWidth().clickable {
-                runCatching {
-                    val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
-                    val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "*/*"
-                    context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                ifHere {
+                    runCatching {
+                        val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
+                        val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "*/*"
+                        context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    }
                 }
             }.padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -384,7 +429,17 @@ fun Attachments(state: AppState, taskId: String) {
                 Icon(Icons.Outlined.Description, null, Modifier.size(32.dp))
             }
             Spacer(Modifier.width(10.dp))
-            Text(file.name.substringAfter('-', file.name), modifier = Modifier.weight(1f), maxLines = 2)
+            Column(Modifier.weight(1f)) {
+                Text(name, maxLines = 2)
+                here.progress?.let { p -> LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) }
+                here.label?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+            IconButton(onClick = {
+                ifHere {
+                    saving = s
+                    save.launch(name)
+                }
+            }) { Icon(Icons.Outlined.SaveAlt, T("Save as…")) }
             IconButton(onClick = { if (state.core.detach(taskId, s)) state.changed() }) { Icon(Icons.Filled.Close, T("Remove")) }
         }
     }

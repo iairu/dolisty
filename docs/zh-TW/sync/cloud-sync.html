@@ -32,7 +32,7 @@ description: 透過你自己的 Dropbox 或 WebDAV 儲存空間（Nextcloud、NA
 <li>Dolisty 會在該資料夾中保存一個檔案：<code>dolisty.sync</code>。</li>
 <li>每台裝置每 30 秒、以及你變更內容後幾秒鐘會讀取它，與自己的任務合併（每筆記錄以最新的編輯為準），並且只在期間沒有其他裝置寫入時才寫回去。</li>
 <li>密語錯誤的裝置會拒絕該檔案，而且絕不會覆寫它。</li>
-<li>設定和附加的檔案不會同步。登入資訊會保留在該裝置的設定中。</li>
+<li>附加的檔案也會以加密形式在 <code>dolisty.files</code> 資料夾中同步。登入資訊會保留在該裝置的設定中。</li>
 <li><span class="path">關閉並登出</span>會停止同步並忘記登入資訊；你的任務會留在裝置上。</li>
 </ul>
 

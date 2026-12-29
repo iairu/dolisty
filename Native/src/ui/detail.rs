@@ -1070,7 +1070,9 @@ impl App {
         }
         let link_row = |ui: &mut Ui, title: &str, done: bool, missing: bool| {
             let colour = if missing { p.muted } else { p.accent_text };
-            let mut text = egui::RichText::new(title).font(theme::body(13.0)).color(colour);
+            let mut text = egui::RichText::new(title)
+                .font(theme::body(13.0))
+                .color(colour);
             if done {
                 text = text.strikethrough();
             }
@@ -1080,8 +1082,8 @@ impl App {
         if !links.is_empty() {
             section_heading(ui, &p, t("Links"), Some(&links.len().to_string()), |_| {});
             for link in links {
-                ui.horizontal(|ui| {
-                    match link.id.as_deref().and_then(|id| self.data.task(id)) {
+                ui.horizontal(
+                    |ui| match link.id.as_deref().and_then(|id| self.data.task(id)) {
                         Some(target) => {
                             let (id, done) = (target.id.clone(), target.is_checked);
                             if link_row(ui, &link.title, done, false)
@@ -1099,12 +1101,18 @@ impl App {
                                 self.act(Action::Add(link.title.clone(), ctx));
                             }
                         }
-                    }
-                });
+                    },
+                );
             }
         }
         if !back.is_empty() {
-            section_heading(ui, &p, t("Linked from"), Some(&back.len().to_string()), |_| {});
+            section_heading(
+                ui,
+                &p,
+                t("Linked from"),
+                Some(&back.len().to_string()),
+                |_| {},
+            );
             for (id, title, done) in back {
                 if link_row(ui, &title, done, false)
                     .on_hover_text(t("Open this task"))
@@ -1139,7 +1147,8 @@ impl App {
                         .font(theme::semi(13.0))
                         .color(p.accent_text),
                 );
-                ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+                ui.ctx()
+                    .request_repaint_after(std::time::Duration::from_secs(1));
                 if ui.button(t("Stop timer")).clicked() {
                     self.act(Action::StopTimer(task.id.clone()));
                 }
@@ -1157,7 +1166,12 @@ impl App {
             && ui.input(|i| i.key_pressed(Key::Enter))
             && !d.spent_input.trim().is_empty()
         {
-            let typed = d.spent_input.trim().trim_start_matches('+').trim().to_string();
+            let typed = d
+                .spent_input
+                .trim()
+                .trim_start_matches('+')
+                .trim()
+                .to_string();
             match parser::parse_duration(&typed) {
                 Some(minutes) => {
                     self.change(t("Log time"), |data| data.add_time_spent(&task.id, minutes));
@@ -1245,9 +1259,7 @@ impl App {
         if attach {
             match (&self.store, rfd::FileDialog::new().pick_file()) {
                 (Some(store), Some(path)) => match store.attach(&path) {
-                    Ok(stored) => {
-                        self.edit_task(&task.id, "attachments", |t| t.attachments.push(stored))
-                    }
+                    Ok(stored) => self.attached(&task.id, stored),
                     Err(e) => self.toast(tf!(
                         "Could not attach {path}: {error}",
                         path = path.display(),
@@ -1271,10 +1283,15 @@ impl App {
         }
         for stored in &task.attachments {
             ui.horizontal(|ui| {
-                ui.label(file_label(stored));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if widgets::quiet_button(ui, &p, t("Remove")).clicked() {
-                        if let Some(store) = &self.store {
+                        // A duplicated task may still have the file.
+                        let elsewhere = self
+                            .data
+                            .tasks
+                            .iter()
+                            .any(|t| t.id != task.id && t.attachments.contains(stored));
+                        if let (Some(store), false) = (&self.store, elsewhere) {
                             store.remove_attachment(stored);
                         }
                         self.forget_preview(stored);
@@ -1283,14 +1300,23 @@ impl App {
                             t.attachments.retain(|a| *a != stored)
                         });
                     }
+                    #[cfg(not(target_arch = "wasm32"))]
+                    if widgets::quiet_button(ui, &p, t("Save as…")).clicked() {
+                        self.save_attachment(stored);
+                    }
                     if ui
                         .button(if crate::WEB { t("Download") } else { t("Open") })
                         .clicked()
                     {
                         self.open_attachment(stored);
                     }
+                    // The name takes the room the buttons leave.
+                    ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                        ui.add(egui::Label::new(file_label(stored)).truncate());
+                    });
                 });
             });
+            self.attachment_progress(ui, stored);
             self.attachment_preview(ui, stored);
         }
     }

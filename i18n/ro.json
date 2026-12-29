@@ -1593,5 +1593,16 @@
     "{n} subsarcină",
     "{n} subsarcini",
     "{n} de subsarcini"
-  ]
+  ],
+  "Downloading {percent}%": "Se descarcă: {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Nicio aplicație nu a putut deschide {name}. Salvați-l cu Salvare ca… și deschideți-l de acolo.",
+  "Not on this device yet": "Încă nu este pe acest dispozitiv",
+  "Not transferred yet: {error}": "Încă netransferat: {error}",
+  "Save as…": "Salvare ca…",
+  "Saved to {path}.": "Salvat în {path}.",
+  "The storage did not take the file. It may be full.": "Spațiul de stocare nu a acceptat fișierul. Poate fi plin.",
+  "Uploaded": "Încărcat",
+  "Uploading {percent}%": "Se încarcă: {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} încă nu este pe acest dispozitiv. Vine singur cât timp Dolisty este deschis aici și pe dispozitivul pe care l-ați atașat.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} nu este pe acest dispozitiv. Porniți sincronizarea aici și pe dispozitivul pe care l-ați atașat pentru a-l aduce."
 }

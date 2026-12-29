@@ -2,6 +2,7 @@ pub mod assistant;
 pub mod caldav;
 pub mod capture;
 pub mod datewords;
+pub mod files;
 pub mod filter;
 pub mod habits;
 pub mod history;
