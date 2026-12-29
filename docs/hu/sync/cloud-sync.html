@@ -32,7 +32,7 @@ description: Szinkronizálja a Dolistyt bárhol a saját Dropbox- vagy WebDAV-t�
 <li>A Dolisty egyetlen fájlt tart abban a mappában: <code>dolisty.sync</code>.</li>
 <li>Minden eszköz 30 másodpercenként és néhány másodperccel egy módosítás után beolvassa, egyesíti a saját feladataival (minden rekordnál a legújabb módosítás nyer), és csak akkor írja vissza, ha közben senki más nem írt bele.</li>
 <li>A rossz jelmondattal rendelkező eszköz elutasítja a fájlt, és soha nem írja felül.</li>
-<li>A beállítások és a csatolt fájlok nem szinkronizálódnak. A bejelentkezés az adott eszköz beállításaiban marad.</li>
+<li>A csatolt fájlok is szinkronizálódnak, titkosítva, a <code>dolisty.files</code> mappában. A bejelentkezés az adott eszköz beállításaiban marad.</li>
 <li>A <span class="path">Kikapcsolás és kijelentkezés</span> leállítja a szinkronizálást, és elfelejti a bejelentkezést; a feladatai az eszközön maradnak.</li>
 </ul>
 

@@ -1605,5 +1605,16 @@
     "{n} podúkol",
     "{n} podúkoly",
     "{n} podúkolů"
-  ]
+  ],
+  "Downloading {percent}%": "Stahuje se {percent} %",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Žádná aplikace nedokázala otevřít {name}. Uložte soubor přes Uložit jako… a otevřete ho odtud.",
+  "Not on this device yet": "Zatím není v tomto zařízení",
+  "Not transferred yet: {error}": "Zatím nepřeneseno: {error}",
+  "Save as…": "Uložit jako…",
+  "Saved to {path}.": "Uloženo do {path}.",
+  "The storage did not take the file. It may be full.": "Úložiště soubor nepřijalo. Možná je plné.",
+  "Uploaded": "Nahráno",
+  "Uploading {percent}%": "Nahrává se {percent} %",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} zatím není v tomto zařízení. Přijde sám, dokud je Dolisty otevřené tady i na zařízení, kde jste ho přiložili.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} není v tomto zařízení. Chcete-li ho přenést, zapněte synchronizaci tady i na zařízení, kde jste ho přiložili."
 }

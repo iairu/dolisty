@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sk/docs/sync/cloud-sync#page","url":"https://dolisty.app/sk/docs/sync/cloud-sync","name":"Synchronizácia cez cloud s Dropboxom alebo WebDAV","headline":"Synchronizácia cez cloud s Dropboxom alebo WebDAV","description":"Synchronizujte Dolisty odkiaľkoľvek cez vlastné úložisko Dropbox alebo WebDAV (Nextcloud, NAS), so šifrovaním end-to-end vaším heslom. Bez účtu.","inLanguage":"sk","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sk/docs/sync/cloud-sync#page","url":"https://dolisty.app/sk/docs/sync/cloud-sync","name":"Synchronizácia cez cloud s Dropboxom alebo WebDAV","headline":"Synchronizácia cez cloud s Dropboxom alebo WebDAV","description":"Synchronizujte Dolisty odkiaľkoľvek cez vlastné úložisko Dropbox alebo WebDAV (Nextcloud, NAS), so šifrovaním end-to-end vaším heslom. Bez účtu.","inLanguage":"sk","datePublished":"2026-12-11","dateModified":"2026-12-29","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentácia","item":"https://dolisty.app/sk/docs"},{"@type":"ListItem","position":3,"name":"Synchronizácia a zdieľanie","item":"https://dolisty.app/sk/docs/sync"},{"@type":"ListItem","position":4,"name":"Synchronizácia cez cloud","item":"https://dolisty.app/sk/docs/sync/cloud-sync"}]}</script>
 </head>
 <body>
@@ -159,7 +159,7 @@
 <li>Dolisty uchováva v tomto priečinku jeden súbor, <code>dolisty.sync</code>.</li>
 <li>Každé zariadenie ho číta každých 30 sekúnd a pár sekúnd po tom, čo niečo zmeníte, zlúči ho s vlastnými úlohami (pri každom zázname vyhráva najnovšia úprava) a zapíše ho späť, len ak doň medzitým nezapísal nikto iný.</li>
 <li>Zariadenie s nesprávnym heslom súbor odmietne a nikdy ho neprepíše.</li>
-<li>Nastavenia a priložené súbory sa nesynchronizujú. Prihlásenie zostáva v nastaveniach daného zariadenia.</li>
+<li>Priložené súbory sa synchronizujú tiež, zašifrované, v priečinku <code>dolisty.files</code>. Prihlásenie zostáva v nastaveniach daného zariadenia.</li>
 <li><span class="path">Vypnúť a odhlásiť</span> zastaví synchronizáciu a zabudne prihlásenie; vaše úlohy v zariadení zostanú.</li>
 </ul>
 
@@ -178,7 +178,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Aktualizované 2026-12-11</span>
+        <span>Aktualizované 2026-12-29</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/sk/sync/cloud-sync.html">Upraviť túto stránku na GitHube</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Niečo je zle alebo chýba? Dajte nám vedieť</a>
       </div>

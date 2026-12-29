@@ -1554,5 +1554,16 @@
   "{n} subtasks": [
     "{n} deluppgift",
     "{n} deluppgifter"
-  ]
+  ],
+  "Downloading {percent}%": "Laddar ner: {percent} %",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Ingen app kunde öppna {name}. Spara filen med Spara som… och öppna den därifrån.",
+  "Not on this device yet": "Finns inte på den här enheten än",
+  "Not transferred yet: {error}": "Inte överförd än: {error}",
+  "Save as…": "Spara som…",
+  "Saved to {path}.": "Sparad i {path}.",
+  "The storage did not take the file. It may be full.": "Lagringen tog inte emot filen. Den kan vara full.",
+  "Uploaded": "Uppladdad",
+  "Uploading {percent}%": "Laddar upp: {percent} %",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} finns inte på den här enheten än. Filen kommer av sig själv medan Dolisty är öppet här och på enheten där du bifogade den.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} finns inte på den här enheten. Slå på synkronisering här och på enheten där du bifogade filen för att få hit den."
 }

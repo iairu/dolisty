@@ -2,7 +2,8 @@
 //! or any WebDAV server (Nextcloud, ownCloud, a NAS, …).
 //!
 //! There is no Dolisty server. Each device signs in to the person's own
-//! storage and keeps one file there, `dolisty.sync`. The file is encrypted
+//! storage and keeps one file there, `dolisty.sync` (and the files attached
+//! to tasks beside it, see [`files`]). The file is encrypted
 //! on the device with a key made from a passphrase the person picks
 //! (PBKDF2-SHA256 → ChaCha20-Poly1305), so the storage provider only ever
 //! holds bytes it cannot read. The sign-in (a Dropbox refresh token, or a
@@ -19,6 +20,7 @@
 pub mod caldav;
 pub mod calsync;
 pub mod feed;
+mod files;
 pub mod google;
 pub(crate) mod http;
 #[cfg(not(target_arch = "wasm32"))]
@@ -26,6 +28,7 @@ pub mod imap;
 pub mod invite;
 pub mod shares;
 
+use crate::core::files::Files;
 use crate::core::model::AppData;
 use crate::core::sync::{self, SyncDoc};
 use chacha20poly1305::aead::{Aead, KeyInit};
@@ -448,6 +451,15 @@ enum Put {
     Conflict,
 }
 
+/// When to write a file.
+#[derive(Clone, Copy)]
+enum When<'a> {
+    /// If it is still at this version, or still absent.
+    At(Option<&'a str>),
+    /// Whatever is there (a piece of an attached file).
+    Always,
+}
+
 struct Store {
     backend: Backend,
     access: Option<String>,
@@ -457,6 +469,11 @@ struct Store {
 impl Store {
     fn webdav_url(&self, folder: &str) -> String {
         format!("{}/{}", folder.trim().trim_end_matches('/'), self.file)
+    }
+
+    /// Pieces of attached files get more time than the small sync file.
+    fn patient(&self) -> bool {
+        self.file.starts_with(files::FOLDER)
     }
 
     fn dropbox_path(&self) -> String {
@@ -541,6 +558,7 @@ impl Store {
                     "POST",
                     &api("https://content.dropboxapi.com/2/files/download"),
                 );
+                req.patient = self.patient();
                 req.header(
                     "Dropbox-API-Arg",
                     &format!("{{\"path\":\"{}\"}}", self.dropbox_path()),
@@ -567,6 +585,7 @@ impl Store {
                 password,
             } => {
                 let mut req = Request::new("GET", &self.webdav_url(&folder));
+                req.patient = self.patient();
                 Self::webdav_auth(&mut req, &user, &password);
                 let r = http::send(req).await?;
                 webdav_status(&r)?;
@@ -584,11 +603,18 @@ impl Store {
 
     /// Write the file if it is still at `expected` (or still absent).
     async fn put(&mut self, bytes: Vec<u8>, expected: Option<&str>) -> Result<Put, Failure> {
+        self.put_as(bytes, When::At(expected)).await
+    }
+
+    async fn put_as(&mut self, bytes: Vec<u8>, when: When<'_>) -> Result<Put, Failure> {
         match self.backend.clone() {
             Backend::Dropbox { .. } => {
-                let mode = match expected {
-                    Some(rev) => format!("{{\".tag\":\"update\",\"update\":\"{rev}\"}}"),
-                    None => "\"add\"".into(),
+                let mode = match when {
+                    When::At(Some(rev)) => {
+                        format!("{{\".tag\":\"update\",\"update\":\"{rev}\"}}")
+                    }
+                    When::At(None) => "\"add\"".into(),
+                    When::Always => "\"overwrite\"".into(),
                 };
                 let mut req = Request::new(
                     "POST",
@@ -602,6 +628,7 @@ impl Store {
                     ),
                 );
                 req.header("Content-Type", "application/octet-stream");
+                req.patient = self.patient();
                 req.body = bytes;
                 let r = self.dropbox(req).await?;
                 match r.status {
@@ -619,11 +646,12 @@ impl Store {
                 let mut req = Request::new("PUT", &url);
                 Self::webdav_auth(&mut req, &user, &password);
                 req.header("Content-Type", "application/octet-stream");
-                match expected {
-                    Some(etag) if !etag.is_empty() => req.header("If-Match", etag),
-                    Some(_) => {}
-                    None => req.header("If-None-Match", "*"),
+                match when {
+                    When::At(Some(etag)) if !etag.is_empty() => req.header("If-Match", etag),
+                    When::At(None) => req.header("If-None-Match", "*"),
+                    When::At(Some(_)) | When::Always => {}
                 }
+                req.patient = self.patient();
                 req.body = bytes;
                 let r = http::send(req.clone()).await?;
                 if r.status == 412 {
@@ -673,6 +701,8 @@ struct Shared {
     stop: bool,
     /// Look now instead of waiting for the next poll.
     poke: bool,
+    /// The attached files to move, once the sync file was read.
+    plan: Option<files::Plan>,
 }
 
 /// Cloud sync while it is switched on. Dropping it stops it.
@@ -703,13 +733,32 @@ impl Sync {
         data: &AppData,
         wake: impl Fn() + Send + std::marker::Sync + 'static,
     ) -> Sync {
-        Sync::start_doc(config, SyncDoc::with_settings(data), wake)
+        Sync::start_with(config, SyncDoc::with_settings(data), None, wake)
+    }
+
+    /// Sync your own data and the files attached to its tasks.
+    pub fn start_with_files(
+        config: Config,
+        data: &AppData,
+        files: Option<Files>,
+        wake: impl Fn() + Send + std::marker::Sync + 'static,
+    ) -> Sync {
+        Sync::start_with(config, SyncDoc::with_settings(data), files, wake)
     }
 
     /// Start with a part of the data, as a shared project sends it.
     pub fn start_doc(
         config: Config,
         doc: SyncDoc,
+        wake: impl Fn() + Send + std::marker::Sync + 'static,
+    ) -> Sync {
+        Sync::start_with(config, doc, None, wake)
+    }
+
+    fn start_with(
+        config: Config,
+        doc: SyncDoc,
+        attached: Option<Files>,
         wake: impl Fn() + Send + std::marker::Sync + 'static,
     ) -> Sync {
         let hash = doc_hash(&doc);
@@ -725,8 +774,19 @@ impl Sync {
             },
             stop: false,
             poke: true,
+            plan: None,
         }));
-        spawn(run(config.clone(), shared.clone(), Arc::new(wake)));
+        let wake: Arc<dyn Fn() + Send + std::marker::Sync> = Arc::new(wake);
+        if let Some(attached) = attached {
+            // On its own, so a long video does not hold up the tasks.
+            spawn(files::run(
+                config.clone(),
+                shared.clone(),
+                attached,
+                wake.clone(),
+            ));
+        }
+        spawn(run(config.clone(), shared.clone(), wake));
         Sync {
             config,
             shared,
@@ -842,6 +902,12 @@ async fn run(
             s.status.signed_out = signed_out;
             match result {
                 Ok(()) => {
+                    if let (Some((_, doc)), Some(key)) = (&known, keys.key) {
+                        s.plan = Some(files::Plan {
+                            key,
+                            names: crate::core::files::names(doc),
+                        });
+                    }
                     s.status.error = None;
                     s.status.wrong_passphrase = false;
                     s.status.last_sync = Some(Local::now());

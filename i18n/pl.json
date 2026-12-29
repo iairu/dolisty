@@ -1593,5 +1593,16 @@
     "{n} podzadanie",
     "{n} podzadania",
     "{n} podzadań"
-  ]
+  ],
+  "Downloading {percent}%": "Pobieranie: {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Żadna aplikacja nie mogła otworzyć {name}. Zapisz plik przez Zapisz jako… i otwórz go stamtąd.",
+  "Not on this device yet": "Jeszcze nie ma na tym urządzeniu",
+  "Not transferred yet: {error}": "Jeszcze nieprzesłane: {error}",
+  "Save as…": "Zapisz jako…",
+  "Saved to {path}.": "Zapisano w {path}.",
+  "The storage did not take the file. It may be full.": "Magazyn nie przyjął pliku. Może być pełny.",
+  "Uploaded": "Przesłano",
+  "Uploading {percent}%": "Przesyłanie: {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} nie ma jeszcze na tym urządzeniu. Plik pojawi się sam, gdy Dolisty jest otwarte tutaj i na urządzeniu, na którym go załączono.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} nie ma na tym urządzeniu. Aby go przenieść, włącz synchronizację tutaj i na urządzeniu, na którym go załączono."
 }

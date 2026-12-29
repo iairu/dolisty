@@ -5,13 +5,16 @@
 //!   broadcast naming its sync group, never its data);
 //! - listens for other computers of its group on a TCP port;
 //! - when it hears of one, or the data changed, the computer with the lower
-//!   id connects, sends its copy, and gets the merged copy back.
+//!   id connects, sends its copy, and gets the merged copy back;
+//! - the files attached to tasks follow on the same connection: each side
+//!   sends the ones it has and the other lacks.
 //!
 //! What travels over TCP is encrypted and authenticated with a key made
 //! from the sync code (ChaCha20-Poly1305), so only computers that know the
 //! code can read or change it. The group name in the broadcast is a hash of
 //! the code, which tells nothing about the code itself.
 
+use crate::core::files::{self, Claim, Files, Transfer};
 use crate::core::model::AppData;
 use crate::core::sync::{self, SyncDoc};
 use chacha20poly1305::aead::{Aead, KeyInit};
@@ -166,6 +169,139 @@ struct Message {
     /// Seconds since 1970, to refuse old recorded messages.
     sent: i64,
     doc: SyncDoc,
+    /// The sender goes on with attached files after the copies. Older
+    /// versions do not say so, and hang up instead.
+    #[serde(default)]
+    files: bool,
+    /// Attached files the answering side lacks.
+    #[serde(default)]
+    wants: Vec<String>,
+}
+
+/// Before each attached file; no name means there are no more.
+#[derive(Serialize, Deserialize)]
+struct FileHead {
+    name: Option<String>,
+    size: u64,
+}
+
+const FILE_PIECE: usize = 1 << 20;
+
+fn pack<T: Serialize>(v: &T) -> Result<Vec<u8>, String> {
+    serde_json::to_vec(v).map_err(|e| e.to_string())
+}
+
+/// Moving attached files over a connection, after the copies went.
+struct FileLink {
+    stream: TcpStream,
+    cipher: Cipher,
+    files: Files,
+    stop: Arc<AtomicBool>,
+    wake: Arc<dyn Fn() + Send + std::marker::Sync>,
+}
+
+impl FileLink {
+    fn go_on(&self) -> Result<(), String> {
+        if self.stop.load(Ordering::Relaxed) {
+            return Err("stopped".into());
+        }
+        Ok(())
+    }
+
+    /// Send the files the other side asked for, if they are here.
+    fn send(&mut self, wants: &[String]) -> Result<(), String> {
+        for name in wants.iter().filter(|n| files::valid(n)) {
+            let Some(size) = self.files.size(name) else {
+                continue;
+            };
+            let head = FileHead {
+                name: Some(name.clone()),
+                size,
+            };
+            self.cipher.send(&mut self.stream, &pack(&head)?)?;
+            let before = self.files.transfer(name);
+            let sent = self.send_one(name, size);
+            match (&sent, before) {
+                (Ok(()), _) => self.files.set(name, Transfer::Sent),
+                (Err(_), Some(t)) => self.files.set(name, t),
+                (Err(_), None) => self.files.clear(name),
+            }
+            (self.wake)();
+            sent?;
+        }
+        let end = FileHead {
+            name: None,
+            size: 0,
+        };
+        self.cipher.send(&mut self.stream, &pack(&end)?)
+    }
+
+    fn send_one(&mut self, name: &str, total: u64) -> Result<(), String> {
+        let mut done = 0;
+        while done < total {
+            self.go_on()?;
+            self.files.set(name, Transfer::Sending { done, total });
+            (self.wake)();
+            let len = (total - done).min(FILE_PIECE as u64) as usize;
+            let piece = self
+                .files
+                .read(name, done, len)
+                .map_err(|e| e.to_string())?;
+            self.cipher.send(&mut self.stream, &piece)?;
+            done += len as u64;
+        }
+        Ok(())
+    }
+
+    /// Take the files that were asked for, until the other side is done.
+    fn receive(&mut self, claims: Vec<Claim>) -> Result<(), String> {
+        loop {
+            let head: FileHead = serde_json::from_slice(&self.cipher.receive(&mut self.stream)?)
+                .map_err(|e| e.to_string())?;
+            let Some(name) = head.name else {
+                return Ok(());
+            };
+            let Some(claim) = claims.iter().find(|c| c.name() == name) else {
+                return Err(crate::i18n::t("not a Dolisty sync message").into());
+            };
+            if let Err(e) = self.receive_one(claim, head.size) {
+                self.files.set(&name, Transfer::Failed(e.clone()));
+                (self.wake)();
+                return Err(e);
+            }
+            (self.wake)();
+        }
+    }
+
+    fn receive_one(&mut self, claim: &Claim, total: u64) -> Result<(), String> {
+        let mut writer = self.files.writer(claim).map_err(|e| e.to_string())?;
+        let mut done = 0;
+        while done < total {
+            self.go_on()?;
+            self.files
+                .set(claim.name(), Transfer::Receiving { done, total });
+            (self.wake)();
+            let piece = self.cipher.receive(&mut self.stream)?;
+            done += piece.len() as u64;
+            if piece.is_empty() || done > total {
+                return Err(crate::i18n::t("not a Dolisty sync message").into());
+            }
+            writer.write(&piece).map_err(|e| e.to_string())?;
+        }
+        writer.finish().map_err(|e| e.to_string())
+    }
+}
+
+/// The files this device lacks and nothing else is fetching.
+fn missing(files: &Files, doc: &SyncDoc) -> Vec<Claim> {
+    files::names(doc)
+        .iter()
+        .filter_map(|n| files.claim(n))
+        .collect()
+}
+
+fn names_of(claims: &[Claim]) -> Vec<String> {
+    claims.iter().map(|c| c.name().to_string()).collect()
 }
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -215,6 +351,16 @@ impl Sync {
         data: &AppData,
         wake: impl Fn() + Send + std::marker::Sync + 'static,
     ) -> Sync {
+        Sync::start_with_files(config, data, None, wake)
+    }
+
+    /// The same, with the files attached to the tasks.
+    pub fn start_with_files(
+        config: Config,
+        data: &AppData,
+        attached: Option<Files>,
+        wake: impl Fn() + Send + std::marker::Sync + 'static,
+    ) -> Sync {
         let wake: Arc<dyn Fn() + Send + std::marker::Sync> = Arc::new(wake);
         let local = SyncDoc::of(data);
         let last_published = doc_hash(&local);
@@ -241,7 +387,10 @@ impl Sync {
                     wake.clone(),
                     config.clone(),
                 );
-                thread::spawn(move || listen(listener, key, config, shared, tx, stop, wake));
+                let attached = attached.clone();
+                thread::spawn(move || {
+                    listen(listener, key, config, shared, tx, attached, stop, wake)
+                });
             }
             Err(e) => {
                 shared.lock().unwrap().status.error = Some(crate::i18n::tf!(
@@ -252,7 +401,7 @@ impl Sync {
         }
         {
             let (shared, stop, config) = (shared.clone(), stop.clone(), config.clone());
-            thread::spawn(move || reach_out(key, config, shared, tx, stop, wake));
+            thread::spawn(move || reach_out(key, config, shared, tx, attached, stop, wake));
         }
         Sync {
             config,
@@ -323,12 +472,14 @@ fn fresh(sent: i64) -> bool {
 }
 
 /// Answer computers that connect: take their copy, merge, send it back.
+#[allow(clippy::too_many_arguments)]
 fn listen(
     listener: TcpListener,
     key: [u8; 32],
     config: Config,
     shared: Arc<Mutex<Shared>>,
     tx: Sender<SyncDoc>,
+    attached: Option<Files>,
     stop: Arc<AtomicBool>,
     wake: Arc<dyn Fn() + Send + std::marker::Sync>,
 ) {
@@ -353,11 +504,18 @@ fn listen(
                     sync::merge(&mut merged, local);
                     sync::merge(&mut merged, msg.doc);
                     let doc = SyncDoc::from_data(merged);
+                    let attached = attached.clone().filter(|_| msg.files);
+                    let claims = attached
+                        .as_ref()
+                        .map(|f| missing(f, &doc))
+                        .unwrap_or_default();
                     let reply = Message {
                         device_id: config.device_id.clone(),
                         device_name: config.device_name.clone(),
                         sent: Utc::now().timestamp(),
                         doc: doc.clone(),
+                        files: attached.is_some(),
+                        wants: names_of(&claims),
                     };
                     cipher.send(
                         &mut stream,
@@ -365,6 +523,24 @@ fn listen(
                     )?;
                     let _ = tx.send(doc);
                     wake();
+                    if let Some(files) = attached {
+                        // On its own, so a long video does not hold up the
+                        // other computers.
+                        let mut link = FileLink {
+                            stream,
+                            cipher,
+                            files,
+                            stop: stop.clone(),
+                            wake: wake.clone(),
+                        };
+                        thread::spawn(move || -> Result<(), String> {
+                            let asked = link.cipher.receive(&mut link.stream)?;
+                            let wants: Vec<String> =
+                                serde_json::from_slice(&asked).map_err(|e| e.to_string())?;
+                            link.receive(claims)?;
+                            link.send(&wants)
+                        });
+                    }
                     Ok(msg.device_name)
                 })();
                 match result {
@@ -380,13 +556,15 @@ fn listen(
     }
 }
 
-/// Connect to one computer and exchange copies.
+/// Connect to one computer and exchange copies. The connection comes back
+/// too when the other side goes on with attached files.
 fn exchange(
     addr: SocketAddr,
     key: &[u8; 32],
     config: &Config,
     local: SyncDoc,
-) -> Result<(String, SyncDoc), String> {
+    files: bool,
+) -> Result<(Message, Option<(TcpStream, Cipher)>), String> {
     let mut stream = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
         .map_err(|e| crate::i18n::tf!("could not connect: {error}", error = e))?;
     let _ = stream.set_read_timeout(Some(Duration::from_secs(60)));
@@ -397,6 +575,8 @@ fn exchange(
         device_name: config.device_name.clone(),
         sent: Utc::now().timestamp(),
         doc: local,
+        files,
+        wants: Vec::new(),
     };
     cipher.send(
         &mut stream,
@@ -407,7 +587,8 @@ fn exchange(
     if !fresh(reply.sent) {
         return Err(crate::i18n::t("the other computer's clock is more than a day off").into());
     }
-    Ok((reply.device_name, reply.doc))
+    let link = (files && reply.files).then_some((stream, cipher));
+    Ok((reply, link))
 }
 
 fn resolve(peer: &str, port: u16) -> Option<SocketAddr> {
@@ -434,6 +615,7 @@ fn reach_out(
     config: Config,
     shared: Arc<Mutex<Shared>>,
     tx: Sender<SyncDoc>,
+    attached: Option<Files>,
     stop: Arc<AtomicBool>,
     wake: Arc<dyn Fn() + Send + std::marker::Sync>,
 ) {
@@ -523,11 +705,28 @@ fn reach_out(
         for (id, addr, name) in due {
             let local = shared.lock().unwrap().local.clone();
             let their_rev = known.get(&id).map(|k| k.rev).unwrap_or(0);
-            match exchange(addr, &key, &config, local) {
-                Ok((name, doc)) => {
-                    let _ = tx.send(doc);
+            match exchange(addr, &key, &config, local, attached.is_some()) {
+                Ok((reply, link)) => {
+                    if let (Some((stream, cipher)), Some(files)) = (link, attached.clone()) {
+                        let claims = missing(&files, &reply.doc);
+                        let mut link = FileLink {
+                            stream,
+                            cipher,
+                            files,
+                            stop: stop.clone(),
+                            wake: wake.clone(),
+                        };
+                        let wants = reply.wants;
+                        thread::spawn(move || -> Result<(), String> {
+                            let asked = pack(&names_of(&claims))?;
+                            link.cipher.send(&mut link.stream, &asked)?;
+                            link.send(&wants)?;
+                            link.receive(claims)
+                        });
+                    }
+                    let _ = tx.send(reply.doc);
                     wake();
-                    note_peer(&shared, &name, &addr.ip().to_string(), Ok(()));
+                    note_peer(&shared, &reply.device_name, &addr.ip().to_string(), Ok(()));
                 }
                 Err(e) => note_peer(&shared, &name, &addr.to_string(), Err(e)),
             }
@@ -614,6 +813,63 @@ mod tests {
             .iter()
             .any(|t| t.title == "Renamed on A")));
         assert!(sync_a.status().peers.iter().any(|p| p.last_sync.is_some()));
+    }
+
+    fn with_file(title: &str, stored: &str) -> AppData {
+        let mut d = AppData::default();
+        let mut t = Task::new(title);
+        t.attachments.push(stored.into());
+        d.tasks.push(t);
+        d
+    }
+
+    #[test]
+    fn attached_files_follow_their_tasks_both_ways() {
+        let (home_a, home_b) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+        let write = |home: &std::path::Path, name: &str, bytes: &[u8]| {
+            std::fs::create_dir_all(home.join("attachments")).unwrap();
+            std::fs::write(home.join("attachments").join(name), bytes).unwrap();
+        };
+        let video: Vec<u8> = (0..3_500_000u32).map(|i| (i % 251) as u8).collect();
+        write(home_a.path(), "aaaaaaaa-Záznam 14.44.53.mov", &video);
+        write(home_b.path(), "bbbbbbbb-note.txt", b"from b");
+        let a = with_file("Video", "aaaaaaaa-Záznam 14.44.53.mov");
+        let b = with_file("Note", "bbbbbbbb-note.txt");
+        let files_a = Files::new(home_a.path().into());
+        let files_b = Files::new(home_b.path().into());
+        let _b = Sync::start_with_files(
+            config("b", 47397, vec![], "files"),
+            &b,
+            Some(files_b.clone()),
+            || {},
+        );
+        thread::sleep(Duration::from_millis(200));
+        let _a = Sync::start_with_files(
+            config("a", 47398, vec!["127.0.0.1:47397".into()], "files"),
+            &a,
+            Some(files_a.clone()),
+            || {},
+        );
+        let start = Instant::now();
+        while !(files_a.has("bbbbbbbb-note.txt") && files_b.has("aaaaaaaa-Záznam 14.44.53.mov")) {
+            assert!(start.elapsed() < Duration::from_secs(20), "too slow");
+            thread::sleep(Duration::from_millis(50));
+        }
+        let got = files_b.read("aaaaaaaa-Záznam 14.44.53.mov", 0, video.len());
+        assert_eq!(got.unwrap(), video);
+        assert_eq!(files_a.read("bbbbbbbb-note.txt", 0, 6).unwrap(), b"from b");
+        assert_eq!(
+            files_a.transfer("aaaaaaaa-Záznam 14.44.53.mov"),
+            Some(Transfer::Sent)
+        );
+    }
+
+    /// What versions before attached files sent and expected.
+    #[test]
+    fn older_versions_still_sync() {
+        let old = r#"{"deviceId":"o","deviceName":"Old","sent":0,"doc":{}}"#;
+        let msg: Message = serde_json::from_str(old).unwrap();
+        assert!(!msg.files && msg.wants.is_empty());
     }
 
     /// Needs a network that carries broadcasts, so it runs on request:

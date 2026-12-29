@@ -1791,3 +1791,49 @@ fn the_weekly_review_walks_its_steps_and_finishes() {
     assert_eq!(t.app().data.settings.last_review, "2026-12-07");
     assert!(!dolisty::core::review::due(&t.app().data, NaiveDate::from_ymd_opt(2026, 12, 7).unwrap()));
 }
+
+#[test]
+fn files_show_their_progress_and_whether_they_are_here() {
+    use dolisty::core::files::Transfer;
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    let source = dir.path().join("here.mov");
+    std::fs::write(&source, [0u8; 64]).unwrap();
+    let here = store.attach(&source).unwrap();
+    let away = "044efa49-Záznam obrazovky 2026-12-29 o 14.44.53.mov".to_string();
+    let mut app = App::new(demo::data(noon()), Some(store));
+    app.fixed_now = Some(noon());
+    app.view = View::Today;
+    let id = app
+        .data
+        .tasks
+        .iter()
+        .find(|t| t.title == "Finish the brand book")
+        .unwrap()
+        .id
+        .clone();
+    app.data.edit(&id, "attachments", |t| {
+        t.attachments = vec![here.clone(), away.clone()]
+    });
+    let mut t = harness(app);
+    t.click("Finish the brand book");
+    assert!(t.has("Not on this device yet"));
+    assert_eq!(t.h.query_all_by_label("Save as…").count(), 2);
+    // Opening a file that is not here says so instead of a system error.
+    let open = t.h.query_all_by_label("Open").last().unwrap();
+    open.click_accesskit();
+    t.steps();
+    assert!(t.has_text("is not on this device"));
+    let files = t.app().files.clone().unwrap();
+    files.set(
+        &here,
+        Transfer::Sending {
+            done: 16,
+            total: 64,
+        },
+    );
+    files.set(&away, Transfer::Receiving { done: 1, total: 2 });
+    t.steps();
+    assert!(t.has("Uploading 25%"));
+    assert!(t.has("Downloading 50%"));
+}

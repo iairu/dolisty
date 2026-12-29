@@ -150,7 +150,28 @@ fn create_in<T: serde::Serialize + serde::de::DeserializeOwned>(
     Some(id)
 }
 
+/// An attached file as a task shows it.
+#[derive(uniffi::Record, Clone, Debug, PartialEq)]
+pub struct AttachmentState {
+    pub here: bool,
+    /// 0 to 1 while it is on its way.
+    pub progress: Option<f32>,
+    /// "Uploading 40%", "Not on this device yet" and the like.
+    pub label: Option<String>,
+}
+
 impl State {
+    /// With cloud sync on, a new file's progress shows at once.
+    fn show_upload(&self, stored: &str) {
+        if self.cloud.is_some() {
+            let total = self.files.size(stored).unwrap_or(0);
+            self.files.set(
+                stored,
+                dolisty::core::files::Transfer::Sending { done: 0, total },
+            );
+        }
+    }
+
     pub(crate) fn checkpoint(&mut self, label: &str) {
         self.history.checkpoint(label, &self.data);
     }
@@ -994,6 +1015,7 @@ impl Dolisty {
         s.data.task(&id)?;
         let stored = s.store.attach(std::path::Path::new(&path)).ok()?;
         s.checkpoint(text("Edit task"));
+        s.show_upload(&stored);
         let name = stored.clone();
         s.data
             .edit(&id, "attachments", |t| t.attachments.push(name));
@@ -1006,6 +1028,7 @@ impl Dolisty {
         s.data.task(&id)?;
         let stored = s.store.attach_bytes(&name, &bytes).ok()?;
         s.checkpoint(text("Edit task"));
+        s.show_upload(&stored);
         let n = stored.clone();
         s.data.edit(&id, "attachments", |t| t.attachments.push(n));
         s.commit();
@@ -1019,6 +1042,24 @@ impl Dolisty {
             .attachment_path(&stored)
             .to_string_lossy()
             .into_owned()
+    }
+
+    /// Whether an attached file is on this device, and how far it is on
+    /// its way to or from the others.
+    pub fn attachment_state(&self, stored: String) -> AttachmentState {
+        let s = self.lock();
+        AttachmentState {
+            here: s.files.has(&stored),
+            progress: s.files.transfer(&stored).and_then(|t| t.fraction()),
+            label: s.files.label(&stored),
+        }
+    }
+
+    /// Fetch a file that is not here yet. Returns what to tell the person.
+    pub fn fetch_attachment(&self, stored: String) -> String {
+        let s = self.lock();
+        s.files
+            .explain_missing(&stored, s.cloud.is_some(), s.sync.is_some())
     }
 
     pub fn detach(&self, id: String, stored: String) -> bool {

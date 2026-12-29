@@ -32,7 +32,7 @@ description: 通过你自己的 Dropbox 或 WebDAV 存储（Nextcloud、NAS）�
 <li>Dolisty 在该文件夹中只保存一个文件：<code>dolisty.sync</code>。</li>
 <li>每台设备每 30 秒以及在你做出更改几秒后读取它，与自己的任务合并（每条记录以最新的修改为准），并且只有在期间没有其他设备写入时才写回。</li>
 <li>口令错误的设备会拒绝该文件，并且绝不会覆盖它。</li>
-<li>设置和附加的文件不会同步。登录信息保存在该设备的设置中。</li>
+<li>附加的文件也会以加密形式在 <code>dolisty.files</code> 文件夹中同步。登录信息保存在该设备的设置中。</li>
 <li><span class="path">关闭并退出登录</span> 会停止同步并忘记登录信息；你的任务会保留在设备上。</li>
 </ul>
 
