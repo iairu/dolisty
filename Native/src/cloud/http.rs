@@ -14,6 +14,8 @@ pub struct Request {
     /// Follow redirects (the desktop app). CalDAV follows them itself, to
     /// keep the method and the sign-in across them.
     pub follow: bool,
+    /// Longer than the usual minute, for a piece of an attached file.
+    pub patient: bool,
 }
 
 impl Request {
@@ -24,6 +26,7 @@ impl Request {
             headers: Vec::new(),
             body: Vec::new(),
             follow: true,
+            patient: false,
         }
     }
     pub fn form(url: &str, body: String) -> Request {
@@ -94,7 +97,16 @@ mod imp {
             builder = builder.header(k, v);
         }
         let request = builder.body(req.body).map_err(|e| e.to_string())?;
-        let mut response = agent(req.follow).run(request).map_err(|e| match e {
+        let agent = agent(req.follow);
+        let request = agent
+            .configure_request(request)
+            .timeout_global(Some(Duration::from_secs(if req.patient {
+                300
+            } else {
+                60
+            })))
+            .build();
+        let mut response = agent.run(request).map_err(|e| match e {
             ureq::Error::Io(e) => e.to_string(),
             e => e.to_string(),
         })?;

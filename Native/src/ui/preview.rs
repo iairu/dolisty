@@ -5,6 +5,7 @@ use super::app::App;
 use super::tasks::file_label;
 use super::theme;
 use super::widgets;
+use crate::core::files::Transfer;
 use crate::i18n::{t, tf};
 use eframe::egui::{self, vec2, CornerRadius, Id, Sense, TextureHandle, Ui};
 use std::collections::HashMap;
@@ -70,6 +71,18 @@ fn load_text(bytes: &[u8]) -> Option<String> {
     (bad * 20 < text.len().max(1)).then_some(text)
 }
 
+/// Copy a file over whatever is at `path`. Saving a file onto itself
+/// leaves it alone (a plain copy would empty it).
+#[cfg(not(target_arch = "wasm32"))]
+fn save_copy(source: &Path, path: &Path) -> std::io::Result<()> {
+    let same = std::fs::canonicalize(path)
+        .is_ok_and(|p| std::fs::canonicalize(source).is_ok_and(|s| s == p));
+    if same {
+        return Ok(());
+    }
+    std::fs::copy(source, path).map(|_| ())
+}
+
 impl App {
     fn preview_image(&mut self, ctx: &egui::Context, stored: &str) -> Option<TextureHandle> {
         let store = self.store.as_ref()?;
@@ -89,31 +102,131 @@ impl App {
             .clone()
     }
 
+    /// Put a file that was just attached on its task. With cloud sync on,
+    /// its progress bar shows at once.
+    pub(crate) fn attached(&mut self, task: &str, stored: String) {
+        if let (Some(files), true) = (&self.files, self.cloud.is_some()) {
+            let total = files.size(&stored).unwrap_or(0);
+            files.set(&stored, Transfer::Sending { done: 0, total });
+        }
+        self.edit_task(task, "attachments", |t| t.attachments.push(stored));
+    }
+
+    /// Once per frame: show files that came in from another device.
+    pub(crate) fn attached_tick(&mut self, ctx: &egui::Context) {
+        let Some(files) = self.files.clone() else {
+            return;
+        };
+        for name in files.take_arrived() {
+            self.forget_preview(&name);
+        }
+        #[cfg(target_arch = "wasm32")]
+        for (name, bytes) in files.take_ready() {
+            if let Err(e) =
+                crate::web::download(file_label(&name), &bytes, "application/octet-stream")
+            {
+                self.toast(e);
+            }
+        }
+        if files.moving() {
+            ctx.request_repaint_after(std::time::Duration::from_millis(500));
+        }
+    }
+
+    /// Whether the file is on this device. If not, ask for it and say so.
+    fn file_is_here(&mut self, stored: &str) -> bool {
+        let Some(files) = &self.files else {
+            return false;
+        };
+        if files.has(stored) {
+            return true;
+        }
+        let why = files.explain_missing(stored, self.cloud.is_some(), self.sync.is_some());
+        // The browser's Download button fetches the file; its bar shows.
+        if !crate::WEB || self.cloud.is_none() {
+            self.toast(why);
+        }
+        false
+    }
+
     /// Open an attached file in its own app; in the browser, download it.
     pub(crate) fn open_attachment(&mut self, stored: &str) {
+        if !self.file_is_here(stored) {
+            return;
+        }
         let Some(store) = &self.store else {
             return;
         };
         #[cfg(target_arch = "wasm32")]
-        {
-            let label = crate::core::store::attachment_label(stored).to_string();
-            match store.read_attachment(stored) {
-                Some(bytes) => {
-                    if let Err(e) = crate::web::download(&label, &bytes, "application/octet-stream")
-                    {
-                        self.toast(e);
-                    }
-                }
-                None => self.toast(format!("{label} is no longer in this browser.")),
+        if let Some(bytes) = store.read_attachment(stored) {
+            if let Err(e) =
+                crate::web::download(file_label(stored), &bytes, "application/octet-stream")
+            {
+                self.toast(e);
             }
         }
         #[cfg(not(target_arch = "wasm32"))]
-        {
-            let path = store.attachment_path(stored);
-            if let Err(e) = open::that(&path) {
-                self.toast(format!("Could not open {}: {e}", path.display()));
-            }
+        if open::that(store.attachment_path(stored)).is_err() {
+            // The system's own words are a page of script on Windows.
+            self.toast(tf!(
+                "No app could open {name}. Save it with Save as… and open it from there.",
+                name = file_label(stored)
+            ));
         }
+    }
+
+    /// Save a copy of an attached file where the person picks.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) fn save_attachment(&mut self, stored: &str) {
+        if !self.file_is_here(stored) {
+            return;
+        }
+        let Some(source) = self.store.as_ref().map(|s| s.attachment_path(stored)) else {
+            return;
+        };
+        let name = source
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let Some(path) = rfd::FileDialog::new()
+            .set_file_name(file_label(&name))
+            .save_file()
+        else {
+            return;
+        };
+        match save_copy(&source, &path) {
+            Ok(()) => self.toast(tf!("Saved to {path}.", path = path.display())),
+            Err(e) => self.toast(tf!(
+                "Could not write {path}: {error}",
+                path = path.display(),
+                error = e
+            )),
+        }
+    }
+
+    /// Under a file: how far it is on its way, or why it is not here.
+    pub(crate) fn attachment_progress(&self, ui: &mut Ui, stored: &str) {
+        let Some(files) = &self.files else {
+            return;
+        };
+        let p = self.pal;
+        let Some(text) = files.label(stored) else {
+            return;
+        };
+        let transfer = files.transfer(stored);
+        if let Some(fraction) = transfer.as_ref().and_then(Transfer::fraction) {
+            ui.add(
+                egui::ProgressBar::new(fraction)
+                    .desired_height(5.0)
+                    .corner_radius(CornerRadius::same(3))
+                    .fill(p.accent),
+            );
+        }
+        ui.label(
+            egui::RichText::new(text)
+                .font(theme::body(12.0))
+                .color(p.muted),
+        );
     }
 
     /// Forget a file's preview, after it was removed.
@@ -214,6 +327,10 @@ impl App {
                         {
                             self.open_attachment(&stored);
                         }
+                        #[cfg(not(target_arch = "wasm32"))]
+                        if ui.button(t("Save as…")).clicked() {
+                            self.save_attachment(&stored);
+                        }
                     });
                 });
                 ui.add_space(6.0);
@@ -258,6 +375,18 @@ mod tests {
         assert_eq!(kind("notes.md"), Kind::Text);
         assert_eq!(kind("budget.pdf"), Kind::Other);
         assert_eq!(kind("no-extension"), Kind::Other);
+    }
+
+    #[test]
+    fn saving_a_file_copies_it_and_never_empties_it() {
+        let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("a.txt");
+        std::fs::write(&source, "kept").unwrap();
+        let copy = dir.path().join("b.txt");
+        save_copy(&source, &copy).unwrap();
+        save_copy(&source, &source).unwrap();
+        assert_eq!(std::fs::read(&copy).unwrap(), b"kept");
+        assert_eq!(std::fs::read(&source).unwrap(), b"kept");
     }
 
     #[test]

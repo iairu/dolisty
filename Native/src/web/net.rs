@@ -65,6 +65,14 @@ impl Sync {
     pub fn start(config: Config, _data: &AppData, _wake: impl Fn() + 'static) -> Sync {
         Sync { config }
     }
+    pub fn start_with_files(
+        config: Config,
+        data: &AppData,
+        _files: Option<crate::core::files::Files>,
+        wake: impl Fn() + 'static,
+    ) -> Sync {
+        Sync::start(config, data, wake)
+    }
     pub fn publish(&mut self, _data: &AppData) {}
     pub fn received(&self) -> Vec<SyncDoc> {
         Vec::new()

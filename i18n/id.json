@@ -1461,5 +1461,16 @@
   ],
   "{n} subtasks": [
     "{n} subtugas"
-  ]
+  ],
+  "Downloading {percent}%": "Mengunduh {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Tidak ada aplikasi yang bisa membuka {name}. Simpan dengan Simpan sebagai… lalu buka dari sana.",
+  "Not on this device yet": "Belum ada di perangkat ini",
+  "Not transferred yet: {error}": "Belum ditransfer: {error}",
+  "Save as…": "Simpan sebagai…",
+  "Saved to {path}.": "Disimpan ke {path}.",
+  "The storage did not take the file. It may be full.": "Penyimpanan tidak menerima berkas ini. Mungkin sudah penuh.",
+  "Uploaded": "Terunggah",
+  "Uploading {percent}%": "Mengunggah {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} belum ada di perangkat ini. Berkas akan datang sendiri selama Dolisty terbuka di sini dan di perangkat tempat Anda melampirkannya.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} tidak ada di perangkat ini. Aktifkan sinkronisasi di sini dan di perangkat tempat Anda melampirkannya untuk membawanya ke sini."
 }

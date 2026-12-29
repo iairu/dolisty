@@ -1710,5 +1710,16 @@
     "{n} مهام فرعية",
     "{n} مهمة فرعية",
     "{n} مهمة فرعية"
-  ]
+  ],
+  "Downloading {percent}%": "جارٍ التنزيل {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "لم يتمكن أي تطبيق من فتح {name}. احفظه عبر حفظ باسم… وافتحه من هناك.",
+  "Not on this device yet": "ليس على هذا الجهاز بعد",
+  "Not transferred yet: {error}": "لم يُنقل بعد: {error}",
+  "Save as…": "حفظ باسم…",
+  "Saved to {path}.": "تم الحفظ في {path}.",
+  "The storage did not take the file. It may be full.": "لم تقبل وحدة التخزين الملف. قد تكون ممتلئة.",
+  "Uploaded": "تم الرفع",
+  "Uploading {percent}%": "جارٍ الرفع {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} ليس على هذا الجهاز بعد. سيصل تلقائيًا ما دام Dolisty مفتوحًا هنا وعلى الجهاز الذي أرفقته منه.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} ليس على هذا الجهاز. لإحضاره، فعّل المزامنة هنا وعلى الجهاز الذي أرفقته منه."
 }

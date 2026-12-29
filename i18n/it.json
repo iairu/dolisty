@@ -1554,5 +1554,16 @@
   "{n} subtasks": [
     "{n} sottoattività",
     "{n} sottoattività"
-  ]
+  ],
+  "Downloading {percent}%": "Download: {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Nessuna app è riuscita ad aprire {name}. Salvalo con Salva con nome… e aprilo da lì.",
+  "Not on this device yet": "Non ancora su questo dispositivo",
+  "Not transferred yet: {error}": "Non ancora trasferito: {error}",
+  "Save as…": "Salva con nome…",
+  "Saved to {path}.": "Salvato in {path}.",
+  "The storage did not take the file. It may be full.": "Lo spazio di archiviazione non ha accettato il file. Potrebbe essere pieno.",
+  "Uploaded": "Caricato",
+  "Uploading {percent}%": "Caricamento: {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} non è ancora su questo dispositivo. Arriva da solo mentre Dolisty è aperto qui e sul dispositivo su cui l’hai allegato.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} non è su questo dispositivo. Attiva la sincronizzazione qui e sul dispositivo su cui l’hai allegato per averlo anche qui."
 }

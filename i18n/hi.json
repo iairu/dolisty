@@ -1554,5 +1554,16 @@
   "{n} subtasks": [
     "{n} उप-कार्य",
     "{n} उप-कार्य"
-  ]
+  ],
+  "Downloading {percent}%": "डाउनलोड हो रहा है {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "कोई ऐप {name} नहीं खोल सका। इसे इस रूप में सहेजें… से सहेजें और वहाँ से खोलें।",
+  "Not on this device yet": "अभी इस डिवाइस पर नहीं है",
+  "Not transferred yet: {error}": "अभी स्थानांतरित नहीं हुआ: {error}",
+  "Save as…": "इस रूप में सहेजें…",
+  "Saved to {path}.": "{path} में सहेजा गया।",
+  "The storage did not take the file. It may be full.": "स्टोरेज ने फ़ाइल स्वीकार नहीं की। हो सकता है वह भरा हो।",
+  "Uploaded": "अपलोड हो गया",
+  "Uploading {percent}%": "अपलोड हो रहा है {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} अभी इस डिवाइस पर नहीं है। जब तक Dolisty यहाँ और उस डिवाइस पर खुला है जिस पर आपने इसे जोड़ा था, यह अपने आप आ जाएगी।",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} इस डिवाइस पर नहीं है। इसे लाने के लिए यहाँ और उस डिवाइस पर सिंक चालू करें जिस पर आपने इसे जोड़ा था।"
 }

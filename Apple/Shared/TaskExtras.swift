@@ -377,8 +377,12 @@ struct AttachmentsSection: View {
     let taskId: String
     @State private var importing = false
     @State private var preview: URL?
+    /// Goes up while a file is on its way, to draw its progress.
+    @State private var beat = 0
+    private let clock = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     #if os(iOS)
     @State private var photos = false
+    @State private var saving: SavedCopy?
     #endif
 
     var body: some View {
@@ -386,21 +390,32 @@ struct AttachmentsSection: View {
         Section(T("Files")) {
             ForEach(files, id: \.self) { stored in
                 let url = URL(fileURLWithPath: model.core.attachmentPath(stored: stored))
-                Button { preview = url } label: {
+                let _ = beat
+                let state = model.core.attachmentState(stored: stored)
+                Button { ifHere(stored) { preview = url } } label: {
                     HStack(spacing: 10) {
                         Thumbnail(url: url)
-                        Text(displayName(stored))
-                            .lineLimit(1)
-                            .foregroundColor(.primary)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(displayName(stored))
+                                .lineLimit(1)
+                                .foregroundColor(.primary)
+                            if let progress = state.progress {
+                                ProgressView(value: Double(progress))
+                            }
+                            if let label = state.label {
+                                Text(label).font(.caption).foregroundColor(.secondary)
+                            }
+                        }
                         Spacer()
                     }
                 }
                 .buttonStyle(.plain)
                 .contextMenu {
-                    Button { preview = url } label: { Label(T("Preview {name}", ["name": displayName(stored)]), systemImage: "eye") }
+                    Button { ifHere(stored) { preview = url } } label: { Label(T("Preview {name}", ["name": displayName(stored)]), systemImage: "eye") }
                     #if os(macOS)
-                    Button { NSWorkspace.shared.open(url) } label: { Label(T("Open in its app"), systemImage: "arrow.up.forward.app") }
+                    Button { ifHere(stored) { NSWorkspace.shared.open(url) } } label: { Label(T("Open in its app"), systemImage: "arrow.up.forward.app") }
                     #endif
+                    Button { ifHere(stored) { save(stored, url) } } label: { Label(T("Save as…"), systemImage: "square.and.arrow.down") }
                     Button(role: .destructive) { detach(stored) } label: { Label(T("Remove"), systemImage: "trash") }
                 }
                 .swipeActions {
@@ -427,11 +442,51 @@ struct AttachmentsSection: View {
             if added > 0 { model.changed() }
         }
         .quickLookPreview($preview)
+        .onReceive(clock) { _ in
+            if files.contains(where: { model.core.attachmentState(stored: $0).label != nil }) { beat += 1 }
+        }
         #if os(iOS)
+        .sheet(item: $saving) { copy in SaveFile(copy: copy) }
         .sheet(isPresented: $photos) {
             PhotoPicker { name, data in
                 if model.core.attachBytes(id: taskId, name: name, bytes: data) != nil { model.changed() }
             }
+        }
+        #endif
+    }
+
+    /// Do something with a file, or say that it is not here yet.
+    private func ifHere(_ stored: String, _ action: () -> Void) {
+        if model.core.attachmentState(stored: stored).here {
+            action()
+        } else {
+            model.toast(model.core.fetchAttachment(stored: stored))
+            beat += 1
+        }
+    }
+
+    /// Save a copy, under its own name, where the person picks.
+    private func save(_ stored: String, _ url: URL) {
+        #if os(macOS)
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = displayName(stored)
+        guard panel.runModal() == .OK, let target = panel.url else { return }
+        do {
+            // The panel has asked before replacing a file.
+            if FileManager.default.fileExists(atPath: target.path) { try FileManager.default.removeItem(at: target) }
+            try FileManager.default.copyItem(at: url, to: target)
+        } catch {
+            model.toast(error.localizedDescription)
+        }
+        #else
+        do {
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let copy = folder.appendingPathComponent(displayName(stored))
+            try FileManager.default.copyItem(at: url, to: copy)
+            saving = SavedCopy(url: copy)
+        } catch {
+            model.toast(error.localizedDescription)
         }
         #endif
     }
@@ -449,6 +504,25 @@ struct AttachmentsSection: View {
         return name
     }
 }
+
+#if os(iOS)
+/// A copy with the file's own name, handed to the system's save sheet.
+private struct SavedCopy: Identifiable {
+    let url: URL
+    var id: String { url.path }
+}
+
+/// The Files app's "save to" sheet.
+private struct SaveFile: UIViewControllerRepresentable {
+    let copy: SavedCopy
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        UIDocumentPickerViewController(forExporting: [copy.url], asCopy: false)
+    }
+
+    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+}
+#endif
 
 /// A small picture of an image file, or its kind's symbol.
 private struct Thumbnail: View {
