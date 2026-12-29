@@ -625,6 +625,9 @@ fn pasted_lists_focus_habits_stats_and_mind_maps() {
     app.toggle(trip.id.clone());
     let st = app.stats(14);
     assert_eq!(st.focus_minutes, 25);
+    assert_eq!((app.focus_length(true), app.focus_length(false)), (25, 5));
+    assert!(app.patch_settings(r#"{"focusMinutes":50,"breakMinutes":0}"#.into()));
+    assert_eq!((app.focus_length(true), app.focus_length(false)), (50, 1));
     assert_eq!(st.per_day.len(), 14);
     assert!(app
         .achievements()

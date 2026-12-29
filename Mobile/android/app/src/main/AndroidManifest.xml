@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- Reminders -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The running timer as a Live Update (Android 16 and newer) -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Location reminders: asked for only when the first one is set -->
@@ -103,7 +105,7 @@
         <receiver android:name=".PlaceReceiver" android:exported="false" />
         <receiver android:name=".DoneReceiver" android:exported="false" />
         <receiver android:name=".SnoozeReceiver" android:exported="false" />
-        <receiver android:name=".ui.FocusReceiver" android:exported="false" />
+        <receiver android:name=".TimerReceiver" android:exported="false" />
         <!-- Attachments opened in other apps -->
         <provider
             android:name="androidx.core.content.FileProvider"

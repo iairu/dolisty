@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
     private fun handle(intent: Intent?) {
         intent ?: return
         intent.getStringExtra(Reminders.EXTRA_TASK)?.let { state.openTask(it) }
+        intent.getStringExtra(LiveTimer.EXTRA_PAGE)?.let { state.show(it) }
         if (intent.getBooleanExtra(Demo.EXTRA, false)) {
             val id = Demo.seed(state.core)
             state.changed()

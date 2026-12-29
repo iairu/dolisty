@@ -1,6 +1,7 @@
 package app.dolisty
 
 import android.app.Application
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -9,6 +10,9 @@ import android.provider.Settings
 import app.dolisty.core.Dolisty
 import app.dolisty.core.dataLocked
 import app.dolisty.core.openLocked
+import app.dolisty.ui.Focus
+import app.dolisty.ui.T
+import app.dolisty.ui.TaskTimer
 import java.io.File
 
 /** Opens the Rust core once per process and keeps the system's reminders in step with it. */
@@ -40,6 +44,7 @@ class DolistyApp : Application() {
         app.dolisty.ui.Texts.core = core
         AppLock.locked = needsPasscode || core.lockEnabled()
         createChannels()
+        Focus.restore(this)
         // The watch gets today's tasks from the start.
         if (!needsPasscode) WearLink.update(this)
     }
@@ -63,6 +68,8 @@ class DolistyApp : Application() {
         Places.register(this, core)
         runCatching { TodayWidget.refresh(this) }
         WearLink.update(this)
+        Focus.refresh(this)
+        TaskTimer.refresh(this)
     }
 
     private fun deviceName(): String {
@@ -82,11 +89,25 @@ class DolistyApp : Application() {
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_PLACES, getString(R.string.channel_places), NotificationManager.IMPORTANCE_HIGH),
         )
+        // The live timers: silent, but listed with the notifications that
+        // are not, so they stay on the lock screen.
+        for ((id, name) in listOf(CHANNEL_FOCUS to T("Focus timer"), CHANNEL_TIMER to T("Time spent"))) {
+            nm.createNotificationChannel(
+                NotificationChannel(id, name, NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    setSound(null, null)
+                    enableVibration(false)
+                    setShowBadge(false)
+                    lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                },
+            )
+        }
     }
 
     companion object {
         const val CHANNEL_REMINDERS = "reminders"
         const val CHANNEL_PLACES = "places"
+        const val CHANNEL_FOCUS = "focus"
+        const val CHANNEL_TIMER = "task-timer"
 
         fun of(context: Context): DolistyApp = context.applicationContext as DolistyApp
     }

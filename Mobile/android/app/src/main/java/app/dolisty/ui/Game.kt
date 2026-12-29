@@ -1,9 +1,6 @@
 package app.dolisty.ui
 
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.media.AudioManager
 import android.media.ToneGenerator
 import androidx.compose.animation.core.Animatable
@@ -75,10 +72,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.app.NotificationCompat
 import app.dolisty.DolistyApp
-import app.dolisty.R
-import app.dolisty.Reminders
+import app.dolisty.LiveTimer
 import app.dolisty.core.DayCount
 import kotlin.math.cos
 import kotlin.math.sin
@@ -92,8 +87,9 @@ fun mmss(ms: Long): String {
 
 /**
  * The focus timer: a work period, then a break. Finished work periods are
- * kept as focus sessions (and earn karma); the timer runs across screens,
- * and its end shows as a notification when the app is away.
+ * kept as focus sessions (and earn karma). The timer runs across screens and
+ * with the app closed: its state is kept on this phone, an alarm ends the
+ * period, and [LiveTimer] shows it on the lock screen and in the shade.
  */
 object Focus {
     var work by mutableStateOf(true)
@@ -102,8 +98,15 @@ object Focus {
     var banked by mutableLongStateOf(0L)
         private set
     var taskId by mutableStateOf<String?>(null)
+        private set
     var now by mutableLongStateOf(System.currentTimeMillis())
         private set
+
+    /** Its notification was swiped away: it stays away until the timer is started again. */
+    private var dismissed = false
+
+    /** The open screens, while the app is in front: a period's end shows there instead of as a notification. */
+    var onScreen: AppState? = null
 
     val running get() = startedAt != null
     val active get() = running || banked > 0
@@ -115,107 +118,187 @@ object Focus {
         return 60_000L * (if (work) p.focusLength else p.breakLength)
     }
 
+    /** The same without the screens. */
+    private fun length(app: DolistyApp): Long = 60_000L * app.core.focusLength(work).toLong()
+
     fun left(state: AppState): Long = maxOf(0L, length(state) - elapsed())
 
-    fun toggle(state: AppState) {
+    /** Start a period, or carry on with a paused one. */
+    fun start(app: DolistyApp) {
+        if (running) return
         now = System.currentTimeMillis()
-        val started = startedAt
-        if (started != null) {
-            banked += now - started
-            startedAt = null
-            cancelNotice(state.app)
-        } else {
-            startedAt = now
-            scheduleNotice(state)
-        }
+        startedAt = now
+        dismissed = false
+        LiveTimer.clearEnd(app)
+        update(app)
     }
 
-    fun reset(state: AppState) {
+    fun pause(app: DolistyApp) {
+        val started = startedAt ?: return
+        now = System.currentTimeMillis()
+        banked += maxOf(0L, now - started)
+        startedAt = null
+        update(app)
+    }
+
+    fun toggle(app: DolistyApp) = if (running) pause(app) else start(app)
+
+    fun reset(app: DolistyApp) {
         startedAt = null
         banked = 0
-        cancelNotice(state.app)
+        update(app)
+    }
+
+    /** What the period is for; null for no task. */
+    fun pick(app: DolistyApp, id: String?) {
+        taskId = id
+        update(app)
     }
 
     fun focusOn(state: AppState, id: String) {
         taskId = id
         work = true
-        reset(state)
-        toggle(state)
+        reset(state.app)
+        start(state.app)
         state.show("page:focus")
     }
 
     /** Skip to the break, or skip the break. */
-    fun skip(state: AppState) {
-        reset(state)
+    fun skip(app: DolistyApp) {
         work = !work
+        reset(app)
     }
 
-    /** Called every second while the app is on screen. */
-    fun check(state: AppState) {
+    /** Called every second while the app is on screen, and by the alarm at the period's end. */
+    fun check(app: DolistyApp) {
         now = System.currentTimeMillis()
-        if (!running || elapsed() < length(state)) return
-        val minutes = ((length(state) + 30_000) / 60_000).toInt()
+        // The locked stand-in data has no place for the finished period yet.
+        if (!running || app.needsPasscode) return
+        val length = onScreen?.let { length(it) } ?: length(app)
+        if (elapsed() < length) return
+        val minutes = (length / 60_000).toInt()
         val finished = work
-        reset(state)
-        val prefs = state.data.prefs
+        work = !work
+        reset(app)
+        if (finished) app.core.addFocus(taskId, minutes.toUInt())
+        val screen = onScreen
+        if (screen == null) {
+            if (finished) {
+                app.onOutsideChange?.invoke()
+                app.refreshSystem()
+            }
+            LiveTimer.showEnd(app, finished, minutes)
+            return
+        }
+        val prefs = screen.data.prefs
+        if (finished) screen.changed()
         if (prefs.notificationSound) Sounds.reminder()
-        if (finished) {
-            state.core.addFocus(taskId, minutes.toUInt())
-            state.changed()
-            work = false
-            state.toast(
-                if (prefs.gameMode) T("Focus done: {minutes} minutes, +{karma} karma. Time for a break.", "minutes" to minutes.toString(), "karma" to "5")
-                else T("Focus done: {minutes} minutes. Time for a break.", "minutes" to minutes.toString()),
-            )
-        } else {
-            work = true
-            state.toast(T("Break over. Ready for the next focus period."))
+        screen.toast(
+            if (!finished) T("Break over. Ready for the next focus period.")
+            else if (prefs.gameMode) T("Focus done: {minutes} minutes, +{karma} karma. Time for a break.", "minutes" to minutes.toString(), "karma" to "5")
+            else T("Focus done: {minutes} minutes. Time for a break.", "minutes" to minutes.toString()),
+        )
+    }
+
+    /** A button on the timer's notification, or its removal. */
+    fun act(app: DolistyApp, action: String) {
+        val was = running
+        check(app)
+        // The period ended just before the tap: its end shows instead.
+        if (was && !running) return
+        when (action) {
+            LiveTimer.START -> start(app)
+            LiveTimer.PAUSE -> pause(app)
+            LiveTimer.STOP -> reset(app)
+            LiveTimer.SKIP -> {
+                skip(app)
+                start(app)
+            }
+            LiveTimer.DISMISSED -> {
+                dismissed = true
+                save(app)
+            }
         }
     }
 
-    /** When the app comes back, a period that ended while it was away is finished. */
-    fun catchUp(state: AppState) = check(state)
+    // -- Kept on this phone, so the timer outlives the app's process ---------
 
-    private fun pending(context: Context, title: String = "", body: String = ""): PendingIntent = PendingIntent.getBroadcast(
-        context, 7301,
-        Intent(context, FocusReceiver::class.java).putExtra("title", title).putExtra("body", body),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-    )
+    private fun store(app: DolistyApp) = app.getSharedPreferences("focus", Context.MODE_PRIVATE)
 
-    private fun scheduleNotice(state: AppState) {
-        val context = state.app
-        val title = if (work) T("Focus") else T("Break")
-        val body = if (work) T("Focus done: {minutes} minutes. Time for a break.", "minutes" to (length(state) / 60_000).toString())
-        else T("Break over. Ready for the next focus period.")
-        val at = System.currentTimeMillis() + left(state)
-        context.getSystemService(AlarmManager::class.java)
-            ?.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(context, title, body))
+    private fun save(app: DolistyApp) {
+        store(app).edit()
+            .putBoolean("work", work)
+            .putLong("startedAt", startedAt ?: 0L)
+            .putLong("banked", banked)
+            .putString("task", taskId)
+            .putBoolean("dismissed", dismissed)
+            .apply()
     }
 
-    private fun cancelNotice(context: Context) {
-        context.getSystemService(AlarmManager::class.java)?.cancel(pending(context))
+    fun restore(app: DolistyApp) {
+        val s = store(app)
+        work = s.getBoolean("work", true)
+        startedAt = s.getLong("startedAt", 0L).takeIf { it > 0 }
+        banked = s.getLong("banked", 0L)
+        taskId = s.getString("task", null)
+        dismissed = s.getBoolean("dismissed", false)
+    }
+
+    private fun update(app: DolistyApp) {
+        save(app)
+        refresh(app)
+    }
+
+    /** Bring the alarm and the notification in step with the timer, also after a restart or a change in Settings. */
+    fun refresh(app: DolistyApp) {
+        if (app.needsPasscode) return
+        val left = if (active) maxOf(0L, length(app) - banked - (startedAt?.let { System.currentTimeMillis() - it } ?: 0L)) else 0L
+        LiveTimer.schedule(app, if (running) System.currentTimeMillis() + left else null)
+        if (active && !dismissed) {
+            LiveTimer.showFocus(app, work, running, left, taskId?.let { app.core.task(it)?.title })
+        } else {
+            LiveTimer.clearFocus(app)
+        }
     }
 }
 
-/** The end of a focus period or break, while the app is away. */
-class FocusReceiver : android.content.BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        if (!Reminders.canNotify(context)) return
-        val n = NotificationCompat.Builder(context, DolistyApp.CHANNEL_REMINDERS)
-            .setSmallIcon(R.drawable.ic_notify)
-            .setColor(0xFFE8321F.toInt())
-            .setContentTitle(intent.getStringExtra("title") ?: "Dolisty")
-            .setContentText(intent.getStringExtra("body") ?: "")
-            .setAutoCancel(true)
-            .setContentIntent(
-                PendingIntent.getActivity(
-                    context, 7302,
-                    Intent(context, app.dolisty.MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
-                    PendingIntent.FLAG_IMMUTABLE,
-                ),
-            )
-            .build()
-        context.getSystemService(android.app.NotificationManager::class.java).notify(7303, n)
+/**
+ * The start/stop timer of a task (Time spent), when it was started on this
+ * phone: one started on another device is that device's to show, as this
+ * phone may not hear for hours that it stopped.
+ */
+object TaskTimer {
+    private fun store(app: DolistyApp) = app.getSharedPreferences("task-timer", Context.MODE_PRIVATE)
+
+    fun start(app: DolistyApp, id: String): Boolean {
+        if (!app.core.startTimer(id)) return false
+        store(app).edit().putString("task", id).putBoolean("dismissed", false).apply()
+        return true
+    }
+
+    fun act(app: DolistyApp, action: String) {
+        val id = store(app).getString("task", null) ?: return
+        when (action) {
+            LiveTimer.STOP -> {
+                app.core.stopTimer(id)
+                app.onOutsideChange?.invoke()
+                app.refreshSystem()
+            }
+            LiveTimer.DISMISSED -> store(app).edit().putBoolean("dismissed", true).apply()
+        }
+    }
+
+    /** After any change: show the timer, or take it away once it stopped. */
+    fun refresh(app: DolistyApp) {
+        val id = store(app).getString("task", null) ?: return
+        val task = app.core.task(id)
+        val started = task?.timerStarted
+        if (started == null) {
+            store(app).edit().clear().apply()
+            LiveTimer.clearTask(app)
+        } else if (!store(app).getBoolean("dismissed", false)) {
+            LiveTimer.showTask(app, id, task.title, started * 1000)
+        }
     }
 }
 
@@ -256,11 +339,11 @@ fun FocusPage(state: AppState) {
                     Text(mmss(left), fontSize = 44.sp, fontWeight = FontWeight.Light)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { Focus.toggle(state) }) {
+                    Button(onClick = { Focus.toggle(state.app) }) {
                         Text(if (Focus.running) T("Pause") else if (Focus.banked > 0) T("Carry on") else T("Start"))
                     }
-                    OutlinedButton(onClick = { Focus.reset(state) }) { Text(T("Reset")) }
-                    OutlinedButton(onClick = { Focus.skip(state) }) { Text(if (Focus.work) T("Skip to break") else T("Skip break")) }
+                    OutlinedButton(onClick = { Focus.reset(state.app) }) { Text(T("Reset")) }
+                    OutlinedButton(onClick = { Focus.skip(state.app) }) { Text(if (Focus.work) T("Skip to break") else T("Skip break")) }
                 }
             }
         }
@@ -271,9 +354,9 @@ fun FocusPage(state: AppState) {
                     Text(Focus.taskId?.let { data.task(it)?.title } ?: T("No task"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 DropdownMenu(expanded = picking, onDismissRequest = { picking = false }) {
-                    DropdownMenuItem(text = { Text(T("No task")) }, onClick = { Focus.taskId = null; picking = false })
+                    DropdownMenuItem(text = { Text(T("No task")) }, onClick = { Focus.pick(state.app, null); picking = false })
                     for (t in candidates.take(40)) {
-                        DropdownMenuItem(text = { Text(t.title, maxLines = 1) }, onClick = { Focus.taskId = t.id; picking = false })
+                        DropdownMenuItem(text = { Text(t.title, maxLines = 1) }, onClick = { Focus.pick(state.app, t.id); picking = false })
                     }
                 }
             }

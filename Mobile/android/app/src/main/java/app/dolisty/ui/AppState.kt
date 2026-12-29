@@ -277,10 +277,13 @@ class AppState(val app: DolistyApp) {
     /** On screen: sync runs and is polled; off screen: it stops. */
     fun setActive(active: Boolean) {
         ticker?.cancel()
+        Focus.onScreen = if (active) this else null
         scope.launch(Dispatchers.IO) { core.setActive(active) }
         if (!active) return
         if (core.planDayDue()) planning = true
-        Focus.catchUp(this)
+        // A period that ended while the app was away is finished.
+        Focus.check(app)
+        Focus.refresh(app)
         ticker = scope.launch {
             while (isActive) {
                 val changed = withContext(Dispatchers.IO) { core.tick() }
@@ -288,7 +291,7 @@ class AppState(val app: DolistyApp) {
                     changed()
                     CalendarFeeds.refreshSynced(this@AppState)
                 }
-                Focus.check(this@AppState)
+                Focus.check(app)
                 delay(1000)
             }
         }
