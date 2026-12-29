@@ -322,7 +322,7 @@ fn own_dropbox_app_key() {
     assert!(!app.dropbox_sign_in_url().contains("abc123def456ghi"));
 }
 
-/// A WebDAV folder that keeps its files in memory, with ETags and If-Match, enough
+/// A WebDAV folder that keeps its files in memory, with ETags, If-Match and If-None-Match, enough
 /// for two phones to sync through it.
 fn fake_webdav() -> String {
     fake_webdav_kept().0
@@ -349,6 +349,7 @@ fn fake_webdav_kept() -> (String, Kept) {
             let path = line.split(' ').nth(1).unwrap_or("").to_string();
             let mut len = 0usize;
             let mut if_match = None;
+            let mut if_absent = false;
             loop {
                 let mut h = String::new();
                 if reader.read_line(&mut h).unwrap_or(0) == 0 || h.trim().is_empty() {
@@ -357,6 +358,7 @@ fn fake_webdav_kept() -> (String, Kept) {
                 let (k, v) = h.split_once(':').unwrap_or((&h, ""));
                 match k.trim().to_ascii_lowercase().as_str() {
                     "content-length" => len = v.trim().parse().unwrap_or(0),
+                    "if-none-match" => if_absent = true,
                     "if-match" => if_match = Some(v.trim().to_string()),
                     _ => {}
                 }
@@ -373,7 +375,7 @@ fn fake_webdav_kept() -> (String, Kept) {
                     let ok = match (&if_match, current) {
                         (Some(m), Some((_, n))) => *m == etag(*n),
                         (Some(_), None) => false,
-                        (None, _) => true,
+                        (None, there) => !(if_absent && there.is_some()),
                     };
                     if ok {
                         let n = current.map(|(_, n)| n + 1).unwrap_or(1);
