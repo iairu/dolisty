@@ -1162,6 +1162,12 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func fetchAttachment(stored: String)  -> String
     
+    /**
+     * How long a focus period (or, with `work` off, a break) lasts, for the
+     * timer's notification, which runs without the screens.
+     */
+    func focusLength(work: Bool)  -> UInt32
+    
     func habitStreak(id: String)  -> UInt32
     
     /**
@@ -2891,6 +2897,20 @@ open func fetchAttachment(stored: String) -> String  {
     uniffi_dolisty_mobile_fn_method_dolisty_fetch_attachment(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(stored),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * How long a focus period (or, with `work` off, a break) lasts, for the
+     * timer's notification, which runs without the screens.
+     */
+open func focusLength(work: Bool) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_focus_length(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(work),uniffiCallStatus
     )
 })
 }
@@ -8836,6 +8856,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_fetch_attachment() != 48059) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_focus_length() != 41804) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_habit_streak() != 10621) {
