@@ -15,8 +15,8 @@ import re
 here = os.path.dirname(os.path.abspath(__file__))
 apple = os.path.dirname(here)
 
-VERSION = '0.9.0'
-BUILD = '900'
+VERSION = '0.9.1'
+BUILD = '901'
 IOS_MIN = '15.0'
 MAC_MIN = '12.0'
 # A watch app in one target (no WatchKit extension) needs watchOS 9.
