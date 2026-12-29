@@ -678,6 +678,11 @@ RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_attach_bytes(uint64_t ptr, Ru
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_attachment_path(uint64_t ptr, RustBuffer stored, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ATTACHMENT_STATE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_ATTACHMENT_STATE
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_attachment_state(uint64_t ptr, RustBuffer stored, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_BULK
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_BULK
 uint32_t uniffi_dolisty_mobile_fn_method_dolisty_bulk(uint64_t ptr, RustBuffer ids, RustBuffer action, RustCallStatus *_Nonnull out_status
@@ -741,6 +746,16 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_drop_on(uint64_t ptr, RustBuffer 
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_EXPORT_AS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_EXPORT_AS
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_export_as(uint64_t ptr, RustBuffer format, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_FETCH_ATTACHMENT
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_FETCH_ATTACHMENT
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_fetch_attachment(uint64_t ptr, RustBuffer stored, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_FOCUS_LENGTH
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_FOCUS_LENGTH
+uint32_t uniffi_dolisty_mobile_fn_method_dolisty_focus_length(uint64_t ptr, int8_t work, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_HABIT_STREAK
@@ -1948,6 +1963,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_attachment_path(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ATTACHMENT_STATE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ATTACHMENT_STATE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_attachment_state(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_BULK
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_BULK
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_bulk(void
@@ -2023,6 +2044,18 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_drop_on(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_EXPORT_AS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_EXPORT_AS
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_export_as(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_FETCH_ATTACHMENT
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_FETCH_ATTACHMENT
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_fetch_attachment(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_FOCUS_LENGTH
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_FOCUS_LENGTH
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_focus_length(void
     
 );
 #endif

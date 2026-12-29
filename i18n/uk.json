@@ -1593,5 +1593,16 @@
     "{n} підзавдання",
     "{n} підзавдання",
     "{n} підзавдань"
-  ]
+  ],
+  "Downloading {percent}%": "Завантаження: {percent} %",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Жоден застосунок не зміг відкрити {name}. Збережіть файл через «Зберегти як…» і відкрийте його звідти.",
+  "Not on this device yet": "Ще немає на цьому пристрої",
+  "Not transferred yet: {error}": "Ще не передано: {error}",
+  "Save as…": "Зберегти як…",
+  "Saved to {path}.": "Збережено в {path}.",
+  "The storage did not take the file. It may be full.": "Сховище не прийняло файл. Можливо, воно заповнене.",
+  "Uploaded": "Надіслано",
+  "Uploading {percent}%": "Надсилання: {percent} %",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} ще немає на цьому пристрої. Файл надійде сам, поки Dolisty відкрито тут і на пристрої, де ви його прикріпили.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} немає на цьому пристрої. Щоб перенести файл, увімкніть синхронізацію тут і на пристрої, де ви його прикріпили."
 }

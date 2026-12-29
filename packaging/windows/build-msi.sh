@@ -5,6 +5,7 @@
 # msitools). Requirements:
 #   rustup target add x86_64-pc-windows-gnu
 #   apt install mingw-w64 wixl msitools zip python3
+#   Rust 1.100 or older, unless mingw-w64's GNU ld is 2.44 or newer
 #
 # Usage: packaging/windows/build-msi.sh [--skip-build]
 # Output: dist/Dolisty-<version>-x64.msi and dist/Dolisty-<version>-windows-x64-msi.zip
@@ -20,6 +21,17 @@ version="$(sed -n 's/^version *= *"\(.*\)"/\1/p' "$crate/Cargo.toml" | head -n1)
 [ -n "$version" ] || { echo "could not read version from $crate/Cargo.toml" >&2; exit 1; }
 
 if [ "${1:-}" != "--skip-build" ]; then
+  # Rust 1.101 and newer use native thread-local storage on windows-gnu;
+  # linked by a GNU ld older than 2.44, dolisty.exe crashes as it starts on
+  # Windows (access violation), though it runs under Wine.
+  rust="$(cd "$crate" && rustc --version | cut -d' ' -f2)"
+  ld="$(x86_64-w64-mingw32-ld --version | sed -n '1s/.* //p')"
+  older() { [ "$1" != "$2" ] && [ "$(printf '%s\n' "$1" "$2" | sort -V | head -n1)" = "$1" ]; }
+  if ! older "$rust" 1.101.0 && older "$ld" 2.44; then
+    echo "Rust $rust with GNU ld $ld makes a dolisty.exe that crashes on Windows." >&2
+    echo "Use Rust 1.100.1 (rustup default 1.100.1) or mingw-w64 binutils 2.44 or newer." >&2
+    exit 1
+  fi
   # Static CRT/libgcc so the exe needs no MinGW DLLs beside it.
   RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+crt-static" \
     cargo build ${CARGO_BUILD_FLAGS:-} --manifest-path "$crate/Cargo.toml" --release --target "$target"

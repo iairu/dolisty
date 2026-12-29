@@ -32,7 +32,7 @@ description: Synchronizuj Dolisty z dowolnego miejsca przez własny Dropbox lub 
 <li>Dolisty przechowuje w tym folderze jeden plik, <code>dolisty.sync</code>.</li>
 <li>Każde urządzenie odczytuje go co 30 sekund i kilka sekund po każdej Twojej zmianie, scala go z własnymi zadaniami (wygrywa najnowsza zmiana każdego rekordu) i zapisuje z powrotem tylko wtedy, gdy w międzyczasie nikt inny go nie zapisał.</li>
 <li>Urządzenie ze złym hasłem odrzuca plik i nigdy go nie nadpisuje.</li>
-<li>Ustawienia i załączone pliki nie są synchronizowane. Dane logowania zostają w ustawieniach danego urządzenia.</li>
+<li>Załączone pliki też są synchronizowane, w postaci zaszyfrowanej, w folderze <code>dolisty.files</code>. Dane logowania zostają w ustawieniach danego urządzenia.</li>
 <li><span class="path">Wyłącz i wyloguj</span> zatrzymuje synchronizację i zapomina dane logowania; Twoje zadania zostają na urządzeniu.</li>
 </ul>
 

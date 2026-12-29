@@ -32,7 +32,7 @@ description: Sync Dolisty anywhere through your own Dropbox or WebDAV storage (N
 <li>Dolisty keeps one file, <code>dolisty.sync</code>, in that folder.</li>
 <li>Each device reads it every 30 seconds and a few seconds after you change something, merges it with its own tasks (the newest edit of each record wins), and writes it back only if nobody else wrote in the meantime.</li>
 <li>A device with the wrong passphrase refuses the file and never overwrites it.</li>
-<li>Settings and attached files are not synced. The sign-in stays in that device's settings.</li>
+<li>Attached files are synced too, encrypted, in the folder <code>dolisty.files</code>. The sign-in stays in that device's settings.</li>
 <li><span class="path">Turn off and sign out</span> stops syncing and forgets the sign-in; your tasks stay on the device.</li>
 </ul>
 

@@ -130,7 +130,7 @@ fun TimeSpentField(state: AppState, task: TaskDetail) {
                 state.changed()
             }) { Text(T("Stop timer")) }
         } else if (!task.checked) {
-            OutlinedButton(onClick = { if (core.startTimer(id)) state.changed() }) { Text(T("Start timer")) }
+            OutlinedButton(onClick = { if (TaskTimer.start(state.app, id)) state.changed() }) { Text(T("Start timer")) }
         }
         if (task.loggedMinutes > 0u) {
             TextButton(onClick = { if (core.clearLoggedTime(id)) state.changed() }) { Text(T("Clear logged time")) }

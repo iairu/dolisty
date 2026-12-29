@@ -322,14 +322,22 @@ fn own_dropbox_app_key() {
     assert!(!app.dropbox_sign_in_url().contains("abc123def456ghi"));
 }
 
-/// A WebDAV folder that keeps one file, with ETags and If-Match, enough
+/// A WebDAV folder that keeps its files in memory, with ETags, If-Match and If-None-Match, enough
 /// for two phones to sync through it.
 fn fake_webdav() -> String {
+    fake_webdav_kept().0
+}
+
+type Kept = Arc<std::sync::Mutex<std::collections::HashMap<String, (Vec<u8>, u32)>>>;
+
+/// The same, with the files it holds by path.
+fn fake_webdav_kept() -> (String, Kept) {
     use std::io::{BufRead, BufReader, Read, Write};
     let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();
+    let kept = Kept::default();
+    let shared = kept.clone();
     std::thread::spawn(move || {
-        let mut file: Option<(Vec<u8>, u32)> = None;
         for stream in listener.incoming() {
             let Ok(mut stream) = stream else { continue };
             let mut reader = BufReader::new(stream.try_clone().unwrap());
@@ -338,8 +346,10 @@ fn fake_webdav() -> String {
                 continue;
             }
             let method = line.split(' ').next().unwrap_or("").to_string();
+            let path = line.split(' ').nth(1).unwrap_or("").to_string();
             let mut len = 0usize;
             let mut if_match = None;
+            let mut if_absent = false;
             loop {
                 let mut h = String::new();
                 if reader.read_line(&mut h).unwrap_or(0) == 0 || h.trim().is_empty() {
@@ -348,14 +358,16 @@ fn fake_webdav() -> String {
                 let (k, v) = h.split_once(':').unwrap_or((&h, ""));
                 match k.trim().to_ascii_lowercase().as_str() {
                     "content-length" => len = v.trim().parse().unwrap_or(0),
+                    "if-none-match" => if_absent = true,
                     "if-match" => if_match = Some(v.trim().to_string()),
                     _ => {}
                 }
             }
             let mut body = vec![0; len];
             let _ = reader.read_exact(&mut body);
+            let mut kept = shared.lock().unwrap();
             let etag = |n: u32| format!("\"v{n}\"");
-            let (status, etag_out, payload) = match (method.as_str(), &file) {
+            let (status, etag_out, payload) = match (method.as_str(), kept.get(&path)) {
                 ("GET" | "HEAD", None) => ("404 Not Found", None, Vec::new()),
                 ("GET", Some((bytes, n))) => ("200 OK", Some(etag(*n)), bytes.clone()),
                 ("HEAD", Some((_, n))) => ("200 OK", Some(etag(*n)), Vec::new()),
@@ -363,15 +375,19 @@ fn fake_webdav() -> String {
                     let ok = match (&if_match, current) {
                         (Some(m), Some((_, n))) => *m == etag(*n),
                         (Some(_), None) => false,
-                        (None, _) => true,
+                        (None, there) => !(if_absent && there.is_some()),
                     };
                     if ok {
-                        let n = current.as_ref().map(|(_, n)| n + 1).unwrap_or(1);
-                        file = Some((body, n));
+                        let n = current.map(|(_, n)| n + 1).unwrap_or(1);
+                        kept.insert(path, (body, n));
                         ("201 Created", Some(etag(n)), Vec::new())
                     } else {
                         ("412 Precondition Failed", None, Vec::new())
                     }
+                }
+                ("DELETE", _) => {
+                    kept.remove(&path);
+                    ("204 No Content", None, Vec::new())
                 }
                 _ => ("405 Method Not Allowed", None, Vec::new()),
             };
@@ -387,7 +403,7 @@ fn fake_webdav() -> String {
             }
         }
     });
-    format!("http://{addr}/Dolisty")
+    (format!("http://{addr}/Dolisty"), kept)
 }
 
 #[test]
@@ -432,6 +448,70 @@ fn two_phones_sync_through_a_webdav_folder() {
     tablet.cloud_sign_out();
     assert!(!tablet.cloud_info().enabled);
     assert_eq!(tablet.cloud_info().provider, "webdav");
+}
+
+#[test]
+fn attached_files_reach_the_other_phone_through_the_cloud() {
+    let (url, kept) = fake_webdav_kept();
+    let ((_a, phone), (_b, tablet)) = (open(), open());
+    let pass = "correct horse battery".to_string();
+    for p in [&phone, &tablet] {
+        assert_eq!(
+            p.webdav_connect(url.clone(), "me".into(), "pw".into(), pass.clone()),
+            None
+        );
+        p.set_active(true);
+        p.tick();
+    }
+    let id = phone.add("Watch it".into(), "inbox".into(), None).unwrap();
+    let video: Vec<u8> = (0..900_000u32).map(|i| (i % 253) as u8).collect();
+    let stored = phone
+        .attach_bytes(id.clone(), "Záznam 14.44.53.mov".into(), video.clone())
+        .unwrap();
+    let state = phone.attachment_state(stored.clone());
+    assert!(state.here);
+    assert_eq!(state.progress, Some(0.0), "the bar shows at once");
+    // Not there yet: the message names the file, and nothing is opened.
+    assert!(!tablet.attachment_state(stored.clone()).here);
+    assert!(tablet
+        .fetch_attachment(stored.clone())
+        .contains("Záznam 14.44.53.mov is not on this device yet"));
+
+    let until = |what: &str, done: &dyn Fn() -> bool| {
+        for _ in 0..200 {
+            for p in [&phone, &tablet] {
+                p.cloud_sync_now();
+                p.tick();
+            }
+            if done() {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(100));
+        }
+        panic!("{what} took too long");
+    };
+    until("the file", &|| tablet.attachment_state(stored.clone()).here);
+    assert_eq!(
+        std::fs::read(tablet.attachment_path(stored.clone())).unwrap(),
+        video
+    );
+    assert_eq!(tablet.attachment_state(stored.clone()).label, None);
+    until("the upload's end", &|| {
+        phone.attachment_state(stored.clone()).label.as_deref() == Some("Uploaded")
+    });
+    // The storage sees neither the name nor the bytes.
+    let pieces = || {
+        let kept = kept.lock().unwrap();
+        kept.keys().filter(|k| k.contains("/dolisty.files/")).count()
+    };
+    assert_eq!(pieces(), 5, "four pieces and the note that they are complete");
+    for (path, (bytes, _)) in kept.lock().unwrap().iter() {
+        assert!(!path.contains("14.44"));
+        assert!(!bytes.windows(64).any(|w| w == &video[..64]));
+    }
+    // Taken off the task, it leaves the cloud as well.
+    assert!(phone.detach(id, stored.clone()));
+    until("the removal", &|| pieces() == 0);
 }
 
 #[test]
@@ -545,6 +625,9 @@ fn pasted_lists_focus_habits_stats_and_mind_maps() {
     app.toggle(trip.id.clone());
     let st = app.stats(14);
     assert_eq!(st.focus_minutes, 25);
+    assert_eq!((app.focus_length(true), app.focus_length(false)), (25, 5));
+    assert!(app.patch_settings(r#"{"focusMinutes":50,"breakMinutes":0}"#.into()));
+    assert_eq!((app.focus_length(true), app.focus_length(false)), (50, 1));
     assert_eq!(st.per_day.len(), 14);
     assert!(app
         .achievements()
@@ -783,6 +866,29 @@ fn two_devices_sync_through_dropbox() {
         std::thread::sleep(std::time::Duration::from_millis(250));
     }
     assert!(ok, "a never got the task back: {:?}", a.cloud_info());
+
+    // A file goes along, and leaves again with its task.
+    let bytes: Vec<u8> = (0..1_500_000u32).map(|i| (i % 249) as u8).collect();
+    let id = a.add("With a file".into(), "inbox".into(), None).unwrap();
+    let stored = a
+        .attach_bytes(id.clone(), "Plán č. 1.pdf".into(), bytes.clone())
+        .unwrap();
+    let mut state = b.attachment_state(stored.clone());
+    for _ in 0..240 {
+        a.tick();
+        b.cloud_sync_now();
+        b.tick();
+        state = b.attachment_state(stored.clone());
+        if state.here {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+    assert!(state.here, "{state:?} {:?}", a.attachment_state(stored));
+    assert_eq!(
+        std::fs::read(b.attachment_path(stored.clone())).unwrap(),
+        bytes
+    );
 }
 
 #[test]

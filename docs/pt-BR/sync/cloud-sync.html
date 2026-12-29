@@ -32,7 +32,7 @@ description: Sincronize o Dolisty de qualquer lugar pelo seu Dropbox ou WebDAV (
 <li>O Dolisty mantém um único arquivo, <code>dolisty.sync</code>, nessa pasta.</li>
 <li>Cada dispositivo lê o arquivo a cada 30 segundos e alguns segundos depois de você mudar algo, mescla com as próprias tarefas (a edição mais recente de cada registro vence) e grava de volta só se ninguém mais tiver gravado nesse meio-tempo.</li>
 <li>Um dispositivo com a frase secreta errada recusa o arquivo e nunca o sobrescreve.</li>
-<li>As configurações e os arquivos anexados não são sincronizados. O login fica nas configurações daquele dispositivo.</li>
+<li>Os arquivos anexados também são sincronizados, criptografados, na pasta <code>dolisty.files</code>. O login fica nas configurações daquele dispositivo.</li>
 <li><span class="path">Desativar e sair</span> para a sincronização e esquece o login; suas tarefas continuam no dispositivo.</li>
 </ul>
 

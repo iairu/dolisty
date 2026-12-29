@@ -1554,5 +1554,16 @@
   "{n} subtasks": [
     "{n} alt görev",
     "{n} alt görev"
-  ]
+  ],
+  "Downloading {percent}%": "İndiriliyor: %{percent}",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Hiçbir uygulama {name} dosyasını açamadı. Farklı kaydet… ile kaydedip oradan açın.",
+  "Not on this device yet": "Henüz bu cihazda değil",
+  "Not transferred yet: {error}": "Henüz aktarılmadı: {error}",
+  "Save as…": "Farklı kaydet…",
+  "Saved to {path}.": "Kaydedildi: {path}.",
+  "The storage did not take the file. It may be full.": "Depolama alanı dosyayı kabul etmedi. Dolu olabilir.",
+  "Uploaded": "Yüklendi",
+  "Uploading {percent}%": "Yükleniyor: %{percent}",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} henüz bu cihazda değil. Dolisty burada ve dosyayı eklediğiniz cihazda açıkken kendiliğinden gelir.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} bu cihazda değil. Getirmek için burada ve dosyayı eklediğiniz cihazda eşitlemeyi açın."
 }

@@ -28,6 +28,7 @@ lands.
 
 ## 4. Focus and game mode
 - [x] Focus timer with a task, notification at the end when away
+- [x] Live timer on the lock screen and in the shade (a Live Update from Android 16): pause, skip, stop; also for a task's own timer
 - [x] Habits with streaks
 - [x] Karma, levels, achievements, sparkle and completion sound
 - [x] Statistics (14/30/90 days)

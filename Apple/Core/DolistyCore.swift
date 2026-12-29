@@ -1078,6 +1078,12 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func attachmentPath(stored: String)  -> String
     
     /**
+     * Whether an attached file is on this device, and how far it is on
+     * its way to or from the others.
+     */
+    func attachmentState(stored: String)  -> AttachmentState
+    
+    /**
      * One change to many tasks, undone as one: `complete`, `cancel`
      * (won't do), `delete`,
      * `someday`, `priority:N`, or a drop target (`project:<id>`,
@@ -1150,6 +1156,17 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * dashed list) or `ics` (tasks with dates, for calendar apps).
      */
     func exportAs(format: String)  -> String
+    
+    /**
+     * Fetch a file that is not here yet. Returns what to tell the person.
+     */
+    func fetchAttachment(stored: String)  -> String
+    
+    /**
+     * How long a focus period (or, with `work` off, a break) lasts, for the
+     * timer's notification, which runs without the screens.
+     */
+    func focusLength(work: Bool)  -> UInt32
     
     func habitStreak(id: String)  -> UInt32
     
@@ -2670,6 +2687,20 @@ open func attachmentPath(stored: String) -> String  {
 }
     
     /**
+     * Whether an attached file is on this device, and how far it is on
+     * its way to or from the others.
+     */
+open func attachmentState(stored: String) -> AttachmentState  {
+    return try!  FfiConverterTypeAttachmentState_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_attachment_state(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(stored),uniffiCallStatus
+    )
+})
+}
+    
+    /**
      * One change to many tasks, undone as one: `complete`, `cancel`
      * (won't do), `delete`,
      * `someday`, `priority:N`, or a drop target (`project:<id>`,
@@ -2853,6 +2884,33 @@ open func exportAs(format: String) -> String  {
     uniffi_dolisty_mobile_fn_method_dolisty_export_as(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(format),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Fetch a file that is not here yet. Returns what to tell the person.
+     */
+open func fetchAttachment(stored: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_fetch_attachment(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(stored),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * How long a focus period (or, with `work` off, a break) lasts, for the
+     * timer's notification, which runs without the screens.
+     */
+open func focusLength(work: Bool) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_focus_length(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(work),uniffiCallStatus
     )
 })
 }
@@ -4149,6 +4207,79 @@ public func FfiConverterTypeAssistantLine_lift(_ buf: RustBuffer) throws -> Assi
 #endif
 @Sendable public func FfiConverterTypeAssistantLine_lower(_ value: AssistantLine) -> RustBuffer {
     return FfiConverterTypeAssistantLine.lower(value)
+}
+
+
+/**
+ * An attached file as a task shows it.
+ */
+public struct AttachmentState: Equatable, Hashable {
+    public var here: Bool
+    /**
+     * 0 to 1 while it is on its way.
+     */
+    public var progress: Float?
+    /**
+     * "Uploading 40%", "Not on this device yet" and the like.
+     */
+    public var label: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(here: Bool, 
+        /**
+         * 0 to 1 while it is on its way.
+         */progress: Float?, 
+        /**
+         * "Uploading 40%", "Not on this device yet" and the like.
+         */label: String?) {
+        self.here = here
+        self.progress = progress
+        self.label = label
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension AttachmentState: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAttachmentState: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AttachmentState {
+        return
+            try AttachmentState(
+                here: FfiConverterBool.read(from: &buf), 
+                progress: FfiConverterOptionFloat.read(from: &buf), 
+                label: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: AttachmentState, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.here, into: &buf)
+        FfiConverterOptionFloat.write(value.progress, into: &buf)
+        FfiConverterOptionString.write(value.label, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAttachmentState_lift(_ buf: RustBuffer) throws -> AttachmentState {
+    return try FfiConverterTypeAttachmentState.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAttachmentState_lower(_ value: AttachmentState) -> RustBuffer {
+    return FfiConverterTypeAttachmentState.lower(value)
 }
 
 
@@ -7470,6 +7601,30 @@ fileprivate struct FfiConverterOptionInt64: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionFloat: FfiConverterRustBuffer {
+    typealias SwiftType = Float?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterFloat.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterFloat.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionString: FfiConverterRustBuffer {
     typealias SwiftType = String?
 
@@ -8658,6 +8813,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_attachment_path() != 63795) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_attachment_state() != 475) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_bulk() != 49643) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -8695,6 +8853,12 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_export_as() != 62103) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_fetch_attachment() != 48059) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_focus_length() != 41804) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_habit_streak() != 10621) {

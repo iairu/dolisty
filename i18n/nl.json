@@ -1554,5 +1554,16 @@
   "{n} subtasks": [
     "{n} subtaak",
     "{n} subtaken"
-  ]
+  ],
+  "Downloading {percent}%": "Downloaden: {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "Geen app kon {name} openen. Bewaar het bestand met Opslaan als… en open het daar.",
+  "Not on this device yet": "Nog niet op dit apparaat",
+  "Not transferred yet: {error}": "Nog niet overgezet: {error}",
+  "Save as…": "Opslaan als…",
+  "Saved to {path}.": "Opgeslagen in {path}.",
+  "The storage did not take the file. It may be full.": "De opslag nam het bestand niet aan. Misschien is die vol.",
+  "Uploaded": "Geüpload",
+  "Uploading {percent}%": "Uploaden: {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} staat nog niet op dit apparaat. Het komt vanzelf zolang Dolisty hier open is en op het apparaat waarop je het hebt toegevoegd.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} staat niet op dit apparaat. Zet synchronisatie hier aan en op het apparaat waarop je het hebt toegevoegd om het over te zetten."
 }

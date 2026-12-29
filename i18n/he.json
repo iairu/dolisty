@@ -1593,5 +1593,16 @@
     "תת-משימה אחת",
     "שתי תת-משימות",
     "{n} תת-משימות"
-  ]
+  ],
+  "Downloading {percent}%": "בהורדה: {percent}%",
+  "No app could open {name}. Save it with Save as… and open it from there.": "אף אפליקציה לא הצליחה לפתוח את {name}. שמרו אותו עם שמירה בשם… ופתחו אותו משם.",
+  "Not on this device yet": "עדיין לא במכשיר הזה",
+  "Not transferred yet: {error}": "עדיין לא הועבר: {error}",
+  "Save as…": "שמירה בשם…",
+  "Saved to {path}.": "נשמר ב-{path}.",
+  "The storage did not take the file. It may be full.": "האחסון לא קיבל את הקובץ. ייתכן שהוא מלא.",
+  "Uploaded": "הועלה",
+  "Uploading {percent}%": "בהעלאה: {percent}%",
+  "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} עדיין לא במכשיר הזה. הוא יגיע מעצמו כל עוד Dolisty פתוח כאן ובמכשיר שבו צירפתם אותו.",
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} לא במכשיר הזה. כדי להעביר אותו, הפעילו סנכרון כאן ובמכשיר שבו צירפתם אותו."
 }

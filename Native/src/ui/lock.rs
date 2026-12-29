@@ -207,6 +207,7 @@ impl App {
                 return;
             };
             if !store.unlock(&code) {
+                self.files = Some(super::app::attached_files(&store));
                 self.store = Some(store);
                 self.lock.error = Some(t("That is not the passcode.").into());
                 return;

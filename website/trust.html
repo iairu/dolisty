@@ -155,7 +155,7 @@ footer a:hover { color: var(--ink); }
   .wrap { padding: 0 14px; }
 }
 </style>
-<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dolisty.app/trust#webpage","url":"https://dolisty.app/trust","name":"Privacy policy and trust center · Dolisty","description":"How Dolisty handles your data: it stays on your devices. Our GDPR and CCPA privacy notice, your rights and how to use them, and an honest SOC 2 readiness report.","inLanguage":"en","isPartOf":{"@id":"https://dolisty.app/#website"},"about":{"@id":"https://dolisty.app/#app"},"primaryImageOfPage":"https://dolisty.app/assets/og/trust.png","breadcrumb":{"@id":"https://dolisty.app/trust#crumbs"},"datePublished":"2026-12-08","dateModified":"2026-12-18"},{"@type":"BreadcrumbList","@id":"https://dolisty.app/trust#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Privacy and trust","item":"https://dolisty.app/trust"}]}]}</script>
+<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dolisty.app/trust#webpage","url":"https://dolisty.app/trust","name":"Privacy policy and trust center · Dolisty","description":"How Dolisty handles your data: it stays on your devices. Our GDPR and CCPA privacy notice, your rights and how to use them, and an honest SOC 2 readiness report.","inLanguage":"en","isPartOf":{"@id":"https://dolisty.app/#website"},"about":{"@id":"https://dolisty.app/#app"},"primaryImageOfPage":"https://dolisty.app/assets/og/trust.png","breadcrumb":{"@id":"https://dolisty.app/trust#crumbs"},"datePublished":"2026-12-11","dateModified":"2026-12-29"},{"@type":"BreadcrumbList","@id":"https://dolisty.app/trust#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Privacy and trust","item":"https://dolisty.app/trust"}]}]}</script>
 </head>
 <body>
 
@@ -249,7 +249,7 @@ footer a:hover { color: var(--ink); }
         </tr>
         <tr>
           <td>Attached files</td>
-          <td data-label="Where it is kept">Copied into <code>attachments/</code> next to <code>data.json</code></td>
+          <td data-label="Where it is kept">Copied into <code>attachments/</code> next to <code>data.json</code>. With sync on, also on your other devices, and with cloud sync encrypted in your own storage</td>
           <td data-label="Who can see it">Only you</td>
           <td data-label="How long">Until you remove the attachment or delete all data</td>
           <td data-label="How to remove it">Remove it from the task, or Delete all data (which now erases the whole attachments folder)</td>
@@ -277,10 +277,10 @@ footer a:hover { color: var(--ink); }
         </tr>
         <tr>
           <td>Cloud sync (optional)</td>
-          <td data-label="Where it is kept">Only if you turn it on in Settings → Cloud sync. One file, <code>dolisty.sync</code>, in storage you already have: the Dolisty folder under <em>Apps</em> in your Dropbox (Dolisty can see nothing else there), or a WebDAV folder you name (Nextcloud, ownCloud, a NAS). It holds the same tasks, projects, filters, habits and karma log as network sync, never settings or attached files, encrypted on your device with a key derived from your passphrase (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305). Your Dropbox sign-in token, or WebDAV password, and the passphrase are kept in the app's settings on each device and are never synced or exported. The app talks to Dropbox or your server directly; nothing passes through us.</td>
-          <td data-label="Who can see it">Your devices that know the passphrase. The storage provider holds only encrypted bytes, and sees the file's size, when it changes and the IP address of each device, as for any file you keep there. We see nothing.</td>
+          <td data-label="Where it is kept">Only if you turn it on in Settings → Cloud sync. The file <code>dolisty.sync</code>, and your attached files in the folder <code>dolisty.files</code>, in storage you already have: the Dolisty folder under <em>Apps</em> in your Dropbox (Dolisty can see nothing else there), or a WebDAV folder you name (Nextcloud, ownCloud, a NAS). It holds the same tasks, projects, filters, habits and karma log as network sync, your settings and attached files (never this device's sign-ins), encrypted on your device with a key derived from your passphrase (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305). Your Dropbox sign-in token, or WebDAV password, and the passphrase are kept in the app's settings on each device and are never synced or exported. The app talks to Dropbox or your server directly; nothing passes through us.</td>
+          <td data-label="Who can see it">Your devices that know the passphrase. The storage provider holds only encrypted bytes, and sees the files' sizes, when they change and the IP address of each device, as for any file you keep there. We see nothing.</td>
           <td data-label="How long">Until you delete the file; the provider's own retention (for example Dropbox's version history and deleted-file recovery) applies</td>
-          <td data-label="How to remove it">Settings → Cloud sync → Turn off and sign out (this also revokes Dropbox's token); then delete <code>dolisty.sync</code> from your storage. Delete all data turns cloud sync off but leaves the encrypted file in your storage.</td>
+          <td data-label="How to remove it">Settings → Cloud sync → Turn off and sign out (this also revokes Dropbox's token); then delete <code>dolisty.sync</code> and <code>dolisty.files</code> from your storage. Delete all data turns cloud sync off but leaves the encrypted files in your storage.</td>
         </tr>
         <tr>
           <td>Assistant chat</td>

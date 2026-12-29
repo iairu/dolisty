@@ -166,9 +166,12 @@ impl App {
             if let Some(config) = want {
                 self.stamp_changes();
                 let wake = ctx.clone();
-                self.cloud = Some(cloud::Sync::start(config, &self.data, move || {
-                    wake.request_repaint()
-                }));
+                self.cloud = Some(cloud::Sync::start_with_files(
+                    config,
+                    &self.data,
+                    self.files.clone(),
+                    move || wake.request_repaint(),
+                ));
             }
         }
         let docs = self
