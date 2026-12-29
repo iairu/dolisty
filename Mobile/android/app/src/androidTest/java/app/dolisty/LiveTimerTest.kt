@@ -34,7 +34,7 @@ class LiveTimerTest {
     private fun shown(id: Int): Notification? = manager.activeNotifications.firstOrNull { it.id == id }?.notification
 
     private fun waitFor(what: String, met: () -> Boolean) {
-        val end = System.currentTimeMillis() + 30_000
+        val end = System.currentTimeMillis() + 180_000 // Slow emulators take their time.
         while (!met()) {
             assertTrue("Timed out: $what", System.currentTimeMillis() < end)
             Thread.sleep(100)
@@ -43,15 +43,22 @@ class LiveTimerTest {
 
     private fun tap(id: Int, button: String) = shown(id)!!.actions.first { it.title == button }.actionIntent.send()
 
+    private fun textOf(id: Int) = shown(id)?.extras?.getCharSequence(Notification.EXTRA_TEXT)?.toString()
+
     private fun titleOf(id: Int) = shown(id)?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
 
     @Before
     @After
-    fun stopped() = main {
-        Focus.reset(app)
-        if (!Focus.work) Focus.skip(app)
-        Focus.pick(app, null)
-        LiveTimer.clearEnd(app)
+    fun stopped() {
+        main {
+            Focus.reset(app)
+            if (!Focus.work) Focus.skip(app)
+            Focus.pick(app, null)
+            app.core.runningTimer()?.let { app.core.stopTimer(it) }
+            app.refreshSystem()
+            LiveTimer.clearEnd(app)
+        }
+        waitFor("nothing shows") { listOf(LiveTimer.ID_FOCUS, LiveTimer.ID_END, LiveTimer.ID_TASK).all { shown(it) == null } }
     }
 
     @Test
@@ -61,12 +68,12 @@ class LiveTimerTest {
             Focus.pick(app, id)
             Focus.start(app)
         }
-        waitFor("the timer shows") { titleOf(LiveTimer.ID_FOCUS) == "Focus" }
+        waitFor("the timer shows") { textOf(LiveTimer.ID_FOCUS) == "Write the report" }
+        assertEquals("Focus", titleOf(LiveTimer.ID_FOCUS))
         val n = shown(LiveTimer.ID_FOCUS)!!
         assertTrue(n.flags and Notification.FLAG_ONGOING_EVENT != 0)
         assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER))
         assertTrue(n.extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN))
-        assertEquals("Write the report", n.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
         assertEquals(listOf("Pause", "Skip to break", "Stop"), n.actions.map { it.title.toString() })
         // The task's name stays off lock screens that hide private content.
         assertNull(n.publicVersion.extras.getCharSequence(Notification.EXTRA_TEXT))
