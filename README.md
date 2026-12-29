@@ -436,7 +436,7 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 ### Focus and game mode
 
-* **Focus timer** (25 minutes of work, 5 of rest) tied to a task. Finished periods earn karma and count in the statistics.
+* **Focus timer** (25 minutes of work, 5 of rest) tied to a task. Finished periods earn karma and count in the statistics. On Android the running timer stays on the lock screen and in the notifications, with buttons to pause, skip or stop it (a Live Update from Android 16).
 * **Habits** with streaks: tick a day off by clicking it.
 * **Karma** for every completed task, **levels**, a **daily goal** with streaks, **12 achievements**, and a sparkle on each tick. Unchecking a task takes the points back.
 * **Statistics:** completed per day, per project, on-time rate, open and late tasks, and focus time over 14, 30 or 90 days.

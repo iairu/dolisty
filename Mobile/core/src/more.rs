@@ -770,6 +770,19 @@ impl Dolisty {
         }
     }
 
+    /// How long a focus period (or, with `work` off, a break) lasts, for the
+    /// timer's notification, which runs without the screens.
+    pub fn focus_length(&self, work: bool) -> u32 {
+        let s = self.lock();
+        let st = &s.data.settings;
+        if work {
+            st.focus_minutes
+        } else {
+            st.break_minutes
+        }
+        .max(1)
+    }
+
     /// A finished focus period on `task_id` (or none): it earns karma and
     /// counts in the statistics.
     pub fn add_focus(&self, task_id: Option<String>, minutes: u32) {
