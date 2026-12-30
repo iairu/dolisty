@@ -254,8 +254,8 @@ pub struct Detail {
     pub link_from: Option<String>,
 }
 
-struct Toast {
-    text: String,
+pub(crate) struct Toast {
+    pub(crate) text: String,
     until: f64,
     karma: bool,
 }
@@ -322,7 +322,7 @@ pub struct App {
     pub(crate) focus_search: bool,
     pub focus_quick: bool,
     pub(crate) focus_dialog: bool,
-    toasts: Vec<Toast>,
+    pub(crate) toasts: Vec<Toast>,
     sparkles: Vec<Sparkle>,
     pending_key: Option<(char, f64)>,
     notified: HashSet<String>,
@@ -382,10 +382,15 @@ pub struct App {
     changed_at: Instant,
     last_due_check: Option<Instant>,
     last_auto_export: Instant,
-    applied_theme: Option<(Pal, String)>,
+    applied_theme: Option<(Pal, u32, theme::Smooth)>,
     /// The language in use, and whether the fonts for every language are
     /// loaded (for the language list in Settings).
-    applied_lang: Option<(String, bool)>,
+    applied_lang: Option<(String, theme::Letters)>,
+    /// Ctrl with the mouse wheel: what is left of a zoom step.
+    pub(crate) zoom_rest: f32,
+    /// The list of installed fonts, while it is open.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) font_list: Option<super::fontlist::FontList>,
     /// The header width the full set of header controls needed when they
     /// last did not fit (longer labels in some languages); below it the
     /// header folds the view options into one menu.
@@ -494,6 +499,9 @@ impl App {
             last_auto_export: Instant::now(),
             applied_theme: None,
             applied_lang: None,
+            zoom_rest: 0.0,
+            #[cfg(not(target_arch = "wasm32"))]
+            font_list: None,
             wide_header_needs: 0.0,
             header_row_needs: 0.0,
             assistant: Default::default(),
@@ -1591,13 +1599,27 @@ impl App {
         }
     }
 
-    /// The interface language, and the computer's fonts for its script.
+    /// The interface font picked in Settings and how smooth its letters are.
+    fn letters(&self) -> theme::Letters {
+        theme::Letters {
+            smooth: theme::Smooth::from_setting(&self.data.settings.smooth_font),
+            #[cfg(not(target_arch = "wasm32"))]
+            faces: match self.data.settings.interface_font.as_str() {
+                "" => None,
+                name => match crate::fonts::faces(name) {
+                    crate::fonts::Answer::Ready(faces) => Some(faces),
+                    // Dolisty's own until it is read, or when it is gone.
+                    _ => None,
+                },
+            },
+        }
+    }
+
+    /// The interface language, and the fonts for it.
     fn lang_tick(&mut self, ctx: &egui::Context) {
         let code = crate::i18n::resolve(&self.data.settings.language);
         crate::i18n::set(&code);
-        let all =
-            self.page == Page::Settings || self.applied_lang.as_ref().is_some_and(|(_, all)| *all);
-        let want = (code, all);
+        let want = (code, self.letters());
         if self.applied_lang.as_ref() == Some(&want) {
             return;
         }
@@ -1609,12 +1631,15 @@ impl App {
         if script.is_rtl() {
             super::mirror::install(ctx);
         }
-        let had_extra = self.applied_lang.as_ref().is_some_and(|(c, all)| {
-            *all || crate::i18n::by_code(c)
-                .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
+        let had_extra = self.applied_lang.as_ref().is_some_and(|(c, letters)| {
+            *letters != want.1
+                || crate::i18n::by_code(c)
+                    .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
         });
-        if script != crate::i18n::Script::Bundled || all || had_extra || was_rtl {
-            theme::install_fonts_with(ctx, &theme::scripts_for(script, all));
+        let extra = script != crate::i18n::Script::Bundled;
+        if extra || had_extra || was_rtl || want.1 != theme::Letters::default() {
+            let scripts = if extra { vec![script] } else { Vec::new() };
+            theme::install_fonts_with(ctx, &scripts, &want.1);
         }
         self.applied_lang = Some(want);
     }
@@ -1627,6 +1652,7 @@ impl App {
 
     /// The theme, text size and language as Settings want them.
     pub(crate) fn looks_tick(&mut self, ctx: &egui::Context) {
+        self.zoom_input(ctx);
         let system_dark = ctx
             .system_theme()
             .map(|t| t == egui::Theme::Dark)
@@ -1638,12 +1664,13 @@ impl App {
             &s.last_light_theme,
             &s.last_dark_theme,
         );
-        let size = self.data.settings.font_size.clone();
-        if self.applied_theme.as_ref() != Some(&(pal, size.clone())) {
+        let zoom = super::zoom::percent(s);
+        let smooth = theme::Smooth::from_setting(&s.smooth_font);
+        if self.applied_theme != Some((pal, zoom, smooth)) {
             self.pal = pal;
-            theme::apply(ctx, &pal);
-            ctx.set_zoom_factor(theme::scale(&size));
-            self.applied_theme = Some((pal, size));
+            theme::apply(ctx, &pal, smooth);
+            ctx.set_zoom_factor(super::zoom::factor(&self.data.settings));
+            self.applied_theme = Some((pal, zoom, smooth));
         }
         self.lang_tick(ctx);
     }
@@ -2042,6 +2069,8 @@ impl App {
         self.preview_modal(&ctx);
         self.dialogs(&ctx);
         self.share_dialog(&ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        self.font_dialog(&ctx);
         self.drag_ghost(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
@@ -2111,7 +2140,7 @@ impl App {
         match &mut self.dialog {
             Dialog::None | Dialog::Filter { .. } | Dialog::PlanDay { .. } => {}
             Dialog::QuickAdd => {
-                let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("quick-add"), |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
                     ui.label(egui::RichText::new(t("Quick add")).font(theme::display(18.0)));
                     if let Some(text) = pasted_outline(ui.ctx(), Id::unique("quick-add-input")) {
@@ -2151,7 +2180,12 @@ impl App {
                         egui::RichText::new(t("Keyboard shortcuts")).font(theme::display(18.0)),
                     );
                     ui.add_space(4.0);
-                    shortcut_table(ui, &p);
+                    // The list scrolls in a small window; the button stays.
+                    let room = (ctx.content_rect().height() - 150.0).max(60.0);
+                    egui::ScrollArea::vertical()
+                        .id_salt("shortcuts")
+                        .max_height(room)
+                        .show(ui, |ui| shortcut_table(ui, &p));
                     ui.add_space(6.0);
                     if widgets::quiet_button(ui, &p, t("Close")).clicked() {
                         close = true;
@@ -2165,7 +2199,7 @@ impl App {
                 confirm,
                 action,
             } => {
-                let response = egui::Modal::new(Id::unique("confirm")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("confirm"), |ui| {
                     ui.set_width(dialog_width(380.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     ui.label(egui::RichText::new(body.as_str()).color(p.muted));
@@ -2183,7 +2217,7 @@ impl App {
                 close |= response.should_close();
             }
             Dialog::Prompt { kind, title, value } => {
-                let response = egui::Modal::new(Id::unique("prompt")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("prompt"), |ui| {
                     ui.set_width(dialog_width(340.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     let edit = ui.add(
@@ -2359,6 +2393,20 @@ impl App {
         }
     }
 
+    /// Once on this computer: how to turn off that Windows stretches the
+    /// window.
+    #[cfg(windows)]
+    pub(crate) fn tell_stretched(&mut self) {
+        let Some(store) = &self.store else {
+            return;
+        };
+        let told = store.dir.join(".stretched-told");
+        if crate::sharpness::read().is_some_and(|s| s.stretched()) && !told.exists() {
+            let _ = std::fs::write(told, "");
+            self.toast(t(STRETCHED));
+        }
+    }
+
     pub fn shutdown(&mut self) {
         let auto = &self.data.settings.auto_export;
         if auto.enabled && auto.on_exit && !auto.folder.is_empty() {
@@ -2372,7 +2420,7 @@ impl App {
     }
 }
 
-pub const SHORTCUTS: [(&str, &str); 27] = [
+pub const SHORTCUTS: [(&str, &str); 30] = [
     ("Q", mark("Quick add from anywhere")),
     ("N", mark("Type in the add field")),
     ("/", mark("Search")),
@@ -2398,6 +2446,9 @@ pub const SHORTCUTS: [(&str, &str); 27] = [
     ("?", mark("This list")),
     ("Ctrl+Z", mark("Undo")),
     ("Ctrl+Y", mark("Redo")),
+    ("Ctrl++", mark("Zoom in")),
+    ("Ctrl+-", mark("Zoom out")),
+    ("Ctrl+0", mark("Normal size")),
     ("Del", mark("Delete the selected tasks")),
     ("Esc", mark("Close, or clear the selection")),
 ];
@@ -2420,9 +2471,14 @@ pub fn week_from(from: NaiveDate) -> Vec<NaiveDate> {
     (0..7).map(|i| from + Duration::days(i)).collect()
 }
 
+/// Said once, and in Settings, while Windows stretches the window.
+pub(crate) const STRETCHED: &str = mark("Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".");
+
 /// A dialog's width: as designed, or the window's width less a margin.
 fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
-    designed.min(ctx.content_rect().width() - 56.0).max(200.0)
+    designed
+        .min(ctx.content_rect().width() - 56.0)
+        .max(120.0)
 }
 
 /// A paste of several lines into the add field with this id: taken out of

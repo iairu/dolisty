@@ -86,7 +86,9 @@ impl App {
         let strip = Rect::from_min_max(bar.min, pos2(bar.right() - buttons, bar.bottom()));
         let drag = ui.interact(strip, Id::unique("titlebar-drag"), Sense::click_and_drag());
         drag.widget_info(|| WidgetInfo::labeled(Role::TitleBar, true, t("Dolisty title bar")));
-        if crate::WEB {
+        if crate::WEB || self.system_frame {
+            // A Mac moves the window from the mouse press itself (see
+            // `crate::mac::title`).
         } else if drag.double_clicked() {
             self.window_cmd
                 .push(ViewportCommand::Maximized(!self.maximized));
@@ -111,6 +113,7 @@ impl App {
             } else {
                 8.0
             };
+        let mut menu = None;
         if self.wants_menu_button() {
             let r = Rect::from_min_size(pos2(x, bar.top() + 4.0), vec2(36.0, bar.height() - 8.0));
             let response = ui.interact(r, Id::unique("titlebar-menu"), Sense::click());
@@ -130,7 +133,26 @@ impl App {
                 self.toggle_sidebar();
             }
             x = r.right() + 4.0;
+            menu = Some(r);
         }
+        #[cfg(target_os = "macos")]
+        {
+            let zoom = ctx.zoom_factor();
+            let width = ctx.content_rect().width();
+            // Mirrored for right-to-left languages, the button is on the
+            // other side.
+            let real = |r: Rect| {
+                let r = if super::mirror::on() {
+                    Rect::from_x_y_ranges(width - r.right()..=width - r.left(), r.y_range())
+                } else {
+                    r
+                };
+                r * zoom
+            };
+            crate::mac::title::set_zone(real(bar), menu.map(real).into_iter().collect());
+        }
+        #[cfg(not(target_os = "macos"))]
+        let _ = menu;
 
         // The lockup: the mark, then "do" heavy and "listy" light.
         let mark = Rect::from_center_size(pos2(x + 16.0, bar.center().y - 1.0), vec2(22.0, 22.0));

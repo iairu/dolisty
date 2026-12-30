@@ -4,6 +4,8 @@ pub mod cli;
 pub mod cloud;
 pub mod core;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod fonts;
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
@@ -18,6 +20,8 @@ pub mod mcp;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod net;
 pub mod ollama;
+#[cfg(feature = "gui")]
+pub mod sharpness;
 #[cfg(feature = "gui")]
 pub mod sound;
 pub mod support;

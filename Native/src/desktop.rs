@@ -2,7 +2,8 @@
 
 use dolisty::core::ops::{self, View};
 use dolisty::core::store::{self, Store};
-use dolisty::ui::{demo, theme, App, Window};
+use dolisty::ui::place::{self, Keeper, Place};
+use dolisty::ui::{demo, theme, zoom, App, Window};
 use std::sync::Arc;
 
 /// Environment switches used by the tests, screenshots and packaging checks.
@@ -230,6 +231,8 @@ fn run(
     start: Start,
 ) -> eframe::Result<()> {
     let app = load(demo, start);
+    #[cfg(windows)]
+    dolisty::win::aware_thread();
     // DOLISTY_SIZE=WIDTHxHEIGHT opens the window at that size (screenshots).
     let size = std::env::var(SIZE_ENV)
         .ok()
@@ -238,17 +241,35 @@ fn run(
                 Some([w.trim().parse::<f32>().ok()?, h.trim().parse::<f32>().ok()?])
             })
         })
-        .unwrap_or([1240.0, 800.0]);
+        .map(eframe::egui::Vec2::from);
+    // Demo data and screenshots open at the first size and leave no trace.
+    let own = !demo && screenshot.is_none() && size.is_none();
+    let kept_in = own.then(|| store::data_dir().join(place::FILE));
+    let kept = kept_in.as_deref().and_then(Place::read);
+    let first = kept.map_or(place::FIRST_SIZE, |p| p.size.into());
     let viewport = eframe::egui::ViewportBuilder::default()
         .with_title("Dolisty")
         .with_app_id("app.dolisty.desktop")
         .with_resizable(true)
-        .with_min_inner_size([400.0, 480.0])
-        .with_inner_size(size)
+        .with_min_inner_size(place::MIN_SIZE)
+        .with_inner_size(size.unwrap_or(first))
         .with_icon(Arc::new(icon()));
     // Dolisty draws its own title bar (ui/chrome.rs). On a Mac the system
     // keeps its window buttons, edges, corners and shadow, drawn over the
     // top of Dolisty's bar, as Mac apps do.
+    let viewport = match kept {
+        Some(Place {
+            pos: Some((x, y)),
+            scale,
+            ..
+        }) => viewport.with_position([x as f32 / scale, y as f32 / scale]),
+        _ => viewport,
+    };
+    let viewport = if cfg!(target_os = "linux") {
+        viewport.with_maximized(kept.is_some_and(|p| p.maximized))
+    } else {
+        viewport
+    };
     let viewport = if cfg!(target_os = "macos") {
         viewport
             .with_decorations(true)
@@ -261,6 +282,9 @@ fn run(
     let options = eframe::NativeOptions {
         viewport,
         renderer,
+        // Dolisty looks for them itself, without holding up the start
+        // (`dolisty::fonts`).
+        system_font_fallback: false,
         ..Default::default()
     };
     eframe::run_native(
@@ -268,9 +292,28 @@ fn run(
         options,
         Box::new(move |cc| {
             theme::install_fonts(&cc.egui_ctx);
+            dolisty::fonts::install(
+                &cc.egui_ctx,
+                own.then(|| store::data_dir().join("interface-font.json")),
+            );
+            // Before the first frame, so that nothing jumps.
+            cc.egui_ctx
+                .set_zoom_factor(zoom::factor(&app.data.settings));
             #[cfg(windows)]
             dolisty::win::decorate(cc);
-            Ok(Box::new(Window::new(app, screenshot)))
+            #[cfg(target_os = "macos")]
+            dolisty::mac::title::install(cc, {
+                let ctx = cc.egui_ctx.clone();
+                move || ctx.request_repaint()
+            });
+            let mut window = Window::new(app, screenshot);
+            if own {
+                if let Some(w) = cc.winit_window() {
+                    place::restore(w, kept.as_ref());
+                }
+                window.place = Some(Keeper::new(kept_in, kept));
+            }
+            Ok(Box::new(window))
         }),
     )
 }

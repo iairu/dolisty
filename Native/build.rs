@@ -2,6 +2,29 @@
 //! details into dolisty.exe, so Explorer, the taskbar, the Start menu and
 //! "Installed apps" show the Dolisty icon instead of the generic one.
 
+const MANIFEST: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+    </windowsSettings>
+  </application>
+</assembly>
+"#;
+
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=packaging/icons/icon.ico");
@@ -17,6 +40,9 @@ fn main() {
     res.set("CompanyName", "Dolisty");
     res.set("OriginalFilename", "dolisty.exe");
     res.set("InternalName", "dolisty");
+    // Drawn for the screen it is on, never stretched by Windows. winit asks
+    // for the same at the start, and src/win.rs once more for its thread.
+    res.set_manifest(MANIFEST);
     res.compile()
         .expect("embed the Windows icon and version resource");
 }

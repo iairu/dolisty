@@ -14,6 +14,8 @@ pub mod connect;
 pub mod demo;
 mod detail;
 mod flow;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod fontlist;
 mod integrations;
 mod lock;
 mod mailbox;
@@ -21,6 +23,8 @@ mod mirror;
 mod more;
 mod notify;
 mod pages;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod place;
 mod places;
 mod planning;
 mod preview;
@@ -36,6 +40,7 @@ mod terminal;
 pub mod theme;
 pub mod webhooks;
 pub mod widgets;
+pub mod zoom;
 
 pub use app::{App, Page};
 
@@ -88,6 +93,9 @@ pub struct Window {
     shot_done: Arc<AtomicBool>,
     hotkeys: Option<crate::hotkey::Hotkeys>,
     quitting: bool,
+    /// Where the window is, for the next start.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub place: Option<place::Keeper>,
     /// Input for egui from the Mac's Edit menu, handed over next frame.
     inject: Vec<egui::Event>,
     /// The check of everyday clicks in the real window (`DOLISTY_FLOW`).
@@ -106,6 +114,8 @@ impl Window {
             shot_done: Default::default(),
             hotkeys: None,
             quitting: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            place: None,
             inject: Vec::new(),
             flow: flow::Flow::from_env(),
             #[cfg(all(unix, not(target_arch = "wasm32")))]
@@ -317,8 +327,30 @@ impl eframe::App for Window {
 
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        #[cfg(target_os = "macos")]
+        if crate::mac::title::pressed() {
+            // egui did not see the press: give it a click there.
+            let pos = egui::pos2(ctx.content_rect().center().x, 4.0);
+            self.inject.push(egui::Event::PointerMoved(pos));
+            for pressed in [true, false] {
+                self.inject.push(egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: Default::default(),
+                });
+            }
+        }
+        #[cfg(windows)]
+        if self.frames == 30 && self.screenshot.is_none() {
+            self.app.tell_stretched();
+        }
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
         self.desktop(&ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(place) = self.place.as_mut().filter(|_| !self.app.hidden) {
+            place.tick(&ctx);
+        }
         // Emails, exports and lists dropped on the window.
         let dropped = capture::dropped_files(&ctx);
         if !dropped.is_empty() && self.screenshot.is_none() {
@@ -367,6 +399,10 @@ impl eframe::App for Window {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(place) = &mut self.place {
+            place.keep();
+        }
         self.app.shutdown();
     }
 }

@@ -2,6 +2,10 @@
 //! palettes are the ones in the Dolisty brand book.
 
 use crate::i18n::Script;
+use eframe::egui::epaint::text::{
+    FallbackRequest, FontInsert, FontPriority, FontProvider, HintingTarget, InsertFontFamily,
+    SmoothHinting,
+};
 use eframe::egui::{
     self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke,
 };
@@ -157,7 +161,90 @@ pub fn mono(size: f32) -> FontId {
 }
 
 pub fn install_fonts(ctx: &egui::Context) {
-    install_fonts_with(ctx, &[]);
+    install_fonts_with(ctx, &[], &Letters::default());
+}
+
+/// How the edges of letters are drawn (Settings > Appearance > Smooth font).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Smooth {
+    /// The letters' own shapes, in between pixels if need be, as macOS
+    /// draws them.
+    #[default]
+    Soft,
+    /// Smooth, with stems and letters on whole pixels: sharp at 100%.
+    Crisp,
+    /// No grey edges at all.
+    Off,
+}
+
+impl Smooth {
+    /// The settings value `system`, `on` or `off`.
+    pub fn from_setting(value: &str) -> Smooth {
+        match value {
+            "off" => Smooth::Off,
+            "on" => Smooth::Crisp,
+            _ => Smooth::system(),
+        }
+    }
+
+    /// As the system draws its own text.
+    fn system() -> Smooth {
+        #[cfg(windows)]
+        if !crate::win::smooths_fonts() {
+            return Smooth::Off;
+        }
+        if cfg!(target_os = "macos") {
+            Smooth::Soft
+        } else {
+            Smooth::Crisp
+        }
+    }
+
+    fn hinting(self) -> HintingTarget {
+        match self {
+            Smooth::Soft => HintingTarget::default(),
+            Smooth::Crisp => HintingTarget::Smooth(SmoothHinting {
+                preserve_linear_metrics: false,
+                ..Default::default()
+            }),
+            Smooth::Off => HintingTarget::Mono,
+        }
+    }
+}
+
+/// What the letters of the interface look like: its font, and their edges.
+#[derive(Clone, Default, PartialEq)]
+pub struct Letters {
+    pub smooth: Smooth,
+    /// A font of the computer in place of Dolisty's own.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub faces: Option<Arc<crate::fonts::Faces>>,
+}
+
+/// Arabic and Hebrew in text of any other language, from the bundled fonts:
+/// egui asks for them at the first such letter.
+pub struct BundledScripts;
+
+impl FontProvider for BundledScripts {
+    fn font_for(&self, request: &FallbackRequest<'_>) -> Option<FontInsert> {
+        let script = match request.cluster.chars().next()? as u32 {
+            0x0590..=0x05FF | 0xFB1D..=0xFB4F => Script::Hebrew,
+            0x0600..=0x06FF
+            | 0x0750..=0x077F
+            | 0x08A0..=0x08FF
+            | 0xFB50..=0xFDFF
+            | 0xFE70..=0xFEFE => Script::Arabic,
+            _ => return None,
+        };
+        Some(FontInsert::new(
+            &format!("system-{script:?}"),
+            bundled_font(script)?,
+            vec![InsertFontFamily {
+                family: request.family.clone(),
+                priority: FontPriority::Lowest,
+            }],
+        ))
+    }
 }
 
 /// Font files that cover a script, from the computer's own fonts: Dolisty
@@ -283,46 +370,25 @@ fn bundled_font(script: Script) -> Option<FontData> {
     Some(FontData::from_static(bytes))
 }
 
-/// The scripts beyond the bundled fonts, `first` ahead of the others:
-/// Chinese, Japanese and Korean share characters drawn differently.
-pub fn scripts_for(first: Script, all: bool) -> Vec<Script> {
-    let mut out = vec![first];
-    if all {
-        out.extend([
-            Script::Japanese,
-            Script::Korean,
-            Script::ChineseSimplified,
-            Script::ChineseTraditional,
-            Script::Devanagari,
-            Script::Arabic,
-            Script::Hebrew,
-        ]);
-    }
-    out.retain(|s| *s != Script::Bundled);
-    let mut seen = Vec::new();
-    out.retain(|s| {
-        let new = !seen.contains(s);
-        seen.push(*s);
-        new
-    });
-    out
-}
-
-/// The bundled fonts, followed by the computer's fonts for `scripts`.
-pub fn install_fonts_with(ctx: &egui::Context, scripts: &[Script]) {
+/// The bundled fonts, followed by the computer's fonts for `scripts`, drawn
+/// as `letters` says. Any other script is found when its first letter shows
+/// up (`crate::fonts` on the desktop, `crate::web::fonts` in the browser).
+pub fn install_fonts_with(ctx: &egui::Context, scripts: &[Script], letters: &Letters) {
+    let hinting = letters.smooth.hinting();
     let mut fonts = FontDefinitions::default();
     let mut extra: Vec<String> = Vec::new();
     for script in scripts {
-        if let Some(data) = system_font(*script).or_else(|| bundled_font(*script)) {
+        if let Some(mut data) = system_font(*script).or_else(|| bundled_font(*script)) {
+            data.tweak.hinting_target = hinting;
             let name = format!("system-{script:?}");
             fonts.font_data.insert(name.clone(), Arc::new(data));
             extra.push(name);
         }
     }
     let mut add = |name: &str, bytes: &'static [u8]| {
-        fonts
-            .font_data
-            .insert(name.to_string(), Arc::new(FontData::from_static(bytes)));
+        let mut data = FontData::from_static(bytes);
+        data.tweak.hinting_target = hinting;
+        fonts.font_data.insert(name.to_string(), Arc::new(data));
     };
     add(
         "body",
@@ -366,24 +432,43 @@ pub fn install_fonts_with(ctx: &egui::Context, scripts: &[Script]) {
         .get(&FontFamily::Monospace)
         .cloned()
         .unwrap_or_default();
+    // The font picked in Settings goes first; Dolisty's own fonts after it
+    // have the letters it lacks.
+    #[cfg(not(target_arch = "wasm32"))]
+    let own = letters.faces.is_some();
+    #[cfg(target_arch = "wasm32")]
+    let own = false;
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(faces) = &letters.faces {
+        for (name, face) in [
+            ("own-body", &faces.regular),
+            ("own-semi", &faces.semibold),
+            ("own-display", &faces.bold),
+        ] {
+            fonts
+                .font_data
+                .insert(name.to_string(), Arc::new(face.data(hinting)));
+        }
+    }
     let chain = |first: &[&str], rest: &[String]| -> Vec<String> {
         first
             .iter()
+            .filter(|s| own || !s.starts_with("own-"))
             .map(|s| s.to_string())
             .chain(rest.iter().cloned())
             .collect()
     };
     fonts.families.insert(
         FontFamily::Proportional,
-        chain(&["body", "body-ext"], &fallback_prop),
+        chain(&["own-body", "body", "body-ext"], &fallback_prop),
     );
     fonts.families.insert(
         FontFamily::Name("semibold".into()),
-        chain(&["semi", "semi-ext"], &fallback_prop),
+        chain(&["own-semi", "semi", "semi-ext"], &fallback_prop),
     );
     fonts.families.insert(
         FontFamily::Name("display".into()),
-        chain(&["display", "display-ext"], &fallback_prop),
+        chain(&["own-display", "display", "display-ext"], &fallback_prop),
     );
     let mut mono_rest = fallback_mono;
     mono_rest.extend(fallback_prop.iter().cloned());
@@ -393,22 +478,18 @@ pub fn install_fonts_with(ctx: &egui::Context, scripts: &[Script]) {
     ctx.set_fonts(fonts);
 }
 
-/// Font scale for the `small` / `medium` / `large` setting.
-pub fn scale(font_size: &str) -> f32 {
-    match font_size {
-        "small" => 0.9,
-        "large" => 1.15,
-        _ => 1.0,
-    }
-}
-
 /// Apply the palette to the stock widgets (text fields, combo boxes, menus).
-pub fn apply(ctx: &egui::Context, p: &Pal) {
+pub fn apply(ctx: &egui::Context, p: &Pal, smooth: Smooth) {
     let mut visuals = if p.dark {
         egui::Visuals::dark()
     } else {
         egui::Visuals::light()
     };
+    // Letters between pixels are blurry; these two keep them on the grid.
+    visuals.text_options.subpixel_binning = smooth == Smooth::Soft;
+    if smooth == Smooth::Off {
+        visuals.text_options.color_transfer_function = egui::epaint::FontColorTransferFunction::Threshold;
+    }
     visuals.override_text_color = Some(p.text);
     visuals.panel_fill = p.bg;
     visuals.window_fill = p.bg;

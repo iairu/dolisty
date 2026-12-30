@@ -227,7 +227,7 @@ impl App {
                 .font(theme::body(12.0))
                 .color(p.muted)
         };
-        let response = egui::Modal::new(Id::unique("share-project")).show(ctx, |ui| {
+        let response = super::widgets::dialog(ctx, Id::unique("share-project"), |ui| {
             ui.set_width(520.0_f32.min(ctx.content_rect().width() - 56.0).max(200.0));
             ui.label(egui::RichText::new(&title).font(theme::display(18.0)));
             let link = invited.as_ref().and_then(cloud::invite::link);

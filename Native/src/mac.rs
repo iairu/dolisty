@@ -539,3 +539,110 @@ pub fn install_opener() {
         opener::install();
     }
 }
+
+/// Moving the window by Dolisty's own title bar.
+///
+/// macOS moves a window from the mouse press itself. egui asks one frame
+/// later, when another event may be the current one, and macOS then
+/// sometimes does nothing. So the press is taken before winit sees it.
+pub mod title {
+    use eframe::egui::Rect;
+    use objc2::rc::Retained;
+    use objc2::MainThreadMarker;
+    use objc2_app_kit::{NSEvent, NSEventMask, NSView, NSWindow};
+    use objc2_foundation::{NSString, NSUserDefaults};
+    use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    use std::ptr::NonNull;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::Mutex;
+
+    /// Where a press moves the window, and the buttons in there, in macOS'
+    /// points from the top left of the window.
+    static ZONE: Mutex<Option<(Rect, Vec<Rect>)>> = Mutex::new(None);
+    static PRESSED: AtomicBool = AtomicBool::new(false);
+
+    /// The title bar as it was drawn, once per frame.
+    pub fn set_zone(bar: Rect, buttons: Vec<Rect>) {
+        if let Ok(mut zone) = ZONE.lock() {
+            *zone = Some((bar, buttons));
+        }
+    }
+
+    /// Whether the title bar was pressed since the last call: open menus
+    /// close then, as with a press anywhere else.
+    pub fn pressed() -> bool {
+        PRESSED.swap(false, Ordering::Relaxed)
+    }
+
+    /// Listen for presses in the title bar of this window. On the main
+    /// thread.
+    pub fn install(window: &impl HasWindowHandle, wake: impl Fn() + 'static) {
+        let Some(own) = window_of(window) else {
+            return;
+        };
+        let handler = block2::RcBlock::new(move |event: NonNull<NSEvent>| -> *mut NSEvent {
+            // SAFETY: macOS hands over a live event for this call.
+            let e = unsafe { event.as_ref() };
+            if in_title_bar(e, &own) {
+                if e.clickCount() == 2 {
+                    double_click(&own);
+                } else {
+                    own.performWindowDragWithEvent(e);
+                }
+                PRESSED.store(true, Ordering::Relaxed);
+                wake();
+                return std::ptr::null_mut();
+            }
+            event.as_ptr()
+        });
+        // SAFETY: the block lives as long as the monitor, which is never
+        // taken away.
+        let monitor = unsafe {
+            NSEvent::addLocalMonitorForEventsMatchingMask_handler(
+                NSEventMask::LeftMouseDown,
+                &handler,
+            )
+        };
+        std::mem::forget(monitor);
+    }
+
+    fn window_of(window: &impl HasWindowHandle) -> Option<Retained<NSWindow>> {
+        MainThreadMarker::new()?;
+        let RawWindowHandle::AppKit(handle) = window.window_handle().ok()?.as_raw() else {
+            return None;
+        };
+        // SAFETY: winit's view, alive as long as the handle.
+        let view: &NSView = unsafe { handle.ns_view.cast::<NSView>().as_ref() };
+        view.window()
+    }
+
+    fn in_title_bar(event: &NSEvent, own: &NSWindow) -> bool {
+        if event.windowNumber() != own.windowNumber() {
+            return false;
+        }
+        let at = event.locationInWindow();
+        // macOS counts from the bottom.
+        let point = eframe::egui::pos2(at.x as f32, (own.frame().size.height - at.y) as f32);
+        ZONE.lock().is_ok_and(|zone| {
+            zone.as_ref().is_some_and(|(bar, buttons)| {
+                bar.contains(point) && !buttons.iter().any(|b| b.contains(point))
+            })
+        })
+    }
+
+    /// What System Settings > Desktop & Dock says about a double click on a
+    /// title bar.
+    fn double_click(window: &NSWindow) {
+        let key = NSString::from_str("AppleActionOnDoubleClick");
+        let action = NSUserDefaults::standardUserDefaults()
+            .stringForKey(&key)
+            .map(|s| s.to_string())
+            .unwrap_or_default();
+        match action.as_str() {
+            "None" => {}
+            "Minimize" => window.miniaturize(None),
+            // "Maximize" and "Fill", and nothing set.
+            _ => window.zoom(None),
+        }
+    }
+}
