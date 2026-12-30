@@ -1846,8 +1846,10 @@ fn a_held_locked_file_asks_for_its_passcode_later() {
 fn settings_go_back_to_an_earlier_day_and_undo_returns() {
     let dir = tempfile::tempdir().unwrap();
     let task = dolisty::core::model::Task::new;
-    let mut data = AppData::default();
-    data.tasks = vec![task("Kept"), task("Lost by mistake")];
+    let mut data = AppData {
+        tasks: vec![task("Kept"), task("Lost by mistake")],
+        ..AppData::default()
+    };
     let store = Store::new(dir.path().to_path_buf());
     store.save(&data).unwrap();
     data.tasks.pop();

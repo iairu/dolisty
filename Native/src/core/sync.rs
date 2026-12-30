@@ -469,8 +469,10 @@ mod tests {
             title: title.into(),
             ..Task::default()
         };
-        let mut older = AppData::default();
-        older.tasks = vec![task("deleted", "Deleted since"), task("edited", "Before")];
+        let older = AppData {
+            tasks: vec![task("deleted", "Deleted since"), task("edited", "Before")],
+            ..AppData::default()
+        };
         let mut here = older.clone();
         let mut tracker = Tracker::new(&here);
         here.tasks.remove(0);

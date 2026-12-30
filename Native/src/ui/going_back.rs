@@ -105,7 +105,7 @@ impl App {
                 self.go_back_to(older);
                 self.earlier_days.shown = None;
                 self.toast(tf!(
-                    "Went back to {when}. Undo brings the present back.",
+                    "Your tasks are back as they were ({when}). Undo brings the present back.",
                     when = copy.label(today)
                 ));
             }

@@ -213,9 +213,10 @@ mod tests {
     use std::path::Path;
 
     fn with(titles: &[&str]) -> AppData {
-        let mut data = AppData::default();
-        data.tasks = titles.iter().map(|t| Task::new(t)).collect();
-        data
+        AppData {
+            tasks: titles.iter().map(|t| Task::new(t)).collect(),
+            ..AppData::default()
+        }
     }
 
     fn titles(data: &AppData) -> Vec<&str> {
@@ -292,7 +293,7 @@ mod tests {
             }
             let (data, note) = store.load();
             assert_eq!(titles(&data), ["Safe"]);
-            assert!(note.unwrap().contains("went back to its copy"));
+            assert!(note.unwrap().contains("went back to its newest copy"));
             // It is in place for the next start, also when nothing changes.
             let (data, note) = store.load();
             assert_eq!(titles(&data), ["Safe"]);

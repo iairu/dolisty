@@ -408,8 +408,8 @@ impl Store {
             Ok((data, copy)) => {
                 let when = copy.label(super::ops::today());
                 let note = match aside {
-                    Some(path) => crate::i18n::tf!("The data file was damaged. Dolisty went back to its copy from {when} and kept the damaged file as {path}.", when = when, path = path),
-                    None => crate::i18n::tf!("The data file was missing or damaged, so Dolisty went back to its copy from {when}.", when = when),
+                    Some(path) => crate::i18n::tf!("The data file was damaged. Dolisty went back to its newest copy ({when}) and kept the damaged file as {path}.", when = when, path = path),
+                    None => crate::i18n::tf!("The data file was missing or damaged, so Dolisty went back to its newest copy ({when}).", when = when),
                 };
                 (data, Some(note))
             }

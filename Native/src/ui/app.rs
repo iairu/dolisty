@@ -1348,8 +1348,6 @@ impl App {
                 }
                 if let Some(store) = &self.store {
                     store.remove_all_attachments();
-                    #[cfg(not(target_arch = "wasm32"))]
-                    store.remove_good_copies();
                 }
                 self.data = AppData {
                     settings,
@@ -1359,7 +1357,12 @@ impl App {
                 self.detail = None;
                 self.selected.clear();
                 self.view = View::Inbox;
-                self.touch();
+                // Saved first: saving keeps a copy of what was there before.
+                self.save_now();
+                #[cfg(not(target_arch = "wasm32"))]
+                if let Some(store) = &self.store {
+                    store.remove_good_copies();
+                }
                 self.toast(t("All data deleted."));
             }
             Action::OpenDataFolder =>
@@ -1539,7 +1542,7 @@ impl App {
             else {
                 return;
             };
-            match crate::core::safe_write::write_export(&path, bytes.as_ref()) {
+            match crate::core::safe_write::write_export(&path, bytes) {
                 Ok(()) => self.toast(tf!("Exported to {path}.", path = path.display())),
                 Err(e) => self.toast(tf!(
                     "Could not write {path}: {error}",
