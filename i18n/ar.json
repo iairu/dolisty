@@ -1763,5 +1763,12 @@
   "Tag": "وسم",
   "Task: {title}": "المهمة: {title}",
   "Type a command, project, setting or task": "اكتب أمرًا أو مشروعًا أو إعدادًا أو مهمة",
-  "Used by: {commands}. Saving takes the keys away from there.": "مستخدمة في: {commands}. عند الحفظ تُزال المفاتيح من هناك."
+  "Used by: {commands}. Saving takes the keys away from there.": "مستخدمة في: {commands}. عند الحفظ تُزال المفاتيح من هناك.",
+  "Looking in your storage…": "جارٍ فحص التخزين…",
+  "Downloading your tasks…": "جارٍ تنزيل مهامك…",
+  "Opening them with your passphrase…": "جارٍ فتحها بعبارة المرور…",
+  "Sending your tasks…": "جارٍ إرسال مهامك…",
+  "Show them as notifications of the desktop": "عرضها كإشعارات سطح المكتب",
+  "The desktop shows them where it shows all others, with buttons to complete or snooze the task. Off, or where the desktop has no such notifications: Dolisty shows its own window.": "يعرضها سطح المكتب حيث يعرض كل الإشعارات الأخرى، مع أزرار لإكمال المهمة أو تأجيلها. عند الإيقاف، أو إذا لم تكن في سطح المكتب إشعارات كهذه: يعرض Dolisty نافذته الخاصة.",
+  "The passphrase is missing.": "عبارة المرور مفقودة."
 }

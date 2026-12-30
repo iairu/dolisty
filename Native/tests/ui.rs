@@ -2414,6 +2414,20 @@ fn a_minimized_window_locks_itself() {
     assert!(app.is_locked());
 }
 
+#[test]
+fn the_title_bar_shows_how_sync_is_doing() {
+    let mut t = start();
+    assert!(t.app().sync_mark().is_none(), "no sync, no mark");
+    t.app().data.settings.cloud.enabled = true;
+    t.steps();
+    t.click("Cloud sync: The passphrase is missing.");
+    assert_eq!(t.app().page, Page::Integrations);
+    assert!(t.has("Turn off and sign out"), "the details are open");
+    t.app().data.settings.cloud.passphrase = "long enough".into();
+    t.steps();
+    assert!(t.has("Cloud sync: Waiting to sync."));
+}
+
 /// Runs the window's background work until `done`, or fails after a while.
 fn work_until(app: &mut App, done: impl Fn(&App) -> bool) {
     for _ in 0..200 {
