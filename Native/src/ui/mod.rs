@@ -6,6 +6,7 @@ pub mod a11y;
 pub mod app;
 pub mod assistant;
 pub mod assistant_changes;
+pub mod backdrop;
 pub mod caldav;
 mod capture;
 mod chrome;
@@ -28,9 +29,11 @@ mod pages;
 pub mod palette;
 mod places;
 mod planning;
-mod preview;
+pub mod preview;
+mod profiles;
 pub mod reminder;
 mod review;
+mod setup;
 pub mod share;
 pub mod settings_search;
 mod shortcut_editor;
@@ -393,7 +396,7 @@ impl eframe::App for Window {
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
 /// `history`, `tags`, `settings`, `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
-/// `focus`, `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
+/// `focus`, `setup` (the first start's window), `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 pub fn open_page(app: &mut App, page: &str) {
     match page {
@@ -414,6 +417,7 @@ pub fn open_page(app: &mut App, page: &str) {
         "palette" => app.toggle_palette(),
         "shortcuts" => app.dialog = crate::ui::app::Dialog::Cheatsheet,
         "reminder" => app.test_reminder(),
+        "setup" => app.start_setup(),
         "matrix" => {
             app.view = crate::core::ops::View::Upcoming;
             app.mode = crate::ui::app::Mode::Matrix;

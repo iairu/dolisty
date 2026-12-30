@@ -40,6 +40,9 @@ fn icon() -> eframe::egui::IconData {
 }
 
 fn main() -> eframe::Result<()> {
+    // Before anything loads a library while running.
+    #[cfg(windows)]
+    dolisty::win::only_system_libraries();
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--version" || a == "-V") {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
@@ -199,9 +202,15 @@ fn load(demo: bool, start: Start) -> App {
     } else {
         // An antivirus or a sync program can hold the file for a moment.
         let store = Store::patient(store::data_dir(), std::time::Duration::from_secs(1));
+        // A first start asks for the main choices; not under the packaging
+        // checks, which look at an empty window.
+        let first = store.is_new() && std::env::var_os(SHOT_ENV).is_none();
         let (data, note) = store.load();
         let mut app = App::new(data, Some(store));
         app.load_note = note;
+        if first {
+            app.start_setup();
+        }
         app
     };
     app.system_frame = cfg!(target_os = "macos");

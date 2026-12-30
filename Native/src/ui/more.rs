@@ -1063,7 +1063,7 @@ impl App {
                         s.sync.code = net::new_code();
                     }
                     if !s.sync.code.is_empty() && ui.button(t("Copy")).clicked() {
-                        ui.ctx().copy_text(s.sync.code.clone());
+                        crate::clipboard::copy_secret(ui.ctx(), &s.sync.code);
                     }
                 });
                 ui.end_row();

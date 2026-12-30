@@ -45,14 +45,23 @@ pub struct Cache {
     texts: HashMap<String, Option<String>>,
 }
 
-fn load_image(ctx: &egui::Context, bytes: &[u8], name: &str) -> Option<TextureHandle> {
+/// A picture's pixels, made smaller when it is large. `None` for a damaged
+/// file or one that is not a picture.
+pub fn decode_image(bytes: &[u8]) -> Option<egui::ColorImage> {
     let mut image = image::load_from_memory(bytes).ok()?;
     if image.width() > MAX_SIDE || image.height() > MAX_SIDE {
         image = image.thumbnail(MAX_SIDE, MAX_SIDE);
     }
     let rgba = image.to_rgba8();
     let size = [rgba.width() as usize, rgba.height() as usize];
-    let pixels = egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw());
+    Some(egui::ColorImage::from_rgba_unmultiplied(
+        size,
+        rgba.as_raw(),
+    ))
+}
+
+fn load_image(ctx: &egui::Context, bytes: &[u8], name: &str) -> Option<TextureHandle> {
+    let pixels = decode_image(bytes)?;
     Some(ctx.load_texture(
         format!("attachment-{name}"),
         pixels,
@@ -60,7 +69,8 @@ fn load_image(ctx: &egui::Context, bytes: &[u8], name: &str) -> Option<TextureHa
     ))
 }
 
-fn load_text(bytes: &[u8]) -> Option<String> {
+/// The start of a text file. `None` when it is not text after all.
+pub fn load_text(bytes: &[u8]) -> Option<String> {
     let cut = &bytes[..bytes.len().min(MAX_TEXT)];
     let text = String::from_utf8_lossy(cut).into_owned();
     // Mostly unreadable bytes: not a text file after all.

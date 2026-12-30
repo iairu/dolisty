@@ -862,7 +862,7 @@ fn pasting_a_dashed_list_adds_tasks_and_subtasks() {
 #[test]
 fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
     // Tall enough that the whole Settings page is on screen.
-    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
     t.app().page = Page::Settings;
     t.steps();
     assert!(t.has("Cloud sync"));
@@ -896,7 +896,7 @@ fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
 
 #[test]
 fn ai_access_is_off_until_turned_on_in_integrations() {
-    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
     t.app().page = Page::Settings;
     t.steps();
     // Settings points to the page.
@@ -949,7 +949,7 @@ fn integrations_page_sets_up_webhooks_and_opens_each_card() {
 
 #[test]
 fn settings_offer_the_terminal_command() {
-    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
     t.app().page = Page::Settings;
     t.steps();
     assert!(t.has("Terminal command"));
@@ -1945,12 +1945,13 @@ fn every_control_has_a_name_for_screen_readers() {
         "today", "upcoming", "board", "calendar", "week", "matrix", "timeline", "karma", "history",
         "tags", "settings", "stats", "habits", "focus", "review", "logbook", "trash", "templates",
         "integrations", "integrations-ai", "integrations-webhooks", "integrations-email", "plan",
+        "setup",
         "task",
     ];
     let mut wrong = Vec::new();
     for page in pages {
         // Tall, so that what is below the fold is looked at too.
-        let mut t = harness_sized(demo_app(), 1240.0, if page == "settings" { 6000.0 } else { 1600.0 });
+        let mut t = harness_sized(demo_app(), 1240.0, if page == "settings" { 7000.0 } else { 1600.0 });
         dolisty::ui::open_page(t.app(), page);
         t.steps();
         wrong.extend(unnamed(&t).into_iter().map(|w| format!("{page}: {w}")));
@@ -2046,7 +2047,7 @@ fn the_keys_that_can_follow_are_shown() {
 
 #[test]
 fn shortcuts_can_be_changed_and_say_who_had_the_keys() {
-    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
     t.app().page = Page::Settings;
     t.steps();
     t.click("Change the keys of Go to Today");
@@ -2180,6 +2181,112 @@ fn a_reminder_is_inside_the_window_for_a_screen_reader() {
     t.h.run_steps(600);
     t.click("Dismiss");
     assert!(t.app().reminders.is_empty());
+}
+
+#[test]
+fn the_first_start_asks_for_the_main_choices() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(store.is_new());
+    let mut app = App::new(AppData::default(), Some(store));
+    app.start_setup();
+    let mut t = harness_sized(app, 420.0, 480.0);
+    t.h.get_by_role_and_label(Role::Dialog, "Welcome to Dolisty");
+    // Nor does the palette open over it.
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::None));
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    // Shortcuts wait until it is closed.
+    t.h.key_press(egui::Key::Comma);
+    t.steps();
+    assert_eq!(t.app().page, Page::Tasks);
+    // The buttons are in a low window too.
+    let button = t.h.get_by_label("Start using Dolisty").rect();
+    assert!(button.bottom() < 480.0, "{button:?}");
+    t.click("Start using Dolisty");
+    assert!(!t.has("Welcome to Dolisty"));
+    t.app().save_now();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(!store.is_new());
+    assert_eq!(store.load().0.settings.theme, "dark");
+}
+
+#[test]
+fn skipping_the_first_start_changes_nothing() {
+    let mut app = demo_app();
+    app.start_setup();
+    let mut t = harness(app);
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    t.click("Skip");
+    assert!(!t.has("Welcome to Dolisty"));
+    assert_eq!(t.app().data.settings.theme, "light");
+}
+
+#[test]
+fn profiles_are_made_switched_and_deleted() {
+    let mut t = start();
+    assert!(!t.has_text("Profile: "), "one profile needs no switch");
+    t.app().act(Action::Answer(
+        dolisty::ui::app::Prompt::NewProfile,
+        "Work".into(),
+    ));
+    t.steps();
+    t.app().data.settings.theme = "dark".into();
+    t.steps();
+    t.click("Profile: Work");
+    t.click("Default");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(t.has("Profile: Default"));
+    let work = t.app().profile_list()[1].0.clone();
+    t.app().act(Action::UseProfile(work.clone()));
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().act(Action::AskDeleteProfile(work));
+    t.steps();
+    t.click("Delete");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(!t.has_text("Profile: "));
+}
+
+#[test]
+fn a_background_picture_is_kept_shown_and_removed() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().into())));
+    app.data.settings.theme = "light".into();
+    let mut t = harness(app);
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(64, 32, image::Rgb([0, 0, 255]))
+        .write_to(&mut png, image::ImageFormat::Png)
+        .unwrap();
+    let ctx = t.h.ctx.clone();
+    t.app().pick_background(&ctx, png.into_inner());
+    for _ in 0..200 {
+        if t.app().has_backdrop() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        t.steps();
+    }
+    assert!(t.app().has_backdrop());
+    let folder = dir.path().join("backgrounds");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    // A second profile shows the same picture until it gets its own.
+    let work = t.app().data.settings.add_profile("Work");
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Remove picture");
+    assert!(!t.app().has_backdrop());
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    t.app().act(Action::UseProfile("default".into()));
+    t.steps();
+    t.app().act(Action::DeleteProfile(work));
+    t.steps();
+    t.click("Remove picture");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 0);
 }
 
 /// The background work of a window that is minimized: no frame is drawn.

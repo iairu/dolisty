@@ -167,6 +167,7 @@ impl App {
             || self.detail.is_some()
             || self.preview_open.is_some()
             || self.share_ui.open.is_some()
+            || self.setup_shown()
     }
 
     /// Before the frame is drawn: notes where the keyboard is when a dialog

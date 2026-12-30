@@ -317,7 +317,7 @@ fn term_matches(term: &Term, data: &AppData, t: &Task, today: NaiveDate) -> bool
         Term::Tomorrow => due == Some(today + Duration::days(1)),
         Term::Overdue => due.is_some_and(|d| d < today) && !t.is_checked,
         Term::NoDate => due.is_none(),
-        Term::NextDays(n) => due.is_some_and(|d| d >= today && d < today + Duration::days(*n)),
+        Term::NextDays(n) => due.is_some_and(|d| d >= today && (d - today).num_days() < *n),
         Term::ThisWeek | Term::NextWeek => {
             let start = week_of(today, data.settings.first_day_of_week)
                 + Duration::days(if *term == Term::NextWeek { 7 } else { 0 });

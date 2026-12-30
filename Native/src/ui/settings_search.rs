@@ -70,6 +70,7 @@ use Has::{Desktop, Everywhere, Hotkey, Network};
 const LOOKS: &str = mark("Appearance");
 const GAME: &str = mark("Game mode");
 const PREFERENCES: &str = mark("Preferences");
+const PROFILES: &str = mark("Profiles");
 const AUTO_EXPORT: &str = mark("Auto export");
 const REMINDERS: &str = mark("Reminders and focus");
 const SYNC: &str = mark("Sync between computers");
@@ -98,6 +99,7 @@ pub static SETTINGS: &[Setting] = &[
     set(LOOKS, "Compact mode", "layout rows density", Everywhere),
     set(LOOKS, "Show keyboard hints on buttons", "shortcuts keys", Everywhere),
     set(LOOKS, "Animations", "motion accessibility reduce", Everywhere),
+    set(LOOKS, "Background picture", "image photo wallpaper", Everywhere),
     set(GAME, GAME, "karma levels points achievements", Everywhere),
     set(GAME, "Sparkle when a task is completed", "animation effect", Everywhere),
     set(PREFERENCES, PREFERENCES, "", Everywhere),
@@ -111,6 +113,7 @@ pub static SETTINGS: &[Setting] = &[
     set(PREFERENCES, "Play a sound with each reminder", "mute", Everywhere),
     set(PREFERENCES, "Skip reminders of tasks completed before their time", "done", Everywhere),
     set(PREFERENCES, "Play a sound when a task is completed", "mute", Everywhere),
+    set(PROFILES, PROFILES, "work home switch", Everywhere),
     set(AUTO_EXPORT, AUTO_EXPORT, "backup", Desktop),
     set(AUTO_EXPORT, "Write a backup file on a timer", "save", Desktop),
     set(REMINDERS, REMINDERS, "", Everywhere),

@@ -29,6 +29,16 @@ Only the newest `dolisty-v*` release gets security fixes. The legacy web app
 Out of scope: problems that need an attacker who already controls your device
 or user account, and the security of an Ollama server you point Dolisty at.
 
+## Checks before a release
+
+* `Scripts/package_scan.sh` looks for known vulnerabilities in the packages
+  Dolisty is built from. It runs on every release pull request, and a finding
+  stops the release.
+* CodeQL looks for security mistakes in the code (Security > Code scanning).
+* `Native/tests/damaged.rs` breaks exports, emails, calendars, pictures and
+  backups at random and reads them. Nothing may crash.
+* Every GitHub action is named by its commit, so a moved tag changes nothing.
+
 ## How Dolisty protects your data
 
 See [dolisty.app/trust](https://dolisty.app/trust) for the data
