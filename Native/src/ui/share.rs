@@ -2,6 +2,7 @@
 //! joining one from Settings, and keeping them in step (see
 //! `crate::cloud::shares`).
 
+use super::settings_search::Named;
 use super::app::App;
 use super::pages::heading;
 use super::{theme, widgets};
@@ -413,7 +414,7 @@ impl App {
                     close = true;
                 }
                 if waiting {
-                    ui.spinner();
+                    App::busy(ui);
                 }
             });
         });
@@ -467,6 +468,7 @@ impl App {
             self.stop_share(&project_id);
             close = true;
         }
+        super::a11y::dialog(&response.response, &title);
         if close || response.should_close() {
             self.share_ui = ShareUi::default();
         }
@@ -482,7 +484,7 @@ impl App {
                 .color(p.muted),
         );
         ui.horizontal(|ui| {
-            ui.label(t("Your name"));
+            ui.label(t("Your name")).named("Your name");
             let mut name = self.data.settings.your_name.clone();
             if ui
                 .add(

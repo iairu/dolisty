@@ -26,6 +26,7 @@ pub mod review;
 pub mod safe_write;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod saving;
+pub mod secrets;
 pub mod share;
 pub mod stats;
 pub mod store;

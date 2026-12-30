@@ -3,14 +3,15 @@
 //! With a passcode set, the data file is encrypted with it (see
 //! `core::lock`). Dolisty asks for it when it starts (the data cannot be
 //! read before) and again after the window was left alone, or hidden, for
-//! the minutes Settings give. Ctrl+Shift+L (⌘⇧L on a Mac) locks at once.
+//! the minutes Settings give. Ctrl+Shift+L (see `super::commands`) locks
+//! at once.
 
 use super::app::App;
 use super::pages::heading;
 use super::theme;
 use crate::core::lock::{self, LOCK_AFTER};
 use crate::i18n::{t, tf, tn};
-use eframe::egui::{self, vec2, Align, Id, Key, Layout, Modifiers, Rect, Ui};
+use eframe::egui::{self, vec2, Align, Id, Key, Layout, Rect, Ui};
 use web_time::{Duration, Instant};
 
 #[derive(Debug)]
@@ -131,12 +132,7 @@ impl App {
             if focused && used && !self.hidden {
                 self.lock.last_active = Instant::now();
             }
-            let asked = ctx.input_mut(|i| {
-                i.consume_key(Modifiers::COMMAND | Modifiers::SHIFT, Key::L)
-            });
-            if asked {
-                self.lock_now();
-            } else if !self.lock_if_away(focused) {
+            if !self.lock_if_away(focused) {
                 ctx.request_repaint_after(Duration::from_secs(15));
             }
         }
@@ -278,6 +274,7 @@ impl App {
             });
         } else {
             muted(ui, t("The data file on this device is encrypted with your passcode."));
+            let lock_keys = self.keys_shown("lock");
             ui.horizontal(|ui| {
                 ui.label(t("Ask again after"));
                 let s = &mut self.data.settings;
@@ -290,7 +287,7 @@ impl App {
                     });
                 if ui
                     .button(t("Lock now"))
-                    .on_hover_text(if cfg!(target_os = "macos") { "⌘⇧L" } else { "Ctrl+Shift+L" })
+                    .on_hover_text(lock_keys.as_str())
                     .clicked()
                 {
                     self.lock_now();
