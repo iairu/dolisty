@@ -2415,6 +2415,45 @@ fn a_minimized_window_locks_itself() {
 }
 
 #[test]
+fn an_error_on_a_page_leaves_the_rest_of_the_window_working() {
+    let mut t = start();
+    dolisty::crash::watch_this_thread(true);
+    t.app().break_page();
+    t.steps();
+    t.h.get_by_label("List stopped because of an error.");
+    // Another view is drawn again, and so is this one when asked.
+    t.app().view = View::Inbox;
+    t.steps();
+    assert!(t.h.query_by_label("List stopped because of an error.").is_none());
+    t.app().break_page();
+    t.steps();
+    t.click("Try again");
+    assert!(t.h.query_by_label("List stopped because of an error.").is_none());
+    dolisty::crash::watch_this_thread(false);
+}
+
+#[test]
+fn a_crash_is_told_with_its_likely_cause_and_the_report() {
+    let dir = tempfile::tempdir().unwrap();
+    let reports = dir.path().join("reports");
+    std::fs::create_dir_all(&reports).unwrap();
+    let file = reports.join("crash-20261207-120000.txt");
+    std::fs::write(&file, "Kind: crash\nWhen: 2026-12-07 12:00:00 +00:00\nDoing: Window > Calendar\nIn: nvoglv64.dll\n").unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().into())));
+    app.open_reports(dolisty::crash::Report::read(&file));
+    let mut t = harness(app);
+    t.h.get_by_label("Dolisty closed unexpectedly");
+    t.h.get_by_label_contains("graphics driver (nvoglv64.dll)");
+    t.click_first("2026-12-07 12:00  ·  Crash: Calendar");
+    t.h.get_by_label("Report on GitHub…");
+    t.steps();
+    t.click("Delete all reports");
+    assert!(!file.exists());
+    t.click("Close");
+    assert!(t.app().reports.is_none());
+}
+
+#[test]
 fn the_title_bar_shows_how_sync_is_doing() {
     let mut t = start();
     assert!(t.app().sync_mark().is_none(), "no sync, no mark");

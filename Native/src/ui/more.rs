@@ -1159,7 +1159,7 @@ impl App {
                         });
                         #[cfg(not(target_arch = "wasm32"))]
                         if ui.button(t("Choose file…")).clicked() {
-                            if let Some(path) = rfd::FileDialog::new()
+                            if let Some(path) = crate::freeze::file_dialog()
                                 .set_file_name("dolisty.ics")
                                 .add_filter(t("Calendar"), &["ics"])
                                 .save_file()
@@ -1205,7 +1205,7 @@ impl App {
                         }
                         #[cfg(not(target_arch = "wasm32"))]
                         if ui.button(t("Add .ics file…")).clicked() {
-                            if let Some(paths) = rfd::FileDialog::new()
+                            if let Some(paths) = crate::freeze::file_dialog()
                                 .add_filter(t("Calendar"), &["ics"])
                                 .pick_files()
                             {

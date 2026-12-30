@@ -52,7 +52,7 @@ required-features = ["gui"]
 # build on (see Mobile/).
 [features]
 default = ["gui"]
-gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:ksni", "dep:x11rb", "dep:zbus", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:signal-hook", "dep:secret-service", "dep:security-framework"]
+gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:libc", "dep:tray-icon", "dep:ksni", "dep:x11rb", "dep:zbus", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:signal-hook", "dep:secret-service", "dep:security-framework"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
 cloud = ["dep:ureq", "dep:rustls", "dep:webpki-roots", "dep:pollster", "dep:roxmltree"]
@@ -94,6 +94,13 @@ pollster = { version = "1", optional = true }
 # Email to task (src/cloud/imap.rs): IMAP over TLS, with the same roots ureq trusts.
 webpki-roots = { version = "1", optional = true }
 
+# Crash signals, and waiting for the Dolisty that is closing (src/crash.rs,
+# src/relaunch.rs).
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", optional = true }
+# Ctrl+C in the terminal, and the system ending the program (src/interrupt.rs).
+signal-hook = { version = "0.4", optional = true }
+
 # The web app (Web/app, served at dolisty.vercel.app/app): the same interface
 # compiled to WebAssembly, with the data kept in the browser's storage.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
@@ -115,7 +122,7 @@ eframe = { version = "0.38", default-features = false, features = ["wgpu"], opti
 # The window icon in every size, and rounded corners (src/win.rs).
 raw-window-handle = { version = "0.6", optional = true }
 tray-icon = { version = "0.28.0", default-features = false, optional = true }
-windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Security_Credentials", "Win32_System_Console", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Security_Credentials", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_Kernel", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
 # Reminders as Windows notifications, scheduled ahead (src/toast.rs).
 windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
 
@@ -131,10 +138,6 @@ zbus = { version = "5", default-features = false, features = ["tokio", "blocking
 x11rb = { version = "0.13", optional = true }
 # The key of the saved sign-ins (src/keychain.rs), in the desktop's keyring.
 secret-service = { version = "5.2", default-features = false, features = ["rt-tokio-crypto-rust"], optional = true }
-
-# Ctrl+C in the terminal, and the system ending the program (src/interrupt.rs).
-[target.'cfg(unix)'.dependencies]
-signal-hook = { version = "0.4", optional = true }
 
 # The Mac app (src/mac): the menu bar and the menu bar icon (muda, through
 # tray-icon), reminders in Notification Centre; `dolisty:` links, emails opened with Dolisty and the Services
@@ -159,7 +162,8 @@ tempfile = "3"
 [profile.release]
 opt-level = 2
 lto = "thin"
-strip = true
+# Function names stay in, for the call stacks in crash reports.
+strip = "debuginfo"
 
 [profile.dev]
 opt-level = 1
@@ -189,3 +193,6 @@ panic = "abort"
 # are laid out in visual order. See vendor/epaint/DOLISTY.md.
 [patch.crates-io]
 epaint = { path = "vendor/epaint" }
+# eframe (egui's window) that notices when the graphics driver was reset.
+# See vendor/eframe/DOLISTY.md.
+eframe = { path = "vendor/eframe" }
