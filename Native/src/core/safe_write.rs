@@ -90,7 +90,7 @@ fn fill(new: &Path, old: &Path, bytes: &[u8]) -> io::Result<()> {
     Ok(())
 }
 
-fn replace(new: &Path, path: &Path) -> io::Result<()> {
+pub(crate) fn replace(new: &Path, path: &Path) -> io::Result<()> {
     let mut tries = 0;
     while let Err(e) = fs::rename(new, path) {
         // On Windows an antivirus or a sync program may hold the old file

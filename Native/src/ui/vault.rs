@@ -150,7 +150,7 @@ impl App {
             Err(e) => {
                 if self.data.sealed_secrets.is_some() {
                     self.toast(tf!(
-                        "{store} did not open your sign-ins: {error}",
+                        "Your sign-ins could not be opened with {store}: {error}",
                         store = store_name(),
                         error = e
                     ));
@@ -184,7 +184,7 @@ impl App {
                 line(
                     ui,
                     if self.data.sealed_secrets.is_some() {
-                        tf!("{store} did not open your sign-ins: {error}", store = store, error = e)
+                        tf!("Your sign-ins could not be opened with {store}: {error}", store = store, error = e)
                     } else {
                         tf!("Your sign-ins are in the data file as plain text, because {store} cannot be used: {error}", store = store, error = e)
                     },

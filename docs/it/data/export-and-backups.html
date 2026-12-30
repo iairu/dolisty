@@ -20,7 +20,9 @@ description: Esporta Dolisty come backup JSON, un CSV reimportabile, uno schema 
 <h2>Esportazione automatica</h2>
 <div class="os">
 <div data-os="windows,mac,linux" data-label="Desktop">
-<p>In <span class="path">Impostazioni → Esportazione automatica</span>, spunta <span class="path">Scrivi un file di backup a intervalli</span>, imposta ogni quanti minuti e fai clic su <span class="path">Scegli cartella…</span>. Dolisty scrive lì un backup JSON a quell'intervallo e alla chiusura. Indica una cartella che viene salvata o sincronizzata (OneDrive, iCloud Drive, Dropbox, un NAS) per avere backup a cui non devi mai pensare.</p>
+<p>In <span class="path">Impostazioni → Esportazione automatica</span>, spunta <span class="path">Scrivi un file di backup a intervalli</span>, imposta ogni quanti minuti e fai clic su <span class="path">Scegli cartella…</span>. Dolisty scrive lì un backup a quell'intervallo e alla chiusura. Indica una cartella che viene salvata o sincronizzata (OneDrive, iCloud Drive, Dropbox, un NAS) per avere backup a cui non devi mai pensare.</p>
+<p>Ogni giorno con modifiche ha un file con attività, progetti, impostazioni e file allegati. Dolisty rilegge ogni nuovo backup prima di eliminare i vecchi. Gli accessi non sono inclusi.</p>
+<p><span class="path">Cifra i backup con una password</span>: Conserva la password anche in un luogo sicuro: senza, nessuno può aprire i backup, e Dolisty la chiede su un nuovo computer. I file sono nel formato age, quindi anche il programma age li apre.</p>
 </div> <!-- /panel -->
 <div data-os="web,android,ios" data-label="Telefoni e web">
 <p>L'esportazione automatica ha bisogno di una cartella in cui scrivere, quindi c'è solo nelle app desktop. Sui telefoni e nell'app web, esporta un backup ogni tanto, oppure attiva la <a href="/docs/sync">sincronizzazione</a> così che un altro dispositivo ne conservi una copia.</p>
@@ -29,3 +31,4 @@ description: Esporta Dolisty come backup JSON, un CSV reimportabile, uno schema 
 
 <h2>Ripristinare un backup</h2>
 <p>Importa il backup JSON con <span class="path">Impostazioni → Dati → Importa…</span>. I suoi elementi vengono uniti a quelli che hai, quindi importare due volte lo stesso backup non duplica nulla.</p>
+<p><span class="path">Impostazioni → Esportazione automatica → Ripristina un backup…</span>: Questo sostituisce tutte le attività e i progetti, anche sui dispositivi sincronizzati. Annulla li riporta. Su un nuovo computer accedi di nuovo ai tuoi account.</p>
