@@ -71,9 +71,7 @@ impl Store {
         std::fs::read(self.undo_file()).ok()
     }
     fn write_undo(&self, bytes: &[u8]) -> std::io::Result<()> {
-        let tmp = self.dir.join("undo.jsonl.tmp");
-        std::fs::write(&tmp, bytes)?;
-        std::fs::rename(&tmp, self.undo_file())
+        super::safe_write::write(&self.undo_file(), bytes)
     }
     pub(crate) fn remove_history(&self) {
         let _ = std::fs::remove_file(self.undo_file());

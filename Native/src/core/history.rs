@@ -326,6 +326,15 @@ impl Stack {
     }
 }
 
+impl AppData {
+    /// Take the tasks and all that an undo step holds from older data. The
+    /// settings, and what sync knows to be deleted, stay.
+    pub fn go_back(&mut self, older: AppData) {
+        Snapshot::take(&older).put(self);
+        super::store::normalise(self);
+    }
+}
+
 const LIMIT: usize = 50;
 /// Steps are kept on the disk as long as deleted tasks are in the trash.
 const DAYS: i64 = super::trash::KEEP_DAYS;
