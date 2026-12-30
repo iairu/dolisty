@@ -406,6 +406,7 @@
   "Dolisty is locked": "Dolisty is locked",
   "Dolisty is no longer in the applications menu.": "Dolisty is no longer in the applications menu.",
   "Dolisty is signed in. You can close this tab and go back to Dolisty.": "Dolisty is signed in. You can close this tab and go back to Dolisty.",
+  "Dolisty keeps a copy of your tasks for each of the last five days they changed on. Going back replaces all tasks and projects, on synced devices too. Settings stay, and Undo brings the present back.": "Dolisty keeps a copy of your tasks for each of the last five days they changed on. Going back replaces all tasks and projects, on synced devices too. Settings stay, and Undo brings the present back.",
   "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).",
   "Dolisty Light": "Dolisty Light",
   "Dolisty reminder: {title}": "Dolisty reminder: {title}",
@@ -569,7 +570,11 @@
   "Give the task a date to add reminders.": "Give the task a date to add reminders.",
   "Gmail address": "Gmail address",
   "Gmail, iCloud, Yahoo and Fastmail need an app password: in Gmail, turn on 2-Step Verification and make one at myaccount.google.com/apppasswords. Outlook.com and Microsoft 365 do not take app passwords for this; have them forward mail to another mailbox. Each unread email in the folder becomes a task once.": "Gmail, iCloud, Yahoo and Fastmail need an app password: in Gmail, turn on 2-Step Verification and make one at myaccount.google.com/apppasswords. Outlook.com and Microsoft 365 do not take app passwords for this; have them forward mail to another mailbox. Each unread email in the folder becomes a task once.",
+  "Go back": "Go back",
+  "Go back to an earlier day": "Go back to an earlier day",
+  "Go back to an earlier day…": "Go back to an earlier day…",
   "Go back to Dolisty to see why and try again.": "Go back to Dolisty to see why and try again.",
+  "Go back to {when}": "Go back to {when}",
   "Go through late, due and important tasks one at a time": "Go through late, due and important tasks one at a time",
   "Go through Someday": "Go through Someday",
   "Go to Inbox": "Go to Inbox",
@@ -1288,6 +1293,8 @@
   "The data file could not be read ({error}). It was kept as {path} and Dolisty started empty.": "The data file could not be read ({error}). It was kept as {path} and Dolisty started empty.",
   "The data file is there but cannot be read, so nothing is saved over it.": "The data file is there but cannot be read, so nothing is saved over it.",
   "The data file on this device is encrypted with your passcode.": "The data file on this device is encrypted with your passcode.",
+  "The data file was damaged. Dolisty went back to its newest copy ({when}) and kept the damaged file as {path}.": "The data file was damaged. Dolisty went back to its newest copy ({when}) and kept the damaged file as {path}.",
+  "The data file was missing or damaged, so Dolisty went back to its newest copy ({when}).": "The data file was missing or damaged, so Dolisty went back to its newest copy ({when}).",
   "The desktop app also has a command line for scripts.": "The desktop app also has a command line for scripts.",
   "The desktop app can also turn new emails in a folder of your mailbox into tasks. Web pages cannot reach mail servers, so the web app cannot.": "The desktop app can also turn new emails in a folder of your mailbox into tasks. Web pages cannot reach mail servers, so the web app cannot.",
   "The Dropbox app is not allowed to make share links. In the Dropbox App Console, tick sharing.read and sharing.write on the Permissions tab, then choose Sign in again here.": "The Dropbox app is not allowed to make share links. In the Dropbox App Console, tick sharing.read and sharing.write on the Permissions tab, then choose Sign in again here.",
@@ -1317,6 +1324,7 @@
   "The two passcodes are not the same.": "The two passcodes are not the same.",
   "The web app can only remind you of places while it is open.": "The web app can only remind you of places while it is open.",
   "Theme": "Theme",
+  "There is no copy yet. The first one comes with the next change.": "There is no copy yet. The first one comes with the next change.",
   "There is no folder named {folder} in this mailbox. Make it (a label in Gmail), or type the name of another one.": "There is no folder named {folder} in this mailbox. Make it (a label in Gmail), or type the name of another one.",
   "Thinking…": "Thinking…",
   "This account has no calendar Dolisty can write to yet.": "This account has no calendar Dolisty can write to yet.",
@@ -1324,6 +1332,7 @@
   "This build of Dolisty has no Dropbox app key.": "This build of Dolisty has no Dropbox app key.",
   "this computer": "this computer",
   "This computer's name": "This computer's name",
+  "This copy cannot be read.": "This copy cannot be read.",
   "This file holds no tasks or projects.": "This file holds no tasks or projects.",
   "This file is not a Dolisty backup: {error}": "This file is not a Dolisty backup: {error}",
   "This is how reminders look": "This is how reminders look",
@@ -1498,6 +1507,7 @@
   "Your name": "Your name",
   "Your saved tasks cannot be read right now. Nothing is saved over them, and Dolisty tries again every few seconds. What you add until then joins them.": "Your saved tasks cannot be read right now. Nothing is saved over them, and Dolisty tries again every few seconds. What you add until then joins them.",
   "Your server's address, such as https://cloud.example.com/remote.php/dav, and an app password made under Settings → Security.": "Your server's address, such as https://cloud.example.com/remote.php/dav, and an app password made under Settings → Security.",
+  "Your tasks are back as they were ({when}). Undo brings the present back.": "Your tasks are back as they were ({when}). Undo brings the present back.",
   "Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it.": "Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it.",
   "Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord hear about changes.": "Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord hear about changes.",
   "Zapier: start a Zap with Webhooks by Zapier → Catch Hook, and paste its address.": "Zapier: start a Zap with Webhooks by Zapier → Catch Hook, and paste its address.",
@@ -1561,6 +1571,10 @@
   "{n} open": [
     "{n} open",
     "{n} open"
+  ],
+  "{n} open tasks": [
+    "{n} open task",
+    "{n} open tasks"
   ],
   "{n} overdue": [
     "{n} overdue",
