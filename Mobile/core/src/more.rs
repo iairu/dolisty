@@ -1167,6 +1167,8 @@ impl Dolisty {
         };
         s.history = History::default();
         s.assistant_refs.clear();
+        // Saved first: saving keeps a copy of what was there before.
         s.commit();
+        s.store.remove_good_copies();
     }
 }
