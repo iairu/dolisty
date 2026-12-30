@@ -101,7 +101,12 @@ impl Store {
             return;
         }
         if let Ok(bytes) = fs::read(self.file()) {
-            if self.decode(&bytes).is_ok() {
+            if let Ok(data) = self.decode(&bytes) {
+                // The file of an older Dolisty has sign-ins in the open.
+                let bytes = match self.seals_secrets() {
+                    true => self.encode(&data, true).unwrap_or(bytes),
+                    false => bytes,
+                };
                 let _ = self.keep_copy(&bytes, changed);
             }
         }
@@ -139,6 +144,22 @@ impl Store {
                 if ours && stale() {
                     let _ = fs::remove_file(e.path());
                 }
+            }
+        }
+    }
+
+    /// Encrypt sign-ins that are in the open in the copies, once there is a
+    /// key for them (see `core::secrets`).
+    pub fn seal_copies(&self) {
+        if !self.seals_secrets() {
+            return;
+        }
+        for copy in self.good_copies() {
+            if let Some(bytes) = self
+                .open_copy(&copy)
+                .and_then(|data| self.encode(&data, true).ok())
+            {
+                let _ = safe_write::write(&copy.path, &bytes);
             }
         }
     }
