@@ -117,12 +117,40 @@ pub struct Window {
     /// `dolisty:add` links handed over by a second Dolisty (see `crate::links`).
     #[cfg(all(unix, not(target_arch = "wasm32")))]
     links: Option<crate::links::Inbox>,
+    /// Ctrl+C and the like (see `crate::interrupt`).
+    #[cfg(all(unix, not(target_arch = "wasm32")))]
+    interrupt: Option<crate::interrupt::Interrupt>,
+    /// Closed by the window's own doing, so the program goes on after it.
+    #[cfg(not(target_arch = "wasm32"))]
+    closing: bool,
+    #[cfg(not(target_arch = "wasm32"))]
+    left: Option<Left>,
     /// How this Dolisty was started. Without it (demo data, screenshots,
     /// tests) it does not open again by itself.
     #[cfg(not(target_arch = "wasm32"))]
     pub launch: Option<crate::relaunch::Launch>,
     #[cfg(not(target_arch = "wasm32"))]
     watch: Watch,
+}
+
+/// Where a closed window leaves its app, for [`finish`] to save the last
+/// changes with nothing on the screen any more.
+#[cfg(not(target_arch = "wasm32"))]
+pub type Left = std::rc::Rc<std::cell::RefCell<Option<Leaving>>>;
+
+/// An app without its window, and the sign that it is still saving.
+#[cfg(not(target_arch = "wasm32"))]
+pub struct Leaving {
+    app: App,
+    _closing: Option<crate::core::saving::Closing>,
+}
+
+/// After the window is gone: send what waits and save the last changes.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn finish(left: &Left) {
+    if let Some(mut leaving) = left.borrow_mut().take() {
+        leaving.app.shutdown();
+    }
 }
 
 /// For crashes: whether the start went well, and where the window is.
@@ -151,11 +179,24 @@ impl Window {
             flow: flow::Flow::from_env(),
             #[cfg(all(unix, not(target_arch = "wasm32")))]
             links: None,
+            #[cfg(all(unix, not(target_arch = "wasm32")))]
+            interrupt: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            closing: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            left: None,
             #[cfg(not(target_arch = "wasm32"))]
             launch: None,
             #[cfg(not(target_arch = "wasm32"))]
             watch: Watch::default(),
         }
+    }
+
+    /// Leave the app here when the window closes, for [`finish`].
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn leaving_to(mut self, left: Left) -> Window {
+        self.left = Some(left);
+        self
     }
 }
 
@@ -228,6 +269,16 @@ impl Window {
             let links = inbox.take();
             if !links.is_empty() {
                 self.take_links(ctx, links);
+            }
+        }
+        #[cfg(all(unix, not(target_arch = "wasm32")))]
+        if !demo {
+            let interrupt = self
+                .interrupt
+                .get_or_insert_with(|| crate::interrupt::Interrupt::listen(ctx.clone()));
+            if interrupt.asked() && !self.quitting {
+                self.quitting = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             }
         }
         // On a Mac: `dolisty:` links, emails opened with Dolisty and text
@@ -425,6 +476,7 @@ impl eframe::App for Window {
         self.window_commands(ctx);
         #[cfg(not(target_arch = "wasm32"))]
         {
+            self.closing = ctx.input(|i| i.viewport().close_requested()) && !self.app.hidden;
             self.watch(ctx);
             crate::freeze::frame_ends();
         }
@@ -513,19 +565,49 @@ impl eframe::App for Window {
         if let Some(place) = &mut self.place {
             place.keep();
         }
+        #[cfg(target_arch = "wasm32")]
         self.app.shutdown();
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(launch) = &self.launch {
-            use crate::relaunch::{self, Why};
-            relaunch::started();
-            let why = if eframe::graphics::lost() {
-                Some(Why::Graphics)
+        {
+            // Before the window goes: a Dolisty started from now on waits
+            // for the last changes instead of handing its links to this one.
+            let closing = self
+                .app
+                .store
+                .as_ref()
+                .and_then(|s| crate::core::saving::Closing::begin(&s.dir));
+            #[cfg(unix)]
+            if let Some(links) = self.links.take() {
+                for link in links.close() {
+                    self.app.capture_link(&link);
+                }
+            }
+            let place = self.app.place();
+            if let Some(left) = self.left.as_ref().filter(|_| self.closing) {
+                let empty = App::new(Default::default(), None);
+                *left.borrow_mut() = Some(Leaving {
+                    app: std::mem::replace(&mut self.app, empty),
+                    _closing: closing,
+                });
             } else {
-                relaunch::asked()
-            };
-            if let Some(why) = why {
-                relaunch::keep_place(&self.app.place());
-                relaunch::again(launch, why);
+                // The driver was reset, or the system ends the program
+                // itself (a Mac shutting down): there is no later.
+                self.app.shutdown();
+                drop(closing);
+            }
+            if let Some(launch) = &self.launch {
+                use crate::relaunch::{self, Why};
+                relaunch::started();
+                let why = if eframe::graphics::lost() {
+                    Some(Why::Graphics)
+                } else {
+                    relaunch::asked()
+                };
+                // The next one waits until this one has saved and ended.
+                if let Some(why) = why {
+                    relaunch::keep_place(&place);
+                    relaunch::again(launch, why);
+                }
             }
         }
     }

@@ -9,6 +9,8 @@ use crate::core::karma;
 use crate::core::model::*;
 use crate::core::ops::{self, AddContext, GroupBy, SortBy, Target, View};
 use crate::core::parser;
+#[cfg(not(target_arch = "wasm32"))]
+use crate::core::saving;
 use crate::core::store::{self, Store};
 use crate::i18n::{t, tf, tn};
 use chrono::{Duration, NaiveDate};
@@ -411,7 +413,9 @@ pub struct App {
         std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
     pub(crate) shares: crate::cloud::shares::Shares,
     pub share_ui: super::share::ShareUi,
-    /// When the data file was last written by this window.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) saver: saving::Saver,
+    /// The time the data file had when this window last read or wrote it.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
     /// The web app: a hash of the saved data last seen in the browser's storage.
@@ -420,8 +424,6 @@ pub struct App {
     pub(crate) last_file_check: Instant,
     /// When calendar files were last read, and which.
     pub(crate) calendars_read: Option<(Instant, Vec<String>)>,
-    /// The .ics copy as last written.
-    pub(crate) ics_written: Option<String>,
     pub(crate) focus: super::more::FocusTimer,
     pub(crate) habit_draft: super::more::HabitDraft,
     pub(crate) logbook_search: String,
@@ -507,6 +509,10 @@ impl App {
         let settings = data.settings.clone();
         let files = store.as_ref().map(attached_files);
         let unread = store.as_ref().is_some_and(|s| s.unreadable());
+        #[cfg(not(target_arch = "wasm32"))]
+        let file_written = store.as_ref().filter(|_| !unread).and_then(saving::modified);
+        #[cfg(target_arch = "wasm32")]
+        let file_written = None;
         crate::i18n::set(&settings.language);
         let store_locked = store.as_ref().is_some_and(|s| s.needs_passcode());
         App {
@@ -569,11 +575,12 @@ impl App {
             caldav_events: Default::default(),
             shares: Default::default(),
             share_ui: Default::default(),
-            file_written: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            saver: Default::default(),
+            file_written,
             last_file_check: Instant::now(),
             web_seen: 0,
             calendars_read: None,
-            ics_written: None,
             focus: Default::default(),
             habit_draft: Default::default(),
             logbook_search: String::new(),
@@ -721,6 +728,8 @@ impl App {
         };
         self.settings_changed();
     }
+    /// Hand the data to sync and save it. The writing is done on another
+    /// thread; `take_saves` hears how it went.
     pub fn save_now(&mut self) {
         self.tracker.stamp(&mut self.data);
         if let Some(sync) = &mut self.sync {
@@ -731,27 +740,93 @@ impl App {
         }
         self.caldav_publish();
         self.shares.publish(&self.data);
+        #[cfg(target_arch = "wasm32")]
         if let Some(store) = &self.store {
-            let result = store.save(&self.data);
-            #[cfg(not(target_arch = "wasm32"))]
-            {
-                self.file_written = std::fs::metadata(store.file())
-                    .and_then(|m| m.modified())
-                    .ok();
-            }
-            if let Err(e) = result {
-                // Still dirty: `work_tick` tries again in a few seconds.
-                self.save_trouble = Some(e.to_string());
-                self.dirty = true;
-                self.changed_at = Instant::now();
+            if let Err(e) = store.save(&self.data) {
+                self.save_failed(e.to_string());
                 return;
             }
+            self.save_trouble = None;
         }
-        self.save_trouble = None;
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(store) = &self.store {
+            let ics = self.data.settings.ics_export.trim();
+            self.saver.save(saving::Job {
+                store: store.clone(),
+                data: self.data.clone(),
+                seen: self.file_written,
+                ics: (!ics.is_empty()).then(|| ics.into()),
+            });
+        }
         self.dirty = false;
-        self.write_ics_copy();
         self.publish_feed();
         self.hooks_fire();
+    }
+
+    /// Still to be saved: `work_tick` tries again in a few seconds.
+    fn save_failed(&mut self, error: String) {
+        self.save_trouble = Some(error);
+        self.dirty = true;
+        self.changed_at = Instant::now();
+    }
+
+    /// Look at how the saves on the other thread went.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn take_saves(&mut self) {
+        for saved in self.saver.results() {
+            match saved {
+                saving::Saved::Done(at) => {
+                    self.file_written = at;
+                    self.save_trouble = None;
+                }
+                saving::Saved::Failed(error) => self.save_failed(error),
+                saving::Saved::ChangedOutside => {
+                    self.touch();
+                    self.watch_disk();
+                }
+                saving::Saved::NoCalendar { path, error } => self.toast(tf!(
+                    "Could not write the calendar file {path}: {error}",
+                    path = path.display(),
+                    error = error
+                )),
+            }
+        }
+    }
+
+    /// Save what is not saved yet and wait for it, at most for `limit`.
+    /// Returns whether everything is saved.
+    pub fn finish_saves(&mut self, limit: std::time::Duration) -> bool {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = limit;
+            if self.dirty {
+                self.save_now();
+            }
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let end = Instant::now() + limit;
+            loop {
+                if self.dirty {
+                    self.save_now();
+                }
+                let done = self
+                    .saver
+                    .wait(end.saturating_duration_since(Instant::now()));
+                self.take_saves();
+                if !self.dirty || !done || self.unread {
+                    break;
+                }
+                // It failed, or another program's change came first.
+                if self.save_trouble.is_some() {
+                    if Instant::now() >= end {
+                        break;
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(200));
+                }
+            }
+        }
+        !self.dirty
     }
 
     /// Over every page while the data file cannot be read or written: what
@@ -1459,7 +1534,8 @@ impl App {
                 self.selected.clear();
                 self.view = View::Inbox;
                 // Saved first: saving keeps a copy of what was there before.
-                self.save_now();
+                self.touch();
+                self.finish_saves(std::time::Duration::from_secs(5));
                 #[cfg(not(target_arch = "wasm32"))]
                 if let Some(store) = &self.store {
                     store.remove_good_copies();
@@ -1892,6 +1968,12 @@ impl App {
     /// Saving, sync, reminders and the other work that goes on in the
     /// background (also while the app is locked).
     pub(crate) fn work_tick(&mut self, ctx: &egui::Context) {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let wake = ctx.clone();
+            self.saver.on_saved(move || wake.request_repaint());
+            self.take_saves();
+        }
         // A safe start leaves out whatever talks to other computers.
         let opened = self.vault_tick(ctx);
         if !opened || self.safe {
@@ -2642,9 +2724,11 @@ impl App {
         }
         // Calendar edits still waiting go out now.
         self.caldav_flush();
-        if self.dirty {
-            self.save_now();
-        }
+        #[cfg(not(target_arch = "wasm32"))]
+        let limit = saving::LAST_SAVE;
+        #[cfg(target_arch = "wasm32")]
+        let limit = Default::default();
+        self.finish_saves(limit);
     }
 }
 

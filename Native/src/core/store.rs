@@ -13,6 +13,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 
 /// The folder that holds `data.json` and `attachments/`. `DOLISTY_HOME`
 /// overrides the per-user data folder (used by tests and portable setups).
@@ -32,6 +33,8 @@ pub fn data_dir() -> PathBuf {
     PathBuf::from("browser")
 }
 
+/// Clones are the same store: they share whether the file can be read.
+#[derive(Clone)]
 pub struct Store {
     pub dir: PathBuf,
     /// The key the data file is locked with (see `core::lock`); `None`
@@ -44,7 +47,7 @@ pub struct Store {
     rekeying: bool,
     /// The data file is there but could not be read when it was last looked
     /// at. Nothing is saved until `load` has read it.
-    unreadable: AtomicBool,
+    unreadable: Arc<AtomicBool>,
 }
 
 /// Why the bytes of a data file gave no data.
@@ -85,7 +88,7 @@ impl Store {
             key: None,
             secret_key: None,
             rekeying: false,
-            unreadable: AtomicBool::new(false),
+            unreadable: Default::default(),
         };
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(code) = std::env::var_os(PASSCODE_ENV).filter(|v| !v.is_empty()) {
@@ -131,7 +134,7 @@ impl Store {
             key: None,
             secret_key: None,
             rekeying: false,
-            unreadable: AtomicBool::new(false),
+            unreadable: Default::default(),
         }
     }
 
@@ -148,6 +151,10 @@ impl Store {
     /// There is no data file yet: Dolisty starts here for the first time.
     /// Not so when there is one that cannot be read just now.
     pub fn is_new(&self) -> bool {
+        #[cfg(not(target_arch = "wasm32"))]
+        if !self.good_copies().is_empty() {
+            return false;
+        }
         matches!(self.raw(), Ok(None))
     }
 
