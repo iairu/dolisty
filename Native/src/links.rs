@@ -15,6 +15,12 @@ fn socket_path() -> std::path::PathBuf {
     crate::core::store::data_dir().join("links.sock")
 }
 
+/// Whether a window listens for links, without telling it anything.
+#[cfg(unix)]
+pub fn answers() -> bool {
+    std::os::unix::net::UnixStream::connect(socket_path()).is_ok()
+}
+
 /// The file a second dolisty.exe leaves links in (Windows).
 #[cfg(windows)]
 fn request_file() -> std::path::PathBuf {
