@@ -1063,48 +1063,9 @@ impl App {
                 });
 
             self.settings_profiles(ui);
-            let s = &mut self.data.settings;
 
-            if !crate::WEB {
-                heading(ui, t("Auto export"));
-                ui.checkbox(
-                    &mut s.auto_export.enabled,
-                    t("Write a backup file on a timer"),
-                )
-                .named("Write a backup file on a timer");
-            }
-            if s.auto_export.enabled && !crate::WEB {
-                ui.horizontal(|ui| {
-                    ui.label(t("Every"));
-                    ui.add(
-                        egui::DragValue::new(&mut s.auto_export.interval_minutes)
-                            .range(1..=1440)
-                            .suffix(t(" min")),
-                    );
-                    ui.checkbox(&mut s.auto_export.on_exit, t("and when Dolisty closes"));
-                });
-                ui.horizontal(|ui| {
-                    ui.label(if s.auto_export.folder.is_empty() {
-                        t("No folder chosen").to_string()
-                    } else {
-                        s.auto_export.folder.clone()
-                    });
-                    #[cfg(not(target_arch = "wasm32"))]
-                    if ui.button(t("Choose folder…")).clicked() {
-                        if let Some(folder) = rfd::FileDialog::new().pick_folder() {
-                            s.auto_export.folder = folder.display().to_string();
-                        }
-                    }
-                });
-                if s.auto_export.folder.is_empty() {
-                    ui.label(
-                        egui::RichText::new(t(t(
-                            "Choose a folder to start. The file is dolisty_backup_auto.json.",
-                        )))
-                        .color(p.muted),
-                    );
-                }
-            }
+            #[cfg(not(target_arch = "wasm32"))]
+            self.settings_backups(ui);
 
             self.settings_more(ui);
             self.settings_cloud(ui);

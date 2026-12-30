@@ -1,5 +1,8 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod cli;
+/// Dated, encrypted backups and bringing them back.
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod backup;
 /// Copying secrets, kept out of clipboard histories.
 #[cfg(feature = "gui")]
 pub mod clipboard;

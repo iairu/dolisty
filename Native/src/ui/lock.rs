@@ -321,7 +321,7 @@ impl App {
         if let Some((error, text)) = &self.lock.message {
             ui.label(egui::RichText::new(text).color(if *error { p.accent_text } else { p.muted }));
         }
-        muted(ui, t("A forgotten passcode cannot be recovered: without it the data file cannot be read. Exports, auto export, .ics copies and attached files are not encrypted."));
+        muted(ui, t("A forgotten passcode cannot be recovered: without it the data file cannot be read. Exports, .ics copies and attached files are not encrypted; the backups of auto export have a password of their own."));
     }
 
     /// Turn the lock on, change its passcode or (`new` = `None`) turn it

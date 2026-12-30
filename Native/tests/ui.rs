@@ -2471,3 +2471,77 @@ fn sign_ins_are_sealed_in_the_file_and_open_at_the_next_start() {
         a.toast_texts().iter().any(|t| t.contains("another computer"))
     });
 }
+
+/// Draw until a label is there.
+fn until_shown(t: &mut T, label: &str) {
+    for _ in 0..200 {
+        t.steps();
+        if t.h.query_all_by_label_contains(label).next().is_some() {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    panic!("{label} did not come up: {:?}", t.app().toast_texts());
+}
+
+#[test]
+fn a_backup_brings_everything_back_on_a_new_computer() {
+    let dir = tempfile::tempdir().unwrap();
+    let folder = dir.path().join("backups");
+    let start = |home: &str, data: AppData| App::new(data, Some(Store::new(dir.path().join(home))));
+
+    let mut data = AppData::default();
+    data.tasks.push(dolisty::core::model::Task::new("Buy bulbs"));
+    data.settings.theme = "dark".into();
+    data.settings.updated_at = Some(chrono::Utc::now());
+    let auto = &mut data.settings.auto_export;
+    auto.enabled = true;
+    auto.folder = folder.display().to_string();
+    auto.encrypt = true;
+    let mut old = start("old", data);
+    let stored = Store::new(dir.path().join("old"))
+        .attach_bytes("bulb.txt", b"E27")
+        .unwrap();
+    // Encrypted without a password: nothing is written in the open.
+    old.back_up_now();
+    assert!(old.toast_texts().iter().any(|t| t.contains("password")));
+    assert!(!folder.exists());
+    old.data.settings.auto_export.password = "correct horse".into();
+    old.back_up_now();
+    work_until(&mut old, |a| {
+        a.toast_texts().iter().any(|t| t.contains("written and checked"))
+    });
+    old.shutdown();
+    let files: Vec<_> = std::fs::read_dir(&folder).unwrap().flatten().collect();
+    assert_eq!(files.len(), 1);
+    let file = files[0].path();
+    assert!(file.display().to_string().ends_with(".zip.age"));
+
+    let mut t = harness(start("new", AppData::default()));
+    t.app().open_restore(Some(file));
+    let field = "Backup password";
+    until_shown(&mut t, field);
+    for (password, then) in [
+        ("wrong horse", "This is not the password"),
+        ("correct horse", "1 attached file"),
+    ] {
+        t.h.get_by_role_and_label(Role::PasswordInput, field).focus();
+        t.steps();
+        t.h.get_by_role_and_label(Role::PasswordInput, field)
+            .type_text(password);
+        t.steps();
+        t.click("Open");
+        until_shown(&mut t, then);
+    }
+    t.click("Restore");
+    until_shown(&mut t, "The backup is restored");
+    let new = t.app();
+    assert_eq!(new.data.tasks[0].title, "Buy bulbs");
+    assert_eq!(new.data.settings.theme, "dark");
+    assert_eq!(new.data.settings.auto_export.folder, "");
+    let there = Store::new(dir.path().join("new"));
+    assert_eq!(there.read_attachment(&stored).unwrap(), b"E27");
+    new.act(Action::Undo);
+    t.steps();
+    assert!(t.app().data.tasks.is_empty());
+}

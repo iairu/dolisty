@@ -17,6 +17,8 @@ pub mod connect;
 pub mod demo;
 pub mod commands;
 mod detail;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod backups;
 mod flow;
 #[cfg(not(target_arch = "wasm32"))]
 mod going_back;
@@ -398,7 +400,7 @@ impl eframe::App for Window {
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings`, `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
+/// `history`, `tags`, `settings`, `restore` (a backup), `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
 /// `focus`, `setup` (the first start's window), `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 pub fn open_page(app: &mut App, page: &str) {
@@ -421,6 +423,8 @@ pub fn open_page(app: &mut App, page: &str) {
         "shortcuts" => app.dialog = crate::ui::app::Dialog::Cheatsheet,
         "reminder" => app.test_reminder(),
         "setup" => app.start_setup(),
+        #[cfg(not(target_arch = "wasm32"))]
+        "restore" => app.open_restore(None),
         "matrix" => {
             app.view = crate::core::ops::View::Upcoming;
             app.mode = crate::ui::app::Mode::Matrix;
