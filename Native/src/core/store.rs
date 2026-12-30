@@ -2,6 +2,8 @@
 
 use super::lock::{self, LockKey};
 use super::model::*;
+#[cfg(not(target_arch = "wasm32"))]
+use super::safe_write;
 use super::secrets::{self, SecretKey};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
@@ -34,7 +36,7 @@ pub struct Store {
     pub dir: PathBuf,
     /// The key the data file is locked with (see `core::lock`); `None`
     /// while it is plain JSON, or locked and not opened yet.
-    key: Option<LockKey>,
+    pub(super) key: Option<LockKey>,
     /// The key the sign-ins in the file are encrypted with (see
     /// `core::secrets`). `None`: they are read and written as they are.
     secret_key: Option<SecretKey>,
@@ -46,7 +48,7 @@ pub struct Store {
 }
 
 /// Why the bytes of a data file gave no data.
-enum Trouble {
+pub(super) enum Trouble {
     /// Locked with a passcode that has not been given.
     Locked,
     /// Damaged, or not Dolisty's data.
@@ -110,6 +112,10 @@ impl Store {
     pub fn set_secret_key(&mut self, key: SecretKey) {
         self.secret_key = Some(key);
     }
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(super) fn seals_secrets(&self) -> bool {
+        self.secret_key.is_some()
+    }
 
     /// The data file is there, but the last `load` could not read it. The
     /// data it gave is not what is saved, and `save` refuses until a later
@@ -164,7 +170,16 @@ impl Store {
                 self.key = Some(key);
                 true
             }
-            Err(_) => false,
+            Err(_) => {
+                #[cfg(not(target_arch = "wasm32"))]
+                if let Some(key) = self.key_of_copy(passcode, &bytes) {
+                    // The passcode is right and the file is damaged: `load`
+                    // puts the copy in its place.
+                    self.key = Some(key);
+                    return true;
+                }
+                false
+            }
         }
     }
 
@@ -196,12 +211,15 @@ impl Store {
         self.rekeying = false;
         if saved.is_err() {
             self.key = before;
+        } else {
+            #[cfg(not(target_arch = "wasm32"))]
+            self.rekey_copies(before.as_ref());
         }
         saved
     }
 
     /// The data as it goes into the file: JSON, sealed when locked.
-    fn encode(&self, data: &AppData, pretty: bool) -> io::Result<Vec<u8>> {
+    pub(super) fn encode(&self, data: &AppData, pretty: bool) -> io::Result<Vec<u8>> {
         if self.unreadable() {
             // Never write over a file that is there but was not read.
             return Err(io::Error::other(crate::i18n::t(UNREADABLE_NOTE)));
@@ -239,7 +257,7 @@ impl Store {
 
     /// The data in the bytes of a saved file, opened with the key when it is
     /// locked.
-    fn decode(&self, bytes: &[u8]) -> Result<AppData, Trouble> {
+    pub(super) fn decode(&self, bytes: &[u8]) -> Result<AppData, Trouble> {
         let plain = if lock::is_locked(bytes) {
             let key = self.key.as_ref().ok_or(Trouble::Locked)?;
             Some(key.open(bytes).map_err(|_| {
@@ -258,14 +276,15 @@ impl Store {
 
     /// Read the saved data. A missing file is a first start. A file that is
     /// there but cannot be read stays as it is: the note says so, and
-    /// nothing is saved until a later call has read it. A file that is not
-    /// Dolisty's data is set aside, never overwritten.
+    /// nothing is saved until a later call has read it. A file that is
+    /// damaged is set aside, never overwritten, and the newest good copy
+    /// (see `core::copies`) takes its place.
     pub fn load(&self) -> (AppData, Option<String>) {
         let raw = self.raw();
         self.unreadable.store(raw.is_err(), Ordering::Relaxed);
         let raw = match raw {
             Ok(Some(raw)) => raw,
-            Ok(None) => return (AppData::default(), None),
+            Ok(None) => return self.instead(None).unwrap_or_default(),
             Err(e) => {
                 let note = crate::i18n::tf!(
                     "Could not read {path}: {error}",
@@ -279,7 +298,10 @@ impl Store {
             Ok(data) => return (data, None),
             Err(Trouble::Locked) => crate::i18n::t(LOCKED_NOTE).to_string(),
             Err(Trouble::Broken(e)) => match self.set_aside(&raw) {
-                Some(path) => crate::i18n::tf!("The data file could not be read ({error}). It was kept as {path} and Dolisty started empty.", error = e, path = path),
+                Some(path) => match self.instead(Some(&path)) {
+                    Some(copy) => return copy,
+                    None => crate::i18n::tf!("The data file could not be read ({error}). It was kept as {path} and Dolisty started empty.", error = e, path = path),
+                },
                 None => crate::i18n::tf!("The data file could not be read ({error}).", error = e),
             },
         };
@@ -338,6 +360,11 @@ impl Store {
     fn raw(&self) -> io::Result<Option<Vec<u8>>> {
         let text = crate::web::read_data().map_err(io::Error::other)?;
         Ok(text.map(|text| lock::from_text(&text).unwrap_or_else(|| text.into_bytes())))
+    }
+
+    /// The web app keeps no good copies.
+    fn instead(&self, _aside: Option<&str>) -> Option<(AppData, Option<String>)> {
+        None
     }
 
     /// Keep a broken file under its own name. Returns that name.
@@ -411,14 +438,37 @@ impl Store {
         None
     }
 
-    /// Write to a temporary file first, so a crash mid-write cannot leave a
-    /// half-written data file.
+    /// The newest good copy instead of a file that is gone or was set aside,
+    /// and the note that says so. `None` when there is no copy.
+    fn instead(&self, aside: Option<&str>) -> Option<(AppData, Option<String>)> {
+        Some(match self.restore_copy()? {
+            Ok((data, copy)) => {
+                let when = copy.label(super::ops::today());
+                let note = match aside {
+                    Some(path) => crate::i18n::tf!("The data file was damaged. Dolisty went back to its newest copy ({when}) and kept the damaged file as {path}.", when = when, path = path),
+                    None => crate::i18n::tf!("The data file was missing or damaged, so Dolisty went back to its newest copy ({when}).", when = when),
+                };
+                (data, Some(note))
+            }
+            Err(_) => (AppData::default(), Some(crate::i18n::t(LOCKED_NOTE).to_string())),
+        })
+    }
+
+    /// Save so that a crash or a power cut leaves the old data or the new,
+    /// and keep a good copy of each day's.
     pub fn save(&self, data: &AppData) -> io::Result<()> {
         fs::create_dir_all(&self.dir)?;
         let bytes = self.encode(data, true)?;
-        let tmp = self.dir.join("data.json.tmp");
-        fs::write(&tmp, bytes)?;
-        fs::rename(&tmp, self.file())
+        let now = super::ops::now();
+        // While the passcode changes the copies are still in the old one.
+        if !self.rekeying {
+            self.keep_last_day(now);
+        }
+        safe_write::write(&self.file(), &bytes)?;
+        if !self.rekeying {
+            self.keep_today(&bytes, now);
+        }
+        Ok(())
     }
 
     /// Copy a file into the attachments folder. Returns the stored name.
@@ -430,7 +480,13 @@ impl Store {
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_else(|| "file".into());
         let stored = format!("{}-{}", &new_id()[..8], name);
-        fs::copy(source, dir.join(&stored))?;
+        let kept = dir.join(&stored);
+        fs::copy(source, &kept)?;
+        // The original may be deleted now that it is attached.
+        let _ = fs::File::options()
+            .append(true)
+            .open(&kept)
+            .and_then(|f| safe_write::flush(&f));
         Ok(stored)
     }
     pub fn attach_bytes(&self, name: &str, bytes: &[u8]) -> io::Result<String> {
@@ -441,7 +497,7 @@ impl Store {
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_else(|| "file".into());
         let stored = format!("{}-{}", &new_id()[..8], name);
-        fs::write(dir.join(&stored), bytes)?;
+        safe_write::write(&dir.join(&stored), bytes)?;
         Ok(stored)
     }
     pub fn attachment_path(&self, stored: &str) -> PathBuf {

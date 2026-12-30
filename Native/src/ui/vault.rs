@@ -137,6 +137,10 @@ impl App {
                 }
                 if let Some(store) = &mut self.store {
                     store.set_secret_key(key);
+                    #[cfg(not(target_arch = "wasm32"))]
+                    if !had {
+                        store.seal_copies();
+                    }
                 }
                 // Sign-ins that were in the open go into the file sealed.
                 if !had {

@@ -426,6 +426,8 @@ pub struct App {
     pub(crate) review_step: usize,
     /// The key of the saved sign-ins.
     pub vault: super::vault::Vault,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) earlier_days: super::going_back::EarlierDays,
 }
 
 /// How long after a save that failed the next one is tried.
@@ -533,6 +535,8 @@ impl App {
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
             vault: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            earlier_days: Default::default(),
             data,
         }
     }
@@ -1379,7 +1383,12 @@ impl App {
                 self.detail = None;
                 self.selected.clear();
                 self.view = View::Inbox;
-                self.touch();
+                // Saved first: saving keeps a copy of what was there before.
+                self.save_now();
+                #[cfg(not(target_arch = "wasm32"))]
+                if let Some(store) = &self.store {
+                    store.remove_good_copies();
+                }
                 self.toast(t("All data deleted."));
             }
             Action::OpenDataFolder =>
@@ -1562,7 +1571,7 @@ impl App {
             else {
                 return;
             };
-            match std::fs::write(&path, bytes) {
+            match crate::core::safe_write::write_export(&path, bytes) {
                 Ok(()) => self.toast(tf!("Exported to {path}.", path = path.display())),
                 Err(e) => self.toast(tf!(
                     "Could not write {path}: {error}",

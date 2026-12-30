@@ -220,6 +220,9 @@ impl App {
                     if changed {
                         self.toast(t("Took in changes made outside this window."));
                     }
+                } else {
+                    // It was damaged or is gone; the data here is whole.
+                    self.touch();
                 }
             }
             _ => {}

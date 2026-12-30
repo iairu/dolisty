@@ -1843,6 +1843,43 @@ fn a_held_locked_file_asks_for_its_passcode_later() {
 }
 
 #[test]
+fn settings_go_back_to_an_earlier_day_and_undo_returns() {
+    let dir = tempfile::tempdir().unwrap();
+    let task = dolisty::core::model::Task::new;
+    let mut data = AppData {
+        tasks: vec![task("Kept"), task("Lost by mistake")],
+        ..AppData::default()
+    };
+    let store = Store::new(dir.path().to_path_buf());
+    store.save(&data).unwrap();
+    data.tasks.pop();
+    let label = store.good_copies()[0].label(store.good_copies()[0].day());
+    let mut app = App::new(data, Some(store));
+    app.fixed_now = Some(chrono::Local::now().naive_local());
+    app.data.settings.compact_mode = false;
+    let mut t = harness_sized(app, 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Go back to an earlier day…");
+    assert!(t.has("2 open tasks"));
+    t.click(&format!("Go back to {label}"));
+    let titles = |t: &mut T| -> Vec<String> {
+        t.app().data.tasks.iter().map(|t| t.title.clone()).collect()
+    };
+    assert_eq!(titles(&mut t), ["Kept", "Lost by mistake"]);
+    assert!(!t.app().data.settings.compact_mode);
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(titles(&mut t), ["Kept"]);
+    // Erase means erase: the copies go too.
+    t.app().act(Action::ClearAll);
+    t.steps();
+    let (left, _) = Store::new(dir.path().to_path_buf()).load();
+    assert!(!left.tasks.iter().any(|t| t.title == "Lost by mistake"));
+    assert!(Store::new(dir.path().to_path_buf()).good_copies().is_empty());
+}
+
+#[test]
 fn the_weekly_review_walks_its_steps_and_finishes() {
     let mut t = start();
     t.app().act(Action::GoPage(Page::Review));
@@ -2102,6 +2139,13 @@ fn sign_ins_are_sealed_in_the_file_and_open_at_the_next_start() {
         !std::fs::read_to_string(&file).unwrap().contains("hush")
     });
     assert_eq!(app.data.settings.mail_inbox.password, "hush");
+    // Nor do the daily copies keep any in the open.
+    let copies: Vec<_> = std::fs::read_dir(dir.path().join("good-copies"))
+        .unwrap()
+        .flatten()
+        .map(|e| std::fs::read_to_string(e.path()).unwrap())
+        .collect();
+    assert!(!copies.is_empty() && copies.iter().all(|c| !c.contains("hush")));
 
     // Another program (the command line) keeps them as they are.
     let outside = Store::new(dir.path().to_path_buf());
