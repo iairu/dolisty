@@ -9,6 +9,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 
 /// The folder that holds `data.json` and `attachments/`. `DOLISTY_HOME`
 /// overrides the per-user data folder (used by tests and portable setups).
@@ -35,14 +36,34 @@ pub struct Store {
     key: Option<LockKey>,
     /// A new passcode (or none) is being written over the opened file.
     rekeying: bool,
+    /// The data file is there but could not be read when it was last looked
+    /// at. Nothing is saved until `load` has read it.
+    unreadable: AtomicBool,
+}
+
+/// Why the bytes of a data file gave no data.
+enum Trouble {
+    /// Locked with a passcode that has not been given.
+    Locked,
+    /// Damaged, or not Dolisty's data.
+    Broken(String),
 }
 
 /// What the note says when a locked data file was not opened.
 pub const LOCKED_NOTE: &str = "Dolisty's data is locked with a passcode.";
 
+/// Why nothing is saved while the data file cannot be read.
+pub const UNREADABLE_NOTE: &str =
+    crate::i18n::mark("The data file is there but cannot be read, so nothing is saved over it.");
+
 /// The passcode the command line, the MCP server and other helpers open a
 /// locked data file with.
 pub const PASSCODE_ENV: &str = "DOLISTY_PASSCODE";
+
+/// How long the command line and the other helpers wait for a data file
+/// that another program holds.
+#[cfg(not(target_arch = "wasm32"))]
+pub const PATIENCE: std::time::Duration = std::time::Duration::from_secs(3);
 
 /// The key prefix for attachments kept in the browser's storage.
 #[cfg(target_arch = "wasm32")]
@@ -57,6 +78,7 @@ impl Store {
             dir,
             key: None,
             rekeying: false,
+            unreadable: AtomicBool::new(false),
         };
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(code) = std::env::var_os(PASSCODE_ENV).filter(|v| !v.is_empty()) {
@@ -67,12 +89,31 @@ impl Store {
         store
     }
 
+    /// The same, but when the data file is there and cannot be read (an
+    /// antivirus or a sync program holds it), try again until `wait` is over.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn patient(dir: PathBuf, wait: std::time::Duration) -> Store {
+        let start = std::time::Instant::now();
+        while Store::at(dir.clone()).raw().is_err() && start.elapsed() < wait {
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        Store::new(dir)
+    }
+
+    /// The data file is there, but the last `load` could not read it. The
+    /// data it gave is not what is saved, and `save` refuses until a later
+    /// `load` works.
+    pub fn unreadable(&self) -> bool {
+        self.unreadable.load(Ordering::Relaxed)
+    }
+
     /// The folder alone, for its attached files: never opens the data file.
     pub(crate) fn at(dir: PathBuf) -> Store {
         Store {
             dir,
             key: None,
             rekeying: false,
+            unreadable: AtomicBool::new(false),
         }
     }
 
@@ -83,16 +124,13 @@ impl Store {
 
     /// The saved data file is locked: it needs the passcode to be read.
     pub fn file_locked(&self) -> bool {
-        self.read_raw().is_some_and(|b| lock::is_locked(&b))
+        matches!(self.raw(), Ok(Some(b)) if lock::is_locked(&b))
     }
 
     /// There is no data file yet: Dolisty starts here for the first time.
+    /// Not so when there is one that cannot be read just now.
     pub fn is_new(&self) -> bool {
-        #[cfg(target_arch = "wasm32")]
-        return self.read_raw().is_none();
-        // Not when the file cannot be read, or its folder cannot be reached.
-        #[cfg(not(target_arch = "wasm32"))]
-        matches!(self.file().try_exists(), Ok(false))
+        matches!(self.raw(), Ok(None))
     }
 
     /// The data file is locked and the passcode has not been given yet.
@@ -103,7 +141,7 @@ impl Store {
     /// Open a locked data file with its passcode. Returns whether it was
     /// right (a file that is not locked opens with anything).
     pub fn unlock(&mut self, passcode: &str) -> bool {
-        let Some(bytes) = self.read_raw() else {
+        let Ok(Some(bytes)) = self.raw() else {
             return true;
         };
         if !lock::is_locked(&bytes) {
@@ -152,9 +190,18 @@ impl Store {
 
     /// The data as it goes into the file: JSON, sealed when locked.
     fn encode(&self, data: &AppData, pretty: bool) -> io::Result<Vec<u8>> {
-        if !self.rekeying && self.needs_passcode() {
-            // Never write over a locked file that was not opened.
-            return Err(io::Error::other(crate::i18n::t(LOCKED_NOTE)));
+        if self.unreadable() {
+            // Never write over a file that is there but was not read.
+            return Err(io::Error::other(crate::i18n::t(UNREADABLE_NOTE)));
+        }
+        // Nor over a locked one that was not opened, or one that cannot be
+        // looked at to tell.
+        if self.key.is_none() {
+            if let Some(bytes) = self.raw()? {
+                if !self.rekeying && lock::is_locked(&bytes) {
+                    return Err(io::Error::other(crate::i18n::t(LOCKED_NOTE)));
+                }
+            }
         }
         let json = if pretty {
             serde_json::to_vec_pretty(data)
@@ -168,19 +215,50 @@ impl Store {
         })
     }
 
-    /// The text of the saved file, opened with the key when it is locked.
-    /// `Err` holds the note to show when it is locked and cannot be opened.
-    fn decode(&self, bytes: Vec<u8>) -> Result<String, String> {
-        if !lock::is_locked(&bytes) {
-            return Ok(String::from_utf8_lossy(&bytes).into_owned());
+    /// The data in the bytes of a saved file, opened with the key when it is
+    /// locked.
+    fn decode(&self, bytes: &[u8]) -> Result<AppData, Trouble> {
+        if !lock::is_locked(bytes) {
+            return Store::parse(&String::from_utf8_lossy(bytes))
+                .map_err(|e| Trouble::Broken(e.to_string()));
         }
-        let Some(key) = &self.key else {
-            return Err(crate::i18n::t(LOCKED_NOTE).to_string());
-        };
-        key.open(&bytes)
-            .map(|plain| String::from_utf8_lossy(&plain).into_owned())
-            .map_err(|_| crate::i18n::t("The passcode does not open the data file.").to_string())
+        let key = self.key.as_ref().ok_or(Trouble::Locked)?;
+        let plain = key.open(bytes).map_err(|_| {
+            Trouble::Broken(crate::i18n::t("The passcode does not open the data file.").into())
+        })?;
+        Store::parse(&String::from_utf8_lossy(&plain)).map_err(|e| Trouble::Broken(e.to_string()))
     }
+
+    /// Read the saved data. A missing file is a first start. A file that is
+    /// there but cannot be read stays as it is: the note says so, and
+    /// nothing is saved until a later call has read it. A file that is not
+    /// Dolisty's data is set aside, never overwritten.
+    pub fn load(&self) -> (AppData, Option<String>) {
+        let raw = self.raw();
+        self.unreadable.store(raw.is_err(), Ordering::Relaxed);
+        let raw = match raw {
+            Ok(Some(raw)) => raw,
+            Ok(None) => return (AppData::default(), None),
+            Err(e) => {
+                let note = crate::i18n::tf!(
+                    "Could not read {path}: {error}",
+                    path = self.file().display(),
+                    error = e
+                );
+                return (AppData::default(), Some(note));
+            }
+        };
+        let note = match self.decode(&raw) {
+            Ok(data) => return (data, None),
+            Err(Trouble::Locked) => crate::i18n::t(LOCKED_NOTE).to_string(),
+            Err(Trouble::Broken(e)) => match self.set_aside(&raw) {
+                Some(path) => crate::i18n::tf!("The data file could not be read ({error}). It was kept as {path} and Dolisty started empty.", error = e, path = path),
+                None => crate::i18n::tf!("The data file could not be read ({error}).", error = e),
+            },
+        };
+        (AppData::default(), Some(note))
+    }
+
     pub fn file(&self) -> PathBuf {
         self.dir.join("data.json")
     }
@@ -228,38 +306,22 @@ impl Store {
 
 #[cfg(target_arch = "wasm32")]
 impl Store {
-    /// The saved file's bytes (a locked one as its sealed bytes).
-    fn read_raw(&self) -> Option<Vec<u8>> {
-        let text = crate::web::read_data()?;
-        Some(lock::from_text(&text).unwrap_or_else(|| text.into_bytes()))
+    /// The saved file's bytes (a locked one as its sealed bytes), `None`
+    /// when nothing was saved yet.
+    fn raw(&self) -> io::Result<Option<Vec<u8>>> {
+        let text = crate::web::read_data().map_err(io::Error::other)?;
+        Ok(text.map(|text| lock::from_text(&text).unwrap_or_else(|| text.into_bytes())))
     }
 
-    pub fn load(&self) -> (AppData, Option<String>) {
-        let Some(raw) = self.read_raw() else {
-            return (AppData::default(), None);
+    /// Keep a broken file under its own name. Returns that name.
+    fn set_aside(&self, raw: &[u8]) -> Option<String> {
+        let aside = format!("dolisty.data.broken-{}", Utc::now().format("%Y%m%d-%H%M%S"));
+        let text = if lock::is_locked(raw) {
+            lock::to_text(raw)
+        } else {
+            String::from_utf8_lossy(raw).into_owned()
         };
-        let locked = lock::is_locked(&raw);
-        let text = match self.decode(raw) {
-            Ok(text) => text,
-            Err(note) => return (AppData::default(), Some(note)),
-        };
-        match Store::parse(&text) {
-            Ok(data) => (data, None),
-            Err(e) => {
-                let aside = format!("dolisty.data.broken-{}", Utc::now().format("%Y%m%d-%H%M%S"));
-                let kept = if locked {
-                    crate::web::read_data().unwrap_or_default()
-                } else {
-                    text.clone()
-                };
-                let note = if crate::web::keep_aside(&aside, &kept) {
-                    format!("The saved tasks could not be read ({e}). They were kept in the browser's storage as {aside} and Dolisty started empty.")
-                } else {
-                    format!("The saved tasks could not be read ({e}).")
-                };
-                (AppData::default(), Some(note))
-            }
-        }
+        crate::web::keep_aside(&aside, &text).then_some(aside)
     }
 
     pub fn save(&self, data: &AppData) -> io::Result<()> {
@@ -298,50 +360,28 @@ impl Store {
 
 #[cfg(not(target_arch = "wasm32"))]
 impl Store {
-    /// Read the saved data. A missing file is a first start. A file that
-    /// cannot be read is set aside as `data.broken-<time>.json`, never
-    /// overwritten, and the message says so.
-    /// The saved file's bytes.
-    fn read_raw(&self) -> Option<Vec<u8>> {
-        fs::read(self.file()).ok()
+    /// The saved file's bytes, `None` when there is no file. An error means
+    /// that there is one (or may be), and it cannot be read now.
+    fn raw(&self) -> io::Result<Option<Vec<u8>>> {
+        match fs::read(self.file()) {
+            Ok(raw) => Ok(Some(raw)),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(e),
+        }
     }
 
-    pub fn load(&self) -> (AppData, Option<String>) {
-        let path = self.file();
-        let raw = match fs::read(&path) {
-            Ok(raw) => raw,
-            Err(e) if e.kind() == io::ErrorKind::NotFound => return (AppData::default(), None),
-            Err(e) => {
-                return (
-                    AppData::default(),
-                    Some(crate::i18n::tf!(
-                        "Could not read {path}: {error}",
-                        path = path.display(),
-                        error = e
-                    )),
-                )
-            }
-        };
-        let text = match self.decode(raw) {
-            Ok(text) => text,
-            Err(note) => return (AppData::default(), Some(note)),
-        };
-        match Store::parse(&text) {
-            Ok(data) => (data, None),
-            Err(e) => {
-                let aside = self.dir.join(format!(
-                    "data.broken-{}.json",
-                    Utc::now().format("%Y%m%d-%H%M%S")
-                ));
-                let kept = fs::rename(&path, &aside).is_ok();
-                let note = if kept {
-                    crate::i18n::tf!("The data file could not be read ({error}). It was kept as {path} and Dolisty started empty.", error = e, path = aside.display())
-                } else {
-                    crate::i18n::tf!("The data file could not be read ({error}).", error = e)
-                };
-                (AppData::default(), Some(note))
-            }
+    /// Rename a broken file to `data.broken-<time>.json`. Returns its path.
+    fn set_aside(&self, _raw: &[u8]) -> Option<String> {
+        let aside = self.dir.join(format!(
+            "data.broken-{}.json",
+            Utc::now().format("%Y%m%d-%H%M%S")
+        ));
+        if fs::rename(self.file(), &aside).is_ok() {
+            return Some(aside.display().to_string());
         }
+        // It stays where it is, so it must not be written over.
+        self.unreadable.store(true, Ordering::Relaxed);
+        None
     }
 
     /// Write to a temporary file first, so a crash mid-write cannot leave a
@@ -733,6 +773,71 @@ mod tests {
         let text = fs::read_to_string(other.file()).unwrap();
         assert!(text.contains("Secret plan"));
         assert!(!Store::new(dir.path().to_path_buf()).needs_passcode());
+    }
+
+    #[test]
+    fn a_file_that_cannot_be_read_is_never_written_over() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().to_path_buf());
+        // A folder in the file's place: there, but not readable as a file.
+        fs::create_dir(store.file()).unwrap();
+        let (data, note) = store.load();
+        assert!(data.tasks.is_empty() && note.is_some());
+        assert!(store.unreadable() && !store.is_new());
+        assert!(store.save(&AppData::default()).is_err());
+        // A store that never loaded does not write over it either.
+        assert!(Store::new(dir.path().to_path_buf())
+            .save(&AppData::default())
+            .is_err());
+        assert!(store.file().is_dir());
+        assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
+
+        // Even once it can be read again, nothing is saved before it was.
+        fs::remove_dir(store.file()).unwrap();
+        let mut real = AppData::default();
+        real.tasks.push(Task::new("Still here"));
+        Store::new(dir.path().to_path_buf()).save(&real).unwrap();
+        assert!(store.save(&AppData::default()).is_err());
+        let (back, note) = store.load();
+        assert!(note.is_none() && !store.unreadable());
+        assert_eq!(back.tasks[0].title, "Still here");
+        store.save(&back).unwrap();
+    }
+
+    #[test]
+    fn a_patient_store_waits_for_the_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().to_path_buf();
+        let mut data = AppData::default();
+        data.tasks.push(Task::new("Held for a moment"));
+        let json = serde_json::to_vec(&data).unwrap();
+        let file = Store::new(path.clone()).file();
+        fs::create_dir(&file).unwrap();
+        let free = std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(200));
+            fs::remove_dir(&file).unwrap();
+            fs::write(&file, json).unwrap();
+        });
+        let store = Store::patient(path, std::time::Duration::from_secs(10));
+        free.join().unwrap();
+        let (back, note) = store.load();
+        assert!(note.is_none(), "{note:?}");
+        assert_eq!(back.tasks[0].title, "Held for a moment");
+    }
+
+    #[test]
+    fn a_damaged_locked_file_is_set_aside() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut store = Store::new(dir.path().to_path_buf());
+        store
+            .set_passcode_rounds(Some("2468"), &AppData::default(), 10)
+            .unwrap();
+        let mut bytes = fs::read(store.file()).unwrap();
+        *bytes.last_mut().unwrap() ^= 1;
+        fs::write(store.file(), &bytes).unwrap();
+        let (_, note) = store.load();
+        assert!(note.unwrap().contains("kept as"));
+        assert!(!store.file().exists());
     }
 
     #[test]

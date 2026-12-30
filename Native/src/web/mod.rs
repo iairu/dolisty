@@ -23,9 +23,14 @@ fn storage() -> Option<web_sys::Storage> {
     window()?.local_storage().ok().flatten()
 }
 
-/// The saved data file, as the desktop app would have it in data.json.
-pub fn read_data() -> Option<String> {
-    storage()?.get_item(DATA_KEY).ok().flatten()
+/// The saved data file, as the desktop app would have it in data.json, or
+/// `None` before the first save. An error when the browser does not let the
+/// page look.
+pub fn read_data() -> Result<Option<String>, String> {
+    storage()
+        .ok_or("This browser does not allow the app to keep data.")?
+        .get_item(DATA_KEY)
+        .map_err(|e| format!("The browser did not give the data: {e:?}"))
 }
 
 /// Keep the data file. Fails when the browser refuses (storage full or

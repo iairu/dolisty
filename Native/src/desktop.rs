@@ -197,7 +197,8 @@ fn load(demo: bool, start: Start) -> App {
         app.view = View::Today;
         app
     } else {
-        let store = Store::new(store::data_dir());
+        // An antivirus or a sync program can hold the file for a moment.
+        let store = Store::patient(store::data_dir(), std::time::Duration::from_secs(1));
         // A first start asks for the main choices; not under the packaging
         // checks, which look at an empty window.
         let first = store.is_new() && std::env::var_os(SHOT_ENV).is_none();

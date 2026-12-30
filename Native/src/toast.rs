@@ -425,7 +425,7 @@ pub fn scheduled() -> windows::core::Result<Vec<String>> {
 /// --notifications-test`, for the install check).
 pub fn show_test() -> windows::core::Result<()> {
     register();
-    let store = Store::new(store::data_dir());
+    let store = Store::patient(store::data_dir(), store::PATIENCE);
     let (data, _) = store.load();
     crate::i18n::set(&data.settings.language);
     let note = Note {
@@ -571,7 +571,7 @@ pub fn activate(url: &str) -> Next {
             Next::Exit
         }
         Link::Snooze(minutes, id) => {
-            let store = Store::new(store::data_dir());
+            let store = Store::patient(store::data_dir(), store::PATIENCE);
             let (data, _) = store.load();
             crate::i18n::set(&data.settings.language);
             if let Some(task) = data.task(&id).filter(|t| !t.is_checked) {
