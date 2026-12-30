@@ -143,6 +143,41 @@ pub fn split_address(address: &str) -> (&str, &str) {
     }
 }
 
+/// Where a round of sync is, for the first one after a sign-in or a start:
+/// that one can take a while.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Step {
+    /// Asking the storage what it has.
+    Looking,
+    /// Between 0 and 1 of the file is here.
+    Receiving(f32),
+    /// Making the key from the passphrase, decrypting and merging.
+    Opening,
+    Sending,
+}
+
+impl Step {
+    /// How far along the whole round is, between 0 and 1.
+    pub fn fraction(self) -> f32 {
+        match self {
+            Step::Looking => 0.05,
+            Step::Receiving(part) => 0.1 + 0.45 * part.clamp(0.0, 1.0),
+            Step::Opening => 0.6,
+            Step::Sending => 0.8,
+        }
+    }
+
+    pub fn text(self) -> &'static str {
+        use crate::i18n::t;
+        match self {
+            Step::Looking => t("Looking in your storage…"),
+            Step::Receiving(_) => t("Downloading your tasks…"),
+            Step::Opening => t("Opening them with your passphrase…"),
+            Step::Sending => t("Sending your tasks…"),
+        }
+    }
+}
+
 /// What the Settings page shows.
 #[derive(Clone, Debug, Default)]
 pub struct Status {
@@ -153,6 +188,10 @@ pub struct Status {
     pub wrong_passphrase: bool,
     /// The sign-in no longer works (revoked or expired).
     pub signed_out: bool,
+    /// Changes made here still wait to be sent.
+    pub unsent: bool,
+    /// The first round of this sync is under way, and this is where.
+    pub step: Option<Step>,
 }
 
 // ---------------------------------------------------------------- crypto
@@ -464,6 +503,8 @@ struct Store {
     backend: Backend,
     access: Option<String>,
     file: String,
+    /// Follows what [`Store::get`] reads.
+    watch: Option<http::Watch>,
 }
 
 impl Store {
@@ -520,6 +561,49 @@ impl Store {
         Err(Failure::SignedOut)
     }
 
+    /// Dropbox: where the app folder's history is now.
+    async fn dropbox_cursor(&mut self) -> Result<String, Failure> {
+        let mut req = Request::new(
+            "POST",
+            &api("https://api.dropboxapi.com/2/files/list_folder/get_latest_cursor"),
+        );
+        req.header("Content-Type", "application/json");
+        // The folder itself, not the pieces of attached files below it.
+        req.body = br#"{"path":"","recursive":false}"#.to_vec();
+        let r = self.dropbox(req).await?;
+        match r.status {
+            200 => json_field(&r.body, "cursor").ok_or_else(|| Failure::Other(dropbox_error(&r))),
+            _ => Err(Failure::Other(dropbox_error(&r))),
+        }
+    }
+
+    /// Dropbox: come back when something changed since `cursor`, or after a
+    /// while. The cursor is the sign-in here: Dropbox wants no other.
+    async fn dropbox_wait(&self, cursor: &str) -> Result<Heard, Failure> {
+        let mut req = Request::new(
+            "POST",
+            &api("https://notify.dropboxapi.com/2/files/list_folder/longpoll"),
+        );
+        req.header("Content-Type", "application/json");
+        req.patient = true;
+        req.body = serde_json::json!({ "cursor": cursor, "timeout": HOLD })
+            .to_string()
+            .into_bytes();
+        let r = http::send(req).await?;
+        if r.status != 200 {
+            return Err(Failure::Other(dropbox_error(&r)));
+        }
+        let v: serde_json::Value =
+            serde_json::from_slice(&r.body).map_err(|e| Failure::Other(e.to_string()))?;
+        let Some(changes) = v.get("changes").and_then(|c| c.as_bool()) else {
+            return Err(Failure::Other(dropbox_error(&r)));
+        };
+        Ok(Heard {
+            changes,
+            backoff: Duration::from_secs(v.get("backoff").and_then(|b| b.as_u64()).unwrap_or(0)),
+        })
+    }
+
     /// The file's version, without reading it; `None` if there is no file.
     async fn version(&mut self) -> Result<Option<String>, Failure> {
         match self.backend.clone() {
@@ -559,6 +643,7 @@ impl Store {
                     &api("https://content.dropboxapi.com/2/files/download"),
                 );
                 req.patient = self.patient();
+                req.watch = self.watch.clone();
                 req.header(
                     "Dropbox-API-Arg",
                     &format!("{{\"path\":\"{}\"}}", self.dropbox_path()),
@@ -585,6 +670,7 @@ impl Store {
                 password,
             } => {
                 let mut req = Request::new("GET", &self.webdav_url(&folder));
+                req.watch = self.watch.clone();
                 req.patient = self.patient();
                 Self::webdav_auth(&mut req, &user, &password);
                 let r = http::send(req).await?;
@@ -770,6 +856,7 @@ impl Sync {
             inbox: Vec::new(),
             status: Status {
                 busy: true,
+                step: Some(Step::Looking),
                 ..Status::default()
             },
             stop: false,
@@ -794,6 +881,16 @@ impl Sync {
         }
     }
 
+    /// Hear from Dropbox as soon as another device wrote, instead of at the
+    /// next look. Dropbox holds one request open until something changes
+    /// ("long poll"); a WebDAV server offers nothing of the kind. For apps
+    /// that stay open: a phone is better off without the open request.
+    pub fn listen(&self) {
+        if matches!(self.config.backend, Backend::Dropbox { .. }) {
+            spawn(listen(self.config.clone(), self.shared.clone()));
+        }
+    }
+
     /// Hand over the app's current data; sent after a short pause.
     pub fn publish(&mut self, data: &AppData) {
         self.publish_doc(SyncDoc::with_settings(data));
@@ -809,6 +906,7 @@ impl Sync {
         if let Ok(mut s) = self.shared.lock() {
             s.local = doc;
             s.rev += 1;
+            s.status.unsent = true;
             s.edited = web_time::Instant::now();
         }
     }
@@ -860,10 +958,18 @@ async fn run(
     shared: Arc<Mutex<Shared>>,
     wake: Arc<dyn Fn() + Send + std::marker::Sync>,
 ) {
+    let first = First {
+        shared: shared.clone(),
+        wake: wake.clone(),
+    };
+    let watch = first.clone();
     let mut store = Store {
         backend: config.backend.clone(),
         access: None,
         file: config.file.clone(),
+        watch: Some(http::Watch(Arc::new(move |done, total| {
+            watch.at(Step::Receiving(done as f32 / total.max(1) as f32));
+        }))),
     };
     let mut keys = Keys {
         passphrase: config.passphrase.clone(),
@@ -895,10 +1001,20 @@ async fn run(
         }
         wake();
         last_look = web_time::Instant::now();
-        let result = round(&mut store, &mut keys, &shared, &mut known, &mut sent_rev).await;
+        let result = round(
+            &mut store,
+            &mut keys,
+            &shared,
+            &first,
+            &mut known,
+            &mut sent_rev,
+        )
+        .await;
+        store.watch = None;
         let signed_out = matches!(result, Err(Failure::SignedOut));
         if let Ok(mut s) = shared.lock() {
             s.status.busy = false;
+            s.status.step = None;
             s.status.signed_out = signed_out;
             match result {
                 Ok(()) => {
@@ -909,6 +1025,7 @@ async fn run(
                         });
                     }
                     s.status.error = None;
+                    s.status.unsent = s.rev != sent_rev;
                     s.status.wrong_passphrase = false;
                     s.status.last_sync = Some(Local::now());
                 }
@@ -939,6 +1056,99 @@ async fn run(
     }
 }
 
+/// How long Dropbox may hold a request open, in seconds. It adds up to 90
+/// of its own; [`Request::patient`] waits 300.
+const HOLD: u64 = 120;
+/// After a failed long poll: the first pause, doubled up to the longest.
+const LISTEN_RETRY: Duration = Duration::from_secs(5);
+const LISTEN_LONGEST: Duration = Duration::from_secs(600);
+
+/// Wait for changes in the Dropbox folder and have [`run`] look at once.
+/// `run` keeps looking by itself, so nothing is lost while this fails.
+async fn listen(config: Config, shared: Arc<Mutex<Shared>>) {
+    let mut store = Store {
+        backend: config.backend,
+        access: None,
+        file: config.file,
+        watch: None,
+    };
+    let mut cursor: Option<String> = None;
+    let mut retry = LISTEN_RETRY;
+    loop {
+        if shared.lock().map(|s| s.stop).unwrap_or(true) {
+            return;
+        }
+        let heard = match &cursor {
+            Some(c) => store.dropbox_wait(c).await,
+            None => store.dropbox_cursor().await.map(|c| {
+                cursor = Some(c);
+                Heard::default()
+            }),
+        };
+        let pause = match heard {
+            Ok(heard) => {
+                retry = LISTEN_RETRY;
+                if heard.changes {
+                    // The new place first, so a change right after the look
+                    // is heard too.
+                    cursor = store.dropbox_cursor().await.ok();
+                    if let Ok(mut s) = shared.lock() {
+                        s.poke = true;
+                    }
+                }
+                heard.backoff
+            }
+            Err(_) => {
+                cursor = None;
+                let pause = retry;
+                retry = (retry * 2).min(LISTEN_LONGEST);
+                pause
+            }
+        };
+        let since = web_time::Instant::now();
+        while since.elapsed() < pause {
+            if shared.lock().map(|s| s.stop).unwrap_or(true) {
+                return;
+            }
+            sleep(Duration::from_millis(500)).await;
+        }
+    }
+}
+
+/// What a long poll came back with.
+#[derive(Default)]
+struct Heard {
+    changes: bool,
+    /// Dropbox asks to wait this long before the next one.
+    backoff: Duration,
+}
+
+/// Reports the steps of the first round, and nothing after it.
+#[derive(Clone)]
+struct First {
+    shared: Arc<Mutex<Shared>>,
+    wake: Arc<dyn Fn() + Send + std::marker::Sync>,
+}
+
+impl First {
+    fn at(&self, step: Step) {
+        let changed = match self.shared.lock() {
+            // Never backwards, when another device wrote meanwhile.
+            Ok(mut s) => match s.status.step {
+                Some(now) if step.fraction() > now.fraction() => {
+                    s.status.step = Some(step);
+                    true
+                }
+                _ => false,
+            },
+            Err(_) => false,
+        };
+        if changed {
+            (self.wake)();
+        }
+    }
+}
+
 const WRONG: &str = "\u{1}wrong passphrase";
 
 /// One look at the cloud: take in what changed there, send what changed here.
@@ -946,6 +1156,7 @@ async fn round(
     store: &mut Store,
     keys: &mut Keys,
     shared: &Arc<Mutex<Shared>>,
+    first: &First,
     known: &mut Option<(String, SyncDoc)>,
     sent_rev: &mut u64,
 ) -> Result<(), Failure> {
@@ -965,8 +1176,10 @@ async fn round(
         let remote: Option<(String, SyncDoc)> = if unchanged_there {
             known.clone()
         } else if version.is_some() {
+            first.at(Step::Receiving(0.0));
             match store.get().await? {
                 Some(file) => {
+                    first.at(Step::Opening);
                     let Some(salt) = salt_of(&file.bytes) else {
                         return Err(Failure::Other(
                             crate::i18n::t("The file in the storage is not Dolisty data.").into(),
@@ -1017,6 +1230,7 @@ async fn round(
                 return Ok(());
             }
         }
+        first.at(Step::Sending);
         let base = remote.as_ref().map(|(v, _)| v.clone());
         if keys.key.is_none() {
             keys.salt = random();
@@ -1061,6 +1275,7 @@ pub async fn webdav_check_file(
         },
         access: None,
         file,
+        watch: None,
     };
     match store.version().await {
         Ok(_) => Ok(()),
