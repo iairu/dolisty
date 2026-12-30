@@ -611,7 +611,10 @@ pub struct Settings {
     pub keyboard_hints: bool,
     pub game_mode: bool,
     pub sparkles: bool,
+    /// Off stops everything that moves. On follows the system's own
+    /// setting, unless `animations_always` is set too.
     pub animations: bool,
+    pub animations_always: bool,
     pub confirm_delete: bool,
     pub notifications: bool,
     /// How a reminder window closes: `timeout` (after 8 seconds) or `manual`.
@@ -654,6 +657,10 @@ pub struct Settings {
     pub break_minutes: u32,
     /// The global quick-add shortcut, such as `Ctrl+Alt+Space`. Empty is off.
     pub global_hotkey: String,
+    /// Changed keyboard shortcuts by command (see `ui::commands`), such as
+    /// `"today": "Ctrl+1"`; empty text is no shortcut.
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub shortcuts: std::collections::BTreeMap<String, String>,
     /// Closing the window keeps Dolisty running in the tray.
     pub close_to_tray: bool,
     /// Keep an .ics copy of dated tasks in this file. Empty is off.
@@ -1060,6 +1067,7 @@ impl Default for Settings {
             game_mode: true,
             sparkles: true,
             animations: true,
+            animations_always: false,
             confirm_delete: true,
             notifications: true,
             notification_mode: "timeout".into(),
@@ -1080,6 +1088,7 @@ impl Default for Settings {
             focus_minutes: 25,
             break_minutes: 5,
             global_hotkey: "Ctrl+Alt+Space".into(),
+            shortcuts: Default::default(),
             close_to_tray: false,
             ics_export: String::new(),
             calendar_files: Vec::new(),

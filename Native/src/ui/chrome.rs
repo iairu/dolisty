@@ -87,7 +87,8 @@ impl App {
         let own_buttons = !crate::WEB && !self.system_frame;
         let buttons = if own_buttons { BUTTON_W * 3.0 } else { 0.0 };
         let strip = Rect::from_min_max(bar.min, pos2(bar.right() - buttons, bar.bottom()));
-        let drag = ui.interact(strip, Id::unique("titlebar-drag"), Sense::click_and_drag());
+        // Nothing for the keyboard to do here, so Tab passes it by.
+        let drag = ui.interact(strip, Id::unique("titlebar-drag"), Sense::CLICK | Sense::DRAG);
         drag.widget_info(|| WidgetInfo::labeled(Role::TitleBar, true, t("Dolisty title bar")));
         if crate::WEB || self.system_frame {
             // A Mac moves the window from the mouse press itself (see
@@ -132,7 +133,7 @@ impl App {
                     Stroke::new(1.6, text),
                 );
             }
-            if response.on_hover_text(t("Show the sidebar (M)")).clicked() {
+            if response.on_hover_text(self.with_keys(t("Show the sidebar (M)"), "sidebar")).clicked() {
                 self.toggle_sidebar();
             }
             x = r.right() + 4.0;

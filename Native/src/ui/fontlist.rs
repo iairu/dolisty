@@ -101,6 +101,7 @@ impl App {
                     .desired_width(f32::INFINITY)
                     .id(Id::unique("font-search")),
             );
+            super::a11y::field(&search, t("Search fonts"));
             if !list.focused {
                 search.request_focus();
                 list.focused = true;
@@ -225,6 +226,7 @@ impl App {
                 }
             });
         });
+        super::a11y::dialog(&response.response, t("Choose a font"));
         close |= response.should_close();
         if let Some(font) = picked {
             let s = &mut self.data.settings;

@@ -92,7 +92,18 @@ fn dialogs() -> Vec<ToOpen> {
         (
             "shortcuts",
             |h| h.state_mut().dialog = Dialog::Cheatsheet,
-            &["Close"],
+            &["Close", "Change shortcuts…"],
+        ),
+        ("palette", |h| h.state_mut().dialog = Dialog::Palette, &[]),
+        (
+            "new keys",
+            |h| {
+                h.state_mut().dialog = Dialog::Shortcut {
+                    command: "inbox",
+                    presses: Vec::new(),
+                }
+            },
+            &["Save", "No keys", "Cancel"],
         ),
         (
             "delete",

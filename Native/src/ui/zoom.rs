@@ -73,32 +73,27 @@ fn wheel_steps(events: &[Event], rest: &mut f32) -> i32 {
 }
 
 impl App {
+    /// Ctrl with the mouse wheel; the keys are in the table of commands.
     pub(crate) fn zoom_input(&mut self, ctx: &egui::Context) {
         if crate::WEB {
             return;
         }
-        use egui::gui_zoom::kb_shortcuts as keys;
         ctx.options_mut(|o| o.zoom_with_keyboard = false);
-        let now = percent(&self.data.settings);
         // The mind map zooms itself with the wheel.
-        let mind_map = self.detail.as_ref().is_some_and(|d| d.tab == Tab::MindMap);
+        if self.detail.as_ref().is_some_and(|d| d.tab == Tab::MindMap) {
+            return;
+        }
         let rest = &mut self.zoom_rest;
-        let zoom = ctx.input_mut(|i| {
-            if i.consume_shortcut(&keys::ZOOM_RESET) {
-                return 100;
-            }
-            let mut steps = 0;
-            if i.consume_shortcut(&keys::ZOOM_IN) || i.consume_shortcut(&keys::ZOOM_IN_SECONDARY) {
-                steps += 1;
-            }
-            if i.consume_shortcut(&keys::ZOOM_OUT) {
-                steps -= 1;
-            }
-            if !mind_map {
-                steps += wheel_steps(&i.events, rest);
-            }
-            stepped(now, steps)
-        });
+        let steps = ctx.input(|i| wheel_steps(&i.events, rest));
+        if steps != 0 {
+            self.zoom_by(steps);
+        }
+    }
+
+    /// Zoom in or out by steps of 10%.
+    pub fn zoom_by(&mut self, steps: i32) {
+        let now = percent(&self.data.settings);
+        let zoom = stepped(now, steps);
         if zoom != now {
             self.set_zoom(zoom);
         }

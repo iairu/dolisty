@@ -332,6 +332,10 @@ impl App {
                         }
                     });
                 });
+                super::a11y::dialog(
+                    &response.response,
+                    if id.is_some() { t("Edit filter") } else { t("New filter") },
+                );
                 close |= response.should_close();
             }
             Dialog::PlanDay { ids, at, planned } => {
@@ -414,6 +418,7 @@ impl App {
                         close = true;
                     }
                 });
+                super::a11y::dialog(&response.response, t("Plan my day"));
                 close |= response.should_close();
                 if step.is_some() {
                     *at += 1;
@@ -875,15 +880,6 @@ impl App {
                 .clicked()
         {
             self.act(Action::PlanDay);
-        }
-    }
-
-    /// Keys for the new views: V M, V T.
-    pub(crate) fn more_mode_key(&mut self, c: char) -> Option<Action> {
-        match c {
-            'm' => Some(Action::SetMode(Mode::Matrix)),
-            't' => Some(Action::SetMode(Mode::Timeline)),
-            _ => None,
         }
     }
 }

@@ -508,7 +508,7 @@ impl App {
                 }
             }
             if waiting {
-                ui.spinner();
+                App::busy(ui);
             }
         });
         if !pass_ok && !self.cloud_ui.passphrase.is_empty() {

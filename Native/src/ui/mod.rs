@@ -2,6 +2,7 @@
 //! so the same code runs in the real window and in the headless UI tests.
 //! `App::background` does the work that goes on while nothing is drawn.
 
+pub mod a11y;
 pub mod app;
 pub mod assistant;
 pub mod assistant_changes;
@@ -14,6 +15,7 @@ mod claude;
 pub mod cloud;
 pub mod connect;
 pub mod demo;
+pub mod commands;
 mod detail;
 mod flow;
 #[cfg(not(target_arch = "wasm32"))]
@@ -25,10 +27,12 @@ mod lock;
 mod mailbox;
 mod mirror;
 mod more;
+mod motion;
 mod notify;
 mod pages;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod place;
+pub mod palette;
 mod places;
 mod planning;
 pub mod preview;
@@ -37,6 +41,8 @@ pub mod reminder;
 mod review;
 mod setup;
 pub mod share;
+pub mod settings_search;
+mod shortcut_editor;
 mod sidebar;
 mod syncing;
 mod tasks;
@@ -428,7 +434,7 @@ impl eframe::App for Window {
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings`, `matrix`, `timeline`, `stats`, `habits`,
+/// `history`, `tags`, `settings`, `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
 /// `focus`, `setup` (the first start's window), `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 pub fn open_page(app: &mut App, page: &str) {
@@ -447,6 +453,8 @@ pub fn open_page(app: &mut App, page: &str) {
         "history" => app.page = crate::ui::Page::History,
         "tags" => app.page = crate::ui::Page::Labels,
         "settings" => app.page = crate::ui::Page::Settings,
+        "palette" => app.toggle_palette(),
+        "shortcuts" => app.dialog = crate::ui::app::Dialog::Cheatsheet,
         "reminder" => app.test_reminder(),
         "setup" => app.start_setup(),
         "matrix" => {

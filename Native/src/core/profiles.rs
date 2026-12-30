@@ -33,6 +33,7 @@ pub const KEPT: &[&str] = &[
     "gameMode",
     "sparkles",
     "animations",
+    "animationsAlways",
     "confirmDelete",
     "notifications",
     "notificationMode",
