@@ -47,6 +47,8 @@ pub mod share;
 pub mod settings_search;
 mod shortcut_editor;
 mod sidebar;
+#[cfg(not(target_arch = "wasm32"))]
+mod speed;
 mod syncing;
 mod tasks;
 mod trash;
@@ -117,6 +119,9 @@ pub struct Window {
     inject: Vec<egui::Event>,
     /// The check of everyday clicks in the real window (`DOLISTY_FLOW`).
     flow: Option<flow::Flow>,
+    /// The speed test (`DOLISTY_SPEED`).
+    #[cfg(not(target_arch = "wasm32"))]
+    speed: Option<speed::Speed>,
     /// `dolisty:add` links handed over by a second Dolisty (see `crate::links`).
     #[cfg(all(unix, not(target_arch = "wasm32")))]
     links: Option<crate::links::Inbox>,
@@ -180,6 +185,8 @@ impl Window {
             place: None,
             inject: Vec::new(),
             flow: flow::Flow::from_env(),
+            #[cfg(not(target_arch = "wasm32"))]
+            speed: speed::Speed::from_env(),
             #[cfg(all(unix, not(target_arch = "wasm32")))]
             links: None,
             #[cfg(all(unix, not(target_arch = "wasm32")))]
@@ -465,6 +472,10 @@ impl eframe::App for Window {
         if let Some(flow) = &mut self.flow {
             flow.input(ctx, &mut self.app, raw_input);
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(speed) = &mut self.speed {
+            speed.input(ctx, &mut self.app, raw_input);
+        }
     }
 
     /// Before each frame, and also while the window is minimized or covered,
@@ -532,6 +543,10 @@ impl eframe::App for Window {
         }
         if let Some(flow) = &mut self.flow {
             flow.after_frame(&ctx, &mut self.app);
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(speed) = &mut self.speed {
+            speed.after_frame(&ctx, &self.app, frame.info().cpu_usage);
         }
         self.frames += 1;
         if let Some(path) = self.screenshot.clone() {

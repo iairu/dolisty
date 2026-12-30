@@ -1,0 +1,10 @@
+{
+  "start": 3000,
+  "idle": 1.5,
+  "memory": 350,
+  "list": 33,
+  "search": 33,
+  "drag": 33,
+  "calendar": 33,
+  "board": 33
+}

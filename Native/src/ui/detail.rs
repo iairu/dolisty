@@ -1222,11 +1222,8 @@ impl App {
             fill.set_width(bar.width() * done as f32 / total as f32);
             ui.painter().rect_filled(fill, 2.0, p.accent);
         }
-        let mut rows = Vec::new();
         let before = std::mem::replace(&mut self.completed_override, true);
-        for child in &children {
-            self.rows_under_public(child, &mut rows);
-        }
+        let rows = self.rows_of(&children, &self.data.index());
         self.completed_override = before;
         ui.scope(|ui| {
             ui.spacing_mut().item_spacing.y = 0.0;

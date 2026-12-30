@@ -617,12 +617,18 @@ impl App {
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 let on_tasks = self.page == Page::Tasks;
+                let counts = self.data.counts(today);
                 for (label, glyph, view, keys) in [
-                    (t("Inbox"), Glyph::Inbox, View::Inbox, self.keys_of("inbox")),
-                    (t("Today"), Glyph::Today, View::Today, self.keys_of("today")),
-                    (t("Upcoming"), Glyph::Upcoming, View::Upcoming, self.keys_of("upcoming")),
+                    (t("Inbox"), Glyph::Inbox, View::Inbox, "inbox"),
+                    (t("Today"), Glyph::Today, View::Today, "today"),
+                    (t("Upcoming"), Glyph::Upcoming, View::Upcoming, "upcoming"),
                 ] {
-                    let count = self.data.count(&view, today);
+                    let keys = self.keys_of(keys);
+                    let count = match view {
+                        View::Inbox => counts.inbox,
+                        View::Today => counts.today,
+                        _ => counts.upcoming,
+                    };
                     let active = on_tasks && self.view == view;
                     let response =
                         self.nav_row(ui, label, glyph, Some(count), keys.as_deref(), active, 0.0);
@@ -640,13 +646,12 @@ impl App {
                 }
 
                 {
-                    let count = self.data.count(&View::Someday, today);
                     let active = on_tasks && self.view == View::Someday;
                     let response = self.nav_row(
                         ui,
                         t("Someday"),
                         Glyph::Someday,
-                        Some(count),
+                        Some(counts.someday),
                         None,
                         active,
                         0.0,
@@ -727,7 +732,7 @@ impl App {
                                 pr.id.clone(),
                                 pr.name.clone(),
                                 theme::parse_hex(&pr.color).unwrap_or(p.muted),
-                                self.data.count(&View::Project(pr.id.clone()), today),
+                                counts.projects.get(&pr.id).copied().unwrap_or(0),
                             )
                         })
                         .collect();

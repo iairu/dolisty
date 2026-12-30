@@ -6,6 +6,7 @@ Each script explains its options in the comment at its top.
 | Script | What it does |
 |--------|--------------|
 | `version.sh` | Prints, checks or bumps the app version in every place it is written |
+| `../Native/bench/speed.py` | Measures the desktop app with 10,000 tasks, against limits or another build |
 | `package_scan.sh` | Looks for known vulnerabilities in the crates and npm packages Dolisty uses |
 | `package_extension.sh` | Packs the Send to Dolisty browser extension (`Extension/`) into a zip with the app's version |
 | `release_dolisty.sh` | Builds the Dolisty installers locally and publishes them as a GitHub release |

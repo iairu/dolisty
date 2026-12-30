@@ -37,3 +37,4 @@ Packages/
 Package.pins
 Package.resolved
 /dist/
+__pycache__/
