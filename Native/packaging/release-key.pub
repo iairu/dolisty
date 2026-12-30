@@ -1,0 +1,7 @@
+# The public half of the key Dolisty releases are signed with, as
+# ssh-keygen writes it ("ssh-ed25519 AAAA... comment"). The private half is
+# never on GitHub: see docs/RELEASING.md.
+#
+# While there is no key below, Dolisty offers new versions unsigned. With a
+# key, it only offers versions signed with it. More than one line is allowed,
+# to move from one key to the next.

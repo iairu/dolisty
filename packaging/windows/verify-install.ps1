@@ -1,5 +1,5 @@
 # Install the Dolisty MSI on a real Windows machine and check the result.
-# CI runs this on windows-latest (see .github/workflows/dolisty-msi.yml).
+# CI runs this on windows-latest (see .github/workflows/dolisty.yml).
 #
 # Usage: verify-install.ps1 -Msi <path to .msi> -Out <folder for screenshots and logs>
 #                           [-PreviousMsi <an older Dolisty .msi to upgrade from>]
@@ -163,6 +163,34 @@ Assert ($done.ExitCode -eq 0) "the Done button's link exits cleanly (got $($done
 Start-Process $exe -ArgumentList 'list', 'all' -Wait -RedirectStandardOutput "$Out\cli-list.txt" | Out-Null
 Assert (-not ((Get-Content "$Out\cli-list.txt" -Raw) -match 'Install check reminder')) "the Done button's link completed the task"
 
+# Killed at any moment, also in the middle of a save: a task that was saved
+# stays, and the data file is always whole.
+$data = Join-Path $env:APPDATA 'Dolisty\data.json'
+function Get-Titles { @((Get-Content $data -Raw -Encoding UTF8 | ConvertFrom-Json).tasks | ForEach-Object { $_.title }) }
+function Wait-Title([string]$title) {
+  foreach ($i in 1..80) {
+    # The file can be in the middle of being replaced: look again.
+    try { if ((Get-Titles) -contains $title) { return } } catch { }
+    Start-Sleep -Milliseconds 250
+  }
+  throw "FAILED `"$title`" was not saved"
+}
+$saved = @()
+foreach ($round in 1..5) {
+  $app = Start-Process $exe -PassThru
+  foreach ($i in 1..60) { $app.Refresh(); if ($app.MainWindowHandle -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 500 }
+  Start-Process $exe -ArgumentList "dolisty:add?title=Saved%20$round" -Wait
+  Wait-Title "Saved $round"
+  $saved += "Saved $round"
+  Start-Process $exe -ArgumentList "dolisty:add?title=Cut%20off%20$round" -Wait
+  Start-Sleep -Milliseconds ($round * 160)
+  Stop-Process -Id $app.Id -Force
+  $app.WaitForExit()
+  $titles = Get-Titles
+  $lost = @($saved | Where-Object { $titles -notcontains $_ })
+  Assert ($lost.Count -eq 0) "killed while saving, round ${round}: nothing lost ($lost)"
+}
+
 # Screenshots of the installed app with the sample tasks, for the docs and
 # videos (DOLISTY_DEMO never touches the saved file).
 # A bigger screen first, where the runner allows it.
@@ -190,6 +218,7 @@ $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$Msi`"", '/qn', '/l*v', "`
 Assert ($p.ExitCode -eq 0) "msiexec uninstall exit code is 0 (got $($p.ExitCode))"
 Assert (-not (Test-Path $exe)) 'uninstall removed dolisty.exe'
 Assert (-not (Test-Path $lnk)) 'uninstall removed the Start menu shortcut'
+Assert (Test-Path $data) 'uninstall left the tasks'
 $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
 Assert (-not (($machinePath -split ';' | ForEach-Object { $_.TrimEnd('\') }) -contains (Split-Path $exe))) 'uninstall took the install folder off the system PATH'
 
@@ -203,6 +232,8 @@ if ($PreviousMsi) {
   Assert (Test-Path $exe) "older Dolisty installed $exe"
   $oldVersion = (Get-Item $exe).VersionInfo.FileVersion
   Write-Host "older dolisty.exe version: $oldVersion"
+  $add = Start-Process $exe -ArgumentList 'add', '"Before the update"' -Wait -PassThru
+  Assert ($add.ExitCode -eq 0) 'the older Dolisty adds a task'
 
   $p = Start-Process msiexec.exe -ArgumentList '/i', "`"$Msi`"", '/qn', '/l*v', "`"$Out\upgrade.log`"" -Wait -PassThru
   Assert ($p.ExitCode -eq 0) "upgrade exit code is 0 (got $($p.ExitCode))"
@@ -217,6 +248,12 @@ if ($PreviousMsi) {
   Assert ($got -eq $want) "the installed dolisty.exe is the new one ($got, Installed apps says $($arp[0].DisplayVersion))"
   $v = Start-Process $exe -ArgumentList '--version' -Wait -PassThru
   Assert ($v.ExitCode -eq 0) "upgraded dolisty.exe --version exit code is 0 (got $($v.ExitCode))"
+  Assert ((Get-Titles) -contains 'Before the update') 'the upgrade kept the tasks'
+  $app = Start-Process $exe -PassThru
+  Start-Sleep -Seconds 8
+  Assert (-not $app.HasExited) 'the upgraded Dolisty starts'
+  Assert ((Get-Titles) -contains 'Before the update') 'and still has the tasks'
+  Stop-Process -Id $app.Id -Force
 
   $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$Msi`"", '/qn', '/l*v', "`"$Out\upgrade-uninstall.log`"" -Wait -PassThru
   Assert ($p.ExitCode -eq 0) "uninstall after the upgrade exit code is 0 (got $($p.ExitCode))"

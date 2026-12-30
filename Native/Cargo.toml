@@ -55,7 +55,7 @@ default = ["gui"]
 gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:libc", "dep:tray-icon", "dep:ksni", "dep:x11rb", "dep:zbus", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:signal-hook", "dep:secret-service", "dep:age", "dep:zip", "dep:security-framework", "dep:egui-winit", "dep:epaint", "dep:fontique", "dep:skrifa", "dep:unicode-script"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
-cloud = ["dep:ureq", "dep:rustls", "dep:webpki-roots", "dep:pollster", "dep:roxmltree"]
+cloud = ["dep:ureq", "dep:rustls", "dep:ring", "dep:webpki-roots", "dep:pollster", "dep:roxmltree"]
 
 [dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "default_fonts"], optional = true }
@@ -96,6 +96,8 @@ arboard = { version = "3.7", default-features = false, optional = true }
 ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"], optional = true }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
 pollster = { version = "1", optional = true }
+# The signature of a new version (src/update.rs); rustls brings it anyway.
+ring = { version = "0.17", optional = true }
 # Email to task (src/cloud/imap.rs): IMAP over TLS, with the same roots ureq trusts.
 webpki-roots = { version = "1", optional = true }
 # The window itself, to put it where it was (src/ui/place.rs).
@@ -193,6 +195,10 @@ category = "Productivity"
 homepage = "https://dolisty.app"
 out-dir = "target/installers"
 icons = ["packaging/icons/32x32.png", "packaging/icons/128x128.png", "packaging/icons/256x256.png", "packaging/icons/512x512.png", "packaging/icons/icon.ico", "packaging/icons/icon.icns"]
+
+# What the window loads as it starts; apt brings what is missing.
+[package.metadata.packager.deb]
+depends = ["libc6", "libegl1", "libgl1", "libwayland-client0", "libwayland-egl1", "libx11-6", "libx11-xcb1", "libxcursor1", "libxi6", "libxkbcommon0", "libxkbcommon-x11-0"]
 
 # The web app's build (web/index.html): smaller download over speed.
 [profile.web-release]

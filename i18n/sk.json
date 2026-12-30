@@ -1710,7 +1710,11 @@
   "Zoom {percent}%": "Priblíženie {percent} %",
   "Buy milk tomorrow at 9:30, 0123456789": "Kúpiť mlieko zajtra o 9:30, 0123456789",
   "Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".": "Windows okno Dolisty rozťahuje, preto je rozmazané. Vypnete to takto: pravým tlačidlom na dolisty.exe > Vlastnosti > Kompatibilita > Zmeniť nastavenia vysokého DPI a zrušte „Prepísať správanie škálovania pri vysokom DPI“.",
-  "{n} fonts": ["{n} písmo", "{n} písma", "{n} písem"],
+  "{n} fonts": [
+    "{n} písmo",
+    "{n} písma",
+    "{n} písem"
+  ],
   "and then": "a potom",
   "Change shortcuts…": "Zmeniť skratky…",
   "Change the backup password…": "Zmeniť heslo záloh…",
@@ -1769,5 +1773,21 @@
   "The rest of Dolisty works, and a report was kept.": "Zvyšok Dolisty funguje a hlásenie bolo uložené.",
   "{part} stopped because of an error.": "{part}: zastavené pre chybu.",
   "Problem reports…": "Hlásenia o problémoch…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty sa minule nespustilo správne. Spustiť teraz bezpečne?\n\nBezpečné spustenie vynechá synchronizáciu, kalendáre, e-mail a webhooky a kreslí bez grafickej karty. Vaše úlohy sú v poriadku."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty sa minule nespustilo správne. Spustiť teraz bezpečne?\n\nBezpečné spustenie vynechá synchronizáciu, kalendáre, e-mail a webhooky a kreslí bez grafickej karty. Vaše úlohy sú v poriadku.",
+  "About": "O aplikácii",
+  "Add to the applications menu": "Pridať do ponuky aplikácií",
+  "Could not look for a new version: {error}": "Novú verziu sa nepodarilo vyhľadať: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty sa opýta GitHubu, ktorá verzia je najnovšia. Neposiela nič o vás ani o vašich úlohách a nič sa neinštaluje samo.",
+  "Dolisty is in the applications menu.": "Dolisty je v ponuke aplikácií.",
+  "Dolisty is no longer in the applications menu.": "Dolisty už nie je v ponuke aplikácií.",
+  "Hide until the next version": "Skryť do ďalšej verzie",
+  "Look for a new version once a day": "Raz denne hľadať novú verziu",
+  "Look now": "Hľadať teraz",
+  "New version {version}": "Nová verzia {version}",
+  "Remove from the applications menu": "Odstrániť z ponuky aplikácií",
+  "See what is new and download it": "Pozrieť, čo je nové, a stiahnuť",
+  "The applications menu could not be changed: {error}": "Ponuku aplikácií sa nepodarilo zmeniť: {error}",
+  "This is the newest version.": "Toto je najnovšia verzia.",
+  "Version {version} is available.": "Verzia {version} je k dispozícii.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Verzia {version} vyšla, ale jej podpis chýba alebo je nesprávny. Zatiaľ ju neinštalujte; Dolisty sa pozrie znova zajtra."
 }

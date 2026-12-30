@@ -1656,7 +1656,10 @@
   "Zoom {percent}%": "Zoom {percent}%",
   "Buy milk tomorrow at 9:30, 0123456789": "Comprare il latte domani alle 9:30, 0123456789",
   "Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".": "Windows allarga la finestra di Dolisty, che quindi appare sfocata. Per disattivarlo: clic destro su dolisty.exe > Proprietà > Compatibilità > Modifica impostazioni DPI alti e togli la spunta a \"Esegui l'override del comportamento di ridimensionamento DPI alti\".",
-  "{n} fonts": ["{n} carattere", "{n} caratteri"],
+  "{n} fonts": [
+    "{n} carattere",
+    "{n} caratteri"
+  ],
   "and then": "e poi",
   "Change shortcuts…": "Modifica scorciatoie…",
   "Change the backup password…": "Cambia la password dei backup…",
@@ -1715,5 +1718,21 @@
   "The rest of Dolisty works, and a report was kept.": "Il resto di Dolisty funziona ed è stato conservato un rapporto.",
   "{part} stopped because of an error.": "{part}: interrotto a causa di un errore.",
   "Problem reports…": "Rapporti sui problemi…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "L’ultima volta Dolisty non si è avviato correttamente. Avviarlo ora in modalità sicura?\n\nL’avvio sicuro esclude sincronizzazione, calendari, email e webhook e disegna senza la scheda grafica. Le tue attività ci sono tutte."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "L’ultima volta Dolisty non si è avviato correttamente. Avviarlo ora in modalità sicura?\n\nL’avvio sicuro esclude sincronizzazione, calendari, email e webhook e disegna senza la scheda grafica. Le tue attività ci sono tutte.",
+  "About": "Informazioni",
+  "Add to the applications menu": "Aggiungi al menu delle applicazioni",
+  "Could not look for a new version: {error}": "Impossibile cercare una nuova versione: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty chiede a GitHub qual è la versione più recente. Non viene inviato nulla su di te o sulle tue attività e nulla si installa da solo.",
+  "Dolisty is in the applications menu.": "Dolisty è nel menu delle applicazioni.",
+  "Dolisty is no longer in the applications menu.": "Dolisty non è più nel menu delle applicazioni.",
+  "Hide until the next version": "Nascondi fino alla prossima versione",
+  "Look for a new version once a day": "Cerca una nuova versione una volta al giorno",
+  "Look now": "Cerca ora",
+  "New version {version}": "Nuova versione {version}",
+  "Remove from the applications menu": "Rimuovi dal menu delle applicazioni",
+  "See what is new and download it": "Guarda le novità e scaricala",
+  "The applications menu could not be changed: {error}": "Impossibile modificare il menu delle applicazioni: {error}",
+  "This is the newest version.": "Questa è la versione più recente.",
+  "Version {version} is available.": "La versione {version} è disponibile.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "La versione {version} è uscita, ma la sua firma manca o è errata. Non installarla ancora; Dolisty controllerà di nuovo domani."
 }

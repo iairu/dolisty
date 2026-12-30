@@ -10,6 +10,10 @@ Each script explains its options in the comment at its top.
 | `package_extension.sh` | Packs the Send to Dolisty browser extension (`Extension/`) into a zip with the app's version |
 | `release_dolisty.sh` | Builds the Dolisty installers locally and publishes them as a GitHub release |
 | `build_web_app.sh` | Builds the WebAssembly app (`Native/`) into `website/app` |
+| `test.py` | Runs the tests, goes on after failures and crashes, lists them all; `--failed` runs only those again |
+| `sign_release.ps1` | Signs a release with the key only the maintainer has (see `docs/RELEASING.md`) |
+| `release_downloads.mjs` | Puts the download links on top of a release's notes and completes its checksums |
+| `winget_manifest.mjs` | Writes the winget manifest of a release |
 | `i18n.py` | Keeps the translation catalogs in `i18n/` in step with the code |
 | `website_docs.mjs` | Builds the documentation at dolisty.app/docs from `docs/` |
 | `website_seo.mjs` | Builds the comparison pages, JSON-LD, 404 page and sitemap of dolisty.app |

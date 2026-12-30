@@ -1698,7 +1698,11 @@
   "Zoom {percent}%": "הגדלה {percent}%",
   "Buy milk tomorrow at 9:30, 0123456789": "לקנות חלב מחר ב-9:30, 0123456789",
   "Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".": "Windows מותח את החלון של Dolisty ולכן הוא נראה מטושטש. כדי לכבות זאת: לחיצה ימנית על dolisty.exe > מאפיינים > תאימות > שינוי הגדרות DPI גבוה, וביטול הסימון של עקיפת שינוי הגודל ב-DPI גבוה.",
-  "{n} fonts": ["גופן אחד", "שני גופנים", "{n} גופנים"],
+  "{n} fonts": [
+    "גופן אחד",
+    "שני גופנים",
+    "{n} גופנים"
+  ],
   "and then": "ואז",
   "Change shortcuts…": "שינוי קיצורים…",
   "Change the backup password…": "שינוי סיסמת הגיבויים…",
@@ -1757,5 +1761,21 @@
   "The rest of Dolisty works, and a report was kept.": "שאר Dolisty פועל, ונשמר דוח.",
   "{part} stopped because of an error.": "{part}: נעצר בגלל שגיאה.",
   "Problem reports…": "דוחות תקלה…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "בפעם הקודמת Dolisty לא התחיל כראוי. להתחיל עכשיו במצב בטוח?\n\nהפעלה בטוחה משאירה בחוץ סנכרון, לוחות שנה, דוא״ל ו־Webhooks, ומציירת ללא כרטיס המסך. כל המשימות שלך נמצאות."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "בפעם הקודמת Dolisty לא התחיל כראוי. להתחיל עכשיו במצב בטוח?\n\nהפעלה בטוחה משאירה בחוץ סנכרון, לוחות שנה, דוא״ל ו־Webhooks, ומציירת ללא כרטיס המסך. כל המשימות שלך נמצאות.",
+  "About": "אודות",
+  "Add to the applications menu": "הוספה לתפריט היישומים",
+  "Could not look for a new version: {error}": "לא ניתן לחפש גרסה חדשה: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty שואל את GitHub מהי הגרסה החדשה ביותר. שום דבר עליך או על המשימות שלך לא נשלח, ושום דבר לא מותקן מעצמו.",
+  "Dolisty is in the applications menu.": "Dolisty נמצא בתפריט היישומים.",
+  "Dolisty is no longer in the applications menu.": "Dolisty כבר לא בתפריט היישומים.",
+  "Hide until the next version": "הסתרה עד הגרסה הבאה",
+  "Look for a new version once a day": "חיפוש גרסה חדשה פעם ביום",
+  "Look now": "חיפוש עכשיו",
+  "New version {version}": "גרסה חדשה {version}",
+  "Remove from the applications menu": "הסרה מתפריט היישומים",
+  "See what is new and download it": "מה חדש והורדה",
+  "The applications menu could not be changed: {error}": "לא ניתן לשנות את תפריט היישומים: {error}",
+  "This is the newest version.": "זוהי הגרסה החדשה ביותר.",
+  "Version {version} is available.": "גרסה {version} זמינה.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "גרסה {version} יצאה, אבל החתימה שלה חסרה או שגויה. אין להתקין אותה עדיין; Dolisty יבדוק שוב מחר."
 }

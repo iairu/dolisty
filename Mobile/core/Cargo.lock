@@ -408,6 +408,7 @@ dependencies = [
  "pbkdf2",
  "pollster",
  "regex",
+ "ring",
  "roxmltree",
  "rustls",
  "serde",
