@@ -203,7 +203,7 @@ fn write_config(file: &std::path::Path, config: &Value) -> Result<(), String> {
     if let Some(dir) = file.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    std::fs::write(file, text + "\n")
+    crate::core::safe_write::write(file, (text + "\n").as_bytes())
         .map_err(|e| format!("Could not write {}: {e}", file.display()))
 }
 

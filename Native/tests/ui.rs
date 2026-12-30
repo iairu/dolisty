@@ -1843,6 +1843,43 @@ fn a_held_locked_file_asks_for_its_passcode_later() {
 }
 
 #[test]
+fn settings_go_back_to_an_earlier_day_and_undo_returns() {
+    let dir = tempfile::tempdir().unwrap();
+    let task = dolisty::core::model::Task::new;
+    let mut data = AppData {
+        tasks: vec![task("Kept"), task("Lost by mistake")],
+        ..AppData::default()
+    };
+    let store = Store::new(dir.path().to_path_buf());
+    store.save(&data).unwrap();
+    data.tasks.pop();
+    let label = store.good_copies()[0].label(store.good_copies()[0].day());
+    let mut app = App::new(data, Some(store));
+    app.fixed_now = Some(chrono::Local::now().naive_local());
+    app.data.settings.compact_mode = false;
+    let mut t = harness_sized(app, 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Go back to an earlier day…");
+    assert!(t.has("2 open tasks"));
+    t.click(&format!("Go back to {label}"));
+    let titles = |t: &mut T| -> Vec<String> {
+        t.app().data.tasks.iter().map(|t| t.title.clone()).collect()
+    };
+    assert_eq!(titles(&mut t), ["Kept", "Lost by mistake"]);
+    assert!(!t.app().data.settings.compact_mode);
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(titles(&mut t), ["Kept"]);
+    // Erase means erase: the copies go too.
+    t.app().act(Action::ClearAll);
+    t.steps();
+    let (left, _) = Store::new(dir.path().to_path_buf()).load();
+    assert!(!left.tasks.iter().any(|t| t.title == "Lost by mistake"));
+    assert!(Store::new(dir.path().to_path_buf()).good_copies().is_empty());
+}
+
+#[test]
 fn the_weekly_review_walks_its_steps_and_finishes() {
     let mut t = start();
     t.app().act(Action::GoPage(Page::Review));
@@ -1901,6 +1938,109 @@ fn files_show_their_progress_and_whether_they_are_here() {
     t.steps();
     assert!(t.has("Uploading 25%"));
     assert!(t.has("Downloading 50%"));
+}
+
+
+#[test]
+fn the_first_start_asks_for_the_main_choices() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(store.is_new());
+    let mut app = App::new(AppData::default(), Some(store));
+    app.start_setup();
+    let mut t = harness_sized(app, 420.0, 480.0);
+    assert!(t.has("Welcome to Dolisty"));
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    // Shortcuts wait until it is closed.
+    t.h.key_press(egui::Key::Comma);
+    t.steps();
+    assert_eq!(t.app().page, Page::Tasks);
+    // The buttons are in a low window too.
+    let button = t.h.get_by_label("Start using Dolisty").rect();
+    assert!(button.bottom() < 480.0, "{button:?}");
+    t.click("Start using Dolisty");
+    assert!(!t.has("Welcome to Dolisty"));
+    t.app().save_now();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(!store.is_new());
+    assert_eq!(store.load().0.settings.theme, "dark");
+}
+
+#[test]
+fn skipping_the_first_start_changes_nothing() {
+    let mut app = demo_app();
+    app.start_setup();
+    let mut t = harness(app);
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    t.click("Skip");
+    assert!(!t.has("Welcome to Dolisty"));
+    assert_eq!(t.app().data.settings.theme, "light");
+}
+
+#[test]
+fn profiles_are_made_switched_and_deleted() {
+    let mut t = start();
+    assert!(!t.has_text("Profile: "), "one profile needs no switch");
+    t.app().act(Action::Answer(
+        dolisty::ui::app::Prompt::NewProfile,
+        "Work".into(),
+    ));
+    t.steps();
+    t.app().data.settings.theme = "dark".into();
+    t.steps();
+    t.click("Profile: Work");
+    t.click("Default");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(t.has("Profile: Default"));
+    let work = t.app().profile_list()[1].0.clone();
+    t.app().act(Action::UseProfile(work.clone()));
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().act(Action::AskDeleteProfile(work));
+    t.steps();
+    t.click("Delete");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(!t.has_text("Profile: "));
+}
+
+#[test]
+fn a_background_picture_is_kept_shown_and_removed() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().into())));
+    app.data.settings.theme = "light".into();
+    let mut t = harness(app);
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(64, 32, image::Rgb([0, 0, 255]))
+        .write_to(&mut png, image::ImageFormat::Png)
+        .unwrap();
+    let ctx = t.h.ctx.clone();
+    t.app().pick_background(&ctx, png.into_inner());
+    for _ in 0..200 {
+        if t.app().has_backdrop() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        t.steps();
+    }
+    assert!(t.app().has_backdrop());
+    let folder = dir.path().join("backgrounds");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    // A second profile shows the same picture until it gets its own.
+    let work = t.app().data.settings.add_profile("Work");
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Remove picture");
+    assert!(!t.app().has_backdrop());
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    t.app().act(Action::UseProfile("default".into()));
+    t.steps();
+    t.app().act(Action::DeleteProfile(work));
+    t.steps();
+    t.click("Remove picture");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 0);
 }
 
 /// The background work of a window that is minimized: no frame is drawn.

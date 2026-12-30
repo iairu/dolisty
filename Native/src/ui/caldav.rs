@@ -504,7 +504,7 @@ impl App {
                 livecal::round(&snap, file.as_deref(), &s.calendar_name, chrono::Utc::now());
             let mut error = None;
             if let Some(text) = &round.text {
-                if let Err(e) = std::fs::write(&path, text) {
+                if let Err(e) = crate::core::safe_write::write_export(path.as_ref(), text.as_bytes()) {
                     error = Some(tf!(
                         "Could not write the calendar file {path}: {error}",
                         path = path.display(),

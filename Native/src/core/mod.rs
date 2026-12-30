@@ -1,6 +1,9 @@
 pub mod assistant;
+pub mod background;
 pub mod caldav;
 pub mod capture;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod copies;
 pub mod datewords;
 pub mod files;
 pub mod filter;
@@ -19,6 +22,8 @@ pub mod outline;
 pub mod parser;
 pub mod recurrence;
 pub mod review;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+pub mod safe_write;
 pub mod share;
 pub mod stats;
 pub mod store;
@@ -29,6 +34,7 @@ pub mod theme;
 pub mod timer;
 pub mod trash;
 pub mod print;
+pub mod profiles;
 pub mod voice;
 pub mod webhook;
 pub mod weblinks;
