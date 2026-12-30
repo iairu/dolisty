@@ -1783,5 +1783,21 @@
   "The rest of Dolisty works, and a report was kept.": "Restul aplicației Dolisty funcționează și s-a păstrat un raport.",
   "{part} stopped because of an error.": "{part}: oprit din cauza unei erori.",
   "Problem reports…": "Rapoarte de probleme…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty nu a pornit corect data trecută. Pornești acum în siguranță?\n\nO pornire sigură lasă deoparte sincronizarea, calendarele, e-mailul și webhookurile și desenează fără placa grafică. Toate sarcinile tale sunt la locul lor."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty nu a pornit corect data trecută. Pornești acum în siguranță?\n\nO pornire sigură lasă deoparte sincronizarea, calendarele, e-mailul și webhookurile și desenează fără placa grafică. Toate sarcinile tale sunt la locul lor.",
+  "About": "Despre",
+  "Add to the applications menu": "Adaugă în meniul de aplicații",
+  "Could not look for a new version: {error}": "Nu s-a putut căuta o versiune nouă: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty întreabă GitHub care este cea mai nouă versiune. Nu se trimite nimic despre tine sau despre sarcinile tale și nimic nu se instalează singur.",
+  "Dolisty is in the applications menu.": "Dolisty este în meniul de aplicații.",
+  "Dolisty is no longer in the applications menu.": "Dolisty nu mai este în meniul de aplicații.",
+  "Hide until the next version": "Ascunde până la următoarea versiune",
+  "Look for a new version once a day": "Caută o versiune nouă o dată pe zi",
+  "Look now": "Caută acum",
+  "New version {version}": "Versiune nouă {version}",
+  "Remove from the applications menu": "Elimină din meniul de aplicații",
+  "See what is new and download it": "Vezi noutățile și descarcă",
+  "The applications menu could not be changed: {error}": "Meniul de aplicații nu a putut fi modificat: {error}",
+  "This is the newest version.": "Aceasta este cea mai nouă versiune.",
+  "Version {version} is available.": "Versiunea {version} este disponibilă.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Versiunea {version} a apărut, dar semnătura ei lipsește sau este greșită. Nu o instala încă; Dolisty verifică din nou mâine."
 }

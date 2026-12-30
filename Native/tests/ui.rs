@@ -1964,6 +1964,38 @@ fn files_show_their_progress_and_whether_they_are_here() {
     assert!(t.has("Downloading 50%"));
 }
 
+#[test]
+fn a_new_version_shows_a_note_until_it_is_closed() {
+    use dolisty::update::Found;
+    let folder = tempfile::tempdir().unwrap();
+    let mut app = demo_app();
+    app.updates.start(folder.path());
+    app.update_take(Ok(Found::Newer("99.1.0".into())));
+    let mut t = harness(app);
+    assert!(t.has("New version 99.1.0"));
+    t.click("Hide until the next version");
+    assert!(!t.has("New version 99.1.0"));
+
+    // Closed stays closed after a restart; the one after it shows again.
+    let mut app = demo_app();
+    app.updates.start(folder.path());
+    assert_eq!(app.new_version().as_deref(), Some("99.1.0"));
+    let mut t = harness(app);
+    assert!(!t.has("New version 99.1.0"));
+    t.app().update_take(Ok(Found::Newer("99.2.0".into())));
+    t.steps();
+    assert!(t.has("New version 99.2.0"));
+
+    // Unsigned or switched off: no note.
+    t.app().update_take(Ok(Found::Unsigned("99.3.0".into())));
+    t.steps();
+    assert!(!t.has("New version 99.3.0") && !t.has("New version 99.2.0"));
+    t.app().update_take(Ok(Found::Newer("99.4.0".into())));
+    t.app().data.settings.check_updates = false;
+    t.steps();
+    assert!(!t.has("New version 99.4.0"));
+}
+
 /// Every control a person can reach says what it is: a screen reader has
 /// only the name to go by.
 fn unnamed(t: &T) -> Vec<String> {

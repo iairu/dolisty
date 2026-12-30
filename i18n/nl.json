@@ -1739,5 +1739,21 @@
   "The rest of Dolisty works, and a report was kept.": "De rest van Dolisty werkt, en er is een rapport bewaard.",
   "{part} stopped because of an error.": "{part}: gestopt door een fout.",
   "Problem reports…": "Probleemrapporten…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty is de vorige keer niet goed gestart. Nu veilig starten?\n\nEen veilige start laat synchronisatie, agenda’s, e-mail en webhooks weg en tekent zonder de grafische kaart. Al je taken zijn er nog."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty is de vorige keer niet goed gestart. Nu veilig starten?\n\nEen veilige start laat synchronisatie, agenda’s, e-mail en webhooks weg en tekent zonder de grafische kaart. Al je taken zijn er nog.",
+  "About": "Over",
+  "Add to the applications menu": "Toevoegen aan het toepassingenmenu",
+  "Could not look for a new version: {error}": "Kan niet naar een nieuwe versie zoeken: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty vraagt GitHub welke versie de nieuwste is. Er wordt niets over jou of je taken verstuurd en er wordt niets vanzelf geïnstalleerd.",
+  "Dolisty is in the applications menu.": "Dolisty staat in het toepassingenmenu.",
+  "Dolisty is no longer in the applications menu.": "Dolisty staat niet meer in het toepassingenmenu.",
+  "Hide until the next version": "Verbergen tot de volgende versie",
+  "Look for a new version once a day": "Eén keer per dag naar een nieuwe versie zoeken",
+  "Look now": "Nu zoeken",
+  "New version {version}": "Nieuwe versie {version}",
+  "Remove from the applications menu": "Verwijderen uit het toepassingenmenu",
+  "See what is new and download it": "Bekijk wat er nieuw is en download",
+  "The applications menu could not be changed: {error}": "Het toepassingenmenu kon niet worden gewijzigd: {error}",
+  "This is the newest version.": "Dit is de nieuwste versie.",
+  "Version {version} is available.": "Versie {version} is beschikbaar.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Versie {version} is uit, maar de handtekening ontbreekt of klopt niet. Installeer hem nog niet; Dolisty kijkt morgen opnieuw."
 }

@@ -1783,5 +1783,21 @@
   "The rest of Dolisty works, and a report was kept.": "Reszta Dolisty działa, a raport został zachowany.",
   "{part} stopped because of an error.": "{part}: zatrzymano z powodu błędu.",
   "Problem reports…": "Raporty o problemach…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Ostatnim razem Dolisty nie uruchomiło się prawidłowo. Uruchomić teraz bezpiecznie?\n\nBezpieczne uruchomienie pomija synchronizację, kalendarze, pocztę i webhooki oraz rysuje bez karty graficznej. Wszystkie zadania są na miejscu."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Ostatnim razem Dolisty nie uruchomiło się prawidłowo. Uruchomić teraz bezpiecznie?\n\nBezpieczne uruchomienie pomija synchronizację, kalendarze, pocztę i webhooki oraz rysuje bez karty graficznej. Wszystkie zadania są na miejscu.",
+  "About": "O programie",
+  "Add to the applications menu": "Dodaj do menu aplikacji",
+  "Could not look for a new version: {error}": "Nie udało się sprawdzić nowej wersji: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty pyta GitHub, która wersja jest najnowsza. Nic o Tobie ani o Twoich zadaniach nie jest wysyłane i nic nie instaluje się samo.",
+  "Dolisty is in the applications menu.": "Dolisty jest w menu aplikacji.",
+  "Dolisty is no longer in the applications menu.": "Dolisty nie ma już w menu aplikacji.",
+  "Hide until the next version": "Ukryj do następnej wersji",
+  "Look for a new version once a day": "Szukaj nowej wersji raz dziennie",
+  "Look now": "Szukaj teraz",
+  "New version {version}": "Nowa wersja {version}",
+  "Remove from the applications menu": "Usuń z menu aplikacji",
+  "See what is new and download it": "Zobacz, co nowego, i pobierz",
+  "The applications menu could not be changed: {error}": "Nie udało się zmienić menu aplikacji: {error}",
+  "This is the newest version.": "To jest najnowsza wersja.",
+  "Version {version} is available.": "Wersja {version} jest dostępna.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Wersja {version} już wyszła, ale jej podpisu brakuje lub jest błędny. Jeszcze jej nie instaluj; Dolisty sprawdzi ponownie jutro."
 }

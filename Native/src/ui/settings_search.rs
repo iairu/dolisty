@@ -87,6 +87,7 @@ const LOCK: &str = mark("App lock");
 const CAPTURE: &str = mark("Save from other apps");
 const HELP: &str = mark("Help");
 const SHORTCUTS: &str = mark("Keyboard shortcuts");
+const ABOUT: &str = mark("About");
 const DANGER: &str = mark("Danger zone");
 
 pub static SETTINGS: &[Setting] = &[
@@ -160,6 +161,8 @@ pub static SETTINGS: &[Setting] = &[
     set(LOCK, LOCK, "passcode password security encrypt", Everywhere),
     set(CAPTURE, CAPTURE, "browser extension bookmark email", Everywhere),
     set(HELP, HELP, "feedback support github problem reports crash error", Everywhere),
+    set(ABOUT, ABOUT, "version update", Everywhere),
+    set(ABOUT, "Look for a new version once a day", "update check download", Desktop),
     set(SHORTCUTS, SHORTCUTS, "keys hotkeys change", Everywhere),
     set(DANGER, DANGER, "delete erase everything reset", Everywhere),
 ];

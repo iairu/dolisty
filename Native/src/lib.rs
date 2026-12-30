@@ -9,6 +9,9 @@ pub mod clipboard;
 #[cfg(feature = "cloud")]
 pub mod cloud;
 pub mod core;
+/// Settings → About: an AppImage in the applications menu.
+#[cfg(all(target_os = "linux", feature = "gui"))]
+pub mod appmenu;
 /// Errors that stay in one place, and crash reports.
 #[cfg(feature = "gui")]
 pub mod crash;
@@ -59,6 +62,9 @@ pub mod terminal;
 pub mod toast;
 #[cfg(feature = "gui")]
 pub mod ui;
+/// The daily look for a new version, and the signature it must carry.
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod update;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 #[cfg(all(windows, feature = "gui"))]

@@ -1739,5 +1739,21 @@
   "The rest of Dolisty works, and a report was kept.": "Resten av Dolisty fungerar, och en rapport sparades.",
   "{part} stopped because of an error.": "{part}: stoppades på grund av ett fel.",
   "Problem reports…": "Problemrapporter…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty startade inte som det skulle förra gången. Starta säkert nu?\n\nEn säker start utelämnar synkronisering, kalendrar, e-post och webhooks och ritar utan grafikkortet. Alla dina uppgifter finns kvar."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty startade inte som det skulle förra gången. Starta säkert nu?\n\nEn säker start utelämnar synkronisering, kalendrar, e-post och webhooks och ritar utan grafikkortet. Alla dina uppgifter finns kvar.",
+  "About": "Om",
+  "Add to the applications menu": "Lägg till i programmenyn",
+  "Could not look for a new version: {error}": "Det gick inte att söka efter en ny version: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty frågar GitHub vilken version som är nyast. Inget om dig eller dina uppgifter skickas, och inget installeras av sig självt.",
+  "Dolisty is in the applications menu.": "Dolisty finns i programmenyn.",
+  "Dolisty is no longer in the applications menu.": "Dolisty finns inte längre i programmenyn.",
+  "Hide until the next version": "Dölj till nästa version",
+  "Look for a new version once a day": "Sök efter en ny version en gång om dagen",
+  "Look now": "Sök nu",
+  "New version {version}": "Ny version {version}",
+  "Remove from the applications menu": "Ta bort från programmenyn",
+  "See what is new and download it": "Se nyheterna och ladda ner",
+  "The applications menu could not be changed: {error}": "Programmenyn kunde inte ändras: {error}",
+  "This is the newest version.": "Det här är den nyaste versionen.",
+  "Version {version} is available.": "Version {version} är tillgänglig.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Version {version} är ute, men dess signatur saknas eller är fel. Installera den inte än; Dolisty tittar igen i morgon."
 }

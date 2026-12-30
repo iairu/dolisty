@@ -1739,5 +1739,21 @@
   "The rest of Dolisty works, and a report was kept.": "Le reste de Dolisty fonctionne, et un rapport a été conservé.",
   "{part} stopped because of an error.": "{part} : arrêt à cause d’une erreur.",
   "Problem reports…": "Rapports de problèmes…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty n’a pas démarré correctement la dernière fois. Démarrer en mode sûr maintenant ?\n\nUn démarrage sûr laisse de côté la synchronisation, les calendriers, les e-mails et les webhooks, et dessine sans la carte graphique. Toutes vos tâches sont là."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Dolisty n’a pas démarré correctement la dernière fois. Démarrer en mode sûr maintenant ?\n\nUn démarrage sûr laisse de côté la synchronisation, les calendriers, les e-mails et les webhooks, et dessine sans la carte graphique. Toutes vos tâches sont là.",
+  "About": "À propos",
+  "Add to the applications menu": "Ajouter au menu des applications",
+  "Could not look for a new version: {error}": "Impossible de chercher une nouvelle version : {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty demande à GitHub quelle est la version la plus récente. Rien sur vous ni sur vos tâches n’est envoyé, et rien ne s’installe tout seul.",
+  "Dolisty is in the applications menu.": "Dolisty est dans le menu des applications.",
+  "Dolisty is no longer in the applications menu.": "Dolisty n’est plus dans le menu des applications.",
+  "Hide until the next version": "Masquer jusqu’à la prochaine version",
+  "Look for a new version once a day": "Chercher une nouvelle version une fois par jour",
+  "Look now": "Chercher maintenant",
+  "New version {version}": "Nouvelle version {version}",
+  "Remove from the applications menu": "Retirer du menu des applications",
+  "See what is new and download it": "Voir les nouveautés et la télécharger",
+  "The applications menu could not be changed: {error}": "Impossible de modifier le menu des applications : {error}",
+  "This is the newest version.": "Cette version est la plus récente.",
+  "Version {version} is available.": "La version {version} est disponible.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "La version {version} est sortie, mais sa signature est absente ou incorrecte. Ne l’installez pas encore ; Dolisty regardera de nouveau demain."
 }

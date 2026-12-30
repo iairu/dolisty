@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: iairu.Dolisty
+PackageVersion: "@VERSION@"
+PackageLocale: en-US
+Publisher: Dolisty
+PublisherUrl: https://dolisty.app
+PublisherSupportUrl: https://github.com/iairu/dolisty/issues
+PrivacyUrl: https://dolisty.app/trust
+PackageName: Dolisty
+PackageUrl: https://dolisty.app
+License: MIT
+LicenseUrl: https://github.com/iairu/dolisty/blob/master/LICENSE
+ShortDescription: A fast to-do list with nested tasks, boards, a calendar and reminders.
+Description: |-
+  Dolisty keeps your tasks in one file on your own computer, with no account and no telemetry.
+  Quick add understands dates, priorities, projects and tags as you type them. Tasks can be nested,
+  repeat, remind you, and show as a list, a board, a calendar, a matrix or a timeline.
+  Sync is optional and encrypted: over your own network, or through your Dropbox or WebDAV storage.
+Moniker: dolisty
+Tags:
+  - calendar
+  - kanban
+  - productivity
+  - reminders
+  - tasks
+  - to-do
+  - todo
+ReleaseNotesUrl: https://github.com/iairu/dolisty/releases/tag/dolisty-v@VERSION@
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

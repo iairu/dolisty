@@ -1635,5 +1635,21 @@
   "The rest of Dolisty works, and a report was kept.": "Bagian lain Dolisty tetap berfungsi, dan laporan telah disimpan.",
   "{part} stopped because of an error.": "{part} berhenti karena kesalahan.",
   "Problem reports…": "Laporan masalah…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Terakhir kali Dolisty tidak dimulai dengan benar. Mulai dengan aman sekarang?\n\nMulai aman tidak menjalankan sinkronisasi, kalender, email, dan webhook, serta menggambar tanpa kartu grafis. Semua tugas Anda masih ada."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Terakhir kali Dolisty tidak dimulai dengan benar. Mulai dengan aman sekarang?\n\nMulai aman tidak menjalankan sinkronisasi, kalender, email, dan webhook, serta menggambar tanpa kartu grafis. Semua tugas Anda masih ada.",
+  "About": "Tentang",
+  "Add to the applications menu": "Tambahkan ke menu aplikasi",
+  "Could not look for a new version: {error}": "Tidak dapat mencari versi baru: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty menanyakan versi terbaru kepada GitHub. Tidak ada apa pun tentang Anda atau tugas Anda yang dikirim, dan tidak ada yang terpasang sendiri.",
+  "Dolisty is in the applications menu.": "Dolisty ada di menu aplikasi.",
+  "Dolisty is no longer in the applications menu.": "Dolisty tidak lagi ada di menu aplikasi.",
+  "Hide until the next version": "Sembunyikan sampai versi berikutnya",
+  "Look for a new version once a day": "Cari versi baru sekali sehari",
+  "Look now": "Cari sekarang",
+  "New version {version}": "Versi baru {version}",
+  "Remove from the applications menu": "Hapus dari menu aplikasi",
+  "See what is new and download it": "Lihat yang baru dan unduh",
+  "The applications menu could not be changed: {error}": "Menu aplikasi tidak dapat diubah: {error}",
+  "This is the newest version.": "Ini versi terbaru.",
+  "Version {version} is available.": "Versi {version} tersedia.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Versi {version} sudah keluar, tetapi tanda tangannya tidak ada atau salah. Jangan pasang dulu; Dolisty akan memeriksa lagi besok."
 }
