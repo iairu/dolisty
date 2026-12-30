@@ -351,6 +351,7 @@ impl App {
         let was = store.is_locked();
         match store.set_passcode(new, &self.data) {
             Ok(()) => {
+                store.save_history(&self.history, &self.data);
                 #[cfg(not(target_arch = "wasm32"))]
                 {
                     self.file_written = crate::core::saving::modified(store);

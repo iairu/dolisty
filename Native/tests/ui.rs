@@ -2447,6 +2447,48 @@ fn a_minimized_window_locks_itself() {
 }
 
 #[test]
+fn undo_works_after_a_restart() {
+    let dir = tempfile::tempdir().unwrap();
+    let open = || {
+        let store = Store::new(dir.path().to_path_buf());
+        let (data, note) = store.load();
+        let mut app = App::new(data, Some(store));
+        app.load_note = note;
+        app.take_up_history();
+        harness(app)
+    };
+    let mut t = open();
+    t.type_into_quick_add("Buy milk");
+    let id = t.task("Buy milk").id;
+    t.app().act(Action::Priority(vec![id.clone()], 1));
+    t.steps();
+    t.app().act(Action::Delete(vec![id]));
+    t.steps();
+    t.app().shutdown();
+
+    let mut t = open();
+    assert!(t.app().data.tasks.is_empty());
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Z);
+    t.steps();
+    assert_eq!(t.task("Buy milk").priority, 1);
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(t.task("Buy milk").priority, 4);
+    t.app().shutdown();
+
+    let mut t = open();
+    t.app().act(Action::Redo);
+    t.steps();
+    assert_eq!(t.task("Buy milk").priority, 1);
+
+    // Deleting everything takes the steps along.
+    t.app().act(Action::ClearAll);
+    t.steps();
+    t.app().shutdown();
+    assert!(!dir.path().join("undo.jsonl").exists());
+}
+
+#[test]
 fn an_error_on_a_page_leaves_the_rest_of_the_window_working() {
     let mut t = start();
     dolisty::crash::watch_this_thread(true);

@@ -754,6 +754,8 @@ impl App {
                 self.save_failed(e.to_string());
                 return;
             }
+            store.save_history(&self.history, &self.data);
+            self.save_trouble = None;
         }
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(store) = &self.store {
@@ -762,6 +764,7 @@ impl App {
                 store: store.clone(),
                 data: self.data.clone(),
                 seen: self.file_written,
+                undo: self.history.save(&self.data),
                 ics: (!ics.is_empty()).then(|| ics.into()),
             });
         }
@@ -834,6 +837,16 @@ impl App {
             }
         }
         !self.dirty
+    }
+
+    /// Take up the undo steps from before the restart. Not when the data
+    /// could not be read: they belong to other data than what is shown.
+    pub fn take_up_history(&mut self) {
+        if let Some(store) = &self.store {
+            if self.load_note.is_none() && !self.unread && !store.needs_passcode() {
+                self.history = store.load_history(&self.data);
+            }
+        }
     }
 
     /// Over every page while the data file cannot be read or written: what
@@ -1250,6 +1263,7 @@ impl App {
                 self.change(t("Delete for good"), |d| {
                     d.delete_forever(&id);
                 });
+                self.history.deleted_for_good();
             }
             Action::AskEmptyTrash => {
                 self.dialog = Dialog::Confirm {
@@ -1263,6 +1277,7 @@ impl App {
                 self.change(t("Empty trash"), |d| {
                     d.empty_trash();
                 });
+                self.history.deleted_for_good();
             }
             Action::Print => self.print_list(),
             Action::Delete(ids) => {

@@ -297,6 +297,7 @@ fn load(demo: bool, start: Start) -> App {
         let (data, note) = store.load();
         let mut app = App::new(data, Some(store));
         app.load_note = note;
+        app.take_up_history();
         app.updates.start(&store::data_dir());
         #[cfg(target_os = "linux")]
         dolisty::appmenu::follow();

@@ -52,6 +52,7 @@ impl App {
                 settings_changed = true;
             }
         }
+        let mark = self.history.mark(&self.data);
         let merged = sync::merge(&mut self.data, doc);
         self.hooks_rebase();
         if settings_changed && !merged.any() {
@@ -59,6 +60,7 @@ impl App {
             return true;
         }
         if merged.any() {
+            self.history.rebase(mark, &self.data);
             self.reset_tracker();
             self.after_history();
             self.touch();
@@ -223,6 +225,7 @@ impl App {
         app.window_cmd = std::mem::take(&mut self.window_cmd);
         app.quick = std::mem::take(&mut self.quick);
         app.load_note = note;
+        app.take_up_history();
         app.vault = super::vault::Vault::with(self.vault.source.take());
         *self = app;
     }

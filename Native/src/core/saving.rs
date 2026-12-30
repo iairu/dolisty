@@ -15,6 +15,8 @@ use std::time::{Duration, Instant, SystemTime};
 pub struct Job {
     pub store: Store,
     pub data: AppData,
+    /// The undo steps that go with this data (see `core::undofile`).
+    pub undo: Vec<u8>,
     /// When the file was last changed, as far as the window knows. A file
     /// changed since then by another program is not written over.
     pub seen: Option<SystemTime>,
@@ -187,6 +189,7 @@ fn write(job: &Job, wrote: Option<SystemTime>, last_ics: Ics) -> (Vec<Saved>, Ic
     if let Err(e) = job.store.save(&job.data) {
         return (vec![Saved::Failed(e.to_string())], last_ics);
     }
+    job.store.write_history(&job.undo);
     let mut results = vec![Saved::Done(modified(&job.store))];
     let Some(path) = &job.ics else {
         return (results, None);
@@ -263,6 +266,7 @@ mod tests {
         Job {
             store: Store::new(dir.to_path_buf()),
             data: with(titles),
+            undo: Vec::new(),
             seen: None,
             ics: None,
         }
