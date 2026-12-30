@@ -36,6 +36,20 @@ fn add_months(d: NaiveDateTime, n: u32) -> NaiveDateTime {
     d.checked_add_months(Months::new(n)).unwrap_or(d)
 }
 
+/// The longest step a rule takes: a century of hours. A larger number, in a
+/// damaged file or typed by accident, would leave the calendar's range.
+const MAX_INTERVAL: u32 = 100 * 366 * 24;
+
+/// `d` and `by` together, or `d` when that is past the last date there is.
+pub(crate) fn later(d: NaiveDateTime, by: Duration) -> NaiveDateTime {
+    d.checked_add_signed(by).unwrap_or(d)
+}
+
+/// The same for a day.
+pub(crate) fn days_later(d: NaiveDate, by: Duration) -> NaiveDate {
+    d.checked_add_signed(by).unwrap_or(d)
+}
+
 fn days_in_month(year: i32, month: u32) -> u32 {
     let first = NaiveDate::from_ymd_opt(year, month, 1).unwrap_or_default();
     let next = first
@@ -104,14 +118,14 @@ fn next_in_months(rule: &RecurrenceRule, from: NaiveDateTime, n: u32) -> NaiveDa
 
 /// The next moment the rule fires after `from`, or `None` past its end date.
 pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDateTime> {
-    let n = rule.interval.unwrap_or(1).max(1);
+    let n = rule.interval.unwrap_or(1).clamp(1, MAX_INTERVAL);
     let next = match rule.frequency {
         _ if is_monthly_pattern(rule) => next_in_months(rule, from, n),
-        Frequency::Hourly => from + Duration::hours(n as i64),
-        Frequency::Daily => from + Duration::days(n as i64),
+        Frequency::Hourly => later(from, Duration::hours(n as i64)),
+        Frequency::Daily => later(from, Duration::days(n as i64)),
         Frequency::Weekly => {
             if rule.days_of_week.is_empty() {
-                from + Duration::weeks(n as i64)
+                later(from, Duration::weeks(n as i64))
             } else {
                 let today = dow(from.date()) as i64;
                 let add = rule
@@ -120,25 +134,26 @@ pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDat
                     .map(|&d| (d as i64 - today - 1).rem_euclid(7) + 1)
                     .min()
                     .unwrap_or(7);
-                from + Duration::days(add)
+                later(from, Duration::days(add))
             }
         }
         Frequency::Monthly => add_months(from, n),
         Frequency::Yearly => add_months(from, 12 * n),
         Frequency::Weekdays => {
-            let mut d = from + Duration::days(1);
-            while matches!(d.weekday(), Weekday::Sat | Weekday::Sun) {
-                d += Duration::days(1);
+            let day = Duration::days(1);
+            let mut d = later(from, day);
+            while matches!(d.weekday(), Weekday::Sat | Weekday::Sun) && later(d, day) > d {
+                d = later(d, day);
             }
             d
         }
         Frequency::Custom => match rule.custom_unit {
-            Some(Unit::Hours) => from + Duration::hours(n as i64),
-            Some(Unit::Days) => from + Duration::days(n as i64),
-            Some(Unit::Weeks) => from + Duration::weeks(n as i64),
+            Some(Unit::Hours) => later(from, Duration::hours(n as i64)),
+            Some(Unit::Days) => later(from, Duration::days(n as i64)),
+            Some(Unit::Weeks) => later(from, Duration::weeks(n as i64)),
             Some(Unit::Months) => add_months(from, n),
             Some(Unit::Years) => add_months(from, 12 * n),
-            None => from + Duration::days(n as i64),
+            None => later(from, Duration::days(n as i64)),
         },
     };
     match rule.end_date {
@@ -150,7 +165,7 @@ pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDat
 /// The first day on or after `from` that the rule lands on: where a new
 /// repeating task starts ("every 2nd Tuesday" typed on a Monday).
 pub fn first_on_or_after(rule: &RecurrenceRule, from: NaiveDate) -> NaiveDate {
-    let start = (from - Duration::days(1))
+    let start = days_later(from, Duration::days(-1))
         .and_hms_opt(12, 0, 0)
         .unwrap_or_default();
     if is_monthly_pattern(rule) {
@@ -289,7 +304,10 @@ pub fn occurrences(task: &Task, start: NaiveDate, end: NaiveDate) -> Vec<NaiveDa
         match next_after(rule, from).map(|n| n.date()) {
             Some(next) if next > current => current = next,
             // Hourly rules do not move the date: show them once a day.
-            Some(_) => current += Duration::days(1),
+            Some(_) => match current.succ_opt() {
+                Some(next) => current = next,
+                None => break,
+            },
             None => break,
         }
     }
