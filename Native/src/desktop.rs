@@ -286,6 +286,8 @@ fn load(demo: bool, start: Start) -> App {
         app.view = View::Today;
         app
     } else {
+        // One that was just closed may still save its last changes.
+        dolisty::core::saving::wait_for_closing(&store::data_dir(), dolisty::core::saving::LAST_SAVE);
         // An antivirus or a sync program can hold the file for a moment.
         let store = Store::patient(store::data_dir(), std::time::Duration::from_secs(1));
         // A first start asks for the main choices; not under the packaging
@@ -390,7 +392,9 @@ fn run(
         ..Default::default()
     };
     graphics::options(way, &mut options);
-    eframe::run_native(
+    let left = dolisty::ui::Left::default();
+    let leaving = left.clone();
+    let result = eframe::run_native(
         "dolisty",
         options,
         Box::new(move |cc| {
@@ -398,7 +402,7 @@ fn run(
             theme::install_fonts(&cc.egui_ctx);
             #[cfg(windows)]
             dolisty::win::decorate(cc);
-            let mut window = Window::new(app, screenshot);
+            let mut window = Window::new(app, screenshot).leaving_to(leaving);
             if supervised {
                 window.launch = Some(launch);
                 if let Some(how) = std::env::var(CRASH_ENV)
@@ -410,5 +414,8 @@ fn run(
             }
             Ok(Box::new(window))
         }),
-    )
+    );
+    // The window is gone by now; its last changes are saved without it.
+    dolisty::ui::finish(&left);
+    result
 }
