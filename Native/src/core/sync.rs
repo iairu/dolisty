@@ -65,7 +65,16 @@ pub const DEVICE_ONLY: &[&str] = &[
     "viewPrefs",
     // One computer reads the mail folder; the others would race it.
     "mailInbox",
+    // The picture is a file on this device.
+    "background",
+    "backgroundStrength",
+    // Each device picks its profile; the profiles themselves are shared.
+    "profile",
 ];
+
+/// In shared settings: the id of the profile in use on the device that
+/// sent them.
+const IN_PROFILE: &str = "inProfile";
 
 fn is_address(path: &str) -> bool {
     let p = path.trim().to_ascii_lowercase();
@@ -97,6 +106,16 @@ impl SharedSettings {
         obj.insert("calendarSyncs".into(), serde_json::to_value(syncs).ok()?);
         let feeds: Vec<&String> = s.calendar_files.iter().filter(|f| is_address(f)).collect();
         obj.insert("calendarFiles".into(), serde_json::to_value(feeds).ok()?);
+        // The profiles, the one in use as it is now and named in "inProfile".
+        if !s.profiles.is_empty() {
+            let mut kept = s.clone();
+            kept.keep_profile();
+            for p in &mut kept.profiles {
+                p.settings.retain(|k, _| !DEVICE_ONLY.contains(&k.as_str()));
+            }
+            obj.insert("profiles".into(), serde_json::to_value(kept.profiles).ok()?);
+        }
+        obj.insert(IN_PROFILE.into(), s.active_profile().into());
         Some(SharedSettings {
             updated_at,
             settings: v,
@@ -148,6 +167,11 @@ impl SharedSettings {
             }
         }
         out.calendar_files = files;
+        // Without "inProfile" they come from a Dolisty that knows no
+        // profiles, and count for the one in use here.
+        if let Some(sender) = self.settings.get(IN_PROFILE).and_then(|v| v.as_str()) {
+            out.follow_profile(sender, local, self.settings.get("profiles").is_some());
+        }
         out.updated_at = Some(self.updated_at);
         out
     }
@@ -679,6 +703,33 @@ mod tests {
             after.calendar_files,
             vec!["C:/cal.ics", "https://example.com/feed.ics"]
         );
+
+        // Profiles go along, but each device stays in its own.
+        let work = laptop.add_profile("Work");
+        laptop.theme = "dracula".into();
+        laptop.background = "laptop.jpg".into();
+        let shared_profiles = SharedSettings::of(&laptop).unwrap();
+        assert!(!serde_json::to_string(&shared_profiles)
+            .unwrap()
+            .contains("laptop.jpg"));
+        desk.background = "desk.jpg".into();
+        let mut after = shared_profiles.apply(&desk);
+        assert_eq!(after.theme, "nord", "the default profile, not Work");
+        assert_eq!(after.background, "desk.jpg");
+        assert!(after.switch_profile(&work));
+        assert_eq!(after.theme, "dracula");
+        after.background = "desk-work.jpg".into();
+        after.updated_at = Some(at(6));
+        // Back on the laptop, a change made in Work arrives, and its own
+        // picture stays.
+        after.focus_minutes = 40;
+        let back = SharedSettings::of(&after).unwrap().apply(&laptop);
+        assert_eq!(back.active_profile(), work);
+        assert_eq!((back.focus_minutes, back.background.as_str()), (40, "laptop.jpg"));
+        // Deleted on the laptop: the desk goes on in the one used there.
+        laptop.delete_profile(&work);
+        let after = SharedSettings::of(&laptop).unwrap().apply(&after);
+        assert_eq!((after.active_profile(), after.theme.as_str()), ("default", "nord"));
 
         // Merging copies keeps the newer settings.
         let mut merged = AppData::default();
