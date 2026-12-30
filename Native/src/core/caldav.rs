@@ -31,6 +31,7 @@
 use super::ics::{self, Prop};
 use super::model::{AppData, CalDavLink, CalDavSettings, Task};
 use super::ops::View;
+use super::recurrence::{days_later, later};
 use chrono::{DateTime, Duration, NaiveDate, NaiveTime, TimeZone, Timelike, Utc};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
@@ -135,7 +136,10 @@ impl Item {
 pub fn span_end(task: &Task, from: NaiveDate) -> NaiveDate {
     let mut to = task.deadline.unwrap_or(from).max(from);
     if let Some(minutes) = task.duration {
-        to = to.max(from + Duration::days(((minutes as i64) - 1).max(0) / 1440));
+        to = to.max(days_later(
+            from,
+            Duration::days(((minutes as i64) - 1).max(0) / 1440),
+        ));
     }
     to
 }
@@ -146,7 +150,7 @@ fn set_days(task: &mut Task, days: u32) {
     let Some(from) = task.due_date else { return };
     let days = days.max(1) as i64;
     if task.deadline.is_some_and(|d| d > from) {
-        task.deadline = Some(from + Duration::days(days - 1));
+        task.deadline = Some(days_later(from, Duration::days(days - 1)));
         if task.duration.is_some_and(|m| m > 1440) {
             task.duration = None;
         }
@@ -349,7 +353,7 @@ pub fn parse(text: &str) -> Option<Remote> {
             .or_else(|| {
                 get("DURATION")
                     .and_then(|p| ics::duration_of(&p.value))
-                    .map(|d| date + Duration::days(d.num_days()))
+                    .map(|d| days_later(date, Duration::days(d.num_days())))
             });
         item.days = end
             .map(|e| (e - date).num_days())
@@ -468,13 +472,14 @@ fn props_of(item: &Item, kind: Kind, now: DateTime<Utc>) -> Vec<String> {
             out.push(date_prop("DTSTART", date, item.time));
             match item.time {
                 Some(t) => {
-                    let end = date.and_time(t)
-                        + Duration::minutes(item.minutes.unwrap_or(DEFAULT_MINUTES) as i64);
+                    let length =
+                        Duration::minutes(item.minutes.unwrap_or(DEFAULT_MINUTES) as i64);
+                    let end = later(date.and_time(t), length);
                     out.push(format!("DTEND:{}", end.format("%Y%m%dT%H%M%S")));
                 }
                 None => out.push(date_prop(
                     "DTEND",
-                    date + Duration::days(item.days.unwrap_or(1).max(1) as i64),
+                    days_later(date, Duration::days(item.days.unwrap_or(1).max(1) as i64)),
                     None,
                 )),
             }
@@ -737,10 +742,10 @@ impl Window {
         }
         let mut end = start;
         if let Some(days) = item.days {
-            end = start + Duration::days(days.max(1) as i64 - 1);
+            end = days_later(start, Duration::days(days.max(1) as i64 - 1));
         }
         if let (Some(time), Some(minutes)) = (item.time, item.minutes) {
-            let at = start.and_time(time) + Duration::minutes(minutes as i64);
+            let at = later(start.and_time(time), Duration::minutes(minutes as i64));
             end = end.max(at.date());
         }
         start <= self.to && end >= self.from

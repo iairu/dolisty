@@ -127,7 +127,8 @@ pub fn export(data: &AppData) -> String {
         match start_time {
             Some(time) => {
                 let start = date.and_time(time);
-                let end = start + Duration::minutes(t.duration.unwrap_or(30) as i64);
+                let length = Duration::minutes(t.duration.unwrap_or(30) as i64);
+                let end = recurrence::later(start, length);
                 // Local times without a zone: the calendar shows them as
                 // the same clock time wherever it is.
                 fold(
@@ -275,6 +276,11 @@ pub(crate) fn when(p: &Prop) -> Option<(NaiveDate, Option<NaiveTime>)> {
     Some((t.date(), Some(t.time())))
 }
 
+/// The longest length read from a file, in seconds: a century.
+const MAX_SECONDS: i64 = 100 * 366 * 86_400;
+
+/// A length such as `PT1H30M`. One no event has (over a century, from a
+/// damaged file) is cut short, so that a date it is added to stays one.
 pub(crate) fn duration_of(text: &str) -> Option<Duration> {
     // PT1H30M, P1D, -PT15M
     let t = text.trim().trim_start_matches(['-', '+']);
@@ -283,7 +289,7 @@ pub(crate) fn duration_of(text: &str) -> Option<Duration> {
         Some((d, t)) => (d, t),
         None => (t, ""),
     };
-    let mut total = Duration::zero();
+    let mut total = 0i64;
     let mut num = String::new();
     for c in days.chars().chain(['|']).chain(time.chars()) {
         if c.is_ascii_digit() {
@@ -292,16 +298,19 @@ pub(crate) fn duration_of(text: &str) -> Option<Duration> {
         }
         let n: i64 = num.parse().unwrap_or(0);
         num.clear();
-        total += match c {
-            'W' => Duration::weeks(n),
-            'D' => Duration::days(n),
-            'H' => Duration::hours(n),
-            'M' => Duration::minutes(n),
-            'S' => Duration::seconds(n),
-            _ => Duration::zero(),
+        let seconds = match c {
+            'W' => 7 * 86_400,
+            'D' => 86_400,
+            'H' => 3600,
+            'M' => 60,
+            'S' => 1,
+            _ => 0,
         };
+        total = total
+            .saturating_add(n.saturating_mul(seconds))
+            .min(MAX_SECONDS);
     }
-    Some(total)
+    Some(Duration::seconds(total))
 }
 
 /// What an .ics file holds.
@@ -460,9 +469,9 @@ fn event(props: &[Prop], source: &str) -> Vec<CalendarEvent> {
     let end = match get(props, "DTEND").and_then(when) {
         Some((d, t)) => d.and_time(t.unwrap_or_default()),
         None => match get(props, "DURATION").and_then(|p| duration_of(&p.value)) {
-            Some(d) => start + d,
-            None if time.is_none() => start + Duration::days(1),
-            None => start + Duration::hours(1),
+            Some(d) => recurrence::later(start, d),
+            None if time.is_none() => recurrence::later(start, Duration::days(1)),
+            None => recurrence::later(start, Duration::hours(1)),
         },
     };
     let uid = get(props, "UID")
@@ -514,7 +523,7 @@ fn event(props: &[Prop], source: &str) -> Vec<CalendarEvent> {
         out.push(CalendarEvent {
             id: format!("{uid}#{}", s.format("%Y%m%dT%H%M")),
             start: Some(s),
-            end: Some(s + length),
+            end: Some(recurrence::later(s, length)),
             ..base.clone()
         });
     }

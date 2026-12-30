@@ -25,7 +25,7 @@ mod notify;
 mod pages;
 mod places;
 mod planning;
-mod preview;
+pub mod preview;
 mod profiles;
 pub mod reminder;
 mod review;

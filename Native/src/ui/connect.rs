@@ -557,7 +557,7 @@ impl App {
                             ui.label(t("Signing secret"));
                             ui.label(egui::RichText::new(&hook.secret).font(theme::mono(11.0)));
                             if ui.small_button(t("Copy")).clicked() {
-                                ui.ctx().copy_text(hook.secret.clone());
+                                crate::clipboard::copy_secret(ui.ctx(), &hook.secret);
                             }
                             if ui.small_button(t("Stop signing")).clicked() {
                                 hook.secret.clear();

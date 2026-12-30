@@ -1,5 +1,8 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod cli;
+/// Copying secrets, kept out of clipboard histories.
+#[cfg(feature = "gui")]
+pub mod clipboard;
 #[cfg(feature = "cloud")]
 pub mod cloud;
 pub mod core;

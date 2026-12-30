@@ -40,6 +40,9 @@ fn icon() -> eframe::egui::IconData {
 }
 
 fn main() -> eframe::Result<()> {
+    // Before anything loads a library while running.
+    #[cfg(windows)]
+    dolisty::win::only_system_libraries();
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--version" || a == "-V") {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
