@@ -3,7 +3,8 @@
 //! `crate::toast` and `crate::macnote`), so they come with Dolisty closed or
 //! in the tray; the window then only shows what the system was not given:
 //! snoozes from its own window, place reminders and the test reminder. On
-//! Linux this does nothing and reminders show in Dolisty's own window.
+//! Linux they become notifications of the desktop when they come due (see
+//! `crate::linuxnote`), or Dolisty's own window where the desktop has none.
 
 use super::app::App;
 use super::reminder::Reminder;
@@ -25,6 +26,14 @@ pub struct SystemReminders {
     /// Keys of the reminders the system shows by itself.
     pub(crate) handed: HashSet<String>,
     last_check: Option<Instant>,
+    #[cfg(target_os = "linux")]
+    desktop: Option<crate::linuxnote::Worker>,
+    /// The tasks whose notifications may stay up, as last told.
+    #[cfg(target_os = "linux")]
+    kept: HashSet<String>,
+    /// Wakes the window when a notification's button is pressed.
+    #[cfg(target_os = "linux")]
+    pub(crate) ctx: Option<eframe::egui::Context>,
 }
 
 /// How far ahead reminders are handed over, and at most how many.
@@ -47,7 +56,14 @@ impl App {
                     .as_ref()
                     .is_some_and(|w| w.failed.load(std::sync::atomic::Ordering::Relaxed))
         }
-        #[cfg(not(any(windows, target_os = "macos")))]
+        #[cfg(target_os = "linux")]
+        {
+            self.data.settings.system_notifications
+                && self.fixed_now.is_none()
+                && self.store.is_some()
+                && self.system.ctx.is_some()
+        }
+        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
         {
             false
         }
@@ -82,7 +98,9 @@ impl App {
                 .get_or_insert_with(crate::sysnote::Worker::start)
                 .show(note, style);
         }
-        #[cfg(not(any(windows, target_os = "macos")))]
+        #[cfg(target_os = "linux")]
+        self.remind_by_desktop(reminder);
+        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
         let _ = reminder;
         true
     }
@@ -103,6 +121,15 @@ impl App {
         self.system.last_check = Some(Instant::now());
         #[cfg(any(windows, target_os = "macos"))]
         self.hand_over();
+        // Done or deleted meanwhile: its notification goes too.
+        #[cfg(target_os = "linux")]
+        if let Some(desktop) = &self.system.desktop {
+            let open = self.data.reminding();
+            if open != self.system.kept {
+                desktop.keep(open.clone());
+                self.system.kept = open;
+            }
+        }
     }
 
     #[cfg(any(windows, target_os = "macos"))]
@@ -182,6 +209,8 @@ impl App {
     pub(crate) fn open_requests(&mut self) {
         #[cfg(target_os = "macos")]
         self.mac_responses();
+        #[cfg(target_os = "linux")]
+        self.desktop_responses();
         #[cfg(windows)]
         {
             if self.store.is_none() || self.fixed_now.is_some() {
@@ -236,6 +265,70 @@ impl App {
                     if !id.is_empty() {
                         self.open_detail(&id);
                     }
+                }
+            }
+        }
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl App {
+    /// Hand a reminder that is due to the desktop.
+    fn remind_by_desktop(&mut self, reminder: &Reminder) {
+        use crate::i18n::t;
+        let Some(ctx) = self.system.ctx.clone() else {
+            return;
+        };
+        let s = &self.data.settings;
+        if s.notification_sound {
+            crate::sound::play(crate::sound::Sound::Reminder);
+        }
+        let body = [reminder.time.as_str(), reminder.project.as_str()]
+            .into_iter()
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join(" · ");
+        let note = crate::linuxnote::Note {
+            task_id: reminder.task_id.clone(),
+            title: reminder.title.clone(),
+            body,
+            sticky: s.notification_mode == "manual",
+            open: t("Open").into(),
+            done: t("Done").into(),
+            snooze_short: format!("{} {}", t("Snooze"), t("10 min")),
+            snooze_long: format!("{} {}", t("Snooze"), t("1 hour")),
+        };
+        self.system
+            .desktop
+            .get_or_insert_with(|| crate::linuxnote::Worker::start(move || ctx.request_repaint()))
+            .show(note);
+    }
+
+    /// The buttons and clicks on the desktop's notifications, and the
+    /// reminders it could not show.
+    fn desktop_responses(&mut self) {
+        use super::app::Action;
+        use crate::linuxnote::Response;
+        let Some(desktop) = &self.system.desktop else {
+            return;
+        };
+        for response in desktop.take() {
+            match response {
+                Response::Done(id) => self.act(Action::Complete(vec![id])),
+                Response::Snooze(minutes, id) => self.snooze(id, minutes),
+                Response::Open(id) => {
+                    self.show_window();
+                    if !id.is_empty() {
+                        self.open_detail(&id);
+                    }
+                }
+                Response::Failed(id) => {
+                    let reminder = if id.is_empty() {
+                        Some(self.sample_reminder())
+                    } else {
+                        self.reminder_for(&id)
+                    };
+                    self.reminders.extend(reminder);
                 }
             }
         }

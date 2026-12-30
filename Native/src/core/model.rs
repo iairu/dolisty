@@ -607,7 +607,7 @@ pub struct Settings {
     pub skip_done_reminders: bool,
     /// Windows: reminders as Windows notifications, handed to Windows ahead
     /// of time so they come with Dolisty closed, instead of Dolisty's own
-    /// window.
+    /// window. Linux: as notifications of the desktop, while Dolisty runs.
     pub system_notifications: bool,
     /// Play a short tone when a task is completed.
     pub completion_sound: bool,

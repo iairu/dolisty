@@ -8,6 +8,8 @@ pub mod hotkey;
 pub mod i18n;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod links;
+#[cfg(all(target_os = "linux", feature = "gui"))]
+pub mod linuxnote;
 #[cfg(all(target_os = "macos", feature = "gui"))]
 pub mod mac;
 #[cfg(all(target_os = "macos", feature = "gui"))]
@@ -18,6 +20,8 @@ pub mod mcp;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod net;
 pub mod ollama;
+#[cfg(feature = "gui")]
+pub mod screen;
 #[cfg(feature = "gui")]
 pub mod sound;
 pub mod support;

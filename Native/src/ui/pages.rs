@@ -980,6 +980,13 @@ impl App {
                             )
                             .on_hover_text(t("macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs."));
                         }
+                        if cfg!(target_os = "linux") {
+                            ui.checkbox(
+                                &mut s.system_notifications,
+                                t("Show them as notifications of the desktop"),
+                            )
+                            .on_hover_text(t("The desktop shows them where it shows all others, with buttons to complete or snooze the task. Off, or where the desktop has no such notifications: Dolisty shows its own window."));
+                        }
                         ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"));
                         ui.checkbox(
                             &mut s.skip_done_reminders,
