@@ -179,6 +179,11 @@ $saved = @()
 foreach ($round in 1..5) {
   $app = Start-Process $exe -PassThru
   foreach ($i in 1..60) { $app.Refresh(); if ($app.MainWindowHandle -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 500 }
+  # Killed within its first 5 seconds, Dolisty takes that for a start that
+  # failed, and the next one asks in a dialog whether to start safely.
+  $starting = Join-Path $env:APPDATA 'Dolisty\starting'
+  foreach ($i in 1..80) { if (-not (Test-Path $starting)) { break }; Start-Sleep -Milliseconds 250 }
+  Assert (-not (Test-Path $starting)) "round ${round}: Dolisty started well"
   Start-Process $exe -ArgumentList "dolisty:add?title=Saved%20$round" -Wait
   Wait-Title "Saved $round"
   $saved += "Saved $round"
