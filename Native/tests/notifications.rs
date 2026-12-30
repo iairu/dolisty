@@ -9,7 +9,7 @@ use std::io::{BufRead, BufReader};
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
-use zbus::zvariant::OwnedValue;
+use zbus::OwnedVariant;
 
 struct Running(Child);
 
@@ -44,7 +44,7 @@ impl Desktop {
         title: String,
         body: String,
         actions: Vec<String>,
-        _hints: HashMap<String, OwnedValue>,
+        _hints: HashMap<String, OwnedVariant>,
         timeout: i32,
     ) -> u32 {
         let mut shown = self.shown.lock().unwrap();
@@ -111,24 +111,22 @@ fn the_desktop_shows_reminders_and_answers() {
     assert_eq!(failed, Response::Failed("a".into()));
 
     let desktop = Desktop::default();
-    let server = zbus::blocking::connection::Builder::session()
-        .unwrap()
-        .serve_at("/org/freedesktop/Notifications", desktop.clone())
-        .unwrap()
-        .name("org.freedesktop.Notifications")
-        .unwrap()
-        .build()
-        .unwrap();
+    let server = zbus::block_on(
+        zbus::connection::Builder::session()
+            .serve_at("/org/freedesktop/Notifications", desktop.clone())
+            .name("org.freedesktop.Notifications")
+            .build(),
+    )
+    .unwrap();
     let press = |id: u32, action: &str| {
-        server
-            .emit_signal(
-                None::<&str>,
-                "/org/freedesktop/Notifications",
-                "org.freedesktop.Notifications",
-                "ActionInvoked",
-                &(id, action),
-            )
-            .unwrap();
+        zbus::block_on(server.emit_signal(
+            None::<&str>,
+            "/org/freedesktop/Notifications",
+            "org.freedesktop.Notifications",
+            "ActionInvoked",
+            &(id, action),
+        ))
+        .unwrap();
     };
 
     worker.show(note("a", "Call mum"));

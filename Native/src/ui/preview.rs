@@ -95,21 +95,31 @@ fn save_copy(source: &Path, path: &Path) -> std::io::Result<()> {
 
 impl App {
     fn preview_image(&mut self, ctx: &egui::Context, stored: &str) -> Option<TextureHandle> {
+        if let Some(known) = self.previews.images.get(stored) {
+            return known.clone();
+        }
         let store = self.store.as_ref()?;
-        self.previews
-            .images
-            .entry(stored.to_string())
-            .or_insert_with(|| load_image(ctx, &store.read_attachment(stored)?, stored))
-            .clone()
+        let bytes = store.read_attachment(stored);
+        if bytes.is_none() && store.on_its_way(stored) {
+            return None;
+        }
+        let image = bytes.and_then(|b| load_image(ctx, &b, stored));
+        self.previews.images.insert(stored.into(), image.clone());
+        image
     }
 
     fn preview_text(&mut self, stored: &str) -> Option<String> {
+        if let Some(known) = self.previews.texts.get(stored) {
+            return known.clone();
+        }
         let store = self.store.as_ref()?;
-        self.previews
-            .texts
-            .entry(stored.to_string())
-            .or_insert_with(|| load_text(&store.read_attachment(stored)?))
-            .clone()
+        let bytes = store.read_attachment(stored);
+        if bytes.is_none() && store.on_its_way(stored) {
+            return None;
+        }
+        let text = bytes.and_then(|b| load_text(&b));
+        self.previews.texts.insert(stored.into(), text.clone());
+        text
     }
 
     /// Put a file that was just attached on its task. With cloud sync on,
@@ -164,17 +174,12 @@ impl App {
         if !self.file_is_here(stored) {
             return;
         }
+        #[cfg(target_arch = "wasm32")]
+        crate::web::kept::download_file(stored, file_label(stored));
+        #[cfg(not(target_arch = "wasm32"))]
         let Some(store) = &self.store else {
             return;
         };
-        #[cfg(target_arch = "wasm32")]
-        if let Some(bytes) = store.read_attachment(stored) {
-            if let Err(e) =
-                crate::web::download(file_label(stored), &bytes, "application/octet-stream")
-            {
-                self.toast(e);
-            }
-        }
         #[cfg(not(target_arch = "wasm32"))]
         if open::that(store.attachment_path(stored)).is_err() {
             // The system's own words are a page of script on Windows.

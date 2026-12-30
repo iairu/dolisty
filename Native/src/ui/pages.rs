@@ -1217,6 +1217,8 @@ impl App {
                 }
             });
 
+            self.settings_about(ui);
+
             heading(ui, t("Keyboard shortcuts"));
             self.shortcut_editor(ui);
 
@@ -1226,26 +1228,6 @@ impl App {
                 .clicked()
             {
                 self.actions.push(Action::AskClearAll);
-            }
-            ui.add_space(8.0);
-            ui.label(
-                egui::RichText::new(format!("Dolisty {}", env!("CARGO_PKG_VERSION")))
-                    .font(theme::mono(11.0))
-                    .color(p.muted),
-            );
-            let zoom = super::zoom::percent(&self.data.settings);
-            let size = ui.ctx().content_rect().size() * ui.ctx().zoom_factor();
-            ui.label(
-                egui::RichText::new(crate::sharpness::line(
-                    ui.ctx().native_pixels_per_point().unwrap_or(1.0),
-                    zoom,
-                    size.into(),
-                ))
-                .font(theme::mono(11.0))
-                .color(p.muted),
-            );
-            if crate::sharpness::read().is_some_and(|s| s.stretched()) {
-                ui.label(t(super::app::STRETCHED));
             }
         }));
         let seen = SECTIONS.with(|s| s.borrow_mut().take()).unwrap_or_default();

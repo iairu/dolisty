@@ -739,6 +739,9 @@ pub struct Settings {
     /// tasks in the Inbox (see `cloud::imap`). Kept on this device, so one
     /// computer reads the folder.
     pub mail_inbox: MailInboxSettings,
+    /// Ask GitHub once a day whether a newer Dolisty is out (the desktop
+    /// app, see `crate::update`). Kept on this device.
+    pub check_updates: bool,
     /// Named sets of the settings above, once there is more than one (see
     /// `core::profiles`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1122,6 +1125,7 @@ impl Default for Settings {
             updated_at: None,
             view_prefs: Default::default(),
             mail_inbox: MailInboxSettings::default(),
+            check_updates: true,
             profiles: Vec::new(),
             profile: String::new(),
         }

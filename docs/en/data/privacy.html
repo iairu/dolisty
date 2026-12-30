@@ -12,7 +12,7 @@ description: Where Dolisty's data file is on Windows, macOS, Linux, phones and t
 <tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
 <tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
 <tr><td>Android, iPhone, iPad</td><td>Inside the app's own storage</td></tr>
-<tr><td>Web app</td><td>The browser's local storage for dolisty.app</td></tr>
+<tr><td>Web app</td><td>The browser's storage (IndexedDB) for dolisty.app</td></tr>
 </tbody>
 </table>
 <p>Attached files are copied into the same folder. Set the <code>DOLISTY_HOME</code> environment variable to keep everything somewhere else, such as a synced folder (use only one computer at a time with a file in a synced folder; for several, use <a href="/docs/sync">Dolisty's sync</a>).</p>
@@ -26,6 +26,7 @@ description: Where Dolisty's data file is on Windows, macOS, Linux, phones and t
 <li><b>Calendars you follow</b> are downloaded from their addresses; <b>Google Calendar sync</b> talks to your Google account.</li>
 <li><b>AI apps (MCP)</b>, when you turn it on, give the AI app what it asks to read.</li>
 <li><b>Webhooks</b>, when you add one, send the changed task to the address you entered.</li>
+<li><b>The look for a new version</b>, once a day in the desktop app, asks GitHub which version is the newest. GitHub sees your IP address and Dolisty's version, nothing about you or your tasks. Turn it off in <span class="path">Settings → About</span>.</li>
 <li>The web app is served by dolisty.app's host like any web page; your tasks never leave the browser.</li>
 </ul>
 <p>The <a href="https://dolisty.app/trust">Privacy and trust</a> page has the full data inventory, the GDPR and CCPA notice and an honest account of where Dolisty stands on SOC 2.</p>

@@ -421,9 +421,6 @@ pub struct App {
     /// The time the data file had when this window last read or wrote it.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
-    /// The web app: a hash of the saved data last seen in the browser's storage.
-    #[allow(dead_code)]
-    pub(crate) web_seen: u64,
     pub(crate) last_file_check: Instant,
     /// When calendar files were last read, and which.
     pub(crate) calendars_read: Option<(Instant, Vec<String>)>,
@@ -444,7 +441,7 @@ pub struct App {
     pub(crate) work_area: Option<crate::screen::WorkArea>,
     /// Where the open reminder window belongs.
     pub(crate) reminder_spot: Option<super::reminder::Spot>,
-    dirty: bool,
+    pub(crate) dirty: bool,
     /// Why the last save did not work. It is tried again by itself, and
     /// the window says so until it works.
     pub save_trouble: Option<String>,
@@ -489,6 +486,8 @@ pub struct App {
     pub reports: Option<super::reports::ReportsWindow>,
     /// Email to task: the looks at the mail folder.
     pub(crate) mail: super::mailbox::MailCheck,
+    /// The daily look for a new version.
+    pub updates: super::updates::Updates,
     /// App lock: whether the passcode is being asked for, and its forms.
     pub(crate) lock: super::lock::LockState,
     /// The weekly review's open step.
@@ -585,7 +584,6 @@ impl App {
             saver: Default::default(),
             file_written,
             last_file_check: Instant::now(),
-            web_seen: 0,
             calendars_read: None,
             focus: Default::default(),
             habit_draft: Default::default(),
@@ -621,6 +619,7 @@ impl App {
             #[cfg(not(target_arch = "wasm32"))]
             reports: None,
             mail: Default::default(),
+            updates: Default::default(),
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
             vault: Default::default(),
@@ -755,7 +754,6 @@ impl App {
                 self.save_failed(e.to_string());
                 return;
             }
-            self.save_trouble = None;
         }
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(store) = &self.store {
@@ -773,7 +771,7 @@ impl App {
     }
 
     /// Still to be saved: `work_tick` tries again in a few seconds.
-    fn save_failed(&mut self, error: String) {
+    pub(crate) fn save_failed(&mut self, error: String) {
         self.save_trouble = Some(error);
         self.dirty = true;
         self.changed_at = Instant::now();
@@ -2013,6 +2011,8 @@ impl App {
             a.focus_tick(ctx);
             a.plan_day_tick();
         });
+        // In safe mode too: a newer version may be the cure.
+        self.job(&"About", |a| a.update_tick(ctx));
         #[cfg(target_arch = "wasm32")]
         self.web_tick(ctx);
         // A browser tab can be closed at any moment, so the web app saves
@@ -2668,16 +2668,13 @@ impl App {
     fn web_tick(&mut self, ctx: &egui::Context) {
         use crate::web::Purpose;
         self.places_tick();
+        self.kept_tick();
         for picked in crate::web::take_picked() {
             match picked.purpose {
                 Purpose::Import => self.import_file(&picked.name, &picked.bytes),
                 Purpose::Attach(id) => {
-                    let Some(store) = &self.store else {
-                        continue;
-                    };
-                    match store.attach_bytes(&picked.name, &picked.bytes) {
-                        Ok(stored) => self.attached(&id, stored),
-                        Err(e) => self.toast(format!("Could not attach {}: {e}", picked.name)),
+                    if self.store.is_some() {
+                        crate::web::kept::attach(id, picked.name, picked.bytes);
                     }
                 }
                 Purpose::Background => self.pick_background(ctx, picked.bytes),

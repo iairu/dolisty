@@ -97,8 +97,9 @@ describe('Animations Toggle', () => {
         testEl.style.transition = 'all 0.3s ease';
         document.body.appendChild(testEl);
         
-        // Verify transition is set inline
-        expect(testEl.style.transition).toBe('all 0.3s ease');
+        // Verify transition is set inline ("all" and "ease" are the defaults,
+        // which the CSS serialization leaves out)
+        expect(testEl.style.transition).toBe('0.3s');
         
         // Enable data-no-animations (CSS would override via !important rules)
         document.documentElement.setAttribute('data-no-animations', 'true');
