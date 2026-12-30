@@ -522,6 +522,7 @@ fn app(demo: bool) -> crate::ui::App {
     let (data, note) = store.load();
     let mut app = App::new(data, Some(store));
     app.load_note = note;
+    app.take_up_history();
     if first {
         app.start_setup();
     }

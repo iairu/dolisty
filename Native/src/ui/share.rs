@@ -111,6 +111,7 @@ impl App {
         }
         let wake = ctx.clone();
         let tracker = &mut self.tracker;
+        let (history, mut mark) = (&self.history, None);
         let took = self.shares.tick(
             &mut self.data,
             Arc::new(move || wake.request_repaint()),
@@ -118,9 +119,13 @@ impl App {
             // older copies from the file.
             &mut |d| {
                 tracker.stamp(d);
+                if mark.is_none() {
+                    mark = history.mark(d);
+                }
             },
         );
         if took.data {
+            self.history.rebase(mark, &self.data);
             self.reset_tracker();
             self.after_history();
             self.touch();

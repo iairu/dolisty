@@ -29,6 +29,7 @@ pub mod tasklinks;
 pub mod theme;
 pub mod timer;
 pub mod trash;
+pub mod undofile;
 pub mod print;
 pub mod profiles;
 pub mod voice;

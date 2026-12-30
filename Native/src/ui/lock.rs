@@ -352,6 +352,7 @@ impl App {
         let was = store.is_locked();
         match store.set_passcode(new, &self.data) {
             Ok(()) => {
+                store.save_history(&self.history, &self.data);
                 self.lock.current.clear();
                 self.lock.new_code.clear();
                 self.lock.repeat.clear();

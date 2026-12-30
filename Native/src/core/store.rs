@@ -117,6 +117,11 @@ impl Store {
         }
     }
 
+    /// The key of an opened, locked data file.
+    pub(super) fn key(&self) -> Option<&LockKey> {
+        self.key.as_ref()
+    }
+
     /// The data file is locked with a passcode, and opened.
     pub fn is_locked(&self) -> bool {
         self.key.is_some()
@@ -184,6 +189,10 @@ impl Store {
         self.rekeying = false;
         if saved.is_err() {
             self.key = before;
+        } else {
+            // The undo steps are still as readable as before: the next save
+            // writes them with the new passcode.
+            self.remove_history();
         }
         saved
     }
