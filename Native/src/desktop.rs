@@ -211,6 +211,12 @@ fn load(demo: bool, start: Start) -> App {
         app.updates.start(&store::data_dir());
         #[cfg(target_os = "linux")]
         dolisty::appmenu::follow();
+        // The sign-ins' key is kept by the system. Not for a folder named
+        // with DOLISTY_HOME: that one may move to another computer, whose
+        // system does not have the key.
+        if std::env::var_os("DOLISTY_HOME").is_none_or(|v| v.is_empty()) {
+            app.vault.source = Some(Arc::new(dolisty::keychain::key));
+        }
         if first {
             app.start_setup();
         }

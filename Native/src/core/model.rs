@@ -1129,6 +1129,10 @@ pub struct AppData {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub trash: Vec<super::trash::Trashed>,
+    /// The sign-ins, encrypted, while they are not in the settings: in the
+    /// saved file, and until the key is there (see `core::secrets`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sealed_secrets: Option<String>,
 }
 
 impl Default for AppData {
@@ -1155,6 +1159,7 @@ impl Default for AppData {
             shared_settings: None,
             tombstones: Vec::new(),
             trash: Vec::new(),
+            sealed_secrets: None,
         }
     }
 }
