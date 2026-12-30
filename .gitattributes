@@ -5,3 +5,5 @@ docs/** linguist-documentation
 website/** linguist-documentation
 # Built output of the web app (trunk build of Native/web).
 website/app/** linguist-generated
+# Signed byte for byte: no line ending changes.
+Native/tests/data/** -text

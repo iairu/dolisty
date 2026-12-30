@@ -489,6 +489,8 @@ pub struct App {
     pub reports: Option<super::reports::ReportsWindow>,
     /// Email to task: the looks at the mail folder.
     pub(crate) mail: super::mailbox::MailCheck,
+    /// The daily look for a new version.
+    pub updates: super::updates::Updates,
     /// App lock: whether the passcode is being asked for, and its forms.
     pub(crate) lock: super::lock::LockState,
     /// The weekly review's open step.
@@ -621,6 +623,7 @@ impl App {
             #[cfg(not(target_arch = "wasm32"))]
             reports: None,
             mail: Default::default(),
+            updates: Default::default(),
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
             vault: Default::default(),
@@ -2013,6 +2016,8 @@ impl App {
             a.focus_tick(ctx);
             a.plan_day_tick();
         });
+        // In safe mode too: a newer version may be the cure.
+        self.job(&"About", |a| a.update_tick(ctx));
         #[cfg(target_arch = "wasm32")]
         self.web_tick(ctx);
         // A browser tab can be closed at any moment, so the web app saves

@@ -1554,7 +1554,9 @@
   "Zoom {percent}%": "Thu phóng {percent}%",
   "Buy milk tomorrow at 9:30, 0123456789": "Mua sữa ngày mai lúc 9:30, 0123456789",
   "Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".": "Windows kéo giãn cửa sổ Dolisty nên trông bị mờ. Để tắt: nhấp chuột phải vào dolisty.exe > Properties > Compatibility > Change high DPI settings, rồi bỏ chọn \"Override high DPI scaling behavior\".",
-  "{n} fonts": ["{n} phông chữ"],
+  "{n} fonts": [
+    "{n} phông chữ"
+  ],
   "and then": "rồi",
   "Change shortcuts…": "Đổi phím tắt…",
   "Change the backup password…": "Đổi mật khẩu bản sao lưu…",
@@ -1613,5 +1615,21 @@
   "The rest of Dolisty works, and a report was kept.": "Phần còn lại của Dolisty vẫn hoạt động, và một báo cáo đã được lưu.",
   "{part} stopped because of an error.": "{part} đã dừng do lỗi.",
   "Problem reports…": "Báo cáo sự cố…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Lần trước Dolisty không khởi động đúng cách. Khởi động an toàn ngay bây giờ?\n\nKhởi động an toàn bỏ qua đồng bộ, lịch, email và webhook, và vẽ không dùng card đồ họa. Mọi công việc của bạn vẫn còn."
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "Lần trước Dolisty không khởi động đúng cách. Khởi động an toàn ngay bây giờ?\n\nKhởi động an toàn bỏ qua đồng bộ, lịch, email và webhook, và vẽ không dùng card đồ họa. Mọi công việc của bạn vẫn còn.",
+  "About": "Giới thiệu",
+  "Add to the applications menu": "Thêm vào menu ứng dụng",
+  "Could not look for a new version: {error}": "Không thể tìm phiên bản mới: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty hỏi GitHub phiên bản nào là mới nhất. Không có gì về bạn hay công việc của bạn được gửi đi, và không có gì tự cài đặt.",
+  "Dolisty is in the applications menu.": "Dolisty đã có trong menu ứng dụng.",
+  "Dolisty is no longer in the applications menu.": "Dolisty không còn trong menu ứng dụng.",
+  "Hide until the next version": "Ẩn đến phiên bản tiếp theo",
+  "Look for a new version once a day": "Tìm phiên bản mới mỗi ngày một lần",
+  "Look now": "Tìm ngay",
+  "New version {version}": "Phiên bản mới {version}",
+  "Remove from the applications menu": "Xóa khỏi menu ứng dụng",
+  "See what is new and download it": "Xem có gì mới và tải xuống",
+  "The applications menu could not be changed: {error}": "Không thể thay đổi menu ứng dụng: {error}",
+  "This is the newest version.": "Đây là phiên bản mới nhất.",
+  "Version {version} is available.": "Đã có phiên bản {version}.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Phiên bản {version} đã ra mắt nhưng chữ ký bị thiếu hoặc không đúng. Khoan cài đặt; Dolisty sẽ kiểm tra lại vào ngày mai."
 }

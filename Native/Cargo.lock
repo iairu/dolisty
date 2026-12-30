@@ -1157,6 +1157,7 @@ dependencies = [
  "raw-window-handle",
  "regex",
  "rfd",
+ "ring",
  "roxmltree",
  "rustls",
  "secret-service",

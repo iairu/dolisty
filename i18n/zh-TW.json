@@ -1554,7 +1554,9 @@
   "Zoom {percent}%": "縮放 {percent}%",
   "Buy milk tomorrow at 9:30, 0123456789": "明天 9:30 買牛奶,0123456789",
   "Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".": "Windows 拉伸了 Dolisty 的視窗,所以看起來模糊。關閉方法:以滑鼠右鍵按一下 dolisty.exe > 內容 > 相容性 > 變更高 DPI 設定,取消勾選「覆寫高 DPI 縮放行為」。",
-  "{n} fonts": ["{n} 種字型"],
+  "{n} fonts": [
+    "{n} 種字型"
+  ],
   "and then": "然後",
   "Change shortcuts…": "變更快速鍵…",
   "Change the backup password…": "變更備份密碼…",
@@ -1613,5 +1615,21 @@
   "The rest of Dolisty works, and a report was kept.": "Dolisty 的其餘部分正常運作，並已保留一份報告。",
   "{part} stopped because of an error.": "{part} 因錯誤而停止。",
   "Problem reports…": "問題報告…",
-  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "上次 Dolisty 沒有正常啟動。現在要安全啟動嗎？\n\n安全啟動不使用同步、行事曆、電子郵件和 Webhook，也不使用顯示卡繪製。您的任務都還在。"
+  "Dolisty did not start properly last time. Start safely now?\n\nA safe start leaves out sync, calendars, email and webhooks, and draws without the graphics card. Your tasks are all there.": "上次 Dolisty 沒有正常啟動。現在要安全啟動嗎？\n\n安全啟動不使用同步、行事曆、電子郵件和 Webhook，也不使用顯示卡繪製。您的任務都還在。",
+  "About": "關於",
+  "Add to the applications menu": "加入應用程式選單",
+  "Could not look for a new version: {error}": "無法檢查新版本：{error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty 會向 GitHub 查詢最新版本。不會傳送任何關於你或你的任務的資訊，也不會自動安裝任何內容。",
+  "Dolisty is in the applications menu.": "Dolisty 已在應用程式選單中。",
+  "Dolisty is no longer in the applications menu.": "Dolisty 已不在應用程式選單中。",
+  "Hide until the next version": "隱藏到下一個版本",
+  "Look for a new version once a day": "每天檢查一次新版本",
+  "Look now": "立即檢查",
+  "New version {version}": "新版本 {version}",
+  "Remove from the applications menu": "從應用程式選單中移除",
+  "See what is new and download it": "查看新功能並下載",
+  "The applications menu could not be changed: {error}": "無法變更應用程式選單：{error}",
+  "This is the newest version.": "這是最新版本。",
+  "Version {version} is available.": "版本 {version} 現已推出。",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "版本 {version} 已發布，但其簽章遺失或不正確。請先不要安裝；Dolisty 明天會再次檢查。"
 }
