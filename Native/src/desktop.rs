@@ -200,7 +200,8 @@ fn load(demo: bool, start: Start) -> App {
         app.view = View::Today;
         app
     } else {
-        let store = Store::new(store::data_dir());
+        // An antivirus or a sync program can hold the file for a moment.
+        let store = Store::patient(store::data_dir(), std::time::Duration::from_secs(1));
         let (data, note) = store.load();
         let mut app = App::new(data, Some(store));
         app.load_note = note;

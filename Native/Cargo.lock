@@ -1001,6 +1001,7 @@ dependencies = [
  "windows",
  "windows-sys 0.101.0",
  "winresource",
+ "x11rb",
 ]
 
 [[package]]

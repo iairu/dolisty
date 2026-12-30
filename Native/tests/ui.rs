@@ -1777,6 +1777,71 @@ fn a_locked_data_file_opens_with_its_passcode() {
     assert!(t.has("Dolisty is locked"));
 }
 
+/// The data file is there but cannot be read (a folder in its place).
+fn held_app(dir: &std::path::Path) -> App {
+    let store = Store::new(dir.to_path_buf());
+    std::fs::create_dir(store.file()).unwrap();
+    let (data, _) = store.load();
+    let mut app = App::new(data, Some(store));
+    app.fixed_now = Some(noon());
+    app
+}
+
+#[test]
+fn a_held_data_file_is_waited_for_and_never_overwritten() {
+    const HELD: &str = "Your saved tasks cannot be read right now. Nothing is saved over them, and Dolisty tries again every few seconds. What you add until then joins them.";
+    let dir = tempfile::tempdir().unwrap();
+    let mut t = harness(held_app(dir.path()));
+    let file = dir.path().join("data.json");
+    assert!(t.has(HELD));
+    t.type_into_quick_add("Added meanwhile");
+    t.app().save_now();
+    t.app().read_again();
+    t.app().act(Action::ClearAll);
+    t.steps();
+    assert!(file.is_dir());
+    assert!(t.has(HELD));
+    // The file can be read again: the saved tasks are back, with the new one.
+    let mut saved = AppData::default();
+    saved.project_groups[0].name = "Renamed".into();
+    saved.settings.theme = "dark".into();
+    saved.tasks.push(dolisty::core::model::Task::new("Saved before"));
+    std::fs::remove_dir(&file).unwrap();
+    Store::new(dir.path().to_path_buf()).save(&saved).unwrap();
+    t.app().read_again();
+    t.steps();
+    assert!(!t.has(HELD));
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().shutdown();
+    let (back, note) = Store::new(dir.path().to_path_buf()).load();
+    assert!(note.is_none());
+    let titles: Vec<&str> = back.tasks.iter().map(|t| t.title.as_str()).collect();
+    assert_eq!(titles, ["Saved before", "Added meanwhile"]);
+    assert_eq!(back.project_groups[0].name, "Renamed");
+}
+
+#[test]
+fn a_held_locked_file_asks_for_its_passcode_later() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut t = harness(held_app(dir.path()));
+    t.type_into_quick_add("Added meanwhile");
+    std::fs::remove_dir(dir.path().join("data.json")).unwrap();
+    let mut saved = AppData::default();
+    saved.tasks.push(dolisty::core::model::Task::new("Secret plan"));
+    let mut store = Store::new(dir.path().to_path_buf());
+    store.set_passcode_rounds(Some("2468"), &saved, 10).unwrap();
+    t.app().read_again();
+    t.steps();
+    assert!(t.has("Dolisty is locked"));
+    t.h.get_by(|n| n.role() == Role::PasswordInput || (n.is_focused() && n.role() == Role::TextInput))
+        .type_text("2468");
+    t.steps();
+    t.click("Unlock");
+    t.steps();
+    let titles: Vec<&str> = t.app().data.tasks.iter().map(|t| t.title.as_str()).collect();
+    assert_eq!(titles, ["Secret plan", "Added meanwhile"]);
+}
+
 #[test]
 fn the_weekly_review_walks_its_steps_and_finishes() {
     let mut t = start();
@@ -1836,4 +1901,59 @@ fn files_show_their_progress_and_whether_they_are_here() {
     t.steps();
     assert!(t.has("Uploading 25%"));
     assert!(t.has("Downloading 50%"));
+}
+
+/// The background work of a window that is minimized: no frame is drawn.
+fn minimized(app: &mut App, focused: bool) -> egui::LogicOutput {
+    let ctx = egui::Context::default();
+    let mut input = egui::RawInput {
+        focused,
+        ..Default::default()
+    };
+    let window = input.viewports.entry(egui::ViewportId::ROOT).or_default();
+    window.minimized = Some(true);
+    window.occluded = Some(false);
+    ctx.run_logic(&input, |ctx| app.background(ctx))
+}
+
+#[test]
+fn a_minimized_window_saves_and_asks_for_one_frame_for_a_reminder() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().to_path_buf())));
+    app.data.settings.notification_sound = false;
+    app.act(Action::Add("Buy bulbs".into(), Default::default()));
+    minimized(&mut app, false);
+    assert!(app.data.tasks.iter().any(|t| t.title == "Buy bulbs"));
+    std::thread::sleep(std::time::Duration::from_millis(700));
+    minimized(&mut app, false);
+    let saved = std::fs::read_to_string(dir.path().join("data.json")).unwrap();
+    assert!(saved.contains("Buy bulbs"));
+
+    let asks = |out: egui::LogicOutput| {
+        out.viewport_commands
+            .values()
+            .flatten()
+            .filter(|c| **c == egui::ViewportCommand::RequestPaintWhileHidden)
+            .count()
+    };
+    assert_eq!(asks(minimized(&mut app, false)), 0);
+    app.fixed_now = Some(noon());
+    app.test_reminder();
+    assert_eq!(asks(minimized(&mut app, false)), 1);
+    assert_eq!(asks(minimized(&mut app, false)), 0, "once for each reminder");
+}
+
+#[test]
+fn a_minimized_window_locks_itself() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut store = Store::new(dir.path().to_path_buf());
+    let data = AppData::default();
+    store.set_passcode_rounds(Some("2468"), &data, 10).unwrap();
+    assert!(store.unlock("2468"));
+    let mut app = App::new(data, Some(store));
+    app.data.settings.lock_after_minutes = 0;
+    minimized(&mut app, true);
+    assert!(!app.is_locked());
+    minimized(&mut app, false);
+    assert!(app.is_locked());
 }
