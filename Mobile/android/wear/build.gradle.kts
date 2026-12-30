@@ -3,7 +3,6 @@
 // talks to the phone app over the Wear OS Data Layer (app/.../WearLink.kt).
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -14,7 +13,9 @@ val phoneVersionCode = Regex("""versionCode = (\d+)""").find(phoneGradle)!!.grou
 
 android {
     namespace = "app.dolisty.wear"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         // The Data Layer connects apps of the same package name and key.
@@ -68,15 +69,15 @@ kotlin {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2025.10.01")
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.activity:activity-compose:1.13.1")
     implementation("androidx.compose.ui:ui")
-    implementation("androidx.wear.compose:compose-material:1.5.6")
-    implementation("androidx.wear.compose:compose-foundation:1.5.6")
+    implementation("androidx.wear.compose:compose-material:1.7.2")
+    implementation("androidx.wear.compose:compose-foundation:1.7.2")
     implementation("androidx.wear:wear-input:1.2.0")
-    implementation("com.google.android.gms:play-services-wearable:19.0.0")
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
     // Play services bring an old Fragment, which breaks the activity results.
-    implementation("androidx.fragment:fragment:1.8.9")
+    implementation("androidx.fragment:fragment:1.9.2")
 }

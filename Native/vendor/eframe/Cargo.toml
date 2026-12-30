@@ -13,7 +13,7 @@
 edition = "2024"
 rust-version = "1.95"
 name = "eframe"
-version = "0.38.0"
+version = "0.38.1"
 authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]
 build = false
 include = [
@@ -136,17 +136,17 @@ default-features = false
 version = "0.2.12"
 
 [dependencies.egui]
-version = "0.38.0"
+version = "0.38.1"
 features = ["bytemuck"]
 default-features = false
 
 [dependencies.egui_glow]
-version = "0.38.0"
+version = "0.38.1"
 optional = true
 default-features = false
 
 [dependencies.egui_inspection]
-version = "0.38.0"
+version = "0.38.1"
 features = ["plugin"]
 optional = true
 default-features = false
@@ -228,7 +228,7 @@ features = [
 ]
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-wgpu]
-version = "0.38.0"
+version = "0.38.1"
 features = [
     "winit",
     "capture",
@@ -237,11 +237,11 @@ optional = true
 default-features = false
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui-winit]
-version = "0.38.0"
+version = "0.38.1"
 default-features = false
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies.egui_system_font_provider]
-version = "0.38.0"
+version = "0.38.1"
 optional = true
 default-features = false
 
@@ -281,12 +281,12 @@ default-features = false
 version = "1.25"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies.egui]
-version = "0.38.0"
+version = "0.38.1"
 features = ["web_file"]
 default-features = false
 
 [target.'cfg(target_arch = "wasm32")'.dependencies.egui-wgpu]
-version = "0.38.0"
+version = "0.38.1"
 features = ["capture"]
 optional = true
 default-features = false

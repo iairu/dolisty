@@ -1,6 +1,6 @@
-# Vendored epaint 0.38.0 (Dolisty patch)
+# Vendored epaint 0.38.1 (Dolisty patch)
 
-This is `epaint` 0.38.0 from crates.io with a small patch for right-to-left text.
+This is `epaint` 0.38.1 from crates.io with a small patch for right-to-left text.
 It is wired in through `[patch.crates-io]` in `Native/Cargo.toml`.
 
 Stock epaint shapes each run with harfrust but places runs left to right in

@@ -70,7 +70,7 @@ chacha20poly1305 = "0.11"
 sha2 = "0.11"
 pbkdf2 = "0.13"
 hmac = "0.13"
-getrandom = "0.3"
+getrandom = "0.4"
 # Instant and SystemTime that also work in the browser.
 web-time = "1"
 # CalDAV answers (src/cloud/caldav.rs).
@@ -83,7 +83,7 @@ skrifa = { version = "0.49", optional = true }
 eframe = { version = "0.38", default-features = false, features = ["wayland", "x11", "clipboard"], optional = true }
 dirs = "7"
 open = { version = "5", optional = true }
-rfd = { version = "0.16", default-features = false, features = ["xdg-portal", "tokio"], optional = true }
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"], optional = true }
 socket2 = { version = "0.6", features = ["all"] }
 global-hotkey = { version = "0.11.0", optional = true }
 sys-locale = "0.3"
@@ -120,7 +120,7 @@ signal-hook = { version = "0.4", optional = true }
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 chrono = { version = "0.4", default-features = false, features = ["wasmbind"] }
 uuid = { version = "1", features = ["v4", "js"] }
-getrandom = { version = "0.3", features = ["wasm_js"] }
+getrandom = { version = "0.4", features = ["wasm_js"] }
 getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
@@ -135,29 +135,29 @@ console_error_panic_hook = "0.1"
 eframe = { version = "0.38", default-features = false, features = ["wgpu"], optional = true }
 # The window icon in every size, and rounded corners (src/win.rs).
 raw-window-handle = { version = "0.6", optional = true }
-tray-icon = { version = "0.28.0", default-features = false, optional = true }
+tray-icon = { version = "0.29.0", default-features = false, optional = true }
 windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Security_Credentials", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_Kernel", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
 # Reminders as Windows notifications, scheduled ahead (src/toast.rs).
-windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
+windows = { version = "0.101", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
 
 # The tray icon on Linux (src/hotkey.rs): a StatusNotifierItem over D-Bus,
 # which KDE, Xfce, Cinnamon, MATE, LXQt and GNOME with the AppIndicator
 # extension (Ubuntu's default) show. Pure Rust: no GTK at build or run time.
 [target.'cfg(target_os = "linux")'.dependencies]
-ksni = { version = "0.3.9", default-features = false, features = ["tokio", "blocking"], optional = true }
+ksni = { version = "0.4.0", default-features = false, features = ["tokio", "blocking"], optional = true }
 # Reminders as notifications of the desktop (src/linuxnote.rs), over the same
 # D-Bus library as the tray icon.
-zbus = { version = "5", default-features = false, features = ["tokio", "blocking-api"], optional = true }
+zbus = { version = "6", default-features = false, features = ["proxy", "tokio"], optional = true }
 # What the panels leave free of the screen (src/screen.rs).
-x11rb = { version = "0.13", optional = true }
+x11rb = { version = "0.14", optional = true }
 # The key of the saved sign-ins (src/keychain.rs), in the desktop's keyring.
-secret-service = { version = "5.2", default-features = false, features = ["rt-tokio-crypto-rust"], optional = true }
+secret-service = { version = "6.0", default-features = false, features = ["rt-tokio", "crypto-rust"], optional = true }
 
 # The Mac app (src/mac): the menu bar and the menu bar icon (muda, through
 # tray-icon), reminders in Notification Centre; `dolisty:` links, emails opened with Dolisty and the Services
 # menu (src/mac.rs).
 [target.'cfg(target_os = "macos")'.dependencies]
-tray-icon = { version = "0.28.0", default-features = false, optional = true }
+tray-icon = { version = "0.29.0", default-features = false, optional = true }
 # The window, to move it by Dolisty's title bar (src/mac.rs), and the
 # screen's free part (src/screen.rs).
 raw-window-handle = { version = "0.6", optional = true }
@@ -173,6 +173,10 @@ security-framework = { version = "3.7", optional = true }
 [dev-dependencies]
 egui_kittest = "0.38"
 tempfile = "3"
+
+# The stand-in for the desktop (tests/notifications.rs).
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+zbus = { version = "6", default-features = false, features = ["service", "tokio"] }
 
 [profile.release]
 opt-level = 2
@@ -196,9 +200,10 @@ homepage = "https://dolisty.app"
 out-dir = "target/installers"
 icons = ["packaging/icons/32x32.png", "packaging/icons/128x128.png", "packaging/icons/256x256.png", "packaging/icons/512x512.png", "packaging/icons/icon.ico", "packaging/icons/icon.icns"]
 
-# What the window loads as it starts; apt brings what is missing.
+# What the window loads as it starts, and libdbus for the file dialogs; apt
+# brings what is missing.
 [package.metadata.packager.deb]
-depends = ["libc6", "libegl1", "libgl1", "libwayland-client0", "libwayland-egl1", "libx11-6", "libx11-xcb1", "libxcursor1", "libxi6", "libxkbcommon0", "libxkbcommon-x11-0"]
+depends = ["libc6", "libdbus-1-3", "libegl1", "libgl1", "libwayland-client0", "libwayland-egl1", "libx11-6", "libx11-xcb1", "libxcursor1", "libxi6", "libxkbcommon0", "libxkbcommon-x11-0"]
 
 # The web app's build (web/index.html): smaller download over speed.
 [profile.web-release]

@@ -1,6 +1,6 @@
-# Vendored egui-winit 0.38.0 (Dolisty patch)
+# Vendored egui-winit 0.38.1 (Dolisty patch)
 
-This is `egui-winit` 0.38.0 from crates.io with a small patch for keyboards
+This is `egui-winit` 0.38.1 from crates.io with a small patch for keyboards
 other than the US one. It is wired in through `[patch.crates-io]` in
 `Native/Cargo.toml`. License: MIT OR Apache-2.0, as upstream.
 

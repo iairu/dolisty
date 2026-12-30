@@ -13,8 +13,8 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::{mpsc, Arc, Mutex};
 use std::time::Duration;
-use zbus::blocking::{connection, Connection, Proxy};
-use zbus::zvariant::Value;
+use zbus::export::futures_core::Stream;
+use zbus::{block_on, connection, Connection, Message, Proxy, Variant};
 
 const SERVICE: &str = "org.freedesktop.Notifications";
 const PATH: &str = "/org/freedesktop/Notifications";
@@ -151,7 +151,7 @@ fn work(orders: mpsc::Receiver<Order>, shared: Arc<Shared>, wake: Wake) {
                 };
                 for id in gone {
                     if let Some(d) = &desktop {
-                        let _ = d.proxy.call_method("CloseNotification", &(id,));
+                        let _ = block_on(d.proxy.call_method("CloseNotification", &(id,)));
                     }
                     if let Ok(mut shown) = shared.shown.lock() {
                         shown.remove(&id);
@@ -171,21 +171,27 @@ struct Desktop {
 
 impl Desktop {
     fn connect(shared: Arc<Shared>, wake: Wake) -> zbus::Result<Desktop> {
-        let connection = connection::Builder::session()?
-            .method_timeout(Duration::from_secs(10))
-            .build()?;
-        let proxy = service(&connection)?;
-        let can: Vec<String> = proxy.call("GetCapabilities", &())?;
+        let (proxy, can) = block_on(async {
+            let connection = connection::Builder::session()
+                .method_timeout(Duration::from_secs(10))
+                .build()
+                .await?;
+            let proxy = service(&connection).await?;
+            let can: Vec<String> = proxy.call("GetCapabilities", &()).await?;
+            zbus::Result::Ok((proxy, can))
+        })?;
         // Without buttons Dolisty's own window does more, unless Wayland
         // keeps it from the corner.
         if !can.iter().any(|c| c == "actions") && !crate::hotkey::wayland() {
             return Err(zbus::Error::Unsupported);
         }
-        let mut signals = proxy.receive_all_signals()?;
+        let mut signals = block_on(proxy.receive_all_signals())?;
         std::thread::Builder::new()
             .name("dolisty-notification-answers".into())
             .spawn(move || {
-                for signal in &mut signals {
+                // Every thread's calls share one runtime, so nothing may wait
+                // for the lock inside `block_on`: only the next signal does.
+                while let Some(signal) = block_on(next(&mut signals)) {
                     let name = signal.header().member().map(|m| m.to_string());
                     let Ok(mut shown) = shared.shown.lock() else {
                         return;
@@ -246,18 +252,21 @@ impl Desktop {
                 note.snooze_long.as_str(),
             ]);
         }
-        let hints: HashMap<&str, Value> = HashMap::from([
-            ("desktop-entry", Value::from("dolisty")),
-            ("category", Value::from("x-dolisty.reminder")),
+        let hints: HashMap<&str, Variant> = HashMap::from([
+            ("desktop-entry", Variant::from("dolisty")),
+            ("category", Variant::from("x-dolisty.reminder")),
             // GNOME and KDE leave only critical ones up until dismissed.
-            ("urgency", Value::from(if note.sticky { 2u8 } else { 1u8 })),
+            (
+                "urgency",
+                Variant::from(if note.sticky { 2u8 } else { 1u8 }),
+            ),
             // Dolisty plays its own tone, when Settings ask for one.
-            ("suppress-sound", Value::from(true)),
+            ("suppress-sound", Variant::from(true)),
         ]);
         let stay: i32 = if note.sticky { 0 } else { 8000 };
         // Answers wait for the lock, so none comes before the id is known.
         let mut shown = shared.shown.lock().map_err(|_| zbus::Error::Unsupported)?;
-        let id: u32 = self.proxy.call(
+        let id: u32 = block_on(self.proxy.call(
             "Notify",
             &(
                 "Dolisty",
@@ -269,14 +278,19 @@ impl Desktop {
                 hints,
                 stay,
             ),
-        )?;
+        ))?;
         shown.insert(id, note.task_id.clone());
         Ok(())
     }
 }
 
-fn service(connection: &Connection) -> zbus::Result<Proxy<'static>> {
-    Proxy::new(connection, SERVICE, PATH, SERVICE)
+async fn service(connection: &Connection) -> zbus::Result<Proxy<'static>> {
+    Proxy::new(connection, SERVICE, PATH, SERVICE).await
+}
+
+/// The next signal, or `None` once the connection is gone.
+async fn next(signals: &mut (impl Stream<Item = Message> + Unpin)) -> Option<Message> {
+    std::future::poll_fn(|cx| std::pin::Pin::new(&mut *signals).poll_next(cx)).await
 }
 
 /// What a click or a button asks for.
