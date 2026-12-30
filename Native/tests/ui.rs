@@ -1843,6 +1843,30 @@ fn a_held_locked_file_asks_for_its_passcode_later() {
 }
 
 #[test]
+fn a_save_takes_in_what_another_program_added_just_before() {
+    let dir = tempfile::tempdir().unwrap();
+    let task = dolisty::core::model::Task::new;
+    let store = Store::new(dir.path().to_path_buf());
+    store.save(&AppData::default()).unwrap();
+    let mut app = App::new(store.load().0, Some(store.clone()));
+    app.fixed_now = Some(noon());
+    let mut t = harness(app);
+    // `dolisty add` in a terminal, a moment before the window saves.
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    let mut other = store.load().0;
+    other.tasks.push(task("From the terminal"));
+    store.save(&other).unwrap();
+    t.type_into_quick_add("From the window");
+    t.app().save_now();
+    assert!(t.app().finish_saves(std::time::Duration::from_secs(20)));
+    for data in [store.load().0, t.app().data.clone()] {
+        let mut titles: Vec<&str> = data.tasks.iter().map(|t| t.title.as_str()).collect();
+        titles.sort();
+        assert_eq!(titles, ["From the terminal", "From the window"]);
+    }
+}
+
+#[test]
 fn settings_go_back_to_an_earlier_day_and_undo_returns() {
     let dir = tempfile::tempdir().unwrap();
     let task = dolisty::core::model::Task::new;
@@ -2246,6 +2270,7 @@ fn the_first_start_asks_for_the_main_choices() {
     t.click("Start using Dolisty");
     assert!(!t.has("Welcome to Dolisty"));
     t.app().save_now();
+    assert!(t.app().finish_saves(std::time::Duration::from_secs(20)));
     let store = Store::new(dir.path().to_path_buf());
     assert!(!store.is_new());
     assert_eq!(store.load().0.settings.theme, "dark");
@@ -2349,8 +2374,16 @@ fn a_minimized_window_saves_and_asks_for_one_frame_for_a_reminder() {
     assert!(app.data.tasks.iter().any(|t| t.title == "Buy bulbs"));
     std::thread::sleep(std::time::Duration::from_millis(700));
     minimized(&mut app, false);
-    let saved = std::fs::read_to_string(dir.path().join("data.json")).unwrap();
-    assert!(saved.contains("Buy bulbs"));
+    // Written on another thread.
+    let start = std::time::Instant::now();
+    let saved = || {
+        std::fs::read_to_string(dir.path().join("data.json"))
+            .is_ok_and(|text| text.contains("Buy bulbs"))
+    };
+    while !saved() && start.elapsed().as_secs() < 20 {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(saved());
 
     let asks = |out: egui::LogicOutput| {
         out.viewport_commands

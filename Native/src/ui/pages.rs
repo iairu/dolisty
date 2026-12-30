@@ -110,16 +110,37 @@ pub(crate) fn language_choice(ui: &mut Ui, s: &mut Settings) {
         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
 }
 
-pub(crate) fn text_size_choice(ui: &mut Ui, s: &mut Settings) {
+pub(crate) fn zoom_choice(ui: &mut Ui, s: &mut Settings) {
+    let now = super::zoom::percent(s);
+    let mut zoom = now;
     ui.horizontal(|ui| {
-        for (id, label) in [
-            ("small", t("Small")),
-            ("medium", t("Medium")),
-            ("large", t("Large")),
-        ] {
-            ui.selectable_value(&mut s.font_size, id.to_string(), label);
+        let step = |ui: &mut Ui, on: bool, sign: &str, label: &str, keys| {
+            let button = ui
+                .add_enabled(on, egui::Button::new(sign))
+                .on_hover_text(crate::i18n::keys(keys));
+            button.widget_info(|| WidgetInfo::labeled(Role::Button, on, label));
+            button.clicked()
+        };
+        if step(ui, now > super::zoom::MIN, "−", t("Zoom out"), "Ctrl+-") {
+            zoom = super::zoom::stepped(now, -1);
+        }
+        egui::ComboBox::from_id_salt("zoom")
+            .selected_text(format!("{now}%"))
+            .width(84.0)
+            .show_ui(ui, |ui| {
+                for n in [50, 75, 90, 100, 110, 125, 150, 175, 200, 250, 300] {
+                    ui.selectable_value(&mut zoom, n, format!("{n}%"));
+                }
+            })
+            .response
+            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Interface zoom")));
+        if step(ui, now < super::zoom::MAX, "+", t("Zoom in"), "Ctrl++") {
+            zoom = super::zoom::stepped(now, 1);
         }
     });
+    if zoom != now {
+        s.interface_zoom = zoom;
+    }
 }
 
 /// Where Settings should scroll to next: the text of a section heading.
@@ -799,6 +820,8 @@ impl App {
         let before = self.data.settings.clone();
         let mut test_reminder = false;
         #[cfg(not(target_arch = "wasm32"))]
+        let mut pick_font = false;
+        #[cfg(not(target_arch = "wasm32"))]
         let mut open_reports = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
@@ -887,8 +910,26 @@ impl App {
                         }
                         ui.end_row();
                     }
-                    ui.label(t("Text size")).named("Text size");
-                    text_size_choice(ui, s);
+                    ui.label(t("Interface zoom")).named("Interface zoom");
+                    zoom_choice(ui, s);
+                    ui.end_row();
+                    #[cfg(not(target_arch = "wasm32"))]
+                    {
+                        ui.label(t("Font")).named("Font");
+                        pick_font = super::fontlist::font_button(ui, &s.interface_font);
+                        ui.end_row();
+                    }
+                    ui.label(t("Smooth font")).named("Smooth font");
+                    ui.horizontal(|ui| {
+                        for (id, label, hint) in [
+                            ("system", t("As the system"), t("As this computer draws its own text")),
+                            ("on", t("On"), t("Smooth letters with their stems on whole pixels")),
+                            ("off", t("Off"), t("Letters without grey edges")),
+                        ] {
+                            ui.selectable_value(&mut s.smooth_font, id.to_string(), label)
+                                .on_hover_text(hint);
+                        }
+                    });
                     ui.end_row();
                     ui.label(t("Layout"));
                     ui.vertical(|ui| {
@@ -1192,6 +1233,20 @@ impl App {
                     .font(theme::mono(11.0))
                     .color(p.muted),
             );
+            let zoom = super::zoom::percent(&self.data.settings);
+            let size = ui.ctx().content_rect().size() * ui.ctx().zoom_factor();
+            ui.label(
+                egui::RichText::new(crate::sharpness::line(
+                    ui.ctx().native_pixels_per_point().unwrap_or(1.0),
+                    zoom,
+                    size.into(),
+                ))
+                .font(theme::mono(11.0))
+                .color(p.muted),
+            );
+            if crate::sharpness::read().is_some_and(|s| s.stretched()) {
+                ui.label(t(super::app::STRETCHED));
+            }
         }));
         let seen = SECTIONS.with(|s| s.borrow_mut().take()).unwrap_or_default();
         let page = out.inner;
@@ -1205,6 +1260,10 @@ impl App {
         }
         if test_reminder {
             self.test_reminder();
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if pick_font {
+            self.font_list = Some(Default::default());
         }
         #[cfg(not(target_arch = "wasm32"))]
         if open_reports {

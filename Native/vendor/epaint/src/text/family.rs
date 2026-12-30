@@ -4,6 +4,7 @@ use crate::text::{
     FontFamily,
     face_store::{FaceStore, FontFaceKey},
     font_provider::FontProviders,
+    glyph_rasterizer::has_emoji_presentation,
 };
 
 /// Index of a [`Family`] in `FontsImpl`.
@@ -128,6 +129,20 @@ impl Family {
         cluster: &str,
         c: char,
     ) -> FontFaceKey {
+        // Dolisty patch: a colour emoji font wins over a one-colour one that
+        // comes earlier, for characters that are emoji by themselves.
+        if cfg!(feature = "color_fonts") && has_emoji_presentation(c.encode_utf8(&mut [0; 4])) {
+            let color = self
+                .chain
+                .iter()
+                .copied()
+                .find(|&key| faces.get_mut(key).is_some_and(|face| face.has_color_char(c)))
+                .or_else(|| self.discover(faces, providers, cluster));
+            if let Some(font_key) = color {
+                self.face_cache.insert(c, font_key);
+                return font_key;
+            }
+        }
         let font_key = self
             // All the installed fonts, i.e. the configured ones
             // and then the ones we have already discovered…

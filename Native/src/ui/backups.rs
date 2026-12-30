@@ -5,7 +5,6 @@ use super::app::{App, Dialog};
 use super::{a11y, app::dialog_width, settings_search::Named, theme, widgets};
 use crate::backup::{self, Found, Job, Made, OpenError, Opened, MIN_PASSWORD};
 use crate::core::ops::day_label;
-use crate::core::store::Store;
 use crate::core::sync::SharedSettings;
 use crate::i18n::{t, tf, tn};
 use eframe::egui::{self, Id, Key, Ui};
@@ -410,7 +409,7 @@ impl App {
         let mut close = false;
         let mut pick: Option<(PathBuf, Option<String>)> = None;
         let mut start = false;
-        let response = egui::Modal::new(Id::unique("restore")).show(ctx, |ui| {
+        let response = widgets::dialog(ctx, Id::unique("restore"), |ui| {
             ui.set_width(dialog_width(460.0, ctx));
             let muted = |text: String| {
                 egui::RichText::new(text)
@@ -520,7 +519,7 @@ impl App {
 
     /// Bring the opened backup back: its files on a thread, then the rest.
     fn restore_now(&mut self) {
-        let store = self.store.as_ref().map(|s| Store::new(s.dir.clone()));
+        let store = self.store.clone();
         let r = &mut self.backups.restore;
         let Some(mut opened) = r.opened.take() else {
             return;

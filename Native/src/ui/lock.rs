@@ -327,6 +327,8 @@ impl App {
     /// Turn the lock on, change its passcode or (`new` = `None`) turn it
     /// off. Returns whether it failed, and what to show.
     fn set_passcode(&mut self, current: Option<&str>, new: Option<&str>, repeat: &str) -> (bool, String) {
+        // A save still on its way would be in the old passcode.
+        self.finish_saves(Duration::from_secs(10));
         let Some(store) = &mut self.store else {
             return (true, String::new());
         };
@@ -349,6 +351,10 @@ impl App {
         let was = store.is_locked();
         match store.set_passcode(new, &self.data) {
             Ok(()) => {
+                #[cfg(not(target_arch = "wasm32"))]
+                {
+                    self.file_written = crate::core::saving::modified(store);
+                }
                 self.lock.current.clear();
                 self.lock.new_code.clear();
                 self.lock.repeat.clear();
