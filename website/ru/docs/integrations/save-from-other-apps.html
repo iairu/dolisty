@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ru/docs/integrations/save-from-other-apps#page","url":"https://dolisty.app/ru/docs/integrations/save-from-other-apps","name":"Сохранение из других приложений","headline":"Сохранение из других приложений","description":"Превращайте веб-страницу, выделенный текст, письмо или сообщение в задачу Dolisty: закладка «Сохранить в Dolisty», файлы .eml, Службы Mac и меню «Поделиться».","inLanguage":"ru","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/save-from-other-apps#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ru/docs/integrations/save-from-other-apps#page","url":"https://dolisty.app/ru/docs/integrations/save-from-other-apps","name":"Сохранение из других приложений","headline":"Сохранение из других приложений","description":"Превращайте веб-страницу, выделенный текст, письмо или сообщение в задачу Dolisty: закладка «Сохранить в Dolisty», файлы .eml, Службы Mac и меню «Поделиться».","inLanguage":"ru","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/save-from-other-apps#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Документация","item":"https://dolisty.app/ru/docs"},{"@type":"ListItem","position":3,"name":"Интеграции","item":"https://dolisty.app/ru/docs/integrations"},{"@type":"ListItem","position":4,"name":"Сохранение из других приложений","item":"https://dolisty.app/ru/docs/integrations/save-from-other-apps"}]}</script>
 </head>
 <body>
@@ -132,7 +132,7 @@
       <div class="prose">
 <p>Всё сохранённое попадает во <a href="/ru/docs/organize/smart-views#inbox">Входящие</a> в виде задачи: название, ссылка, а выделенный текст или сообщение — в заметках.</p>
 
-<h2 id="dolisty"><a class="anchor" href="#dolisty" aria-hidden="true" tabindex="-1">#</a>Из браузера: закладка «Сохранить в Dolisty»</h2>
+<h2 id="from-the-browser-the-save-to-dolisty-bookmark"><a class="anchor" href="#from-the-browser-the-save-to-dolisty-bookmark" aria-hidden="true" tabindex="-1">#</a>Из браузера: закладка «Сохранить в Dolisty»</h2>
 <ol class="steps">
 <li>Откройте <span class="path">Настройки → Сохранение из других приложений</span> и нажмите <span class="path">Скопировать закладку «Сохранить в Dolisty»</span>.</li>
 <li>Создайте в браузере новую закладку (панель закладок показывается сочетанием <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), назовите её <em>Сохранить в Dolisty</em> и вставьте скопированный текст в качестве адреса.</li>
@@ -141,10 +141,10 @@
 <p>Закладка работает в любом браузере и открывает приложение для Windows, Linux или Mac (запуская его, если оно закрыто) или веб-приложение. Внутри она открывает ссылку <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, которую могут открывать и скрипты, и другие приложения; веб-приложение читает те же поля из <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
 <figure><img src="/assets/docs/settings-data.webp" alt="Настройки, разделы «Данные» и «Сохранение из других приложений» с кнопкой копирования закладки «Сохранить в Dolisty»" style="width:min(100%,820px)" width="966" height="228" loading="lazy" decoding="async"></figure>
 
-<h2 id="section"><a class="anchor" href="#section" aria-hidden="true" tabindex="-1">#</a>Письма</h2>
+<h2 id="emails"><a class="anchor" href="#emails" aria-hidden="true" tabindex="-1">#</a>Письма</h2>
 <p>Сохраните письмо как файл <code>.eml</code> и перетащите его в окно Dolisty: тема станет названием, а отправитель, дата и текст письма попадут в заметки. Перетаскивайте письма прямо из Thunderbird или Apple Mail либо используйте <span class="path">Скачать сообщение</span> в Gmail и <span class="path">Сохранить как</span> в веб-версии Outlook.</p>
 
-<h2 id="section-2"><a class="anchor" href="#section-2" aria-hidden="true" tabindex="-1">#</a>На разных платформах</h2>
+<h2 id="per-platform"><a class="anchor" href="#per-platform" aria-hidden="true" tabindex="-1">#</a>На разных платформах</h2>
 <div class="os-tabs" data-os-group>
 <div class="os-tabs__bar" role="tablist" aria-label="Платформа"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows linux">Windows и Linux</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="ios">iPhone и iPad</button><button type="button" role="tab" id="os1-t4" aria-controls="os1-p4" aria-selected="false" data-os="web">Веб-приложение</button></div>
 <div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="mac"><p class="os-tabs__label">macOS</p>
@@ -170,7 +170,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Обновлено 2026-12-12</span>
+        <span>Обновлено 2026-12-11</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/ru/integrations/save-from-other-apps.html">Изменить эту страницу на GitHub</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Что-то не так или чего-то не хватает? Сообщите нам</a>
       </div>
@@ -182,7 +182,7 @@
   </main>
   <aside class="toc" aria-label="На этой странице">
     <p class="toc__title">На этой странице</p>
-    <nav><ul><li class="l2"><a href="#dolisty">Из браузера: закладка «Сохранить в Dolisty»</a></li><li class="l2"><a href="#section">Письма</a></li><li class="l2"><a href="#section-2">На разных платформах</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#from-the-browser-the-save-to-dolisty-bookmark">Из браузера: закладка «Сохранить в Dolisty»</a></li><li class="l2"><a href="#emails">Письма</a></li><li class="l2"><a href="#per-platform">На разных платформах</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="По запросу «{q}» ничего не найдено. Попробуйте другое слово или &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;спросите на GitHub&lt;/a&gt;.">

@@ -695,13 +695,13 @@ pub async fn file(name: &str) -> Option<Rc<Vec<u8>>> {
 }
 
 /// The bytes of an attached file if they are in memory. If not, they are
-/// fetched and the window is drawn again; `Err` until then.
-pub fn file_now(name: &str) -> Result<Option<Rc<Vec<u8>>>, ()> {
+/// fetched, and the window is drawn again then.
+pub fn file_now(name: &str) -> Option<Rc<Vec<u8>>> {
     if let Some(bytes) = in_memory(name) {
-        return Ok(Some(bytes));
+        return Some(bytes);
     }
     if file_size(name).is_none() || with(|k| k.gone.contains(name)) {
-        return Ok(None);
+        return None;
     }
     if with(|k| k.loading.insert(name.into())) {
         let name = name.to_string();
@@ -716,7 +716,11 @@ pub fn file_now(name: &str) -> Result<Option<Rc<Vec<u8>>>, ()> {
             wake();
         });
     }
-    Err(())
+    None
+}
+
+pub fn on_its_way(name: &str) -> bool {
+    with(|k| k.loading.contains(name))
 }
 
 /// Hand an attached file to the browser as a download.

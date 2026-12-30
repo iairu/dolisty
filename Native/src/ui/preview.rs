@@ -98,7 +98,11 @@ impl App {
         if let Some(known) = self.previews.images.get(stored) {
             return known.clone();
         }
-        let bytes = self.store.as_ref()?.read_attachment(stored).ok()?;
+        let store = self.store.as_ref()?;
+        let bytes = store.read_attachment(stored);
+        if bytes.is_none() && store.on_its_way(stored) {
+            return None;
+        }
         let image = bytes.and_then(|b| load_image(ctx, &b, stored));
         self.previews.images.insert(stored.into(), image.clone());
         image
@@ -108,7 +112,11 @@ impl App {
         if let Some(known) = self.previews.texts.get(stored) {
             return known.clone();
         }
-        let bytes = self.store.as_ref()?.read_attachment(stored).ok()?;
+        let store = self.store.as_ref()?;
+        let bytes = store.read_attachment(stored);
+        if bytes.is_none() && store.on_its_way(stored) {
+            return None;
+        }
         let text = bytes.and_then(|b| load_text(&b));
         self.previews.texts.insert(stored.into(), text.clone());
         text

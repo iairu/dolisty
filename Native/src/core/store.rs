@@ -329,17 +329,28 @@ impl Store {
         })
     }
 
-    /// The bytes of an attached file. In the browser an error means that
-    /// they are on their way: ask again when the window is drawn next.
-    pub fn read_attachment(&self, stored: &str) -> Result<Option<Vec<u8>>, ()> {
+    /// The bytes of an attached file. The browser may have to fetch them
+    /// first (see `on_its_way`).
+    pub fn read_attachment(&self, stored: &str) -> Option<Vec<u8>> {
         #[cfg(target_arch = "wasm32")]
         {
-            Ok(crate::web::kept::file_now(stored)?.map(|b| b.to_vec()))
+            crate::web::kept::file_now(stored).map(|b| b.to_vec())
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            Ok(fs::read(self.attachment_path(stored)).ok())
+            fs::read(self.attachment_path(stored)).ok()
         }
+    }
+
+    /// The browser is fetching this file; the window is drawn again when it
+    /// has it.
+    pub fn on_its_way(&self, _stored: &str) -> bool {
+        #[cfg(target_arch = "wasm32")]
+        {
+            crate::web::kept::on_its_way(_stored)
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        false
     }
 
     /// The size of an attached file; `None` when it is not on this device.

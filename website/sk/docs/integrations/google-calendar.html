@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sk/docs/integrations/google-calendar#page","url":"https://dolisty.app/sk/docs/integrations/google-calendar","name":"Synchronizácia s Kalendárom Google a CalDAV","headline":"Synchronizácia s Kalendárom Google a CalDAV","description":"Obojsmerná synchronizácia ľubovoľného zobrazenia kalendára Dolisty s Kalendárom Google, iCloud, Fastmail alebo Nextcloud, aj s úlohami s časom a viacdňovými, bez plateného API.","inLanguage":"sk","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sk/docs/integrations/google-calendar#page","url":"https://dolisty.app/sk/docs/integrations/google-calendar","name":"Synchronizácia s Kalendárom Google a CalDAV","headline":"Synchronizácia s Kalendárom Google a CalDAV","description":"Obojsmerná synchronizácia ľubovoľného zobrazenia kalendára Dolisty s Kalendárom Google, iCloud, Fastmail alebo Nextcloud, aj s úlohami s časom a viacdňovými, bez plateného API.","inLanguage":"sk","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentácia","item":"https://dolisty.app/sk/docs"},{"@type":"ListItem","position":3,"name":"Integrácie","item":"https://dolisty.app/sk/docs/integrations"},{"@type":"ListItem","position":4,"name":"Synchronizácia s Kalendárom Google","item":"https://dolisty.app/sk/docs/integrations/google-calendar"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Stojí synchronizácia s Kalendárom Google niečo?","acceptedAnswer":{"@type":"Answer","text":"Nie. Dolisty používa prístup cez CalDAV, ktorý má každý účet Google, s heslom aplikácie, nie platené Calendar API od Googlu, a medzi tým nie je žiadny server Dolisty."}},{"@type":"Question","name":"Prečo Dolisty potrebuje heslo aplikácie, a nie moje heslo Google?","acceptedAnswer":{"@type":"Answer","text":"Google nedovoľuje aplikáciám prihlasovať sa ku kalendárom vaším bežným heslom. Heslo aplikácie funguje len na tento účel, môžete ho kedykoľvek zrušiť na myaccount.google.com/apppasswords a je uložené vo vašom počítači (a v zašifrovanom súbore synchronizácie cez cloud, ak ju používate)."}},{"@type":"Question","name":"Môžem synchronizovať v telefóne?","acceptedAnswer":{"@type":"Answer","text":"Synchronizácia kalendára beží v aplikácii pre počítač. Synchronizované udalosti sa v Kalendári Google v telefóne zobrazujú ako všetky ostatné udalosti a vaše úlohy sa do aplikácie Dolisty v telefóne dostanú cez vlastnú synchronizáciu Dolisty."}}]}</script>
 </head>
@@ -143,7 +143,7 @@
 </div>
 </div>
 
-<h2 id="zacnite-zo-zobrazenia-kalendara"><a class="anchor" href="#zacnite-zo-zobrazenia-kalendara" aria-hidden="true" tabindex="-1">#</a>Začnite zo zobrazenia kalendára</h2>
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Začnite zo zobrazenia kalendára</h2>
 <ol class="steps">
 <li>Otvorte zoznam, ktorý chcete mať v kalendári, napríklad <span class="path">Nadchádzajúce</span>, projekt, štítok alebo uložený filter, a prepnite ho do <a href="/sk/docs/views/calendar">zobrazenia kalendára</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
 <li>Kliknite na <span class="path">Synchronizovať…</span> na pravom konci lišty kalendára a vyberte <span class="path">Synchronizovať s Kalendárom Google…</span> alebo <span class="path">Synchronizovať s iCloud, Fastmail, Nextcloud alebo CalDAV…</span>.</li>
@@ -151,7 +151,7 @@
 </ol>
 <p>Keď sa zobrazenie synchronizuje, jeho tlačidlo ukazuje <span class="path">Synchronizované · N</span>. Môžete začať aj v <span class="path">Nastavenia → Synchronizácia kalendára</span> a zobrazenie vybrať tam: Všetky úlohy, Nadchádzajúce, Dnes, Doručené, Niekedy, ľubovoľný projekt, ľubovoľný uložený filter alebo ľubovoľný štítok.</p>
 
-<h2 id="pripojenie-kalendara-google"><a class="anchor" href="#pripojenie-kalendara-google" aria-hidden="true" tabindex="-1">#</a>Pripojenie Kalendára Google</h2>
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Pripojenie Kalendára Google</h2>
 <p>Google púšťa kalendárové aplikácie pomocou <em>hesla aplikácie</em>, samostatného hesla len pre Dolisty, ktoré môžete kedykoľvek zrušiť. Je zadarmo a nepotrebuje žiadny projekt v Google Cloud.</p>
 <ol class="steps">
 <li>Zapnite pre svoj účet Google dvojstupňové overenie, ak ešte nie je zapnuté. Potom v Dolisty kliknite na <span class="path">Vytvoriť heslo aplikácie</span>, čím sa otvorí <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, a vytvorte heslo s názvom Dolisty.</li>
@@ -163,10 +163,10 @@
 <p>Ak chcete synchronizovať niekoľko projektov naraz, každý s vlastným kalendárom Google, použite radšej <span class="path">Projekty a ich kalendáre Google</span>: zaškrtnite projekty, každému vyberte kalendár a kliknite na <span class="path">Začať synchronizovať zaškrtnuté projekty</span>. <span class="path">Nový projekt pre:</span> vytvorí projekt Dolisty pre kalendár Google, ktorý ho ešte nemá.</p>
 <div class="callout warn"><p><b>Dobré vedieť.</b> Kalendáre Google obsahujú len udalosti, nie úlohy. Nové kalendáre Google treba najprv vytvoriť v Kalendári Google. Pracovné a školské účty heslá aplikácií často blokujú; obráťte sa na správcu alebo použite <a href="/sk/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">živý súbor .ics</a>. Ak Google pripojenie niekedy odmietne, Dolisty vám to povie a navrhne namiesto toho živý súbor.</p></div>
 
-<h2 id="icloud-fastmail-nextcloud-a-dalsie-servery-caldav"><a class="anchor" href="#icloud-fastmail-nextcloud-a-dalsie-servery-caldav" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud a ďalšie servery CalDAV</h2>
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud a ďalšie servery CalDAV</h2>
 <p>Vyberte službu v časti <span class="path">Synchronizovať s</span>, prihláste sa menom účtu a heslom aplikácie (iCloud a Fastmail ho vytvoria v nastaveniach účtu; Nextcloud v <span class="path">Nastavenia → Zabezpečenie</span>), kliknite na <span class="path">Nájsť kalendáre</span>, vyberte jeden a kliknite na <span class="path">Zapnúť synchronizáciu kalendára</span>. <span class="path">Iný CalDAV</span> si vypýta aj adresu servera.</p>
 
-<h2 id="co-sa-synchronizuje"><a class="anchor" href="#co-sa-synchronizuje" aria-hidden="true" tabindex="-1">#</a>Čo sa synchronizuje</h2>
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Čo sa synchronizuje</h2>
 <ul>
 <li>Úlohy zobrazenia, ktoré ste synchronizovali, a nič iné.</li>
 <li>Názov, poznámky, dátum a čas, dĺžka, priorita, štítky (ako kategórie) a opakovania.</li>
@@ -175,14 +175,14 @@
 </ul>
 <p>Dolisty hľadá zmeny každých 60 sekúnd a vaše úpravy posiela asi 3 sekundy po tom, čo ich urobíte. Každá synchronizácia má tlačidlá <span class="path">Synchronizovať teraz</span> a <span class="path">Zastaviť</span>. Zastavenie nechá kalendár tak, ako je.</p>
 
-<h2 id="udalosti-ako-ulohy"><a class="anchor" href="#udalosti-ako-ulohy" aria-hidden="true" tabindex="-1">#</a>Udalosti ako úlohy</h2>
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Udalosti ako úlohy</h2>
 <p><span class="path">Nastavenia → Synchronizácia kalendára → Udalosti kalendára</span> určuje, čo sa stane s udalosťami vytvorenými v druhej aplikácii:</p>
 <ul>
 <li><b>Zobraziť ich vedľa úloh</b> (predvolené): zobrazia sa sivou farbou v zobrazeniach kalendára Dolisty, ako <a href="/sk/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">kalendáre, ktoré sledujete</a>.</li>
 <li><b>Každá udalosť je úloha</b>: každá udalosť v synchronizovanom kalendári sa stane úlohou a každá úloha s dátumom je udalosťou (celodennou, ak nemá čas). Odškrtnutím úlohy jej udalosť zostane.</li>
 </ul>
 
-<h2 id="otazky"><a class="anchor" href="#otazky" aria-hidden="true" tabindex="-1">#</a>Otázky</h2>
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Otázky</h2>
 <details class="faq"><summary>Stojí synchronizácia s Kalendárom Google niečo?</summary>
 <p>Nie. Dolisty používa prístup cez CalDAV, ktorý má každý účet Google, s heslom aplikácie, nie platené Calendar API od Googlu, a medzi tým nie je žiadny server Dolisty.</p></details>
 <details class="faq"><summary>Prečo Dolisty potrebuje heslo aplikácie, a nie moje heslo Google?</summary>
@@ -192,7 +192,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Aktualizované 2026-12-12</span>
+        <span>Aktualizované 2026-12-11</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/sk/integrations/google-calendar.html">Upraviť túto stránku na GitHube</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Niečo je zle alebo chýba? Dajte nám vedieť</a>
       </div>
@@ -204,7 +204,7 @@
   </main>
   <aside class="toc" aria-label="Na tejto stránke">
     <p class="toc__title">Na tejto stránke</p>
-    <nav><ul><li class="l2"><a href="#zacnite-zo-zobrazenia-kalendara">Začnite zo zobrazenia kalendára</a></li><li class="l2"><a href="#pripojenie-kalendara-google">Pripojenie Kalendára Google</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-a-dalsie-servery-caldav">iCloud, Fastmail, Nextcloud a ďalšie servery CalDAV</a></li><li class="l2"><a href="#co-sa-synchronizuje">Čo sa synchronizuje</a></li><li class="l2"><a href="#udalosti-ako-ulohy">Udalosti ako úlohy</a></li><li class="l2"><a href="#otazky">Otázky</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Začnite zo zobrazenia kalendára</a></li><li class="l2"><a href="#connect-google-calendar">Pripojenie Kalendára Google</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud a ďalšie servery CalDAV</a></li><li class="l2"><a href="#what-syncs">Čo sa synchronizuje</a></li><li class="l2"><a href="#events-as-tasks">Udalosti ako úlohy</a></li><li class="l2"><a href="#questions">Otázky</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="Pre „{q}“ sa nič nenašlo. Skúste iné slovo alebo sa &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;opýtajte na GitHube&lt;/a&gt;.">
