@@ -1,6 +1,6 @@
 // Dolisty web app: keep the app's own files for offline use. Network first,
 // so a new version shows up as soon as there is a connection; the cache is
-// the fallback. Nothing here touches the tasks, which live in localStorage.
+// the fallback. Nothing here touches the tasks, which live in IndexedDB.
 const CACHE = "dolisty-app-v1";
 
 self.addEventListener("install", () => self.skipWaiting());

@@ -1289,7 +1289,7 @@ impl App {
         if task.attachments.is_empty() {
             ui.label(
                 egui::RichText::new(if crate::WEB {
-                    t("No files. Attached files are kept in this browser, up to a few megabytes in all.")
+                    t("No files. Attached files are kept in this browser.")
                 } else {
                     t("No files. Attached files are copied into Dolisty's data folder.")
                 })
