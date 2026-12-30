@@ -55,7 +55,7 @@ chacha20poly1305 = "0.11"
 sha2 = "0.11"
 pbkdf2 = "0.13"
 hmac = "0.13"
-getrandom = "0.3"
+getrandom = "0.4"
 # Instant and SystemTime that also work in the browser.
 web-time = "1"
 # CalDAV answers (src/cloud/caldav.rs).
@@ -66,7 +66,7 @@ roxmltree = { version = "0.21", optional = true }
 eframe = { version = "0.38", default-features = false, features = ["wayland", "x11", "clipboard"], optional = true }
 dirs = "7"
 open = { version = "5", optional = true }
-rfd = { version = "0.16", default-features = false, features = ["xdg-portal", "tokio"], optional = true }
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"], optional = true }
 socket2 = { version = "0.6", features = ["all"] }
 global-hotkey = { version = "0.11.0", optional = true }
 sys-locale = "0.3"
@@ -84,7 +84,7 @@ webpki-roots = { version = "1", optional = true }
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 chrono = { version = "0.4", default-features = false, features = ["wasmbind"] }
 uuid = { version = "1", features = ["v4", "js"] }
-getrandom = { version = "0.3", features = ["wasm_js"] }
+getrandom = { version = "0.4", features = ["wasm_js"] }
 getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
@@ -99,24 +99,24 @@ console_error_panic_hook = "0.1"
 eframe = { version = "0.38", default-features = false, features = ["wgpu"], optional = true }
 # The window icon in every size, and rounded corners (src/win.rs).
 raw-window-handle = { version = "0.6", optional = true }
-tray-icon = { version = "0.28.0", default-features = false, optional = true }
+tray-icon = { version = "0.29.0", default-features = false, optional = true }
 windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Media_Audio", "Win32_Security_Credentials", "Win32_System_Console", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
 # Reminders as Windows notifications, scheduled ahead (src/toast.rs).
-windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
+windows = { version = "0.101", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
 
 # The tray icon on Linux (src/hotkey.rs): a StatusNotifierItem over D-Bus,
 # which KDE, Xfce, Cinnamon, MATE, LXQt and GNOME with the AppIndicator
 # extension (Ubuntu's default) show. Pure Rust: no GTK at build or run time.
 [target.'cfg(target_os = "linux")'.dependencies]
-ksni = { version = "0.3.9", default-features = false, features = ["tokio", "blocking"], optional = true }
+ksni = { version = "0.4.0", default-features = false, features = ["tokio", "blocking"], optional = true }
 # The key of the saved sign-ins (src/keychain.rs), in the desktop's keyring.
-secret-service = { version = "5.2", default-features = false, features = ["rt-tokio-crypto-rust"], optional = true }
+secret-service = { version = "6.0", default-features = false, features = ["rt-tokio", "crypto-rust"], optional = true }
 
 # The Mac app (src/mac): the menu bar and the menu bar icon (muda, through
 # tray-icon), reminders in Notification Centre; `dolisty:` links, emails opened with Dolisty and the Services
 # menu (src/mac.rs).
 [target.'cfg(target_os = "macos")'.dependencies]
-tray-icon = { version = "0.28.0", default-features = false, optional = true }
+tray-icon = { version = "0.29.0", default-features = false, optional = true }
 objc2 = { version = "0.6", optional = true }
 block2 = { version = "0.6", optional = true }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSSet", "NSDate", "NSDictionary", "NSBundle", "NSError", "NSObject", "NSThread", "NSCalendar", "NSEnumerator", "NSURL"], optional = true }
@@ -132,7 +132,7 @@ tempfile = "3"
 
 # The test with a covered window (tests/covered.rs).
 [target.'cfg(target_os = "linux")'.dev-dependencies]
-x11rb = "0.13"
+x11rb = "0.14"
 
 [profile.release]
 opt-level = 2
