@@ -78,6 +78,9 @@ impl App {
         } else {
             painter.hline(bar.x_range(), bar.bottom() - 0.5, Stroke::new(1.0, p.line));
         }
+        if !coloured && !self.lock.locked {
+            self.paint_backdrop(&painter, bar);
+        }
 
         // The web app lives in a browser tab, which has its own buttons;
         // on a Mac the system's buttons sit at the left of the bar.

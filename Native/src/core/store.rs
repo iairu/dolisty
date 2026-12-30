@@ -127,6 +127,12 @@ impl Store {
         matches!(self.raw(), Ok(Some(b)) if lock::is_locked(&b))
     }
 
+    /// There is no data file yet: Dolisty starts here for the first time.
+    /// Not so when there is one that cannot be read just now.
+    pub fn is_new(&self) -> bool {
+        matches!(self.raw(), Ok(None))
+    }
+
     /// The data file is locked and the passcode has not been given yet.
     pub fn needs_passcode(&self) -> bool {
         self.key.is_none() && self.file_locked()
@@ -777,7 +783,7 @@ mod tests {
         fs::create_dir(store.file()).unwrap();
         let (data, note) = store.load();
         assert!(data.tasks.is_empty() && note.is_some());
-        assert!(store.unreadable());
+        assert!(store.unreadable() && !store.is_new());
         assert!(store.save(&AppData::default()).is_err());
         // A store that never loaded does not write over it either.
         assert!(Store::new(dir.path().to_path_buf())

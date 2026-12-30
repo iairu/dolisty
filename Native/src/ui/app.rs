@@ -99,6 +99,8 @@ pub enum Prompt {
     NewSection(String),
     RenameSection(String),
     RenameTag(String),
+    NewProfile,
+    RenameProfile(String),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -179,6 +181,10 @@ pub enum Action {
     SaveTemplate(Option<String>, Option<String>),
     FocusOn(String),
     PlanDay,
+    /// Switch to another settings profile.
+    UseProfile(String),
+    AskDeleteProfile(String),
+    DeleteProfile(String),
 }
 
 pub enum Dialog {
@@ -327,6 +333,10 @@ pub struct App {
     pending_key: Option<(char, f64)>,
     notified: HashSet<String>,
     pub(crate) previews: super::preview::Cache,
+    /// The picture behind the pages.
+    pub(crate) backdrop: super::backdrop::Backdrop,
+    /// The first start's choices, while they are asked for.
+    pub(crate) setup: Option<super::setup::Setup>,
     /// The attached file shown large, by stored name.
     pub preview_open: Option<String>,
     /// Reminders waiting to be shown, the first one on screen.
@@ -478,6 +488,8 @@ impl App {
             pending_key: None,
             notified: HashSet::new(),
             previews: Default::default(),
+            backdrop: Default::default(),
+            setup: None,
             preview_open: None,
             reminders: Default::default(),
             snoozed: Vec::new(),
@@ -1216,6 +1228,8 @@ impl App {
                     Prompt::NewSection(_) => t("New section"),
                     Prompt::RenameSection(_) => t("Rename section"),
                     Prompt::RenameTag(_) => t("Rename tag"),
+                    Prompt::NewProfile => t("New profile"),
+                    Prompt::RenameProfile(_) => t("Rename profile"),
                 };
                 self.dialog = Dialog::Prompt {
                     kind,
@@ -1256,6 +1270,15 @@ impl App {
                             s.name = value;
                         }
                     }),
+                    Prompt::NewProfile => {
+                        self.data.settings.add_profile(&value);
+                        self.settings_changed();
+                        self.toast(tf!("Now using the profile \"{name}\".", name = value));
+                    }
+                    Prompt::RenameProfile(id) => {
+                        self.data.settings.rename_profile(&id, &value);
+                        self.settings_changed();
+                    }
                     Prompt::RenameTag(old) => {
                         let new = value.trim_start_matches('@').replace(' ', "-");
                         self.change(t("Rename tag"), |d| {
@@ -1379,6 +1402,9 @@ impl App {
                 }
             }
             Action::Toast(text) => self.toast(text),
+            Action::UseProfile(id) => self.use_profile(&id),
+            Action::AskDeleteProfile(id) => self.ask_delete_profile(id),
+            Action::DeleteProfile(id) => self.delete_profile(&id),
             other => self.apply_more(other),
         }
     }
@@ -1763,6 +1789,8 @@ impl App {
             &s.last_light_theme,
             &s.last_dark_theme,
         );
+        self.backdrop_tick(ctx);
+        let s = &self.data.settings;
         let zoom = super::zoom::percent(s);
         let smooth = theme::Smooth::from_setting(&s.smooth_font);
         if self.applied_theme != Some((pal, zoom, smooth)) {
@@ -1788,7 +1816,7 @@ impl App {
         self.focus_tick(ctx);
         self.plan_day_tick();
         #[cfg(target_arch = "wasm32")]
-        self.web_tick();
+        self.web_tick(ctx);
         // A browser tab can be closed at any moment, so the web app saves
         // sooner.
         let wait = match self.save_trouble {
@@ -1883,6 +1911,10 @@ impl App {
                 i.time,
             )
         });
+        // The first start's window takes the keys, Esc included.
+        if self.setup_shown() {
+            return;
+        }
         if escape {
             if !matches!(self.dialog, Dialog::None) {
                 self.dialog = Dialog::None;
@@ -2131,6 +2163,8 @@ impl App {
                         let rect = ui.max_rect().expand2(vec2(10.0, 12.0));
                         theme::paint_noise(ui.painter(), rect);
                     }
+                    self.paint_backdrop(ui.painter(), ui.max_rect().expand2(vec2(10.0, 12.0)));
+                    self.plain_scroll_edges(ui);
                     self.sidebar(ui)
                 });
         }
@@ -2154,7 +2188,10 @@ impl App {
                     .default_size(pane)
                     .size_range(super::assistant::MIN_WIDTH..=most)
             };
-            let shown = panel.show(ui, |ui| self.assistant_pane(ui));
+            let shown = panel.show(ui, |ui| {
+                self.paint_backdrop(ui.painter(), ui.max_rect().expand(12.0));
+                self.assistant_pane(ui)
+            });
             let width = shown.response.rect.width();
             if !narrow && (width - self.data.settings.assistant.width).abs() > 1.0 {
                 self.data.settings.assistant.width = width;
@@ -2167,6 +2204,8 @@ impl App {
                 if p.look == theme::Look::Classic2012 {
                     theme::paint_noise(ui.painter(), ui.max_rect());
                 }
+                self.paint_backdrop(ui.painter(), ui.max_rect());
+                self.plain_scroll_edges(ui);
                 self.main(ui)
             });
         self.drawer(&ctx, page);
@@ -2182,6 +2221,7 @@ impl App {
         self.share_dialog(&ctx);
         #[cfg(not(target_arch = "wasm32"))]
         self.font_dialog(&ctx);
+        self.setup_window(&ctx);
         self.drag_ghost(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
@@ -2470,7 +2510,7 @@ impl App {
     /// Save on the way out, with a final auto export if that is switched on.
     /// The web app: take in files the browser has read for us.
     #[cfg(target_arch = "wasm32")]
-    fn web_tick(&mut self) {
+    fn web_tick(&mut self, ctx: &egui::Context) {
         use crate::web::Purpose;
         self.places_tick();
         for picked in crate::web::take_picked() {
@@ -2485,6 +2525,7 @@ impl App {
                         Err(e) => self.toast(format!("Could not attach {}: {e}", picked.name)),
                     }
                 }
+                Purpose::Background => self.pick_background(ctx, picked.bytes),
                 Purpose::Calendar => {
                     let path = format!("browser:{}", picked.name);
                     let text = String::from_utf8_lossy(&picked.bytes);

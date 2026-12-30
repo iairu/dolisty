@@ -4,6 +4,7 @@ use super::app::{shortcut_table, Action, App, Export, Prompt};
 use super::theme::{self, THEMES};
 use super::widgets;
 use crate::core::karma;
+use crate::core::model::Settings;
 use crate::core::ops::{GroupBy, SortBy, View};
 use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
@@ -60,6 +61,84 @@ pub(crate) fn heading(ui: &mut Ui, text: &str) {
     if ui.data(|d| d.get_temp::<String>(id)).as_deref() == Some(text) {
         shown.scroll_to_me(Some(egui::Align::TOP));
         ui.data_mut(|d| d.remove::<String>(id));
+    }
+}
+
+/// The list of interface languages.
+pub(crate) fn language_choice(ui: &mut Ui, s: &mut Settings) {
+    let lang_name = |code: &str| {
+        crate::i18n::by_code(code)
+            .map(|l| {
+                if l.code == "en" {
+                    l.name.to_string()
+                } else {
+                    format!("{} · {}", l.name, l.english)
+                }
+            })
+            .unwrap_or_default()
+    };
+    let current = if s.language == "system" || s.language.is_empty() {
+        tf!(
+            "Match the system ({language})",
+            language = crate::i18n::by_code(&crate::i18n::resolve("system"))
+                .map(|l| l.name)
+                .unwrap_or("English")
+        )
+    } else {
+        lang_name(&s.language)
+    };
+    egui::ComboBox::from_id_salt("language")
+        .selected_text(current)
+        .width(200.0)
+        .height(420.0)
+        .show_ui(ui, |ui| {
+            ui.selectable_value(
+                &mut s.language,
+                "system".to_string(),
+                t("Match the system"),
+            );
+            for l in crate::i18n::LANGS {
+                ui.selectable_value(
+                    &mut s.language,
+                    l.code.to_string(),
+                    lang_name(l.code),
+                );
+            }
+        })
+        .response
+        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
+}
+
+pub(crate) fn zoom_choice(ui: &mut Ui, s: &mut Settings) {
+    let now = super::zoom::percent(s);
+    let mut zoom = now;
+    ui.horizontal(|ui| {
+        let step = |ui: &mut Ui, on: bool, sign: &str, label: &str, keys| {
+            let button = ui
+                .add_enabled(on, egui::Button::new(sign))
+                .on_hover_text(crate::i18n::keys(keys));
+            button.widget_info(|| WidgetInfo::labeled(Role::Button, on, label));
+            button.clicked()
+        };
+        if step(ui, now > super::zoom::MIN, "−", t("Zoom out"), "Ctrl+-") {
+            zoom = super::zoom::stepped(now, -1);
+        }
+        egui::ComboBox::from_id_salt("zoom")
+            .selected_text(format!("{now}%"))
+            .width(84.0)
+            .show_ui(ui, |ui| {
+                for n in [50, 75, 90, 100, 110, 125, 150, 175, 200, 250, 300] {
+                    ui.selectable_value(&mut zoom, n, format!("{n}%"));
+                }
+            })
+            .response
+            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Interface zoom")));
+        if step(ui, now < super::zoom::MAX, "+", t("Zoom in"), "Ctrl++") {
+            zoom = super::zoom::stepped(now, 1);
+        }
+    });
+    if zoom != now {
+        s.interface_zoom = zoom;
     }
 }
 
@@ -715,47 +794,7 @@ impl App {
                 .spacing(vec2(24.0, 10.0))
                 .show(ui, |ui| {
                     ui.label(t("Language"));
-                    let lang_name = |code: &str| {
-                        crate::i18n::by_code(code)
-                            .map(|l| {
-                                if l.code == "en" {
-                                    l.name.to_string()
-                                } else {
-                                    format!("{} · {}", l.name, l.english)
-                                }
-                            })
-                            .unwrap_or_default()
-                    };
-                    let current = if s.language == "system" || s.language.is_empty() {
-                        tf!(
-                            "Match the system ({language})",
-                            language = crate::i18n::by_code(&crate::i18n::resolve("system"))
-                                .map(|l| l.name)
-                                .unwrap_or("English")
-                        )
-                    } else {
-                        lang_name(&s.language)
-                    };
-                    egui::ComboBox::from_id_salt("language")
-                        .selected_text(current)
-                        .width(200.0)
-                        .height(420.0)
-                        .show_ui(ui, |ui| {
-                            ui.selectable_value(
-                                &mut s.language,
-                                "system".to_string(),
-                                t("Match the system"),
-                            );
-                            for l in crate::i18n::LANGS {
-                                ui.selectable_value(
-                                    &mut s.language,
-                                    l.code.to_string(),
-                                    lang_name(l.code),
-                                );
-                            }
-                        })
-                        .response
-                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
+                    language_choice(ui, s);
                     ui.end_row();
                     ui.label(t("Theme"));
                     let current = if s.theme == "system" {
@@ -823,36 +862,7 @@ impl App {
                         ui.end_row();
                     }
                     ui.label(t("Interface zoom"));
-                    let now = super::zoom::percent(s);
-                    let mut zoom = now;
-                    ui.horizontal(|ui| {
-                        let step = |ui: &mut Ui, on: bool, sign: &str, label: &str, keys| {
-                            let button = ui
-                                .add_enabled(on, egui::Button::new(sign))
-                                .on_hover_text(crate::i18n::keys(keys));
-                            button.widget_info(|| WidgetInfo::labeled(Role::Button, on, label));
-                            button.clicked()
-                        };
-                        if step(ui, now > super::zoom::MIN, "−", t("Zoom out"), "Ctrl+-") {
-                            zoom = super::zoom::stepped(now, -1);
-                        }
-                        egui::ComboBox::from_id_salt("zoom")
-                            .selected_text(format!("{now}%"))
-                            .width(84.0)
-                            .show_ui(ui, |ui| {
-                                for n in [50, 75, 90, 100, 110, 125, 150, 175, 200, 250, 300] {
-                                    ui.selectable_value(&mut zoom, n, format!("{n}%"));
-                                }
-                            })
-                            .response
-                            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Interface zoom")));
-                        if step(ui, now < super::zoom::MAX, "+", t("Zoom in"), "Ctrl++") {
-                            zoom = super::zoom::stepped(now, 1);
-                        }
-                    });
-                    if zoom != now {
-                        s.interface_zoom = zoom;
-                    }
+                    zoom_choice(ui, s);
                     ui.end_row();
                     #[cfg(not(target_arch = "wasm32"))]
                     {
@@ -894,6 +904,9 @@ impl App {
                     ui.checkbox(&mut s.animations, t("Animations"));
                     ui.end_row();
                 });
+
+            self.settings_background(ui);
+            let s = &mut self.data.settings;
 
             heading(ui, t("Game mode"));
             ui.checkbox(
@@ -1037,6 +1050,9 @@ impl App {
                     ui.end_row();
                 });
 
+            self.settings_profiles(ui);
+            let s = &mut self.data.settings;
+
             if !crate::WEB {
                 heading(ui, t("Auto export"));
                 ui.checkbox(
@@ -1159,6 +1175,9 @@ impl App {
                 if ui.button(t("Get help on GitHub")).clicked() {
                     ui.ctx()
                         .open_url(egui::OpenUrl::new_tab(crate::support::GET_HELP));
+                }
+                if ui.button(t("First-start choices…")).clicked() {
+                    self.start_setup();
                 }
                 if ui.button(t("Submit feedback…")).clicked() {
                     ui.ctx()

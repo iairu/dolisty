@@ -588,6 +588,11 @@ pub struct Settings {
     /// `system` move between these two.
     pub last_light_theme: String,
     pub last_dark_theme: String,
+    /// A picture behind the pages: its stored name (see
+    /// `Store::keep_background`). Empty: none. Kept on this device.
+    pub background: String,
+    /// How strongly the picture shows, in percent.
+    pub background_strength: u8,
     /// `small`, `medium`, `large`: the text size of the phone apps, and of
     /// the desktop up to 0.9.1 (see `interface_zoom`).
     pub font_size: String,
@@ -718,6 +723,13 @@ pub struct Settings {
     /// tasks in the Inbox (see `cloud::imap`). Kept on this device, so one
     /// computer reads the folder.
     pub mail_inbox: MailInboxSettings,
+    /// Named sets of the settings above, once there is more than one (see
+    /// `core::profiles`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub profiles: Vec<super::profiles::Profile>,
+    /// The id of the profile in use on this device. Empty: the default one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub profile: String,
 }
 
 /// A mail folder read over IMAP whose new messages become tasks.
@@ -1025,6 +1037,10 @@ impl Default for SyncSettings {
     }
 }
 
+/// How strongly a new background picture shows, in percent: well visible,
+/// with the text on it still easy to read in every theme.
+pub const BACKGROUND_STRENGTH: u8 = 15;
+
 impl Default for Settings {
     fn default() -> Self {
         Settings {
@@ -1032,6 +1048,8 @@ impl Default for Settings {
             theme: "system".into(),
             last_light_theme: "light".into(),
             last_dark_theme: "dark".into(),
+            background: String::new(),
+            background_strength: BACKGROUND_STRENGTH,
             font_size: "medium".into(),
             interface_zoom: 0,
             interface_font: String::new(),
@@ -1086,6 +1104,8 @@ impl Default for Settings {
             updated_at: None,
             view_prefs: Default::default(),
             mail_inbox: MailInboxSettings::default(),
+            profiles: Vec::new(),
+            profile: String::new(),
         }
     }
 }
