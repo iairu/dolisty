@@ -315,6 +315,9 @@ impl Writer {
     pub fn finish(mut self) -> io::Result<()> {
         #[cfg(not(target_arch = "wasm32"))]
         {
+            if let Some(file) = &self.file {
+                super::safe_write::flush(file)?;
+            }
             // Closed first: Windows does not rename an open file.
             drop(self.file.take());
             std::fs::rename(&self.part, self.files.0.store.attachment_path(&self.name))?;

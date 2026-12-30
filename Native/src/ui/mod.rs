@@ -18,6 +18,8 @@ mod detail;
 mod flow;
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) mod fontlist;
+#[cfg(not(target_arch = "wasm32"))]
+mod going_back;
 mod integrations;
 mod lock;
 mod mailbox;
@@ -39,6 +41,7 @@ mod sidebar;
 mod syncing;
 mod tasks;
 mod trash;
+pub mod vault;
 #[cfg(not(target_arch = "wasm32"))]
 mod terminal;
 pub mod theme;

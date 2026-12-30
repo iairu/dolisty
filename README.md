@@ -452,7 +452,10 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Tray** on Windows and Linux: close Dolisty into the tray and keep getting reminders. On Linux the icon shows on KDE, Xfce, Cinnamon, MATE, LXQt and GNOME with the AppIndicator extension (Ubuntu has it on); under Wayland, closing minimises the window instead of hiding it, and `dolisty --quick-add` bound to a key in the system's keyboard settings stands in for the global shortcut.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.
-* **Text size, animations and keyboard hints** on buttons can all be adjusted in Settings.
+* **Sharp at every size:** zoom the whole interface from 50% to 300% (Ctrl++, Ctrl+-, Ctrl+0 or Ctrl and the mouse wheel), pick any installed font, and choose how smooth letters look.
+* **Opens where you left it:** the window comes back at its place and size, on the same monitor.
+* **Every script:** Dolisty draws characters its own fonts lack, emoji included, with the fonts of your computer.
+* **Animations and keyboard hints** on buttons can be adjusted in Settings.
 
 ### Themes
 

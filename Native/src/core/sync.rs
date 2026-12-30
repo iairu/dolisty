@@ -484,6 +484,42 @@ impl Tracker {
 mod tests {
     use super::*;
 
+    /// Going back to an earlier day reaches the other device, and nothing
+    /// of the present comes back from it.
+    #[test]
+    fn going_back_wins_on_the_other_device_too() {
+        let task = |id: &str, title: &str| Task {
+            id: id.into(),
+            title: title.into(),
+            ..Task::default()
+        };
+        let older = AppData {
+            tasks: vec![task("deleted", "Deleted since"), task("edited", "Before")],
+            ..AppData::default()
+        };
+        let mut here = older.clone();
+        let mut tracker = Tracker::new(&here);
+        here.tasks.remove(0);
+        here.tasks[0].title = "After".into();
+        here.tasks.push(task("new", "New since"));
+        here.settings.theme = "dark".into();
+        tracker.stamp(&mut here);
+        let mut there = here.clone();
+        std::thread::sleep(std::time::Duration::from_millis(5));
+
+        here.go_back(older);
+        tracker.stamp(&mut here);
+        assert_eq!(here.settings.theme, "dark");
+        // What the other device still has comes in, then goes the other way.
+        merge(&mut here, SyncDoc::of(&there));
+        merge(&mut there, SyncDoc::of(&here));
+        for d in [&here, &there] {
+            let mut titles: Vec<&str> = d.tasks.iter().map(|t| t.title.as_str()).collect();
+            titles.sort();
+            assert_eq!(titles, ["Before", "Deleted since"]);
+        }
+    }
+
     fn task(id: &str, title: &str, secs: i64) -> Task {
         Task {
             id: id.into(),
