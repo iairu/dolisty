@@ -1128,6 +1128,9 @@ impl App {
                 ),
             };
 
+            #[cfg(not(target_arch = "wasm32"))]
+            self.settings_earlier_days(ui);
+
             self.settings_lock(ui);
             self.settings_capture(ui);
 
