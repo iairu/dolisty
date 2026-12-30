@@ -2,6 +2,7 @@
 //! so the same code runs in the real window and in the headless UI tests.
 //! `App::background` does the work that goes on while nothing is drawn.
 
+pub mod a11y;
 pub mod app;
 pub mod assistant;
 pub mod assistant_changes;
@@ -14,6 +15,7 @@ mod claude;
 pub mod cloud;
 pub mod connect;
 pub mod demo;
+pub mod commands;
 mod detail;
 mod flow;
 #[cfg(not(target_arch = "wasm32"))]
@@ -23,8 +25,10 @@ mod lock;
 mod mailbox;
 mod mirror;
 mod more;
+mod motion;
 mod notify;
 mod pages;
+pub mod palette;
 mod places;
 mod planning;
 pub mod preview;
@@ -33,10 +37,13 @@ pub mod reminder;
 mod review;
 mod setup;
 pub mod share;
+pub mod settings_search;
+mod shortcut_editor;
 mod sidebar;
 mod syncing;
 mod tasks;
 mod trash;
+pub mod vault;
 #[cfg(not(target_arch = "wasm32"))]
 mod terminal;
 pub mod theme;
@@ -249,17 +256,8 @@ impl Window {
     }
 
     fn show(&mut self, ctx: &egui::Context) {
-        self.app.hidden = false;
-        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
-        ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
-        ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
-        // Wayland lets no program raise its own window: ask the desktop to
-        // bring it forward (KDE does; GNOME says Dolisty is ready).
-        if crate::hotkey::wayland() {
-            ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(
-                egui::UserAttentionType::Informational,
-            ));
-        }
+        self.app.show_window();
+        self.window_commands(ctx);
     }
 }
 
@@ -337,13 +335,16 @@ impl eframe::App for Window {
         self.window_commands(ctx);
     }
 
-    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
         // Emails, exports and lists dropped on the window.
         let dropped = capture::dropped_files(&ctx);
         if !dropped.is_empty() && self.screenshot.is_none() {
             self.app.take_dropped(dropped);
+        }
+        if self.app.reminder_opens() {
+            self.app.work_area = crate::screen::WorkArea::of(frame);
         }
         self.app.paint(ui);
         open_links(&ctx);
@@ -391,7 +392,7 @@ impl eframe::App for Window {
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings`, `matrix`, `timeline`, `stats`, `habits`,
+/// `history`, `tags`, `settings`, `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
 /// `focus`, `setup` (the first start's window), `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 pub fn open_page(app: &mut App, page: &str) {
@@ -410,6 +411,8 @@ pub fn open_page(app: &mut App, page: &str) {
         "history" => app.page = crate::ui::Page::History,
         "tags" => app.page = crate::ui::Page::Labels,
         "settings" => app.page = crate::ui::Page::Settings,
+        "palette" => app.toggle_palette(),
+        "shortcuts" => app.dialog = crate::ui::app::Dialog::Cheatsheet,
         "reminder" => app.test_reminder(),
         "setup" => app.start_setup(),
         "matrix" => {

@@ -4,6 +4,7 @@ use super::lock::{self, LockKey};
 use super::model::*;
 #[cfg(not(target_arch = "wasm32"))]
 use super::safe_write;
+use super::secrets::{self, SecretKey};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -36,6 +37,9 @@ pub struct Store {
     /// The key the data file is locked with (see `core::lock`); `None`
     /// while it is plain JSON, or locked and not opened yet.
     pub(super) key: Option<LockKey>,
+    /// The key the sign-ins in the file are encrypted with (see
+    /// `core::secrets`). `None`: they are read and written as they are.
+    secret_key: Option<SecretKey>,
     /// A new passcode (or none) is being written over the opened file.
     rekeying: bool,
     /// The data file is there but could not be read when it was last looked
@@ -79,6 +83,7 @@ impl Store {
         let mut store = Store {
             dir,
             key: None,
+            secret_key: None,
             rekeying: false,
             unreadable: AtomicBool::new(false),
         };
@@ -102,6 +107,16 @@ impl Store {
         Store::new(dir)
     }
 
+    /// From now on the sign-ins are encrypted in the file, and opened when
+    /// it is read.
+    pub fn set_secret_key(&mut self, key: SecretKey) {
+        self.secret_key = Some(key);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(super) fn seals_secrets(&self) -> bool {
+        self.secret_key.is_some()
+    }
+
     /// The data file is there, but the last `load` could not read it. The
     /// data it gave is not what is saved, and `save` refuses until a later
     /// `load` works.
@@ -114,6 +129,7 @@ impl Store {
         Store {
             dir,
             key: None,
+            secret_key: None,
             rekeying: false,
             unreadable: AtomicBool::new(false),
         }
@@ -211,7 +227,7 @@ impl Store {
     }
 
     /// The data as it goes into the file: JSON, sealed when locked.
-    fn encode(&self, data: &AppData, pretty: bool) -> io::Result<Vec<u8>> {
+    pub(super) fn encode(&self, data: &AppData, pretty: bool) -> io::Result<Vec<u8>> {
         if self.unreadable() {
             // Never write over a file that is there but was not read.
             return Err(io::Error::other(crate::i18n::t(UNREADABLE_NOTE)));
@@ -225,6 +241,16 @@ impl Store {
                 }
             }
         }
+        let sealed = self
+            .secret_key
+            .as_ref()
+            .filter(|_| secrets::any(&data.settings))
+            .map(|key| {
+                let mut copy = data.clone();
+                secrets::seal(&mut copy, key);
+                copy
+            });
+        let data = sealed.as_ref().unwrap_or(data);
         let json = if pretty {
             serde_json::to_vec_pretty(data)
         } else {
@@ -240,15 +266,20 @@ impl Store {
     /// The data in the bytes of a saved file, opened with the key when it is
     /// locked.
     pub(super) fn decode(&self, bytes: &[u8]) -> Result<AppData, Trouble> {
-        if !lock::is_locked(bytes) {
-            return Store::parse(&String::from_utf8_lossy(bytes))
-                .map_err(|e| Trouble::Broken(e.to_string()));
+        let plain = if lock::is_locked(bytes) {
+            let key = self.key.as_ref().ok_or(Trouble::Locked)?;
+            Some(key.open(bytes).map_err(|_| {
+                Trouble::Broken(crate::i18n::t("The passcode does not open the data file.").into())
+            })?)
+        } else {
+            None
+        };
+        let text = String::from_utf8_lossy(plain.as_deref().unwrap_or(bytes));
+        let mut data = Store::parse(&text).map_err(|e| Trouble::Broken(e.to_string()))?;
+        if let Some(key) = &self.secret_key {
+            secrets::open(&mut data, key);
         }
-        let key = self.key.as_ref().ok_or(Trouble::Locked)?;
-        let plain = key.open(bytes).map_err(|_| {
-            Trouble::Broken(crate::i18n::t("The passcode does not open the data file.").into())
-        })?;
-        Store::parse(&String::from_utf8_lossy(&plain)).map_err(|e| Trouble::Broken(e.to_string()))
+        Ok(data)
     }
 
     /// Read the saved data. A missing file is a first start. A file that is

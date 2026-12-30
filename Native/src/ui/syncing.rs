@@ -98,7 +98,7 @@ impl App {
         self.watch_file();
     }
 
-    fn watch_file(&mut self) {
+    pub(crate) fn watch_file(&mut self) {
         if self.last_file_check.elapsed() < Duration::from_secs(2) {
             return;
         }
@@ -190,6 +190,7 @@ impl App {
         app.quick = std::mem::take(&mut self.quick);
         app.load_note = note;
         app.take_up_history();
+        app.vault = super::vault::Vault::with(self.vault.source.take());
         *self = app;
     }
 

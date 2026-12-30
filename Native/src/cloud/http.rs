@@ -5,6 +5,16 @@
 use std::future::Future;
 use std::time::Duration;
 
+/// Told how many bytes of an answer have come, and of how many.
+#[derive(Clone)]
+pub struct Watch(pub std::sync::Arc<dyn Fn(u64, u64) + Send + Sync>);
+
+impl std::fmt::Debug for Watch {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Watch")
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Request {
     pub method: String,
@@ -16,6 +26,8 @@ pub struct Request {
     pub follow: bool,
     /// Longer than the usual minute, for a piece of an attached file.
     pub patient: bool,
+    /// Follow the answer as it comes in (the desktop and phone apps).
+    pub watch: Option<Watch>,
 }
 
 impl Request {
@@ -27,6 +39,7 @@ impl Request {
             body: Vec::new(),
             follow: true,
             patient: false,
+            watch: None,
         }
     }
     pub fn form(url: &str, body: String) -> Request {
@@ -121,12 +134,26 @@ mod imp {
                 )
             })
             .collect();
-        let body = response
-            .body_mut()
-            .with_config()
-            .limit(64 << 20)
-            .read_to_vec()
-            .map_err(|e| e.to_string())?;
+        let total = response.body().content_length();
+        let body = response.body_mut().with_config().limit(64 << 20);
+        let body = match (&req.watch, total) {
+            (Some(watch), Some(total)) if total > 0 => {
+                use std::io::Read;
+                let mut reader = body.reader();
+                let mut got = Vec::new();
+                let mut piece = vec![0; 64 << 10];
+                loop {
+                    match reader.read(&mut piece) {
+                        Ok(0) => break got,
+                        Ok(n) => got.extend_from_slice(&piece[..n]),
+                        Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+                        Err(e) => return Err(e.to_string()),
+                    }
+                    (watch.0)(got.len() as u64, total);
+                }
+            }
+            _ => body.read_to_vec().map_err(|e| e.to_string())?,
+        };
         Ok(Response {
             status,
             headers,

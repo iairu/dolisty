@@ -599,7 +599,10 @@ pub struct Settings {
     pub keyboard_hints: bool,
     pub game_mode: bool,
     pub sparkles: bool,
+    /// Off stops everything that moves. On follows the system's own
+    /// setting, unless `animations_always` is set too.
     pub animations: bool,
+    pub animations_always: bool,
     pub confirm_delete: bool,
     pub notifications: bool,
     /// How a reminder window closes: `timeout` (after 8 seconds) or `manual`.
@@ -612,7 +615,7 @@ pub struct Settings {
     pub skip_done_reminders: bool,
     /// Windows: reminders as Windows notifications, handed to Windows ahead
     /// of time so they come with Dolisty closed, instead of Dolisty's own
-    /// window.
+    /// window. Linux: as notifications of the desktop, while Dolisty runs.
     pub system_notifications: bool,
     /// Play a short tone when a task is completed.
     pub completion_sound: bool,
@@ -642,6 +645,10 @@ pub struct Settings {
     pub break_minutes: u32,
     /// The global quick-add shortcut, such as `Ctrl+Alt+Space`. Empty is off.
     pub global_hotkey: String,
+    /// Changed keyboard shortcuts by command (see `ui::commands`), such as
+    /// `"today": "Ctrl+1"`; empty text is no shortcut.
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub shortcuts: std::collections::BTreeMap<String, String>,
     /// Closing the window keeps Dolisty running in the tray.
     pub close_to_tray: bool,
     /// Keep an .ics copy of dated tasks in this file. Empty is off.
@@ -1044,6 +1051,7 @@ impl Default for Settings {
             game_mode: true,
             sparkles: true,
             animations: true,
+            animations_always: false,
             confirm_delete: true,
             notifications: true,
             notification_mode: "timeout".into(),
@@ -1064,6 +1072,7 @@ impl Default for Settings {
             focus_minutes: 25,
             break_minutes: 5,
             global_hotkey: "Ctrl+Alt+Space".into(),
+            shortcuts: Default::default(),
             close_to_tray: false,
             ics_export: String::new(),
             calendar_files: Vec::new(),
@@ -1125,6 +1134,10 @@ pub struct AppData {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub trash: Vec<super::trash::Trashed>,
+    /// The sign-ins, encrypted, while they are not in the settings: in the
+    /// saved file, and until the key is there (see `core::secrets`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sealed_secrets: Option<String>,
 }
 
 impl Default for AppData {
@@ -1151,6 +1164,7 @@ impl Default for AppData {
             shared_settings: None,
             tombstones: Vec::new(),
             trash: Vec::new(),
+            sealed_secrets: None,
         }
     }
 }
