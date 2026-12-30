@@ -289,6 +289,37 @@ pub fn fit(
 }
 
 /// A filled button in the accent colour.
+/// A dialog in the middle of the window. One that is taller than the window
+/// scrolls, so that its buttons can be reached on a small screen.
+pub fn dialog<R>(
+    ctx: &egui::Context,
+    id: egui::Id,
+    add: impl FnOnce(&mut Ui) -> R,
+) -> egui::ModalResponse<R> {
+    let room = (ctx.content_rect().height() - 40.0).max(60.0);
+    egui::Modal::new(id).show(ctx, |ui| {
+        egui::ScrollArea::vertical()
+            .id_salt("dialog")
+            .max_height(room)
+            // Grows with what is in it: not held to the size it had before.
+            .min_scrolled_height(room)
+            .show(ui, add)
+            .inner
+    })
+}
+
+/// The part of a dialog above its buttons: scrolls when the window is too
+/// low for it and `below` (the height the buttons and the title need).
+pub fn dialog_body<R>(ui: &mut Ui, below: f32, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let room = (ui.ctx().content_rect().height() - 40.0 - below).max(60.0);
+    egui::ScrollArea::vertical()
+        .id_salt("dialog-body")
+        .max_height(room)
+        .min_scrolled_height(room)
+        .show(ui, add)
+        .inner
+}
+
 pub fn primary_button(ui: &mut Ui, p: &Pal, text: &str) -> Response {
     let button = egui::Button::new(
         egui::RichText::new(text)

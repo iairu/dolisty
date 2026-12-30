@@ -73,7 +73,7 @@ impl App {
     pub(crate) fn update_note(&mut self, _ui: &mut Ui) {}
     pub(crate) fn settings_about(&mut self, ui: &mut Ui) {
         heading(ui, t("About"));
-        ui.label(format!("Dolisty {}", env!("CARGO_PKG_VERSION")));
+        self.version_lines(ui);
     }
 }
 
@@ -208,7 +208,7 @@ impl App {
     pub(crate) fn settings_about(&mut self, ui: &mut Ui) {
         let p = self.pal;
         heading(ui, t("About"));
-        ui.label(format!("Dolisty {}", crate::update::CURRENT));
+        self.version_lines(ui);
         ui.checkbox(
             &mut self.data.settings.check_updates,
             t("Look for a new version once a day"),
@@ -274,6 +274,27 @@ impl App {
                     error = e
                 )),
             }
+        }
+    }
+}
+
+impl App {
+    /// The version and how the window is drawn, for a problem report.
+    fn version_lines(&self, ui: &mut Ui) {
+        ui.label(format!("Dolisty {}", env!("CARGO_PKG_VERSION")));
+        let zoom = super::zoom::percent(&self.data.settings);
+        let size = ui.ctx().content_rect().size() * ui.ctx().zoom_factor();
+        ui.label(
+            egui::RichText::new(crate::sharpness::line(
+                ui.ctx().native_pixels_per_point().unwrap_or(1.0),
+                zoom,
+                size.into(),
+            ))
+            .font(theme::mono(11.0))
+            .color(self.pal.muted),
+        );
+        if crate::sharpness::read().is_some_and(|s| s.stretched()) {
+            ui.label(t(super::app::STRETCHED));
         }
     }
 }

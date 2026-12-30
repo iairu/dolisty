@@ -19,6 +19,8 @@ pub mod freeze;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod graphics;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod fonts;
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
 #[cfg(all(feature = "gui", unix, not(target_arch = "wasm32")))]
@@ -45,6 +47,8 @@ pub mod ollama;
 pub mod relaunch;
 #[cfg(feature = "gui")]
 pub mod screen;
+#[cfg(feature = "gui")]
+pub mod sharpness;
 #[cfg(feature = "gui")]
 pub mod sound;
 pub mod support;
