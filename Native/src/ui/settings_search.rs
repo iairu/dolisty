@@ -158,7 +158,7 @@ pub static SETTINGS: &[Setting] = &[
     set(DATA, DATA, "export import backup csv json folder restore earlier day", Everywhere),
     set(LOCK, LOCK, "passcode password security encrypt", Everywhere),
     set(CAPTURE, CAPTURE, "browser extension bookmark email", Everywhere),
-    set(HELP, HELP, "feedback support github", Everywhere),
+    set(HELP, HELP, "feedback support github problem reports crash error", Everywhere),
     set(SHORTCUTS, SHORTCUTS, "keys hotkeys change", Everywhere),
     set(DANGER, DANGER, "delete erase everything reset", Everywhere),
 ];

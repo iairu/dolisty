@@ -821,6 +821,8 @@ impl App {
         let mut test_reminder = false;
         #[cfg(not(target_arch = "wasm32"))]
         let mut pick_font = false;
+        #[cfg(not(target_arch = "wasm32"))]
+        let mut open_reports = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
         settings_search::forget_old(ui.ctx());
@@ -1084,6 +1086,13 @@ impl App {
                             )
                             .on_hover_text(t("macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs."));
                         }
+                        if cfg!(target_os = "linux") {
+                            ui.checkbox(
+                                &mut s.system_notifications,
+                                t("Show them as notifications of the desktop"),
+                            )
+                            .on_hover_text(t("The desktop shows them where it shows all others, with buttons to complete or snooze the task. Off, or where the desktop has no such notifications: Dolisty shows its own window."));
+                        }
                         ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"))
                             .named("Play a sound with each reminder");
                         ui.checkbox(
@@ -1132,7 +1141,7 @@ impl App {
                     });
                     #[cfg(not(target_arch = "wasm32"))]
                     if ui.button(t("Choose folder…")).clicked() {
-                        if let Some(folder) = rfd::FileDialog::new().pick_folder() {
+                        if let Some(folder) = crate::freeze::file_dialog().pick_folder() {
                             s.auto_export.folder = folder.display().to_string();
                         }
                     }
@@ -1241,6 +1250,10 @@ impl App {
                     ui.ctx()
                         .open_url(egui::OpenUrl::new_tab(crate::support::feedback_url()));
                 }
+                #[cfg(not(target_arch = "wasm32"))]
+                if ui.button(t("Problem reports…")).clicked() {
+                    open_reports = true;
+                }
             });
 
             heading(ui, t("Keyboard shortcuts"));
@@ -1290,6 +1303,10 @@ impl App {
         #[cfg(not(target_arch = "wasm32"))]
         if pick_font {
             self.font_list = Some(Default::default());
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if open_reports {
+            self.open_reports(None);
         }
     }
 }
