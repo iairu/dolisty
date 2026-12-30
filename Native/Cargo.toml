@@ -32,12 +32,17 @@ name = "covered"
 path = "tests/covered.rs"
 required-features = ["gui"]
 
+[[test]]
+name = "closing"
+path = "tests/closing.rs"
+required-features = ["gui"]
+
 # `gui` is the desktop window. Without it the crate is the data model, the
 # parser, storage and network sync alone, which is what the phone apps
 # build on (see Mobile/).
 [features]
 default = ["gui"]
-gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:ksni", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications"]
+gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:ksni", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:signal-hook"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
 cloud = ["dep:ureq", "dep:rustls", "dep:webpki-roots", "dep:pollster", "dep:roxmltree"]
@@ -109,6 +114,10 @@ windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundat
 # extension (Ubuntu's default) show. Pure Rust: no GTK at build or run time.
 [target.'cfg(target_os = "linux")'.dependencies]
 ksni = { version = "0.3.9", default-features = false, features = ["tokio", "blocking"], optional = true }
+
+# Ctrl+C in the terminal, and the system ending the program (src/interrupt.rs).
+[target.'cfg(unix)'.dependencies]
+signal-hook = { version = "0.4", optional = true }
 
 # The Mac app (src/mac): the menu bar and the menu bar icon (muda, through
 # tray-icon), reminders in Notification Centre; `dolisty:` links, emails opened with Dolisty and the Services

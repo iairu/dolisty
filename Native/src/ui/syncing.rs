@@ -139,6 +139,10 @@ impl App {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = store;
+            // This window's own saves are no news.
+            if self.saver.busy() {
+                return;
+            }
             self.watch_disk();
         }
     }
@@ -191,7 +195,7 @@ impl App {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn watch_disk(&mut self) {
+    pub(crate) fn watch_disk(&mut self) {
         let Some(store) = &self.store else {
             return;
         };

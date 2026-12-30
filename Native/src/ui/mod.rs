@@ -101,6 +101,34 @@ pub struct Window {
     /// `dolisty:add` links handed over by a second Dolisty (see `crate::links`).
     #[cfg(all(unix, not(target_arch = "wasm32")))]
     links: Option<crate::links::Inbox>,
+    /// Ctrl+C and the like (see `crate::interrupt`).
+    #[cfg(all(unix, not(target_arch = "wasm32")))]
+    interrupt: Option<crate::interrupt::Interrupt>,
+    /// Closed by the window's own doing, so the program goes on after it.
+    #[cfg(not(target_arch = "wasm32"))]
+    closing: bool,
+    #[cfg(not(target_arch = "wasm32"))]
+    left: Option<Left>,
+}
+
+/// Where a closed window leaves its app, for [`finish`] to save the last
+/// changes with nothing on the screen any more.
+#[cfg(not(target_arch = "wasm32"))]
+pub type Left = std::rc::Rc<std::cell::RefCell<Option<Leaving>>>;
+
+/// An app without its window, and the sign that it is still saving.
+#[cfg(not(target_arch = "wasm32"))]
+pub struct Leaving {
+    app: App,
+    _closing: Option<crate::core::saving::Closing>,
+}
+
+/// After the window is gone: send what waits and save the last changes.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn finish(left: &Left) {
+    if let Some(mut leaving) = left.borrow_mut().take() {
+        leaving.app.shutdown();
+    }
 }
 
 impl Window {
@@ -116,7 +144,20 @@ impl Window {
             flow: flow::Flow::from_env(),
             #[cfg(all(unix, not(target_arch = "wasm32")))]
             links: None,
+            #[cfg(all(unix, not(target_arch = "wasm32")))]
+            interrupt: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            closing: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            left: None,
         }
+    }
+
+    /// Leave the app here when the window closes, for [`finish`].
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn leaving_to(mut self, left: Left) -> Window {
+        self.left = Some(left);
+        self
     }
 }
 
@@ -138,6 +179,16 @@ impl Window {
             let links = inbox.take();
             if !links.is_empty() {
                 self.take_links(ctx, links);
+            }
+        }
+        #[cfg(all(unix, not(target_arch = "wasm32")))]
+        if !demo {
+            let interrupt = self
+                .interrupt
+                .get_or_insert_with(|| crate::interrupt::Interrupt::listen(ctx.clone()));
+            if interrupt.asked() && !self.quitting {
+                self.quitting = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             }
         }
         // On a Mac: `dolisty:` links, emails opened with Dolisty and text
@@ -335,6 +386,10 @@ impl eframe::App for Window {
         self.desktop(ctx);
         self.app.background(ctx);
         self.window_commands(ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.closing = ctx.input(|i| i.viewport().close_requested()) && !self.app.hidden;
+        }
     }
 
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
@@ -386,6 +441,35 @@ impl eframe::App for Window {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            // Before the window goes: a Dolisty started from now on waits
+            // for the last changes instead of handing its links to this one.
+            let closing = self
+                .app
+                .store
+                .as_ref()
+                .and_then(|s| crate::core::saving::Closing::begin(&s.dir));
+            #[cfg(unix)]
+            if let Some(links) = self.links.take() {
+                for link in links.close() {
+                    self.app.capture_link(&link);
+                }
+            }
+            if let Some(left) = self.left.as_ref().filter(|_| self.closing) {
+                let empty = App::new(Default::default(), None);
+                *left.borrow_mut() = Some(Leaving {
+                    app: std::mem::replace(&mut self.app, empty),
+                    _closing: closing,
+                });
+                return;
+            }
+            // The system ends the program itself (a Mac shutting down):
+            // there is no later.
+            self.app.shutdown();
+            drop(closing);
+        }
+        #[cfg(target_arch = "wasm32")]
         self.app.shutdown();
     }
 }

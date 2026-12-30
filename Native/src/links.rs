@@ -114,6 +114,8 @@ pub fn take_requests() -> Vec<String> {
 #[cfg(unix)]
 pub struct Inbox {
     got: Arc<Mutex<Vec<String>>>,
+    /// This window listens, not one opened before it.
+    ours: bool,
 }
 
 #[cfg(unix)]
@@ -124,11 +126,13 @@ impl Inbox {
         register();
         let got: Arc<Mutex<Vec<String>>> = Arc::default();
         let path = socket_path();
+        let mut ours = false;
         // Another window already listens: leave it be. Otherwise the socket
         // is left over from a window that did not close cleanly.
         if std::os::unix::net::UnixStream::connect(&path).is_err() {
             let _ = std::fs::remove_file(&path);
             if let Ok(listener) = std::os::unix::net::UnixListener::bind(&path) {
+                ours = true;
                 let inbox = got.clone();
                 let _ = std::thread::Builder::new()
                     .name("dolisty-links".into())
@@ -148,7 +152,16 @@ impl Inbox {
                     });
             }
         }
-        Inbox { got }
+        Inbox { got, ours }
+    }
+
+    /// The window closes: from here on a Dolisty started again opens a
+    /// window of its own.
+    pub fn close(self) -> Vec<String> {
+        if self.ours {
+            let _ = std::fs::remove_file(socket_path());
+        }
+        self.take()
     }
 
     pub fn take(&self) -> Vec<String> {

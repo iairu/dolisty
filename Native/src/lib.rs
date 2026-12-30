@@ -9,6 +9,8 @@ pub mod core;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
+#[cfg(all(feature = "gui", unix, not(target_arch = "wasm32")))]
+pub mod interrupt;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod links;
 #[cfg(all(target_os = "macos", feature = "gui"))]
