@@ -194,6 +194,7 @@ impl App {
             return;
         };
         let now = ctx.input(|i| i.time);
+        let new = reminder.shown_at.is_none();
         let shown_at = *reminder.shown_at.get_or_insert(now);
         let mut spot = self.reminder_spot.unwrap_or_else(|| Spot {
             at: self.reminder_corner(ctx),
@@ -209,10 +210,23 @@ impl App {
             .with_always_on_top()
             .with_taskbar(false)
             .with_active(false);
-        let timeout = self.data.settings.notification_mode != "manual";
+        // Finding the buttons takes longer than 8 seconds when they are read
+        // out one by one.
+        let timeout = self.data.settings.notification_mode != "manual" && !self.a11y.reader;
         let mut outcome = None;
         let mut hovered = false;
         let p = self.pal;
+        if new {
+            let text = tf!("Dolisty reminder: {title}", title = reminder.title);
+            self.say(text);
+        }
+        // egui passes only the main window on to screen readers: while one
+        // runs, the reminder is drawn in there, unless nobody would see it.
+        let inside = self.a11y.reader
+            && !self.hidden
+            && !ctx.input(|i| i.viewport().minimized.unwrap_or(false));
+        let embedded = ctx.embed_viewports();
+        ctx.set_embed_viewports(embedded || inside);
         ctx.show_viewport_immediate(
             ViewportId::from_hash_of("dolisty-reminder"),
             builder,
@@ -255,6 +269,7 @@ impl App {
             },
         );
         self.reminder_spot = Some(spot);
+        ctx.set_embed_viewports(embedded);
         if hovered {
             // Reading it: start the countdown again.
             reminder.shown_at = Some(now);

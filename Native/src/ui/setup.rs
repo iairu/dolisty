@@ -142,6 +142,7 @@ impl App {
                 }
             });
         });
+        super::a11y::dialog(&shown.response, t("Welcome to Dolisty"));
         // Esc keeps the choices made so far. A click beside the window does
         // nothing: it is easily made by accident.
         if ctx.input(|i| i.key_pressed(egui::Key::Escape)) && shown.is_top_modal && !list_open {
