@@ -22,6 +22,11 @@ name = "ui"
 path = "tests/ui.rs"
 required-features = ["gui"]
 
+[[test]]
+name = "damaged"
+path = "tests/damaged.rs"
+required-features = ["gui"]
+
 # `gui` is the desktop window. Without it the crate is the data model, the
 # parser, storage and network sync alone, which is what the phone apps
 # build on (see Mobile/).
@@ -60,6 +65,9 @@ rfd = { version = "0.16", default-features = false, features = ["xdg-portal", "t
 socket2 = { version = "0.6", features = ["all"] }
 global-hotkey = { version = "0.11.0", optional = true }
 sys-locale = "0.3"
+# The clipboard, for the Mac's Edit menu and for secrets, which stay out of
+# clipboard histories (src/clipboard.rs).
+arboard = { version = "3.7", default-features = false, optional = true }
 ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"], optional = true }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
 pollster = { version = "1", optional = true }
@@ -98,12 +106,10 @@ windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundat
 ksni = { version = "0.3.9", default-features = false, features = ["tokio", "blocking"], optional = true }
 
 # The Mac app (src/mac): the menu bar and the menu bar icon (muda, through
-# tray-icon), reminders in Notification Centre, and the clipboard for the
-# Edit menu; `dolisty:` links, emails opened with Dolisty and the Services
+# tray-icon), reminders in Notification Centre; `dolisty:` links, emails opened with Dolisty and the Services
 # menu (src/mac.rs).
 [target.'cfg(target_os = "macos")'.dependencies]
 tray-icon = { version = "0.28.0", default-features = false, optional = true }
-arboard = { version = "3.7", default-features = false, optional = true }
 objc2 = { version = "0.6", optional = true }
 block2 = { version = "0.6", optional = true }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSSet", "NSDate", "NSDictionary", "NSBundle", "NSError", "NSObject", "NSThread", "NSCalendar", "NSEnumerator", "NSURL"], optional = true }

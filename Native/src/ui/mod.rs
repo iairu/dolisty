@@ -23,7 +23,7 @@ mod notify;
 mod pages;
 mod places;
 mod planning;
-mod preview;
+pub mod preview;
 pub mod reminder;
 mod review;
 pub mod share;
