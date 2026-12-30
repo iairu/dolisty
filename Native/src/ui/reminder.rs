@@ -12,7 +12,7 @@ use crate::sound::{self, Sound};
 use chrono::{Duration, NaiveDateTime};
 use eframe::egui::{
     self, pos2, vec2, CornerRadius, Id, Sense, Stroke, Ui, ViewportBuilder, ViewportClass,
-    ViewportCommand, ViewportId,
+    ViewportId,
 };
 
 /// Seconds a reminder stays up in the `timeout` mode.
@@ -227,8 +227,7 @@ impl App {
                 self.toast(tf!("Snoozed until {time}.", time = until.format("%H:%M")));
             }
             Outcome::Open => {
-                ctx.send_viewport_cmd_to(ViewportId::ROOT, ViewportCommand::Minimized(false));
-                ctx.send_viewport_cmd_to(ViewportId::ROOT, ViewportCommand::Focus);
+                self.show_window();
                 self.open_detail(&id);
             }
         }
