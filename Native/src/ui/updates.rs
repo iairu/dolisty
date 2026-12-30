@@ -6,6 +6,7 @@
 
 use super::app::App;
 use super::pages::heading;
+use super::settings_search::Named;
 use super::theme;
 use crate::i18n::{t, tf};
 use eframe::egui::{self, vec2, Ui};
@@ -211,7 +212,8 @@ impl App {
         ui.checkbox(
             &mut self.data.settings.check_updates,
             t("Look for a new version once a day"),
-        );
+        )
+        .named("Look for a new version once a day");
         ui.label(
             egui::RichText::new(t("Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself."))
                 .font(theme::body(12.0))
