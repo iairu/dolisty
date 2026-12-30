@@ -76,8 +76,10 @@ fn button_shows(h: &H, name: &str) -> Result<(), String> {
     Err(format!("{name:?} at {all:?} is not on the screen {screen:?}"))
 }
 
-/// Every dialog, how to open it and the buttons it ends with.
-fn dialogs() -> Vec<(&'static str, fn(&mut H), &'static [&'static str])> {
+/// A dialog, how to open it and the buttons it ends with.
+type ToOpen = (&'static str, fn(&mut H), &'static [&'static str]);
+
+fn dialogs() -> Vec<ToOpen> {
     fn prompt(h: &mut H) {
         h.state_mut().dialog = Dialog::Prompt {
             kind: Prompt::NewGroup,

@@ -322,7 +322,7 @@ mod tests {
         let fit = fit(None, &[screen(0.0, 0.0, 1366.0, 708.0, 1.5)]).unwrap();
         assert_eq!(fit.size, (1366, 708));
         assert_eq!(fit.pos, Some((0, 0)));
-        assert!(MIN_SIZE.y * 1.5 <= 708.0);
+        const { assert!(MIN_SIZE.y * 1.5 <= 708.0) };
     }
 
     #[test]

@@ -162,7 +162,7 @@ mod tests {
         assert_eq!(wheel_steps(&[plain], &mut rest), 0);
         // A touchpad: many small moves make one step.
         let small = wheel(MouseWheelUnit::Point, 20.0, Modifiers::COMMAND);
-        assert_eq!(wheel_steps(&[small.clone()], &mut rest), 0);
+        assert_eq!(wheel_steps(std::slice::from_ref(&small), &mut rest), 0);
         assert_eq!(wheel_steps(&[small.clone(), small], &mut rest), 1);
         let down = wheel(MouseWheelUnit::Line, -1.0, Modifiers::COMMAND);
         assert_eq!(wheel_steps(&[down], &mut rest), -1);
