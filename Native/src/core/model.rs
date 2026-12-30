@@ -593,8 +593,20 @@ pub struct Settings {
     pub background: String,
     /// How strongly the picture shows, in percent.
     pub background_strength: u8,
-    /// `small`, `medium`, `large`.
+    /// `small`, `medium`, `large`: the text size of the phone apps, and of
+    /// the desktop up to 0.9.1 (see `interface_zoom`).
     pub font_size: String,
+    /// The size of everything in the desktop and web app, in percent (50 to
+    /// 300). 0: not picked yet, as `font_size` had it.
+    pub interface_zoom: u32,
+    /// An installed font for the interface on the desktop. Empty: Dolisty's
+    /// own fonts.
+    pub interface_font: String,
+    /// The fonts picked last, newest first.
+    pub recent_fonts: Vec<String>,
+    /// Smooth letters: `system`, `on` (stems on whole pixels) or `off` (no
+    /// grey edges).
+    pub smooth_font: String,
     pub compact_mode: bool,
     pub keyboard_hints: bool,
     pub game_mode: bool,
@@ -1046,6 +1058,10 @@ impl Default for Settings {
             background: String::new(),
             background_strength: BACKGROUND_STRENGTH,
             font_size: "medium".into(),
+            interface_zoom: 0,
+            interface_font: String::new(),
+            recent_fonts: Vec::new(),
+            smooth_font: "system".into(),
             compact_mode: true,
             keyboard_hints: true,
             game_mode: true,
