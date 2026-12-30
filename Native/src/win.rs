@@ -66,6 +66,27 @@ pub fn decorate(window: &impl HasWindowHandle) {
     }
 }
 
+/// Look for libraries (.dll) that are loaded by name while Dolisty runs only
+/// in Windows' own folder: not beside dolisty.exe, not in the folder it was
+/// started from and not in PATH, where another program could have left one
+/// with the right name. Graphics drivers and other parts of Windows that
+/// load a library by its full path, or add their own folder, go on working.
+/// The libraries dolisty.exe itself is linked to are loaded before this; all
+/// of them are Windows' own.
+pub fn only_system_libraries() {
+    use windows_sys::Win32::System::LibraryLoader::{
+        SetDefaultDllDirectories, SetDllDirectoryW, LOAD_LIBRARY_SEARCH_SYSTEM32,
+        LOAD_LIBRARY_SEARCH_USER_DIRS,
+    };
+    let nowhere = [0u16];
+    // SAFETY: both only set a flag of this process. The empty name takes the
+    // current folder out of the search of programs Dolisty starts, too.
+    unsafe {
+        SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32 | LOAD_LIBRARY_SEARCH_USER_DIRS);
+        SetDllDirectoryW(nowhere.as_ptr());
+    }
+}
+
 /// Ask Explorer to drop the icons it cached for Dolisty. An exe at the same
 /// path from an older install (one without an icon) otherwise keeps its
 /// blank icon in the taskbar, the Start menu and search until the cache is

@@ -156,7 +156,7 @@ impl App {
                 .id_salt("font-rows")
                 .max_height(height)
                 .min_scrolled_height(height)
-                .auto_shrink([false, true]);
+                .auto_shrink([false, false]);
             if let Some(at) = mark.as_ref().and_then(|m| rows.iter().position(|r| r == m)) {
                 let step = ROW + ui.spacing().item_spacing.y;
                 let (top, last) = list_view(ui.ctx());

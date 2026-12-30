@@ -378,7 +378,16 @@ pub struct App {
     pub quick_return: Option<bool>,
     /// The window is hidden in the tray.
     pub hidden: bool,
+    /// A frame was asked for to open a reminder over an unseen window.
+    pub(crate) reminder_asked: bool,
     dirty: bool,
+    /// Why the last save did not work. It is tried again by itself, and
+    /// the window says so until it works.
+    pub save_trouble: Option<String>,
+    /// The data file was there at the start but could not be read, so the
+    /// open data is an empty start and not what is saved (see
+    /// `App::read_again`).
+    pub(crate) unread: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
     last_auto_export: Instant,
@@ -412,6 +421,9 @@ pub struct App {
     pub(crate) review_step: usize,
 }
 
+/// How long after a save that failed the next one is tried.
+const SAVE_AGAIN_MS: u128 = 5_000;
+
 /// The web app keeps little in the browser's storage, so there a file is
 /// fetched only when it is asked for.
 pub(crate) fn attached_files(store: &Store) -> crate::core::files::Files {
@@ -424,6 +436,7 @@ impl App {
         let today = ops::today();
         let settings = data.settings.clone();
         let files = store.as_ref().map(attached_files);
+        let unread = store.as_ref().is_some_and(|s| s.unreadable());
         crate::i18n::set(&settings.language);
         let store_locked = store.as_ref().is_some_and(|s| s.needs_passcode());
         App {
@@ -493,7 +506,10 @@ impl App {
             stats_days: 30,
             quick_return: None,
             hidden: false,
+            reminder_asked: false,
             dirty: false,
+            save_trouble: None,
+            unread,
             changed_at: Instant::now(),
             last_due_check: None,
             last_auto_export: Instant::now(),
@@ -639,18 +655,50 @@ impl App {
                     .ok();
             }
             if let Err(e) = result {
-                self.toasts.push(Toast {
-                    text: tf!("Could not save: {error}", error = e),
-                    until: -1.0,
-                    karma: false,
-                });
+                // Still dirty: `work_tick` tries again in a few seconds.
+                self.save_trouble = Some(e.to_string());
+                self.dirty = true;
+                self.changed_at = Instant::now();
                 return;
             }
         }
+        self.save_trouble = None;
         self.dirty = false;
         self.write_ics_copy();
         self.publish_feed();
         self.hooks_fire();
+    }
+
+    /// Over every page while the data file cannot be read or written: what
+    /// is wrong, and that nothing is lost.
+    fn trouble_strip(&mut self, ui: &mut Ui) {
+        let unreadable = self.store.as_ref().is_some_and(|s| s.unreadable());
+        let text = if unreadable {
+            t("Your saved tasks cannot be read right now. Nothing is saved over them, and Dolisty tries again every few seconds. What you add until then joins them.").to_string()
+        } else if let Some(error) = &self.save_trouble {
+            tf!("Your latest changes could not be saved: {error} Dolisty tries again every few seconds.", error = format!("{}.", error.trim_end_matches('.')))
+        } else {
+            return;
+        };
+        let p = self.pal;
+        egui::Panel::top("trouble")
+            .resizable(false)
+            .show_separator_line(false)
+            .frame(
+                egui::Frame::new()
+                    .fill(p.accent.gamma_multiply(if p.dark { 0.28 } else { 0.14 }))
+                    .inner_margin(egui::Margin::symmetric(16, 8)),
+            )
+            .show(ui, |ui| {
+                ui.add(
+                    egui::Label::new(
+                        egui::RichText::new(text)
+                            .color(p.text)
+                            .font(theme::body(13.0)),
+                    )
+                    .wrap(),
+                );
+            });
     }
 
     /// Where a task typed into quick add lands, given what is on screen.
@@ -1287,6 +1335,9 @@ impl App {
                     action: Box::new(Action::ClearAll),
                 };
             }
+            Action::ClearAll if self.unread => {
+                self.toast(t(store::UNREADABLE_NOTE));
+            }
             Action::ClearAll => {
                 let mut settings = self.data.settings.clone();
                 // Erase means erase: attached files go too, and sync stops so
@@ -1644,10 +1695,58 @@ impl App {
         self.applied_lang = Some(want);
     }
 
-    /// Background work once per frame: theme, saving, due reminders, auto export.
-    fn tick(&mut self, ctx: &egui::Context) {
-        self.looks_tick(ctx);
+    /// Everything that goes on whether the window is seen or not: saving,
+    /// sync, due reminders, locking and auto export. The window calls this
+    /// from `eframe::App::logic`, which also runs while it is minimized or
+    /// covered, when nothing is drawn. So nothing here may draw.
+    pub fn background(&mut self, ctx: &egui::Context) {
+        let (unseen, focused) = ctx.input(|i| {
+            (
+                i.viewport().visible() == Some(false),
+                // `i.focused` is only brought up to date by a drawn frame.
+                i.raw.focused,
+            )
+        });
+        let unseen = unseen || self.hidden;
+        crate::i18n::set(&crate::i18n::resolve(&self.data.settings.language));
+        if unseen {
+            self.lock_if_away(focused);
+        }
+        // Locked since the start: the data file has not been read yet.
+        if self.lock.locked && self.lock.at_start {
+            return;
+        }
         self.work_tick(ctx);
+        if self.lock.locked {
+            return;
+        }
+        if unseen {
+            for action in std::mem::take(&mut self.actions) {
+                self.apply(action);
+            }
+            // Nobody sees the messages yet; `draw_toasts` keeps the last few.
+            let extra = self.toasts.len().saturating_sub(4);
+            self.toasts.drain(..extra);
+        }
+        // A reminder has a window of its own, but egui opens it while the
+        // main window is drawn: ask for that once. From then on the open
+        // reminder keeps the frames coming.
+        let waiting = unseen && !self.reminders.is_empty();
+        if waiting && !self.reminder_asked {
+            ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaintWhileHidden);
+            ctx.request_repaint();
+        }
+        self.reminder_asked = waiting;
+    }
+
+    /// Bring the window back from the tray or the taskbar, to the front.
+    pub(crate) fn show_window(&mut self) {
+        self.hidden = false;
+        self.window_cmd.extend([
+            egui::ViewportCommand::Visible(true),
+            egui::ViewportCommand::Minimized(false),
+            egui::ViewportCommand::Focus,
+        ]);
     }
 
     /// The theme, text size and language as Settings want them.
@@ -1692,7 +1791,11 @@ impl App {
         self.web_tick();
         // A browser tab can be closed at any moment, so the web app saves
         // sooner.
-        let wait = if crate::WEB { 150 } else { 600 };
+        let wait = match self.save_trouble {
+            Some(_) => SAVE_AGAIN_MS,
+            None if crate::WEB => 150,
+            None => 600,
+        };
         if self.dirty && self.changed_at.elapsed().as_millis() > wait {
             self.save_now();
         }
@@ -1716,6 +1819,7 @@ impl App {
         self.open_requests();
         let auto = self.data.settings.auto_export.clone();
         if auto.enabled
+            && !self.unread
             && !auto.folder.is_empty()
             && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60
         {
@@ -1968,8 +2072,14 @@ impl App {
         }
     }
 
-    /// One frame.
+    /// One frame with its background work, as the tests run it.
     pub fn draw(&mut self, ui: &mut Ui) {
+        self.background(&ui.ctx().clone());
+        self.paint(ui);
+    }
+
+    /// Draw the window.
+    pub fn paint(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
         if let Some(rows) = &mut self.drawn_rows {
             rows.clear();
@@ -1978,7 +2088,7 @@ impl App {
         if self.lock_gate(ui) {
             return;
         }
-        self.tick(&ctx);
+        self.looks_tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
         let full = ui.max_rect();
@@ -2004,6 +2114,7 @@ impl App {
                 .show(ui, |_| {});
             bar = Some(response.response.rect);
         }
+        self.trouble_strip(ui);
         let page = ui.available_rect_before_wrap();
         if self.data.settings.sidebar_open && !self.narrow() {
             egui::Panel::left("sidebar")
@@ -2292,6 +2403,8 @@ impl App {
             .anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0))
             .order(egui::Order::Tooltip)
             .show(ctx, |ui| {
+                // As wide as it needs: not as the message shown before it.
+                ui.set_max_width((ctx.content_rect().width() - 40.0).clamp(120.0, 520.0));
                 for (i, toast) in self.toasts.iter().enumerate() {
                     let (fill, text) = if toast.karma {
                         (p.karma, if p.dark { p.bg } else { Color32::WHITE })
@@ -2409,7 +2522,7 @@ impl App {
 
     pub fn shutdown(&mut self) {
         let auto = &self.data.settings.auto_export;
-        if auto.enabled && auto.on_exit && !auto.folder.is_empty() {
+        if auto.enabled && !self.unread && auto.on_exit && !auto.folder.is_empty() {
             self.auto_export();
         }
         // Calendar edits still waiting go out now.

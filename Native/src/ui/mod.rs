@@ -1,5 +1,6 @@
 //! The egui front end. `App::draw` paints the whole window into one `Ui`,
 //! so the same code runs in the real window and in the headless UI tests.
+//! `App::background` does the work that goes on while nothing is drawn.
 
 pub mod app;
 pub mod assistant;
@@ -27,7 +28,7 @@ mod pages;
 pub mod place;
 mod places;
 mod planning;
-mod preview;
+pub mod preview;
 pub mod reminder;
 mod review;
 pub mod share;
@@ -245,6 +246,13 @@ impl Window {
         }
     }
 
+    /// Hand what the app asked of its window to the system.
+    fn window_commands(&mut self, ctx: &egui::Context) {
+        for cmd in self.app.window_cmd.drain(..) {
+            ctx.send_viewport_cmd(cmd);
+        }
+    }
+
     fn show(&mut self, ctx: &egui::Context) {
         self.app.hidden = false;
         ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
@@ -325,6 +333,15 @@ impl eframe::App for Window {
         }
     }
 
+    /// Before each frame, and also while the window is minimized or covered,
+    /// when `ui` is not called: whatever must not wait for the window to be
+    /// seen again belongs here, and nothing that draws.
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.desktop(ctx);
+        self.app.background(ctx);
+        self.window_commands(ctx);
+    }
+
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         #[cfg(target_os = "macos")]
@@ -346,7 +363,6 @@ impl eframe::App for Window {
             self.app.tell_stretched();
         }
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
-        self.desktop(&ctx);
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(place) = self.place.as_mut().filter(|_| !self.app.hidden) {
             place.tick(&ctx);
@@ -356,14 +372,12 @@ impl eframe::App for Window {
         if !dropped.is_empty() && self.screenshot.is_none() {
             self.app.take_dropped(dropped);
         }
-        self.app.draw(ui);
+        self.app.paint(ui);
         open_links(&ctx);
         if ctx.input(|i| !i.raw.hovered_files.is_empty()) {
             drop_hint(&ctx, &self.app.pal);
         }
-        for cmd in self.app.window_cmd.drain(..) {
-            ctx.send_viewport_cmd(cmd);
-        }
+        self.window_commands(&ctx);
         if !self.inject.is_empty() {
             ctx.request_repaint();
         }

@@ -43,11 +43,11 @@ jobs:
     steps:
       # A full checkout: cargo cannot fingerprint Native/build.rs inside a
       # sparse checkout ("failed to update the excludes stack").
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: Native
           cache-on-failure: true
@@ -86,7 +86,7 @@ jobs:
               test -s target/shots/$page-$theme.png
             done
           done
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v') || github.event_name == 'pull_request'
         with:
           name: dolisty-screenshots
@@ -111,11 +111,11 @@ jobs:
     steps:
       # A full checkout: cargo cannot fingerprint Native/build.rs inside a
       # sparse checkout ("failed to update the excludes stack").
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: ${{ matrix.target }}
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: Native
           cache-on-failure: true
@@ -141,7 +141,7 @@ jobs:
             chmod 755 "$HOME"/.cache/.cargo-packager/AppImage/AppRun-*
           fi
           cargo packager --release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dolisty-${{ matrix.target }}
           if-no-files-found: error
@@ -162,16 +162,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Not the newest Rust: from 1.101 on, windows-gnu programs use native
       # thread-local storage, and linked by this Ubuntu's GNU ld (older than
       # 2.44) they crash as they start. build-msi.sh refuses that pair; go
       # back to stable once the runner has a newer mingw-w64 binutils.
-      - uses: dtolnay/rust-toolchain@master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.100.1
           targets: x86_64-pc-windows-gnu
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: Native
           cache-on-failure: true
@@ -180,7 +180,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 wixl msitools zip
       - name: Build the installer
         run: CARGO_BUILD_FLAGS=--locked packaging/windows/build-msi.sh
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dolisty-windows-installer
           if-no-files-found: error
@@ -195,12 +195,12 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
             /packaging/windows/
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dolisty-windows-installer
           path: dist
@@ -226,7 +226,7 @@ jobs:
           $extra = @{}
           if ($previous) { $extra.PreviousMsi = $previous.FullName }
           packaging\windows\verify-install.ps1 -Msi (Get-ChildItem dist\*.msi).FullName -Out report @extra
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: dolisty-windows-install-report
@@ -240,16 +240,16 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
             /Native/packaging/RELEASE_NOTES.md
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dolisty-x86_64-unknown-linux-gnu
           path: installers
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dolisty-windows-installer
           path: installers

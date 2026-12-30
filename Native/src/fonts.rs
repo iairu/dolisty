@@ -590,12 +590,21 @@ fn shows_latin(face: &Face) -> bool {
     !symbols && "aegzAGZ059.,".chars().all(|c| has_char(face, c))
 }
 
+/// Fonts with pictures where the letters should be that do not say so
+/// themselves.
+fn draws_pictures(name: &str) -> bool {
+    let name = name.to_lowercase();
+    ["dingbat", "wingding", "webding", "symbol", "d050000l"]
+        .iter()
+        .any(|n| name.contains(n))
+}
+
 /// Serif, sans serif or monospaced; `None` for a font that cannot show the
 /// interface. The font says it itself (its PANOSE numbers); where it does
 /// not, its name often does.
 fn kind_of(face: &Face, name: &str) -> Option<Kind> {
     use skrifa::raw::TableProvider;
-    if !shows_latin(face) || has_colour(face) {
+    if !shows_latin(face) || has_colour(face) || draws_pictures(name) {
         return None;
     }
     let font = parsed(face)?;
@@ -644,6 +653,7 @@ mod tests {
             "../assets/fonts/InstrumentSans-Regular-ext.ttf"
         ));
         assert_eq!(kind_of(&ext, "Instrument Sans"), None);
+        assert_eq!(kind_of(&sans, "ITC Zapf Dingbats"), None);
         let broken = face(b"not a font");
         assert_eq!(kind_of(&broken, "Broken"), None);
     }

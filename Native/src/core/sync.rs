@@ -352,6 +352,17 @@ pub fn merge(local: &mut AppData, remote: SyncDoc) -> Merged {
     out
 }
 
+/// Put what was added in `made`, an empty start made while the data file
+/// could not be read, into the saved data. Its settings are left out.
+pub fn carry_over(saved: &mut AppData, mut made: AppData) {
+    // The Default group is made at every empty start: the saved one counts.
+    made.project_groups
+        .retain(|g| g.id != crate::core::model::DEFAULT_GROUP);
+    made.shared_settings = None;
+    saved.trash.append(&mut made.trash);
+    merge(saved, SyncDoc::from_data(made));
+}
+
 fn hash_of<T: Record>(r: &T) -> u64 {
     let mut copy = r.clone();
     copy.set_stamp(DateTime::<Utc>::UNIX_EPOCH);
