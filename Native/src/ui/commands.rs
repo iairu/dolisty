@@ -49,6 +49,15 @@ const fn cmd(
     }
 }
 
+/// The shortcuts of a command that the browser has its own of.
+const fn keys(desktop: &'static [&'static str]) -> &'static [&'static str] {
+    if crate::WEB {
+        &[]
+    } else {
+        desktop
+    }
+}
+
 /// A Mac's Delete key is Backspace.
 const DELETE: &[&str] = if cfg!(target_os = "macos") {
     &["Del", "Backspace"]
@@ -119,6 +128,10 @@ pub static COMMANDS: &[Command] = &[
     cmd("sidebar", mark("Show or hide the sidebar"), &["M"], When::Page, App::toggle_sidebar),
     cmd("assistant", mark("Show or hide the assistant"), &["A"], When::Page, App::toggle_assistant),
     cmd("theme", mark("Switch between the light and dark theme"), &[], When::Page, App::flip_theme),
+    // A browser zooms its pages with these keys itself.
+    cmd("zoom-in", mark("Zoom in"), keys(&["Ctrl++", "Ctrl+="]), When::Always, |a| a.zoom_by(1)),
+    cmd("zoom-out", mark("Zoom out"), keys(&["Ctrl+-"]), When::Always, |a| a.zoom_by(-1)),
+    cmd("zoom-reset", mark("Normal size"), keys(&["Ctrl+0"]), When::Always, |a| a.set_zoom(100)),
     cmd("undo", mark("Undo"), &["Ctrl+Z"], When::Dialogs, |a| a.act(Action::Undo)),
     cmd("redo", mark("Redo"), &["Ctrl+Y", "Ctrl+Shift+Z"], When::Dialogs, |a| a.act(Action::Redo)),
     cmd("delete", mark("Delete the selected tasks"), DELETE, When::Page, |a| {

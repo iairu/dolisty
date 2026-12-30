@@ -1,5 +1,8 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod cli;
+/// Dated, encrypted backups and bringing them back.
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod backup;
 /// Copying secrets, kept out of clipboard histories.
 #[cfg(feature = "gui")]
 pub mod clipboard;
@@ -16,8 +19,12 @@ pub mod freeze;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod graphics;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod fonts;
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
+#[cfg(all(feature = "gui", unix, not(target_arch = "wasm32")))]
+pub mod interrupt;
 /// The key of the saved sign-ins, in the system's credential store.
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod keychain;
@@ -40,6 +47,8 @@ pub mod ollama;
 pub mod relaunch;
 #[cfg(feature = "gui")]
 pub mod screen;
+#[cfg(feature = "gui")]
+pub mod sharpness;
 #[cfg(feature = "gui")]
 pub mod sound;
 pub mod support;

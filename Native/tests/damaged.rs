@@ -168,6 +168,38 @@ fn backups_and_locked_files() {
 }
 
 #[test]
+fn backups_of_auto_export() {
+    use dolisty::backup;
+    let dir = tempfile::tempdir().unwrap();
+    let mut data = AppData::default();
+    store::import_json(&mut data, BACKUP).unwrap();
+    let from = store::Store::new(dir.path().join("from"));
+    from.attach_bytes("note.txt", b"hello").unwrap();
+    let made = backup::write(backup::Job {
+        folder: dir.path().join("backups"),
+        device: "pc".into(),
+        password: None,
+        keep: 5,
+        day: now().date(),
+        data,
+        attachments: from.attachments_dir(),
+        last: None,
+    });
+    let bytes = std::fs::read(made.unwrap().unwrap().path).unwrap();
+    let to = store::Store::new(dir.path().join("to"));
+    try_all(&[("backup.zip", &bytes)], 1500, |_, bytes| {
+        let file = std::io::Cursor::new(bytes.to_vec());
+        if let Ok(mut opened) = backup::open_from(file, None) {
+            survives(&mut opened.data);
+            let _ = opened.put_files(&to);
+        }
+    });
+    // Nothing landed beside the folder it belongs in.
+    let left = std::fs::read_dir(&to.dir).unwrap().flatten();
+    assert!(left.into_iter().all(|e| e.file_name() == "attachments"));
+}
+
+#[test]
 fn emails_and_links() {
     let samples: &[(&str, &[u8])] = &[
         ("mail.eml", EMAIL.as_bytes()),

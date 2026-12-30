@@ -1843,6 +1843,30 @@ fn a_held_locked_file_asks_for_its_passcode_later() {
 }
 
 #[test]
+fn a_save_takes_in_what_another_program_added_just_before() {
+    let dir = tempfile::tempdir().unwrap();
+    let task = dolisty::core::model::Task::new;
+    let store = Store::new(dir.path().to_path_buf());
+    store.save(&AppData::default()).unwrap();
+    let mut app = App::new(store.load().0, Some(store.clone()));
+    app.fixed_now = Some(noon());
+    let mut t = harness(app);
+    // `dolisty add` in a terminal, a moment before the window saves.
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    let mut other = store.load().0;
+    other.tasks.push(task("From the terminal"));
+    store.save(&other).unwrap();
+    t.type_into_quick_add("From the window");
+    t.app().save_now();
+    assert!(t.app().finish_saves(std::time::Duration::from_secs(20)));
+    for data in [store.load().0, t.app().data.clone()] {
+        let mut titles: Vec<&str> = data.tasks.iter().map(|t| t.title.as_str()).collect();
+        titles.sort();
+        assert_eq!(titles, ["From the terminal", "From the window"]);
+    }
+}
+
+#[test]
 fn settings_go_back_to_an_earlier_day_and_undo_returns() {
     let dir = tempfile::tempdir().unwrap();
     let task = dolisty::core::model::Task::new;
@@ -2246,6 +2270,7 @@ fn the_first_start_asks_for_the_main_choices() {
     t.click("Start using Dolisty");
     assert!(!t.has("Welcome to Dolisty"));
     t.app().save_now();
+    assert!(t.app().finish_saves(std::time::Duration::from_secs(20)));
     let store = Store::new(dir.path().to_path_buf());
     assert!(!store.is_new());
     assert_eq!(store.load().0.settings.theme, "dark");
@@ -2349,8 +2374,16 @@ fn a_minimized_window_saves_and_asks_for_one_frame_for_a_reminder() {
     assert!(app.data.tasks.iter().any(|t| t.title == "Buy bulbs"));
     std::thread::sleep(std::time::Duration::from_millis(700));
     minimized(&mut app, false);
-    let saved = std::fs::read_to_string(dir.path().join("data.json")).unwrap();
-    assert!(saved.contains("Buy bulbs"));
+    // Written on another thread.
+    let start = std::time::Instant::now();
+    let saved = || {
+        std::fs::read_to_string(dir.path().join("data.json"))
+            .is_ok_and(|text| text.contains("Buy bulbs"))
+    };
+    while !saved() && start.elapsed().as_secs() < 20 {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(saved());
 
     let asks = |out: egui::LogicOutput| {
         out.viewport_commands
@@ -2523,4 +2556,78 @@ fn sign_ins_are_sealed_in_the_file_and_open_at_the_next_start() {
     work_until(&mut app, |a| {
         a.toast_texts().iter().any(|t| t.contains("another computer"))
     });
+}
+
+/// Draw until a label is there.
+fn until_shown(t: &mut T, label: &str) {
+    for _ in 0..200 {
+        t.steps();
+        if t.h.query_all_by_label_contains(label).next().is_some() {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    panic!("{label} did not come up: {:?}", t.app().toast_texts());
+}
+
+#[test]
+fn a_backup_brings_everything_back_on_a_new_computer() {
+    let dir = tempfile::tempdir().unwrap();
+    let folder = dir.path().join("backups");
+    let start = |home: &str, data: AppData| App::new(data, Some(Store::new(dir.path().join(home))));
+
+    let mut data = AppData::default();
+    data.tasks.push(dolisty::core::model::Task::new("Buy bulbs"));
+    data.settings.theme = "dark".into();
+    data.settings.updated_at = Some(chrono::Utc::now());
+    let auto = &mut data.settings.auto_export;
+    auto.enabled = true;
+    auto.folder = folder.display().to_string();
+    auto.encrypt = true;
+    let mut old = start("old", data);
+    let stored = Store::new(dir.path().join("old"))
+        .attach_bytes("bulb.txt", b"E27")
+        .unwrap();
+    // Encrypted without a password: nothing is written in the open.
+    old.back_up_now();
+    assert!(old.toast_texts().iter().any(|t| t.contains("password")));
+    assert!(!folder.exists());
+    old.data.settings.auto_export.password = "correct horse".into();
+    old.back_up_now();
+    work_until(&mut old, |a| {
+        a.toast_texts().iter().any(|t| t.contains("written and checked"))
+    });
+    old.shutdown();
+    let files: Vec<_> = std::fs::read_dir(&folder).unwrap().flatten().collect();
+    assert_eq!(files.len(), 1);
+    let file = files[0].path();
+    assert!(file.display().to_string().ends_with(".zip.age"));
+
+    let mut t = harness(start("new", AppData::default()));
+    t.app().open_restore(Some(file));
+    let field = "Backup password";
+    until_shown(&mut t, field);
+    for (password, then) in [
+        ("wrong horse", "This is not the password"),
+        ("correct horse", "1 attached file"),
+    ] {
+        t.h.get_by_role_and_label(Role::PasswordInput, field).focus();
+        t.steps();
+        t.h.get_by_role_and_label(Role::PasswordInput, field)
+            .type_text(password);
+        t.steps();
+        t.click("Open");
+        until_shown(&mut t, then);
+    }
+    t.click("Restore");
+    until_shown(&mut t, "The backup is restored");
+    let new = t.app();
+    assert_eq!(new.data.tasks[0].title, "Buy bulbs");
+    assert_eq!(new.data.settings.theme, "dark");
+    assert_eq!(new.data.settings.auto_export.folder, "");
+    let there = Store::new(dir.path().join("new"));
+    assert_eq!(there.read_attachment(&stored).unwrap(), b"E27");
+    new.act(Action::Undo);
+    t.steps();
+    assert!(t.app().data.tasks.is_empty());
 }
