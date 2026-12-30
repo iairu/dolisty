@@ -153,7 +153,7 @@ pub static SETTINGS: &[Setting] = &[
     ),
     set(INTEGRATIONS, INTEGRATIONS, "claude mcp webhooks zapier slack", Everywhere),
     set(TERMINAL, TERMINAL, "cli path command line", Desktop),
-    set(DATA, DATA, "export import backup csv json folder", Everywhere),
+    set(DATA, DATA, "export import backup csv json folder restore earlier day", Everywhere),
     set(LOCK, LOCK, "passcode password security encrypt", Everywhere),
     set(CAPTURE, CAPTURE, "browser extension bookmark email", Everywhere),
     set(HELP, HELP, "feedback support github", Everywhere),
