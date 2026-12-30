@@ -21,6 +21,8 @@ pub mod graphics;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
+#[cfg(all(feature = "gui", unix, not(target_arch = "wasm32")))]
+pub mod interrupt;
 /// The key of the saved sign-ins, in the system's credential store.
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod keychain;
