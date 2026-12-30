@@ -44,6 +44,9 @@ fn icon() -> eframe::egui::IconData {
 }
 
 fn main() -> eframe::Result<()> {
+    // Before anything loads a library while running.
+    #[cfg(windows)]
+    dolisty::win::only_system_libraries();
     relaunch::begin();
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     let (mut launch, trouble) = Launch::take(&mut args);

@@ -1255,7 +1255,7 @@ impl AppData {
                 &t.reminders
             };
             for &before in offsets {
-                let at = due - Duration::minutes(before as i64);
+                let at = super::recurrence::later(due, Duration::minutes(-i64::from(before)));
                 if at >= from && at <= until {
                     out.push((
                         t.id.clone(),

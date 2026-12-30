@@ -7,7 +7,7 @@ use crate::crash::{self, Part};
 #[cfg(not(target_arch = "wasm32"))]
 use crate::i18n::mark;
 use crate::i18n::{t, tf};
-use eframe::egui::{self, Id, RichText, Ui};
+use eframe::egui::{self, RichText, Ui};
 use std::collections::HashMap;
 use web_time::{Duration, Instant};
 
@@ -245,7 +245,7 @@ impl App {
         };
         let p = self.pal;
         let mut close = false;
-        let response = egui::Modal::new(Id::unique("reports")).show(ctx, |ui| {
+        let response = egui::Modal::new(egui::Id::unique("reports")).show(ctx, |ui| {
             let room = ctx.content_rect().size();
             ui.set_width((room.x - 48.0).clamp(240.0, 560.0));
             let crashed = window.told.is_some();
