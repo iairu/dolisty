@@ -37,6 +37,26 @@ fn quick_add_lands_in_the_right_list_and_is_saved() {
 }
 
 #[test]
+fn a_file_that_cannot_be_read_is_waited_for() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = dir.path().join("data.json");
+    std::fs::create_dir(&file).unwrap();
+    let app = Dolisty::open(dir.path().to_string_lossy().into(), "Phone".into(), false);
+    assert!(app.take_note().is_some());
+    app.add("Added meanwhile".into(), "inbox".into(), None).unwrap();
+    app.clear_all();
+    assert!(file.is_dir());
+    std::fs::remove_dir(&file).unwrap();
+    let mut saved = AppData::default();
+    saved.tasks.push(Task::new("Saved before"));
+    Store::new(dir.path().to_path_buf()).save(&saved).unwrap();
+    assert!(app.tick());
+    let (back, _) = Store::new(dir.path().to_path_buf()).load();
+    let titles: Vec<&str> = back.tasks.iter().map(|t| t.title.as_str()).collect();
+    assert_eq!(titles, ["Saved before", "Added meanwhile"]);
+}
+
+#[test]
 fn today_and_someday_lists_take_their_context() {
     let (_d, app) = open();
     app.add("Water plants".into(), "today".into(), None)
