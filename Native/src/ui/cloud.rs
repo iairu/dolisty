@@ -410,14 +410,9 @@ impl App {
             }
             if let Some(step) = status.step {
                 // The first round after signing in can take a while.
-                ui.add(
-                    egui::ProgressBar::new(step.fraction())
-                        .desired_width(320.0)
-                        .desired_height(6.0)
-                        .corner_radius(egui::CornerRadius::same(3))
-                        .fill(p.accent),
-                )
-                .widget_info(|| {
+                let (track, bar) =
+                    ui.allocate_exact_size(vec2(320.0, 6.0), egui::Sense::hover());
+                bar.widget_info(|| {
                     let mut info = egui::WidgetInfo::labeled(
                         egui::accesskit::Role::ProgressIndicator,
                         true,
@@ -426,6 +421,11 @@ impl App {
                     info.value = Some(f64::from(step.fraction()));
                     info
                 });
+                let round = egui::CornerRadius::same(3);
+                ui.painter().rect_filled(track, round, p.line);
+                let mut done = track;
+                done.set_width(track.width() * step.fraction());
+                ui.painter().rect_filled(done, round, p.accent);
             }
             let line = if let Some(step) = status.step {
                 step.text().to_string()

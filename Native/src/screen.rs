@@ -139,7 +139,8 @@ mod imp {
             .and_then(|v| v.first().copied())
             .unwrap_or(0) as usize;
         let areas = numbers(b"_NET_WORKAREA")?;
-        let area = areas.chunks_exact(4).nth(desktop).or(areas.get(..4))?;
+        let (areas, _) = areas.as_chunks::<4>();
+        let area = areas.get(desktop).or(areas.first())?;
         Some(Rect::from_min_size(
             pos2(area[0] as f32, area[1] as f32),
             vec2(area[2] as f32, area[3] as f32),
