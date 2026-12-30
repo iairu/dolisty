@@ -20,7 +20,9 @@ description: Exportez Dolisty en sauvegarde JSON, en CSV réimportable, en plan 
 <h2>Export automatique</h2>
 <div class="os">
 <div data-os="windows,mac,linux" data-label="Ordinateur">
-<p>Dans <span class="path">Paramètres → Export automatique</span>, cochez <span class="path">Écrire un fichier de sauvegarde à intervalles</span>, indiquez l’intervalle en minutes, et cliquez sur <span class="path">Choisir un dossier…</span>. Dolisty y écrit une sauvegarde JSON à cet intervalle et à sa fermeture. Choisissez un dossier sauvegardé ou synchronisé (OneDrive, iCloud Drive, Dropbox, un NAS) pour des sauvegardes auxquelles vous n’aurez jamais à penser.</p>
+<p>Dans <span class="path">Paramètres → Export automatique</span>, cochez <span class="path">Écrire un fichier de sauvegarde à intervalles</span>, indiquez l’intervalle en minutes, et cliquez sur <span class="path">Choisir un dossier…</span>. Dolisty y écrit une sauvegarde à cet intervalle et à sa fermeture. Choisissez un dossier sauvegardé ou synchronisé (OneDrive, iCloud Drive, Dropbox, un NAS) pour des sauvegardes auxquelles vous n’aurez jamais à penser.</p>
+<p>Chaque jour avec des changements a un fichier contenant vos tâches, projets, réglages et pièces jointes. Dolisty relit chaque nouvelle sauvegarde avant de supprimer les anciennes. Les connexions n’y sont pas.</p>
+<p><span class="path">Chiffrer les sauvegardes avec un mot de passe</span>: Gardez aussi le mot de passe en lieu sûr : sans lui, personne ne peut ouvrir les sauvegardes, et Dolisty le demande sur un nouvel ordinateur. Les fichiers sont au format age, le programme age les ouvre donc aussi.</p>
 </div> <!-- /panel -->
 <div data-os="web,android,ios" data-label="Téléphones et web">
 <p>L’export automatique a besoin d’un dossier où écrire : il n’existe donc que dans les apps pour ordinateur. Sur les téléphones et dans l’app web, exportez une sauvegarde de temps en temps, ou activez la <a href="/docs/sync">synchronisation</a> pour qu’un autre appareil en garde une copie.</p>
@@ -29,3 +31,5 @@ description: Exportez Dolisty en sauvegarde JSON, en CSV réimportable, en plan 
 
 <h2>Restaurer une sauvegarde</h2>
 <p>Importez la sauvegarde JSON avec <span class="path">Paramètres → Données → Importer…</span>. Ses éléments sont fusionnés avec ce que vous avez déjà : importer deux fois la même sauvegarde ne crée donc aucun doublon.</p>
+<p><span class="path">Paramètres → Export automatique → Restaurer une sauvegarde…</span>: Cela remplace toutes les tâches et tous les projets, aussi sur les appareils synchronisés. Annuler les ramène. Sur un nouvel ordinateur, reconnectez-vous à vos comptes.</p>
+<p><span class="path">Paramètres → Données → Revenir à un jour précédent…</span>: Dolisty garde une copie de vos tâches pour chacun des cinq derniers jours où elles ont changé. Revenir en arrière remplace toutes les tâches et tous les projets, aussi sur les appareils synchronisés. Les réglages restent, et Annuler ramène l’état actuel.</p>

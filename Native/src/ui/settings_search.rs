@@ -87,6 +87,7 @@ const LOCK: &str = mark("App lock");
 const CAPTURE: &str = mark("Save from other apps");
 const HELP: &str = mark("Help");
 const SHORTCUTS: &str = mark("Keyboard shortcuts");
+const ABOUT: &str = mark("About");
 const DANGER: &str = mark("Danger zone");
 
 pub static SETTINGS: &[Setting] = &[
@@ -95,7 +96,9 @@ pub static SETTINGS: &[Setting] = &[
     set(LOOKS, "Theme", "color colour dark light", Everywhere),
     set(LOOKS, "Light theme", "color colour", Everywhere),
     set(LOOKS, "Dark theme", "color colour night", Everywhere),
-    set(LOOKS, "Text size", "font zoom bigger smaller scale", Everywhere),
+    set(LOOKS, "Interface zoom", "text size bigger smaller scale", Everywhere),
+    set(LOOKS, "Font", "typeface letters text", Desktop),
+    set(LOOKS, "Smooth font", "cleartype antialiasing sharp blurry text", Everywhere),
     set(LOOKS, "Compact mode", "layout rows density", Everywhere),
     set(LOOKS, "Show keyboard hints on buttons", "shortcuts keys", Everywhere),
     set(LOOKS, "Animations", "motion accessibility reduce", Everywhere),
@@ -115,7 +118,8 @@ pub static SETTINGS: &[Setting] = &[
     set(PREFERENCES, "Play a sound when a task is completed", "mute", Everywhere),
     set(PROFILES, PROFILES, "work home switch", Everywhere),
     set(AUTO_EXPORT, AUTO_EXPORT, "backup", Desktop),
-    set(AUTO_EXPORT, "Write a backup file on a timer", "save", Desktop),
+    set(AUTO_EXPORT, "Write a backup file on a timer", "save encrypt password days keep folder", Desktop),
+    set(AUTO_EXPORT, "Restore a backup…", "recover new computer", Desktop),
     set(REMINDERS, REMINDERS, "", Everywhere),
     set(REMINDERS, "Tasks with only a date", "remind time notification", Everywhere),
     set(REMINDERS, "Focus timer", "pomodoro work break minutes", Everywhere),
@@ -156,7 +160,9 @@ pub static SETTINGS: &[Setting] = &[
     set(DATA, DATA, "export import backup csv json folder restore earlier day", Everywhere),
     set(LOCK, LOCK, "passcode password security encrypt", Everywhere),
     set(CAPTURE, CAPTURE, "browser extension bookmark email", Everywhere),
-    set(HELP, HELP, "feedback support github", Everywhere),
+    set(HELP, HELP, "feedback support github problem reports crash error", Everywhere),
+    set(ABOUT, ABOUT, "version update", Everywhere),
+    set(ABOUT, "Look for a new version once a day", "update check download", Desktop),
     set(SHORTCUTS, SHORTCUTS, "keys hotkeys change", Everywhere),
     set(DANGER, DANGER, "delete erase everything reset", Everywhere),
 ];

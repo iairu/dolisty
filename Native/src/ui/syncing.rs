@@ -114,34 +114,70 @@ impl App {
         #[cfg(target_arch = "wasm32")]
         {
             let _ = store;
-            let Ok(Some(text)) = crate::web::read_data() else {
-                return;
-            };
-            let hash = crate::web::hash(&text);
-            if self.web_seen == 0 {
-                self.web_seen = hash;
-                return;
-            }
-            if hash == self.web_seen || hash == crate::web::last_written() {
-                self.web_seen = hash;
-                return;
-            }
-            self.web_seen = hash;
-            let (data, note) = store.load();
-            if note.is_none() {
-                let changed = self.merge_in(sync::SyncDoc::from_data(AppData {
-                    settings: self.data.settings.clone(),
-                    ..data
-                }));
-                if changed {
-                    self.toast("Took in changes made in another tab.");
-                }
-            }
+            crate::web::kept::look();
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = store;
+            // This window's own saves are no news.
+            if self.saver.busy() {
+                return;
+            }
             self.watch_disk();
+        }
+    }
+
+    /// What the browser's storage has to say: how saves went, what other
+    /// tabs saved, and files that were attached.
+    #[cfg(target_arch = "wasm32")]
+    pub(crate) fn kept_tick(&mut self) {
+        use crate::i18n::{t, tf};
+        use crate::web::kept;
+        match kept::take_saved() {
+            Some(Ok(())) => self.save_trouble = None,
+            Some(Err(e)) => self.save_failed(e),
+            None => {}
+        }
+        for trouble in kept::take_troubles() {
+            self.toast(trouble);
+        }
+        for file in kept::take_attached() {
+            match file.stored {
+                Ok(stored) => self.attached(&file.task, stored),
+                Err(e) => self.toast(tf!(
+                    "Could not attach {path}: {error}",
+                    path = file.name,
+                    error = e
+                )),
+            }
+        }
+        // Data that needs a passcode first is taken in after it was given.
+        let open = self.store.as_ref().is_some_and(|s| !s.needs_passcode());
+        if !open || self.unread || !kept::has_outside() {
+            return;
+        }
+        let (texts, again) = kept::take_outside();
+        let mut changed = false;
+        for text in texts {
+            let Some(data) = self.store.as_ref().and_then(|s| s.read_text(&text)) else {
+                // Not to be opened with this passcode, or damaged.
+                let at = chrono::Utc::now().format("%Y%m%d-%H%M%S");
+                kept::keep_aside(&format!("dolisty.data.broken-{at}"), &text);
+                continue;
+            };
+            changed |= self.merge_in(sync::SyncDoc::from_data(AppData {
+                settings: self.data.settings.clone(),
+                ..data
+            }));
+        }
+        if changed {
+            self.toast(t("Took in changes made in another tab."));
+        }
+        if again {
+            self.touch();
+        }
+        if !self.dirty {
+            kept::settled();
         }
     }
 
@@ -195,7 +231,7 @@ impl App {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn watch_disk(&mut self) {
+    pub(crate) fn watch_disk(&mut self) {
         let Some(store) = &self.store else {
             return;
         };

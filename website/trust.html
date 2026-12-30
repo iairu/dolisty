@@ -256,7 +256,7 @@ footer a:hover { color: var(--ink); }
         </tr>
         <tr>
           <td>Backups and exports</td>
-          <td data-label="Where it is kept">Only where you save them: JSON, CSV, .ics or text exports, and the optional timed auto-export file <code>dolisty_backup_auto.json</code> in a folder you choose</td>
+          <td data-label="Where it is kept">Only where you save them: JSON, CSV, .ics or text exports, and the optional timed backups (<code>dolisty-backup_….zip</code>, or <code>.zip.age</code> with a password) in a folder you choose</td>
           <td data-label="Who can see it">You, and whoever can open that folder (for example a cloud drive you chose)</td>
           <td data-label="How long">Until you delete the files</td>
           <td data-label="How to remove it">Delete the files; turn off Settings → Data → Auto export</td>
@@ -281,6 +281,13 @@ footer a:hover { color: var(--ink); }
           <td data-label="Who can see it">Your devices that know the passphrase. The storage provider holds only encrypted bytes, and sees the files' sizes, when they change and the IP address of each device, as for any file you keep there. We see nothing.</td>
           <td data-label="How long">Until you delete the file; the provider's own retention (for example Dropbox's version history and deleted-file recovery) applies</td>
           <td data-label="How to remove it">Settings → Cloud sync → Turn off and sign out (this also revokes Dropbox's token); then delete <code>dolisty.sync</code> and <code>dolisty.files</code> from your storage. Delete all data turns cloud sync off but leaves the encrypted files in your storage.</td>
+        </tr>
+        <tr>
+          <td>Look for a new version</td>
+          <td data-label="Where it is kept">Once a day the desktop app asks GitHub which version is the newest. The request carries Dolisty's version and nothing about you or your tasks. The answer is kept in <code>updates.json</code> beside your data.</td>
+          <td data-label="Who can see it">GitHub sees the request's IP address, as for any visit</td>
+          <td data-label="How long">GitHub's own retention</td>
+          <td data-label="How to remove it">Settings → About → untick <em>Look for a new version once a day</em></td>
         </tr>
         <tr>
           <td>Assistant chat</td>
@@ -452,12 +459,12 @@ footer a:hover { color: var(--ink); }
     <table class="tbl stack">
       <thead><tr><th>Area (criteria)</th><th>What is in place</th><th>Status</th><th>What remains</th></tr></thead>
       <tbody>
-        <tr><td>Data minimisation and confidentiality (C1, P-series)</td><td data-label="What is in place">Local-first design: no server, no account, no telemetry. The apps make HTTPS requests only for optional cloud sync, and only to the storage the person chose.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Formal written data classification policy</td></tr>
+        <tr><td>Data minimisation and confidentiality (C1, P-series)</td><td data-label="What is in place">Local-first design: no server, no account, no telemetry. The apps make HTTPS requests for the connections the person sets up, such as cloud sync, and only to the services they chose. The desktop app also asks GitHub once a day which version is the newest, which can be turned off and sends nothing about the person or their tasks.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Formal written data classification policy</td></tr>
         <tr><td>Encryption (CC6.1, CC6.7)</td><td data-label="What is in place">Network sync and cloud sync encrypted end to end with ChaCha20-Poly1305 and a PBKDF2-derived key; the website is HTTPS only with HSTS.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">An independent cryptography review of both sync protocols</td></tr>
         <tr><td>Change management (CC8.1)</td><td data-label="What is in place">Every change lands through a pull request; CI builds, runs the test suite and Clippy with warnings as errors, and checks the Windows installer on a real Windows runner.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Required second reviewer and branch protection (hard with one maintainer); merging only after checks pass</td></tr>
         <tr><td>Vulnerability management (CC7.1)</td><td data-label="What is in place">Pinned dependencies (<code>Cargo.lock</code>, <code>package-lock.json</code>); automated dependency update pull requests (Dependabot); public <a href="https://github.com/iairu/dolisty/blob/master/SECURITY.md">security policy</a> and <a href="/.well-known/security.txt">security.txt</a>.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Dependency audit in CI (cargo-audit, npm audit), periodic penetration test</td></tr>
         <tr><td>Secure development (CC8.1)</td><td data-label="What is in place">Memory-safe Rust core; atomic file writes; unreadable data files are set aside, never overwritten; attachments cannot escape their folder (tested).</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Written secure coding standard; fuzzing of the importers and sync parser</td></tr>
-        <tr><td>Release integrity (CC8.1, PI1)</td><td data-label="What is in place">Releases are built by GitHub Actions from tagged source, never on a personal machine.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Code signing for Windows and macOS, signed checksums, build provenance attestations and an SBOM</td></tr>
+        <tr><td>Release integrity (CC8.1, PI1)</td><td data-label="What is in place">Releases are built by GitHub Actions from tagged source, never on a personal machine. Their checksums can be signed with a key kept off GitHub, which the desktop app checks before it mentions a new version.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Code signing for Windows and macOS, build provenance attestations and an SBOM</td></tr>
         <tr><td>Logical access (CC6.1–CC6.3)</td><td data-label="What is in place">One maintainer with write access to the repository and hosting.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Documented, evidenced enforcement of two-factor authentication and a quarterly access review</td></tr>
         <tr><td>Website security (CC6.6)</td><td data-label="What is in place">Static site, no server code, no forms. Content-Security-Policy, HSTS, frame and permission restrictions; no third-party scripts or fonts.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">—</td></tr>
         <tr><td>Availability (A1)</td><td data-label="What is in place">The app works fully offline, so an outage on our side cannot lock you out of your list. Optional timed backups to a folder you choose.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">—</td></tr>
@@ -487,7 +494,7 @@ footer a:hover { color: var(--ink); }
     <ul>
       <li><strong>Sync</strong> only talks to devices on your own network that know your pairing code. The key is derived from the code with PBKDF2, and every message is encrypted and authenticated with ChaCha20-Poly1305. Pick a long code and treat it like a password.</li>
       <li><strong>Cloud sync</strong> encrypts the whole file on your device before upload, with a key derived from your passphrase (PBKDF2-SHA256, 600,000 rounds, random salt) and ChaCha20-Poly1305, which also detects any tampering. A device with the wrong passphrase refuses the file and never overwrites it. Dropbox sign-in uses OAuth with PKCE and an app-folder-only permission, so Dolisty cannot see the rest of your Dropbox and holds no Dropbox password. Pick a long passphrase: anyone who has both your file and your passphrase can read your tasks.</li>
-      <li><strong>Your data file</strong> is as safe as your device. Use your operating system's disk encryption (BitLocker, FileVault, LUKS) and a screen lock. Backups you save are not encrypted by Dolisty.</li>
+      <li><strong>Your data file</strong> is as safe as your device. Use your operating system's disk encryption (BitLocker, FileVault, LUKS) and a screen lock. Passwords and other sign-ins in it are encrypted with a key kept in Windows Credential Manager, the macOS Keychain or the Linux keyring. Timed backups never contain sign-ins, and can be encrypted with a password. Files you export by hand are not encrypted by Dolisty.</li>
       <li><strong>The assistant</strong> reaches only the Ollama address you set. Keep Ollama on your own computer or network; anything you send to someone else's server is visible to them.</li>
       <li><strong>This website</strong> is static, sends strict security headers, and loads nothing from third parties except the GitHub API call that finds the latest release.</li>
     </ul>

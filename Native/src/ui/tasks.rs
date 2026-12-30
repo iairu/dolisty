@@ -5,7 +5,7 @@ use super::app::{Action, App, Dialog, Export, Layout, Mode, Prompt, TaskDrag};
 use super::theme;
 use super::widgets;
 use crate::core::model::Task;
-use crate::core::ops::{self, AddContext, Group, GroupBy, SortBy, Target, View};
+use crate::core::ops::{self, AddContext, Group, GroupBy, Index, SortBy, Target, View};
 use crate::core::{parser, recurrence, store};
 use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
@@ -59,12 +59,8 @@ pub(crate) struct Row {
 }
 
 impl App {
-    pub(crate) fn row_for(&self, t: &Task) -> Row {
-        self.row_of(t, 0)
-    }
-
-    fn row_of(&self, t: &Task, depth: usize) -> Row {
-        let progress = self.data.subtask_progress(&t.id);
+    pub(crate) fn row_of(&self, t: &Task, depth: usize, index: &Index) -> Row {
+        let progress = index.subtask_progress(&t.id);
         Row {
             id: t.id.clone(),
             title: t.display_title().to_string(),
@@ -100,8 +96,7 @@ impl App {
                 .and_then(|id| self.data.project(id))
                 .and_then(|pr| theme::parse_hex(&pr.color)),
             cancelled: t.cancelled,
-            blocked_by: self
-                .data
+            blocked_by: index
                 .blockers(t)
                 .iter()
                 .map(|b| b.display_title().to_string())
@@ -227,24 +222,29 @@ impl App {
         self.set_colour_by_priority(pick);
     }
 
-    pub(crate) fn rows_under_public(&self, id: &str, out: &mut Vec<Row>) {
-        self.rows_under(id, 0, out);
+    /// The rows of some tasks and of what is unfolded below them.
+    pub(crate) fn rows_of(&self, ids: &[String], index: &Index) -> Vec<Row> {
+        let mut rows = Vec::new();
+        for id in ids {
+            self.rows_under(id, 0, index, &mut rows);
+        }
+        rows
     }
 
     /// A task and, unless folded, its subtasks below it.
-    fn rows_under(&self, id: &str, depth: usize, out: &mut Vec<Row>) {
-        let Some(task) = self.data.task(id) else {
+    fn rows_under(&self, id: &str, depth: usize, index: &Index, out: &mut Vec<Row>) {
+        let Some(task) = index.task(id) else {
             return;
         };
-        out.push(self.row_of(task, depth));
+        out.push(self.row_of(task, depth, index));
         if task.collapsed || depth > 12 {
             return;
         }
-        for child in self.data.children(id) {
+        for child in index.children(id) {
             if child.is_checked && !self.show_completed() {
                 continue;
             }
-            self.rows_under(&child.id, depth + 1, out);
+            self.rows_under(&child.id, depth + 1, index, out);
         }
     }
 
@@ -1105,6 +1105,11 @@ impl App {
             self.show_completed(),
         );
         let empty = groups.iter().all(|g| g.task_ids.is_empty());
+        let rows: Vec<Vec<Row>> = {
+            let index = self.data.index();
+            let rows = |g: &Group| self.rows_of(&g.task_ids, &index);
+            groups.iter().map(rows).collect()
+        };
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .id_salt("task-list")
@@ -1113,18 +1118,14 @@ impl App {
                 if empty {
                     self.empty_state(ui);
                 }
-                for group in &groups {
+                for (group, rows) in groups.iter().zip(&rows) {
                     if group.task_ids.is_empty()
                         && !matches!(group.target, Target::Section(Some(_)))
                     {
                         continue;
                     }
                     self.group_header(ui, group);
-                    let mut rows = Vec::new();
-                    for id in &group.task_ids {
-                        self.rows_under(id, 0, &mut rows);
-                    }
-                    for row in &rows {
+                    for row in rows {
                         self.task_row(ui, row, true);
                     }
                 }
@@ -1538,6 +1539,12 @@ impl App {
             }
             groups.sort_by(|a, b| a.key.cmp(&b.key));
         }
+        let rows: Vec<Vec<Row>> = {
+            let index = self.data.index();
+            let row = |id: &String| Some(self.row_of(index.task(id)?, 0, &index));
+            let rows = |g: &Group| g.task_ids.iter().filter_map(row).collect();
+            groups.iter().map(rows).collect()
+        };
         let height = ui.available_height();
         let side = if self.narrow() { 12.0 } else { 20.0 };
         // A narrow window shows one column at a time; scroll sideways for the rest.
@@ -1548,7 +1555,7 @@ impl App {
             .show(ui, |ui| {
                 ui.horizontal_top(|ui| {
                     ui.add_space(side);
-                    for group in &groups {
+                    for (group, rows) in groups.iter().zip(&rows) {
                         let column = egui::Frame::new()
                             .fill(p.sidebar)
                             .corner_radius(CornerRadius::same(10))
@@ -1583,12 +1590,8 @@ impl App {
                                         .max_height(height - 110.0)
                                         .show(ui, |ui| {
                                             ui.spacing_mut().item_spacing.y = 6.0;
-                                            for id in &group.task_ids {
-                                                if let Some(row) =
-                                                    self.data.task(id).map(|t| self.row_of(t, 0))
-                                                {
-                                                    self.card(ui, &row);
-                                                }
+                                            for row in rows {
+                                                self.card(ui, row);
                                             }
                                         });
                                     ui.add_space(4.0);
@@ -1789,17 +1792,18 @@ impl App {
         } else {
             self.data.tasks.iter().collect()
         };
+        let index = self.data.index();
         for t in tasks {
             let Some(due) = t.due_date else { continue };
             if t.is_checked && !self.show_completed() {
                 continue;
             }
             if due >= from && due <= to {
-                out.entry(due).or_default().push((self.row_of(t, 0), false));
+                out.entry(due).or_default().push((self.row_of(t, 0, &index), false));
             }
             if !t.is_checked {
                 for date in recurrence::occurrences(t, from, to) {
-                    out.entry(date).or_default().push((self.row_of(t, 0), true));
+                    out.entry(date).or_default().push((self.row_of(t, 0, &index), true));
                 }
             }
         }
@@ -1817,7 +1821,7 @@ impl App {
                 };
                 while day <= last && day <= to {
                     if day >= from {
-                        let mut row = self.row_of(&Task::new(&e.title), 0);
+                        let mut row = self.row_of(&Task::new(&e.title), 0, &index);
                         row.id = format!("event:{}", e.id);
                         row.project = e.source.clone();
                         if !e.all_day {

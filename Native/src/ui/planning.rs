@@ -266,7 +266,7 @@ impl App {
         let plan_project = plan_task.as_ref().map(project_of);
         match &mut self.dialog {
             Dialog::Filter { id, name, query } => {
-                let response = egui::Modal::new(Id::unique("filter-editor")).show(ctx, |ui| {
+                let response = super::widgets::dialog(ctx, Id::unique("filter-editor"), |ui| {
                     ui.set_width(width);
                     ui.label(
                         egui::RichText::new(if id.is_some() { t("Edit filter") } else { t("New filter") })
@@ -340,7 +340,7 @@ impl App {
             }
             Dialog::PlanDay { ids, at, planned } => {
                 let total = ids.len();
-                let response = egui::Modal::new(Id::unique("plan-day")).show(ctx, |ui| {
+                let response = super::widgets::dialog(ctx, Id::unique("plan-day"), |ui| {
                     ui.set_width(width);
                     ui.horizontal(|ui| {
                         ui.label(egui::RichText::new(t("Plan my day")).font(theme::display(18.0)));
@@ -512,6 +512,12 @@ impl App {
                 )
             }
         };
+        let rows = {
+            let index = self.data.index();
+            let row = |id: &String| Some(self.row_of(index.task(id)?, 0, &index));
+            let rows = |ids: &Vec<String>| ids.iter().filter_map(row).collect::<Vec<_>>();
+            [0, 1, 2, 3].map(|i| rows(&boxes[i]))
+        };
         for i in 0..4 {
             let rect = cell(i);
             let response = ui.interact(rect, Id::unique(("matrix-box", i)), Sense::hover());
@@ -565,11 +571,8 @@ impl App {
                             );
                         });
                     }
-                    for id in &boxes[i] {
-                        if let Some(t) = self.data.task(id) {
-                            let row = self.row_for(t);
-                            self.task_row(ui, &row, true);
-                        }
+                    for row in &rows[i] {
+                        self.task_row(ui, row, true);
                     }
                 });
             if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {

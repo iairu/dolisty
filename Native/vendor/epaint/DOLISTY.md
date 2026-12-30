@@ -1,6 +1,6 @@
-# Vendored epaint 0.38.0 (Dolisty patch)
+# Vendored epaint 0.38.1 (Dolisty patch)
 
-This is `epaint` 0.38.0 from crates.io with a small patch for right-to-left text.
+This is `epaint` 0.38.1 from crates.io with a small patch for right-to-left text.
 It is wired in through `[patch.crates-io]` in `Native/Cargo.toml`.
 
 Stock epaint shapes each run with harfrust but places runs left to right in
@@ -21,3 +21,11 @@ Changes:
 
 To upgrade egui, copy the new epaint release over this folder and re-apply the
 three changes above (`git diff` against the pristine crate shows them).
+
+Two more changes, for fonts (0.9.2):
+
+- `src/image.rs`: `FontColorTransferFunction::Threshold`, letters without grey
+  edges, for Settings > Appearance > Smooth font > Off.
+- `src/text/family.rs`, `src/text/font_face.rs`: characters that are emoji by
+  themselves take a font with colour glyphs over an earlier one without, and
+  ask the font providers for one.

@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ru/docs/integrations/google-calendar#page","url":"https://dolisty.app/ru/docs/integrations/google-calendar","name":"Синхронизация с Google Календарём и CalDAV","headline":"Синхронизация с Google Календарём и CalDAV","description":"Двусторонняя синхронизация любого вида календаря Dolisty с Google Календарём, iCloud, Fastmail или Nextcloud, включая задачи со временем, без платного API.","inLanguage":"ru","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ru/docs/integrations/google-calendar#page","url":"https://dolisty.app/ru/docs/integrations/google-calendar","name":"Синхронизация с Google Календарём и CalDAV","headline":"Синхронизация с Google Календарём и CalDAV","description":"Двусторонняя синхронизация любого вида календаря Dolisty с Google Календарём, iCloud, Fastmail или Nextcloud, включая задачи со временем, без платного API.","inLanguage":"ru","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Документация","item":"https://dolisty.app/ru/docs"},{"@type":"ListItem","position":3,"name":"Интеграции","item":"https://dolisty.app/ru/docs/integrations"},{"@type":"ListItem","position":4,"name":"Синхронизация с Google Календарём","item":"https://dolisty.app/ru/docs/integrations/google-calendar"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Синхронизация с Google Календарём платная?","acceptedAnswer":{"@type":"Answer","text":"Нет. Dolisty использует доступ по CalDAV, который есть у любого аккаунта Google, с паролем приложения, а не платный Calendar API Google, и между ними нет сервера Dolisty."}},{"@type":"Question","name":"Зачем Dolisty пароль приложения, а не мой пароль Google?","acceptedAnswer":{"@type":"Answer","text":"Google не позволяет приложениям входить в календари с вашим обычным паролем. Пароль приложения работает только для этого, его можно в любой момент отозвать на myaccount.google.com/apppasswords, и он хранится на вашем компьютере (и в зашифрованном файле облачной синхронизации, если вы ею пользуетесь)."}},{"@type":"Question","name":"Можно ли синхронизировать на телефоне?","acceptedAnswer":{"@type":"Answer","text":"Синхронизация календаря работает в приложении для компьютера. Синхронизированные события видны в Google Календаре на телефоне, как любые другие, а ваши задачи попадают в приложение Dolisty для телефона через собственную синхронизацию Dolisty."}}]}</script>
 </head>
@@ -143,7 +143,7 @@
 </div>
 </div>
 
-<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Начните с вида календаря</h2>
+<h2 id="section"><a class="anchor" href="#section" aria-hidden="true" tabindex="-1">#</a>Начните с вида календаря</h2>
 <ol class="steps">
 <li>Откройте список, который хотите видеть в календаре, например <span class="path">Предстоящие</span>, проект, метку или сохранённый фильтр, и переключите его на <a href="/ru/docs/views/calendar">вид календаря</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
 <li>Нажмите <span class="path">Синхронизировать…</span> справа на панели календаря и выберите <span class="path">Синхронизировать с Google Календарём…</span> или <span class="path">Синхронизировать с iCloud, Fastmail, Nextcloud или CalDAV…</span>.</li>
@@ -151,7 +151,7 @@
 </ol>
 <p>Когда вид синхронизируется, на его кнопке написано <span class="path">Синхронизировано · N</span>. Можно также начать в разделе <span class="path">Настройки → Синхронизация календаря</span> и выбрать вид там: «Все задачи», «Предстоящие», «Сегодня», «Входящие», «Когда-нибудь», любой проект, любой сохранённый фильтр или любую метку.</p>
 
-<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Подключение Google Календаря</h2>
+<h2 id="google"><a class="anchor" href="#google" aria-hidden="true" tabindex="-1">#</a>Подключение Google Календаря</h2>
 <p>Google пускает календарные приложения по <em>паролю приложения</em> — отдельному паролю только для Dolisty, который можно отозвать в любой момент. Это бесплатно и не требует проекта Google Cloud.</p>
 <ol class="steps">
 <li>Включите двухэтапную аутентификацию в аккаунте Google, если она ещё не включена. Затем нажмите <span class="path">Создать пароль приложения</span> в Dolisty — откроется <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a> — и создайте пароль с именем Dolisty.</li>
@@ -163,10 +163,10 @@
 <p>Чтобы синхронизировать сразу несколько проектов, каждый со своим календарём Google, воспользуйтесь разделом <span class="path">Проекты и их календари Google</span>: отметьте проекты, выберите календарь для каждого и нажмите <span class="path">Начать синхронизацию отмеченных проектов</span>. <span class="path">Новый проект для:</span> создаёт проект Dolisty для календаря Google, у которого его ещё нет.</p>
 <div class="callout warn"><p><b>Полезно знать.</b> В календарях Google хранятся только события, без дел. Новые календари Google сначала нужно создать в самом Google Календаре. Рабочие и учебные аккаунты часто запрещают пароли приложений; обратитесь к администратору или используйте <a href="/ru/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">живой файл .ics</a>. Если Google когда-нибудь отклонит подключение, Dolisty сообщит об этом и предложит живой файл.</p></div>
 
-<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud и другие серверы CalDAV</h2>
+<h2 id="icloud-fastmail-nextcloud-caldav"><a class="anchor" href="#icloud-fastmail-nextcloud-caldav" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud и другие серверы CalDAV</h2>
 <p>Выберите сервис в поле <span class="path">Синхронизировать с</span>, войдите с именем аккаунта и паролем приложения (iCloud и Fastmail создают его в настройках аккаунта; Nextcloud — в разделе <span class="path">Настройки → Безопасность</span>), нажмите <span class="path">Найти календари</span>, выберите календарь и нажмите <span class="path">Включить синхронизацию календаря</span>. Для варианта <span class="path">Другой CalDAV</span> нужно ещё указать адрес сервера.</p>
 
-<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Что синхронизируется</h2>
+<h2 id="section-2"><a class="anchor" href="#section-2" aria-hidden="true" tabindex="-1">#</a>Что синхронизируется</h2>
 <ul>
 <li>Задачи синхронизированного вида — и ничего больше.</li>
 <li>Название, заметки, дата и время, длительность, приоритет, метки (как категории) и повторы.</li>
@@ -175,14 +175,14 @@
 </ul>
 <p>Dolisty проверяет изменения каждые 60 секунд и отправляет ваши правки примерно через 3 секунды после того, как вы их сделали. У каждой синхронизации есть кнопки <span class="path">Синхронизировать сейчас</span> и <span class="path">Стоп</span>. После остановки календарь остаётся как есть.</p>
 
-<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>События как задачи</h2>
+<h2 id="section-3"><a class="anchor" href="#section-3" aria-hidden="true" tabindex="-1">#</a>События как задачи</h2>
 <p><span class="path">Настройки → Синхронизация календаря → События календаря</span> определяет, что происходит с событиями, созданными в другом приложении:</p>
 <ul>
 <li><b>Показывать рядом с задачами</b> (по умолчанию): они показываются серым в видах календаря Dolisty, как <a href="/ru/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">календари, на которые вы подписаны</a>.</li>
 <li><b>Каждое событие — задача</b>: каждое событие в синхронизированном календаре становится задачей, а каждая задача с датой — событием (на весь день, если у неё нет времени). Отметка о выполнении задачи сохраняет её событие.</li>
 </ul>
 
-<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Вопросы</h2>
+<h2 id="section-4"><a class="anchor" href="#section-4" aria-hidden="true" tabindex="-1">#</a>Вопросы</h2>
 <details class="faq"><summary>Синхронизация с Google Календарём платная?</summary>
 <p>Нет. Dolisty использует доступ по CalDAV, который есть у любого аккаунта Google, с паролем приложения, а не платный Calendar API Google, и между ними нет сервера Dolisty.</p></details>
 <details class="faq"><summary>Зачем Dolisty пароль приложения, а не мой пароль Google?</summary>
@@ -192,7 +192,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Обновлено 2026-12-11</span>
+        <span>Обновлено 2026-12-12</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/ru/integrations/google-calendar.html">Изменить эту страницу на GitHub</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Что-то не так или чего-то не хватает? Сообщите нам</a>
       </div>
@@ -204,7 +204,7 @@
   </main>
   <aside class="toc" aria-label="На этой странице">
     <p class="toc__title">На этой странице</p>
-    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Начните с вида календаря</a></li><li class="l2"><a href="#connect-google-calendar">Подключение Google Календаря</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud и другие серверы CalDAV</a></li><li class="l2"><a href="#what-syncs">Что синхронизируется</a></li><li class="l2"><a href="#events-as-tasks">События как задачи</a></li><li class="l2"><a href="#questions">Вопросы</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#section">Начните с вида календаря</a></li><li class="l2"><a href="#google">Подключение Google Календаря</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-caldav">iCloud, Fastmail, Nextcloud и другие серверы CalDAV</a></li><li class="l2"><a href="#section-2">Что синхронизируется</a></li><li class="l2"><a href="#section-3">События как задачи</a></li><li class="l2"><a href="#section-4">Вопросы</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="По запросу «{q}» ничего не найдено. Попробуйте другое слово или &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;спросите на GitHub&lt;/a&gt;.">

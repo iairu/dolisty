@@ -155,8 +155,7 @@ describe('Sidebar', () => {
         await new Promise(resolve => setTimeout(resolve, 10));
 
         // Verify inbox is highlighted
-        const inboxItem = document.querySelector('li[role="button"]:has(.label:contains("Inbox"))') || 
-                          Array.from(document.querySelectorAll('li')).find(li => li.textContent?.includes('Inbox'));
+        const inboxItem = Array.from(document.querySelectorAll('li')).find(li => li.textContent?.includes('Inbox'));
         expect(inboxItem).toHaveClass('active');
 
         // Step 2: Navigate to karma page
@@ -176,8 +175,7 @@ describe('Sidebar', () => {
         expect(inboxItem).not.toHaveClass('active');
 
         // Verify karma button IS highlighted
-        const karmaButton = document.querySelector('button.settings-btn:has(span:contains("✨ Karma & Activity"))') ||
-                           Array.from(document.querySelectorAll('button.settings-btn')).find(btn => btn.textContent?.includes('Karma'));
+        const karmaButton = Array.from(document.querySelectorAll('button.settings-btn')).find(btn => btn.textContent?.includes('Karma'));
         expect(karmaButton).toHaveClass('active');
     });
 

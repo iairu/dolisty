@@ -15,13 +15,17 @@ impl Store {
     /// nobody is told when that does not work; steps that no longer fit the
     /// passcode or the data must not stay behind, though.
     pub fn save_history(&self, history: &History, data: &AppData) {
-        let steps = history.save(data);
+        self.write_history(&history.save(data));
+    }
+
+    /// The same with the steps from [`History::save`]. No steps: no file.
+    pub(crate) fn write_history(&self, steps: &[u8]) {
         if steps.is_empty() {
             return self.remove_history();
         }
         let bytes = match self.key() {
-            Some(key) => key.seal(&steps),
-            None => steps,
+            Some(key) => key.seal(steps),
+            None => steps.to_vec(),
         };
         if self.write_undo(&bytes).is_err() {
             self.remove_history();

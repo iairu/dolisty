@@ -24,6 +24,8 @@ pub mod recurrence;
 pub mod review;
 #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 pub mod safe_write;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod saving;
 pub mod secrets;
 pub mod share;
 pub mod stats;

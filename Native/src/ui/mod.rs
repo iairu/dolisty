@@ -17,7 +17,11 @@ pub mod connect;
 pub mod demo;
 pub mod commands;
 mod detail;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod backups;
 mod flow;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod fontlist;
 #[cfg(not(target_arch = "wasm32"))]
 mod going_back;
 mod integrations;
@@ -28,11 +32,14 @@ mod more;
 mod motion;
 mod notify;
 mod pages;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod place;
 pub mod palette;
 mod places;
 mod planning;
 pub mod preview;
 mod profiles;
+mod reports;
 pub mod reminder;
 mod review;
 mod setup;
@@ -40,6 +47,8 @@ pub mod share;
 pub mod settings_search;
 mod shortcut_editor;
 mod sidebar;
+#[cfg(not(target_arch = "wasm32"))]
+mod speed;
 mod syncing;
 mod tasks;
 mod trash;
@@ -47,8 +56,10 @@ pub mod vault;
 #[cfg(not(target_arch = "wasm32"))]
 mod terminal;
 pub mod theme;
+pub mod updates;
 pub mod webhooks;
 pub mod widgets;
+pub mod zoom;
 
 pub use app::{App, Page};
 
@@ -101,13 +112,64 @@ pub struct Window {
     shot_done: Arc<AtomicBool>,
     hotkeys: Option<crate::hotkey::Hotkeys>,
     quitting: bool,
+    /// Where the window is, for the next start.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub place: Option<place::Keeper>,
     /// Input for egui from the Mac's Edit menu, handed over next frame.
     inject: Vec<egui::Event>,
     /// The check of everyday clicks in the real window (`DOLISTY_FLOW`).
     flow: Option<flow::Flow>,
+    /// The speed test (`DOLISTY_SPEED`).
+    #[cfg(not(target_arch = "wasm32"))]
+    speed: Option<speed::Speed>,
     /// `dolisty:add` links handed over by a second Dolisty (see `crate::links`).
     #[cfg(all(unix, not(target_arch = "wasm32")))]
     links: Option<crate::links::Inbox>,
+    /// Ctrl+C and the like (see `crate::interrupt`).
+    #[cfg(all(unix, not(target_arch = "wasm32")))]
+    interrupt: Option<crate::interrupt::Interrupt>,
+    /// Closed by the window's own doing, so the program goes on after it.
+    #[cfg(not(target_arch = "wasm32"))]
+    closing: bool,
+    #[cfg(not(target_arch = "wasm32"))]
+    left: Option<Left>,
+    /// How this Dolisty was started. Without it (demo data, screenshots,
+    /// tests) it does not open again by itself.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub launch: Option<crate::relaunch::Launch>,
+    #[cfg(not(target_arch = "wasm32"))]
+    watch: Watch,
+}
+
+/// Where a closed window leaves its app, for [`finish`] to save the last
+/// changes with nothing on the screen any more.
+#[cfg(not(target_arch = "wasm32"))]
+pub type Left = std::rc::Rc<std::cell::RefCell<Option<Leaving>>>;
+
+/// An app without its window, and the sign that it is still saving.
+#[cfg(not(target_arch = "wasm32"))]
+pub struct Leaving {
+    app: App,
+    _closing: Option<crate::core::saving::Closing>,
+}
+
+/// After the window is gone: send what waits and save the last changes.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn finish(left: &Left) {
+    if let Some(mut leaving) = left.borrow_mut().take() {
+        leaving.app.shutdown();
+    }
+}
+
+/// For crashes: whether the start went well, and where the window is.
+#[cfg(not(target_arch = "wasm32"))]
+#[derive(Default)]
+struct Watch {
+    started: bool,
+    kept: Option<crate::relaunch::Place>,
+    looked: Option<std::time::Instant>,
+    /// `DOLISTY_CRASH=how:seconds`, to try what happens after a crash.
+    on_purpose: Option<(String, u64)>,
 }
 
 impl Window {
@@ -119,11 +181,83 @@ impl Window {
             shot_done: Default::default(),
             hotkeys: None,
             quitting: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            place: None,
             inject: Vec::new(),
             flow: flow::Flow::from_env(),
+            #[cfg(not(target_arch = "wasm32"))]
+            speed: speed::Speed::from_env(),
             #[cfg(all(unix, not(target_arch = "wasm32")))]
             links: None,
+            #[cfg(all(unix, not(target_arch = "wasm32")))]
+            interrupt: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            closing: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            left: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            launch: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            watch: Watch::default(),
         }
+    }
+
+    /// Leave the app here when the window closes, for [`finish`].
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn leaving_to(mut self, left: Left) -> Window {
+        self.left = Some(left);
+        self
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl Window {
+    /// Be ready for a crash: note that the start went well, and where the
+    /// window is, so that the next Dolisty shows the same page.
+    fn watch(&mut self, ctx: &egui::Context) {
+        use std::time::Duration;
+        if self.launch.is_none() {
+            return;
+        }
+        if !self.watch.started {
+            if crate::relaunch::uptime() < crate::relaunch::STARTED_WELL {
+                ctx.request_repaint_after(Duration::from_secs(1));
+            } else {
+                self.watch.started = true;
+                crate::relaunch::started();
+            }
+        }
+        let second = Duration::from_secs(1);
+        if self.watch.looked.is_none_or(|at| at.elapsed() >= second) {
+            self.watch.looked = Some(std::time::Instant::now());
+            let place = self.app.place();
+            if self.watch.kept.as_ref() != Some(&place) {
+                crate::relaunch::keep_place(&place);
+                self.watch.kept = Some(place);
+            }
+        }
+        let due = |(_, after): &mut (String, u64)| crate::relaunch::uptime().as_secs() >= *after;
+        if let Some((how, _)) = self.watch.on_purpose.take_if(due) {
+            match how.as_str() {
+                "graphics" => {
+                    eframe::graphics::set_lost();
+                    ctx.request_repaint();
+                }
+                "page" => self.app.break_page(),
+                how => crate::crash::on_purpose(how),
+            }
+        }
+        if self.watch.on_purpose.is_some() {
+            ctx.request_repaint_after(second);
+        }
+    }
+
+    /// Try what happens after a crash: `DOLISTY_CRASH=memory:8` crashes
+    /// after 8 seconds (`memory`, `abort`, `panic`, `page`, `freeze`,
+    /// `graphics`). Not in a Dolisty that followed a crash.
+    pub fn crash_on_purpose(&mut self, asked: &str) {
+        let (how, after) = asked.split_once(':').unwrap_or((asked, "8"));
+        self.watch.on_purpose = Some((how.into(), after.parse().unwrap_or(8)));
     }
 }
 
@@ -145,6 +279,16 @@ impl Window {
             let links = inbox.take();
             if !links.is_empty() {
                 self.take_links(ctx, links);
+            }
+        }
+        #[cfg(all(unix, not(target_arch = "wasm32")))]
+        if !demo {
+            let interrupt = self
+                .interrupt
+                .get_or_insert_with(|| crate::interrupt::Interrupt::listen(ctx.clone()));
+            if interrupt.asked() && !self.quitting {
+                self.quitting = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             }
         }
         // On a Mac: `dolisty:` links, emails opened with Dolisty and text
@@ -176,6 +320,10 @@ impl Window {
         if !demo {
             hotkeys.set(&self.app.data.settings.global_hotkey);
             hotkeys.keep_tray(self.app.data.settings.close_to_tray);
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if crate::relaunch::asked().is_some() {
+            self.quitting = true;
         }
         let tray = hotkeys.has_tray();
         for event in hotkeys.events() {
@@ -324,20 +472,58 @@ impl eframe::App for Window {
         if let Some(flow) = &mut self.flow {
             flow.input(ctx, &mut self.app, raw_input);
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(speed) = &mut self.speed {
+            speed.input(ctx, &mut self.app, raw_input);
+        }
     }
 
     /// Before each frame, and also while the window is minimized or covered,
     /// when `ui` is not called: whatever must not wait for the window to be
     /// seen again belongs here, and nothing that draws.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        #[cfg(not(target_arch = "wasm32"))]
+        crate::freeze::frame_begins();
+        let _doing = crate::crash::doing(&"Window");
         self.desktop(ctx);
         self.app.background(ctx);
         self.window_commands(ctx);
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            self.closing = ctx.input(|i| i.viewport().close_requested()) && !self.app.hidden;
+            self.watch(ctx);
+            crate::freeze::frame_ends();
+        }
     }
 
     fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
+        #[cfg(not(target_arch = "wasm32"))]
+        crate::freeze::frame_begins();
+        let _doing = crate::crash::doing(&"Window");
         let ctx = ui.ctx().clone();
+        #[cfg(target_os = "macos")]
+        if crate::mac::title::pressed() {
+            // egui did not see the press: give it a click there.
+            let pos = egui::pos2(ctx.content_rect().center().x, 4.0);
+            self.inject.push(egui::Event::PointerMoved(pos));
+            for pressed in [true, false] {
+                self.inject.push(egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: Default::default(),
+                });
+            }
+        }
+        #[cfg(windows)]
+        if self.frames == 30 && self.screenshot.is_none() {
+            self.app.tell_stretched();
+        }
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(place) = self.place.as_mut().filter(|_| !self.app.hidden) {
+            place.tick(&ctx);
+        }
         // Emails, exports and lists dropped on the window.
         let dropped = capture::dropped_files(&ctx);
         if !dropped.is_empty() && self.screenshot.is_none() {
@@ -357,6 +543,10 @@ impl eframe::App for Window {
         }
         if let Some(flow) = &mut self.flow {
             flow.after_frame(&ctx, &mut self.app);
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(speed) = &mut self.speed {
+            speed.after_frame(&ctx, &self.app, frame.info().cpu_usage);
         }
         self.frames += 1;
         if let Some(path) = self.screenshot.clone() {
@@ -380,6 +570,8 @@ impl eframe::App for Window {
                 ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             }
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        crate::freeze::frame_ends();
     }
 
     fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
@@ -387,12 +579,60 @@ impl eframe::App for Window {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(place) = &mut self.place {
+            place.keep();
+        }
+        #[cfg(target_arch = "wasm32")]
         self.app.shutdown();
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            // Before the window goes: a Dolisty started from now on waits
+            // for the last changes instead of handing its links to this one.
+            let closing = self
+                .app
+                .store
+                .as_ref()
+                .and_then(|s| crate::core::saving::Closing::begin(&s.dir));
+            #[cfg(unix)]
+            if let Some(links) = self.links.take() {
+                for link in links.close() {
+                    self.app.capture_link(&link);
+                }
+            }
+            let place = self.app.place();
+            if let Some(left) = self.left.as_ref().filter(|_| self.closing) {
+                let empty = App::new(Default::default(), None);
+                *left.borrow_mut() = Some(Leaving {
+                    app: std::mem::replace(&mut self.app, empty),
+                    _closing: closing,
+                });
+            } else {
+                // The driver was reset, or the system ends the program
+                // itself (a Mac shutting down): there is no later.
+                self.app.shutdown();
+                drop(closing);
+            }
+            if let Some(launch) = &self.launch {
+                use crate::relaunch::{self, Why};
+                relaunch::started();
+                let why = if eframe::graphics::lost() {
+                    Some(Why::Graphics)
+                } else {
+                    relaunch::asked()
+                };
+                // The next one waits until this one has saved and ended.
+                if let Some(why) = why {
+                    relaunch::keep_place(&place);
+                    relaunch::again(launch, why);
+                }
+            }
+        }
     }
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings`, `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
+/// `history`, `tags`, `settings`, `restore` (a backup), `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
 /// `focus`, `setup` (the first start's window), `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 pub fn open_page(app: &mut App, page: &str) {
@@ -415,6 +655,8 @@ pub fn open_page(app: &mut App, page: &str) {
         "shortcuts" => app.dialog = crate::ui::app::Dialog::Cheatsheet,
         "reminder" => app.test_reminder(),
         "setup" => app.start_setup(),
+        #[cfg(not(target_arch = "wasm32"))]
+        "restore" => app.open_restore(None),
         "matrix" => {
             app.view = crate::core::ops::View::Upcoming;
             app.mode = crate::ui::app::Mode::Matrix;

@@ -110,16 +110,37 @@ pub(crate) fn language_choice(ui: &mut Ui, s: &mut Settings) {
         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
 }
 
-pub(crate) fn text_size_choice(ui: &mut Ui, s: &mut Settings) {
+pub(crate) fn zoom_choice(ui: &mut Ui, s: &mut Settings) {
+    let now = super::zoom::percent(s);
+    let mut zoom = now;
     ui.horizontal(|ui| {
-        for (id, label) in [
-            ("small", t("Small")),
-            ("medium", t("Medium")),
-            ("large", t("Large")),
-        ] {
-            ui.selectable_value(&mut s.font_size, id.to_string(), label);
+        let step = |ui: &mut Ui, on: bool, sign: &str, label: &str, keys| {
+            let button = ui
+                .add_enabled(on, egui::Button::new(sign))
+                .on_hover_text(crate::i18n::keys(keys));
+            button.widget_info(|| WidgetInfo::labeled(Role::Button, on, label));
+            button.clicked()
+        };
+        if step(ui, now > super::zoom::MIN, "−", t("Zoom out"), "Ctrl+-") {
+            zoom = super::zoom::stepped(now, -1);
+        }
+        egui::ComboBox::from_id_salt("zoom")
+            .selected_text(format!("{now}%"))
+            .width(84.0)
+            .show_ui(ui, |ui| {
+                for n in [50, 75, 90, 100, 110, 125, 150, 175, 200, 250, 300] {
+                    ui.selectable_value(&mut zoom, n, format!("{n}%"));
+                }
+            })
+            .response
+            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Interface zoom")));
+        if step(ui, now < super::zoom::MAX, "+", t("Zoom in"), "Ctrl++") {
+            zoom = super::zoom::stepped(now, 1);
         }
     });
+    if zoom != now {
+        s.interface_zoom = zoom;
+    }
 }
 
 /// Where Settings should scroll to next: the text of a section heading.
@@ -798,6 +819,10 @@ impl App {
         let p = self.pal;
         let before = self.data.settings.clone();
         let mut test_reminder = false;
+        #[cfg(not(target_arch = "wasm32"))]
+        let mut pick_font = false;
+        #[cfg(not(target_arch = "wasm32"))]
+        let mut open_reports = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
         settings_search::forget_old(ui.ctx());
@@ -885,8 +910,26 @@ impl App {
                         }
                         ui.end_row();
                     }
-                    ui.label(t("Text size")).named("Text size");
-                    text_size_choice(ui, s);
+                    ui.label(t("Interface zoom")).named("Interface zoom");
+                    zoom_choice(ui, s);
+                    ui.end_row();
+                    #[cfg(not(target_arch = "wasm32"))]
+                    {
+                        ui.label(t("Font")).named("Font");
+                        pick_font = super::fontlist::font_button(ui, &s.interface_font);
+                        ui.end_row();
+                    }
+                    ui.label(t("Smooth font")).named("Smooth font");
+                    ui.horizontal(|ui| {
+                        for (id, label, hint) in [
+                            ("system", t("As the system"), t("As this computer draws its own text")),
+                            ("on", t("On"), t("Smooth letters with their stems on whole pixels")),
+                            ("off", t("Off"), t("Letters without grey edges")),
+                        ] {
+                            ui.selectable_value(&mut s.smooth_font, id.to_string(), label)
+                                .on_hover_text(hint);
+                        }
+                    });
                     ui.end_row();
                     ui.label(t("Layout"));
                     ui.vertical(|ui| {
@@ -1070,48 +1113,9 @@ impl App {
                 });
 
             self.settings_profiles(ui);
-            let s = &mut self.data.settings;
 
-            if !crate::WEB {
-                heading(ui, t("Auto export"));
-                ui.checkbox(
-                    &mut s.auto_export.enabled,
-                    t("Write a backup file on a timer"),
-                )
-                .named("Write a backup file on a timer");
-            }
-            if s.auto_export.enabled && !crate::WEB {
-                ui.horizontal(|ui| {
-                    ui.label(t("Every"));
-                    ui.add(
-                        egui::DragValue::new(&mut s.auto_export.interval_minutes)
-                            .range(1..=1440)
-                            .suffix(t(" min")),
-                    );
-                    ui.checkbox(&mut s.auto_export.on_exit, t("and when Dolisty closes"));
-                });
-                ui.horizontal(|ui| {
-                    ui.label(if s.auto_export.folder.is_empty() {
-                        t("No folder chosen").to_string()
-                    } else {
-                        s.auto_export.folder.clone()
-                    });
-                    #[cfg(not(target_arch = "wasm32"))]
-                    if ui.button(t("Choose folder…")).clicked() {
-                        if let Some(folder) = rfd::FileDialog::new().pick_folder() {
-                            s.auto_export.folder = folder.display().to_string();
-                        }
-                    }
-                });
-                if s.auto_export.folder.is_empty() {
-                    ui.label(
-                        egui::RichText::new(t(t(
-                            "Choose a folder to start. The file is dolisty_backup_auto.json.",
-                        )))
-                        .color(p.muted),
-                    );
-                }
-            }
+            #[cfg(not(target_arch = "wasm32"))]
+            self.settings_backups(ui);
 
             self.settings_more(ui);
             self.settings_cloud(ui);
@@ -1207,7 +1211,13 @@ impl App {
                     ui.ctx()
                         .open_url(egui::OpenUrl::new_tab(crate::support::feedback_url()));
                 }
+                #[cfg(not(target_arch = "wasm32"))]
+                if ui.button(t("Problem reports…")).clicked() {
+                    open_reports = true;
+                }
             });
+
+            self.settings_about(ui);
 
             heading(ui, t("Keyboard shortcuts"));
             self.shortcut_editor(ui);
@@ -1219,12 +1229,6 @@ impl App {
             {
                 self.actions.push(Action::AskClearAll);
             }
-            ui.add_space(8.0);
-            ui.label(
-                egui::RichText::new(format!("Dolisty {}", env!("CARGO_PKG_VERSION")))
-                    .font(theme::mono(11.0))
-                    .color(p.muted),
-            );
         }));
         let seen = SECTIONS.with(|s| s.borrow_mut().take()).unwrap_or_default();
         let page = out.inner;
@@ -1238,6 +1242,14 @@ impl App {
         }
         if test_reminder {
             self.test_reminder();
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if pick_font {
+            self.font_list = Some(Default::default());
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if open_reports {
+            self.open_reports(None);
         }
     }
 }

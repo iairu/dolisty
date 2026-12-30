@@ -30,6 +30,7 @@ pub fn decorate(window: &impl HasWindowHandle) {
         return;
     };
     let hwnd = win32.hwnd.get() as HWND;
+    WINDOW.store(win32.hwnd.get(), std::sync::atomic::Ordering::Relaxed);
     // SAFETY: plain Win32 calls on a window this process owns; the icon
     // handles are loaded from this exe and stay alive with the process.
     unsafe {
@@ -62,6 +63,44 @@ pub fn decorate(window: &impl HasWindowHandle) {
             (&raw const round).cast(),
             std::mem::size_of_val(&round) as u32,
         );
+    }
+}
+
+/// Show a window that was made hidden, filled with one colour.
+pub fn show_filled(
+    window: &eframe::graphics::winit::window::Window,
+    colour: eframe::egui::Color32,
+) {
+    use windows_sys::Win32::Foundation::RECT;
+    use windows_sys::Win32::Graphics::Gdi::{
+        CreateSolidBrush, DeleteObject, FillRect, GdiFlush, GetDC, ReleaseDC,
+    };
+    use windows_sys::Win32::UI::WindowsAndMessaging::{GetClientRect, GCLP_HBRBACKGROUND};
+    let Ok(handle) = window.window_handle() else {
+        return;
+    };
+    let RawWindowHandle::Win32(win32) = handle.as_raw() else {
+        return;
+    };
+    let hwnd = win32.hwnd.get() as HWND;
+    let [r, g, b, _] = colour.to_array();
+    // SAFETY: plain Win32 calls on a window this thread owns. The brush is
+    // taken off the window class again before it is deleted.
+    unsafe {
+        let brush = CreateSolidBrush(u32::from_le_bytes([r, g, b, 0]));
+        // Windows itself fills the window with it as it appears.
+        let before = SetClassLongPtrW(hwnd, GCLP_HBRBACKGROUND, brush as isize);
+        window.set_visible(true);
+        let dc = GetDC(hwnd);
+        if !dc.is_null() {
+            let mut area: RECT = std::mem::zeroed();
+            GetClientRect(hwnd, &mut area);
+            FillRect(dc, &area, brush);
+            GdiFlush();
+            ReleaseDC(hwnd, dc);
+        }
+        SetClassLongPtrW(hwnd, GCLP_HBRBACKGROUND, before as isize);
+        DeleteObject(brush);
     }
 }
 
@@ -126,4 +165,111 @@ pub fn refresh_shell_icons(marker: &std::path::Path) {
         }
         let _ = std::fs::write(&marker, env!("CARGO_PKG_VERSION"));
     });
+}
+
+/// Whether Windows is set to draw letters with smooth edges.
+pub fn smooths_fonts() -> bool {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        SystemParametersInfoW, SPI_GETFONTSMOOTHING,
+    };
+    static SMOOTH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    // Asked once: the setting takes a new sign-in to reach every program.
+    *SMOOTH.get_or_init(|| {
+        let mut on: i32 = 1;
+        // SAFETY: the call writes one BOOL to the address it is given.
+        let ok = unsafe { SystemParametersInfoW(SPI_GETFONTSMOOTHING, 0, (&raw mut on).cast(), 0) };
+        ok == 0 || on != 0
+    })
+}
+
+/// Dolisty's window, for [`sharpness`].
+static WINDOW: std::sync::atomic::AtomicIsize = std::sync::atomic::AtomicIsize::new(0);
+
+/// Say once more that this thread's windows are drawn for the screen they
+/// are on. The manifest (build.rs) and winit say so for the whole program,
+/// but that fails without a word when a driver or an overlay came first.
+/// Call it before the window is made.
+pub fn aware_thread() {
+    use windows_sys::Win32::UI::HiDpi::{
+        SetThreadDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE,
+        DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
+    };
+    // SAFETY: only sets a property of the calling thread.
+    unsafe {
+        if SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2).is_null() {
+            // Windows 10 before version 1703.
+            SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE);
+        }
+    }
+}
+
+/// How Windows draws Dolisty's window.
+pub fn sharpness() -> Option<crate::sharpness::Sharpness> {
+    use crate::sharpness::{Aware, Sharpness};
+    use windows_sys::Win32::Graphics::Gdi::{MonitorFromWindow, MONITOR_DEFAULTTONEAREST};
+    use windows_sys::Win32::UI::HiDpi::{
+        GetAwarenessFromDpiAwarenessContext, GetDpiForMonitor, GetWindowDpiAwarenessContext,
+        SetThreadDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
+        DPI_AWARENESS_PER_MONITOR_AWARE, DPI_AWARENESS_SYSTEM_AWARE, MDT_EFFECTIVE_DPI,
+    };
+    let hwnd = WINDOW.load(std::sync::atomic::Ordering::Relaxed) as HWND;
+    if hwnd.is_null() {
+        return None;
+    }
+    // SAFETY: questions about a window of this process; the thread gets its
+    // own awareness back at the end.
+    unsafe {
+        let aware = match GetAwarenessFromDpiAwarenessContext(GetWindowDpiAwarenessContext(hwnd)) {
+            DPI_AWARENESS_PER_MONITOR_AWARE => Aware::PerMonitor,
+            DPI_AWARENESS_SYSTEM_AWARE => Aware::System,
+            _ => Aware::No,
+        };
+        let window = GetDpiForWindow(hwnd);
+        // A stretched program is told the DPI it is stretched from; one that
+        // is aware of screens gets the real ones.
+        let before = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+        let monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+        let (mut x, mut y) = (0u32, 0u32);
+        let known = GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut x, &mut y) == 0;
+        if !before.is_null() {
+            SetThreadDpiAwarenessContext(before);
+        }
+        (window != 0 && known).then_some(Sharpness {
+            aware,
+            window,
+            screen: x,
+        })
+    }
+}
+
+/// The part of the screen at `screen` (in pixels) that the taskbar leaves
+/// free.
+pub fn work_area(screen: eframe::egui::Rect) -> Option<eframe::egui::Rect> {
+    use eframe::egui::{pos2, Rect};
+    use windows_sys::Win32::Foundation::POINT;
+    use windows_sys::Win32::Graphics::Gdi::{
+        GetMonitorInfoW, MonitorFromPoint, MONITORINFO, MONITOR_DEFAULTTONULL,
+    };
+    let middle = screen.center();
+    let point = POINT {
+        x: middle.x as i32,
+        y: middle.y as i32,
+    };
+    // SAFETY: MONITORINFO is plain numbers, and cbSize says how large it is.
+    let work = unsafe {
+        let monitor = MonitorFromPoint(point, MONITOR_DEFAULTTONULL);
+        if monitor.is_null() {
+            return None;
+        }
+        let mut info: MONITORINFO = std::mem::zeroed();
+        info.cbSize = std::mem::size_of::<MONITORINFO>() as u32;
+        if GetMonitorInfoW(monitor, &mut info) == 0 {
+            return None;
+        }
+        info.rcWork
+    };
+    Some(Rect::from_min_max(
+        pos2(work.left as f32, work.top as f32),
+        pos2(work.right as f32, work.bottom as f32),
+    ))
 }

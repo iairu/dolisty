@@ -11,8 +11,11 @@ use std::collections::HashMap;
 #[cfg(not(target_arch = "wasm32"))]
 use std::fs;
 use std::io;
-use std::path::{Path, PathBuf};
+#[cfg(not(target_arch = "wasm32"))]
+use std::path::Path;
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 
 /// The folder that holds `data.json` and `attachments/`. `DOLISTY_HOME`
 /// overrides the per-user data folder (used by tests and portable setups).
@@ -32,6 +35,8 @@ pub fn data_dir() -> PathBuf {
     PathBuf::from("browser")
 }
 
+/// Clones are the same store: they share whether the file can be read.
+#[derive(Clone)]
 pub struct Store {
     pub dir: PathBuf,
     /// The key the data file is locked with (see `core::lock`); `None`
@@ -44,7 +49,7 @@ pub struct Store {
     rekeying: bool,
     /// The data file is there but could not be read when it was last looked
     /// at. Nothing is saved until `load` has read it.
-    unreadable: AtomicBool,
+    unreadable: Arc<AtomicBool>,
 }
 
 /// Why the bytes of a data file gave no data.
@@ -71,10 +76,6 @@ pub const PASSCODE_ENV: &str = "DOLISTY_PASSCODE";
 #[cfg(not(target_arch = "wasm32"))]
 pub const PATIENCE: std::time::Duration = std::time::Duration::from_secs(3);
 
-/// The key prefix for attachments kept in the browser's storage.
-#[cfg(target_arch = "wasm32")]
-const WEB_ATTACHMENT: &str = "dolisty.attachment.";
-
 impl Store {
     /// The store in `dir`. A locked data file opens with the passcode in
     /// `DOLISTY_PASSCODE`, when that is set and right.
@@ -85,7 +86,7 @@ impl Store {
             key: None,
             secret_key: None,
             rekeying: false,
-            unreadable: AtomicBool::new(false),
+            unreadable: Default::default(),
         };
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(code) = std::env::var_os(PASSCODE_ENV).filter(|v| !v.is_empty()) {
@@ -131,7 +132,7 @@ impl Store {
             key: None,
             secret_key: None,
             rekeying: false,
-            unreadable: AtomicBool::new(false),
+            unreadable: Default::default(),
         }
     }
 
@@ -153,6 +154,10 @@ impl Store {
     /// There is no data file yet: Dolisty starts here for the first time.
     /// Not so when there is one that cannot be read just now.
     pub fn is_new(&self) -> bool {
+        #[cfg(not(target_arch = "wasm32"))]
+        if !self.good_copies().is_empty() {
+            return false;
+        }
         matches!(self.raw(), Ok(None))
     }
 
@@ -332,12 +337,12 @@ impl Store {
         })
     }
 
-    /// The bytes of an attached file.
+    /// The bytes of an attached file. The browser may have to fetch them
+    /// first (see `on_its_way`).
     pub fn read_attachment(&self, stored: &str) -> Option<Vec<u8>> {
         #[cfg(target_arch = "wasm32")]
         {
-            let text = crate::web::read_key(&format!("{WEB_ATTACHMENT}{stored}"))?;
-            Some(crate::web::base64_decode(&text))
+            crate::web::kept::file_now(stored).map(|b| b.to_vec())
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -345,11 +350,22 @@ impl Store {
         }
     }
 
+    /// The browser is fetching this file; the window is drawn again when it
+    /// has it.
+    pub fn on_its_way(&self, _stored: &str) -> bool {
+        #[cfg(target_arch = "wasm32")]
+        {
+            crate::web::kept::on_its_way(_stored)
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        false
+    }
+
     /// The size of an attached file; `None` when it is not on this device.
     pub fn attachment_size(&self, stored: &str) -> Option<u64> {
         #[cfg(target_arch = "wasm32")]
         {
-            self.read_attachment(stored).map(|b| b.len() as u64)
+            crate::web::kept::file_size(stored)
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -366,7 +382,7 @@ impl Store {
     /// The saved file's bytes (a locked one as its sealed bytes), `None`
     /// when nothing was saved yet.
     fn raw(&self) -> io::Result<Option<Vec<u8>>> {
-        let text = crate::web::read_data().map_err(io::Error::other)?;
+        let text = crate::web::kept::read_data().map_err(io::Error::other)?;
         Ok(text.map(|text| lock::from_text(&text).unwrap_or_else(|| text.into_bytes())))
     }
 
@@ -383,7 +399,7 @@ impl Store {
         } else {
             String::from_utf8_lossy(raw).into_owned()
         };
-        crate::web::keep_aside(&aside, &text).then_some(aside)
+        crate::web::kept::keep_aside(&aside, &text).then_some(aside)
     }
 
     pub fn save(&self, data: &AppData) -> io::Result<()> {
@@ -393,29 +409,24 @@ impl Store {
         } else {
             String::from_utf8(bytes).map_err(io::Error::other)?
         };
-        crate::web::write_data(&text).map_err(io::Error::other)
+        crate::web::kept::write_data(&text).map_err(io::Error::other)
     }
 
-    /// Keep a file's bytes in the browser's storage. Returns the stored name.
-    pub fn attach_bytes(&self, name: &str, bytes: &[u8]) -> io::Result<String> {
-        let name = Path::new(name)
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_else(|| "file".into());
-        let stored = format!("{}-{}", &new_id()[..8], name);
-        crate::web::write_key(
-            &format!("{WEB_ATTACHMENT}{stored}"),
-            &crate::web::base64_encode(bytes),
-        )
-        .map_err(io::Error::other)?;
-        Ok(stored)
+    /// Data another tab saved. `None` when this one cannot open it.
+    pub fn read_text(&self, text: &str) -> Option<AppData> {
+        match lock::from_text(text) {
+            Some(sealed) => self.decode(&sealed),
+            None => self.decode(text.as_bytes()),
+        }
+        .ok()
     }
+
     pub fn remove_attachment(&self, stored: &str) {
-        crate::web::remove_key(&format!("{WEB_ATTACHMENT}{stored}"));
+        crate::web::kept::remove_file(stored);
     }
     /// Delete all data: attached files and picked calendar files too.
     pub fn remove_all_attachments(&self) {
-        crate::web::remove_keys_starting(WEB_ATTACHMENT);
+        crate::web::kept::remove_all_files();
         crate::web::remove_keys_starting("dolisty.calendar.");
     }
 }

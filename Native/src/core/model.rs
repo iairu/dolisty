@@ -555,6 +555,12 @@ pub struct AutoExport {
     pub interval_minutes: u32,
     pub folder: String,
     pub on_exit: bool,
+    /// Days with a backup that are kept.
+    pub keep: u32,
+    /// Encrypt them. Then nothing is written without the password, also
+    /// when it got lost.
+    pub encrypt: bool,
+    pub password: String,
 }
 
 impl Default for AutoExport {
@@ -564,6 +570,9 @@ impl Default for AutoExport {
             interval_minutes: 30,
             folder: String::new(),
             on_exit: false,
+            keep: 5,
+            encrypt: false,
+            password: String::new(),
         }
     }
 }
@@ -593,8 +602,20 @@ pub struct Settings {
     pub background: String,
     /// How strongly the picture shows, in percent.
     pub background_strength: u8,
-    /// `small`, `medium`, `large`.
+    /// `small`, `medium`, `large`: the text size of the phone apps, and of
+    /// the desktop up to 0.9.1 (see `interface_zoom`).
     pub font_size: String,
+    /// The size of everything in the desktop and web app, in percent (50 to
+    /// 300). 0: not picked yet, as `font_size` had it.
+    pub interface_zoom: u32,
+    /// An installed font for the interface on the desktop. Empty: Dolisty's
+    /// own fonts.
+    pub interface_font: String,
+    /// The fonts picked last, newest first.
+    pub recent_fonts: Vec<String>,
+    /// Smooth letters: `system`, `on` (stems on whole pixels) or `off` (no
+    /// grey edges).
+    pub smooth_font: String,
     pub compact_mode: bool,
     pub keyboard_hints: bool,
     pub game_mode: bool,
@@ -718,6 +739,9 @@ pub struct Settings {
     /// tasks in the Inbox (see `cloud::imap`). Kept on this device, so one
     /// computer reads the folder.
     pub mail_inbox: MailInboxSettings,
+    /// Ask GitHub once a day whether a newer Dolisty is out (the desktop
+    /// app, see `crate::update`). Kept on this device.
+    pub check_updates: bool,
     /// Named sets of the settings above, once there is more than one (see
     /// `core::profiles`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1046,6 +1070,10 @@ impl Default for Settings {
             background: String::new(),
             background_strength: BACKGROUND_STRENGTH,
             font_size: "medium".into(),
+            interface_zoom: 0,
+            interface_font: String::new(),
+            recent_fonts: Vec::new(),
+            smooth_font: "system".into(),
             compact_mode: true,
             keyboard_hints: true,
             game_mode: true,
@@ -1097,6 +1125,7 @@ impl Default for Settings {
             updated_at: None,
             view_prefs: Default::default(),
             mail_inbox: MailInboxSettings::default(),
+            check_updates: true,
             profiles: Vec::new(),
             profile: String::new(),
         }

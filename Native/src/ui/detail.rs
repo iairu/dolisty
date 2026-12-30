@@ -1222,11 +1222,8 @@ impl App {
             fill.set_width(bar.width() * done as f32 / total as f32);
             ui.painter().rect_filled(fill, 2.0, p.accent);
         }
-        let mut rows = Vec::new();
         let before = std::mem::replace(&mut self.completed_override, true);
-        for child in &children {
-            self.rows_under_public(child, &mut rows);
-        }
+        let rows = self.rows_of(&children, &self.data.index());
         self.completed_override = before;
         ui.scope(|ui| {
             ui.spacing_mut().item_spacing.y = 0.0;
@@ -1273,7 +1270,7 @@ impl App {
         }
         #[cfg(not(target_arch = "wasm32"))]
         if attach {
-            match (&self.store, rfd::FileDialog::new().pick_file()) {
+            match (&self.store, crate::freeze::file_dialog().pick_file()) {
                 (Some(store), Some(path)) => match store.attach(&path) {
                     Ok(stored) => self.attached(&task.id, stored),
                     Err(e) => self.toast(tf!(
@@ -1289,7 +1286,7 @@ impl App {
         if task.attachments.is_empty() {
             ui.label(
                 egui::RichText::new(if crate::WEB {
-                    t("No files. Attached files are kept in this browser, up to a few megabytes in all.")
+                    t("No files. Attached files are kept in this browser.")
                 } else {
                     t("No files. Attached files are copied into Dolisty's data folder.")
                 })

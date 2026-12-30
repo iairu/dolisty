@@ -321,12 +321,14 @@ impl App {
         if let Some((error, text)) = &self.lock.message {
             ui.label(egui::RichText::new(text).color(if *error { p.accent_text } else { p.muted }));
         }
-        muted(ui, t("A forgotten passcode cannot be recovered: without it the data file cannot be read. Exports, auto export, .ics copies and attached files are not encrypted."));
+        muted(ui, t("A forgotten passcode cannot be recovered: without it the data file cannot be read. Exports, .ics copies and attached files are not encrypted; the backups of auto export have a password of their own."));
     }
 
     /// Turn the lock on, change its passcode or (`new` = `None`) turn it
     /// off. Returns whether it failed, and what to show.
     fn set_passcode(&mut self, current: Option<&str>, new: Option<&str>, repeat: &str) -> (bool, String) {
+        // A save still on its way would be in the old passcode.
+        self.finish_saves(Duration::from_secs(10));
         let Some(store) = &mut self.store else {
             return (true, String::new());
         };
@@ -350,6 +352,10 @@ impl App {
         match store.set_passcode(new, &self.data) {
             Ok(()) => {
                 store.save_history(&self.history, &self.data);
+                #[cfg(not(target_arch = "wasm32"))]
+                {
+                    self.file_written = crate::core::saving::modified(store);
+                }
                 self.lock.current.clear();
                 self.lock.new_code.clear();
                 self.lock.repeat.clear();

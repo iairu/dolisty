@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What SignPath signs in a Dolisty release: the two programs inside the MSI,
+  then the MSI. Paste this as the artifact configuration of the "dolisty"
+  project at app.signpath.io (docs/RELEASING.md, "Signing the Windows
+  installer"). GitHub hands artifacts over as a zip, so that is the outer
+  element. The product name and version are checked, so nothing else can be
+  signed under this configuration. dolisty.com is a program too (the console
+  front, packaging/windows/console), despite its extension.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <msi-file path="Dolisty-${version}-x64.msi">
+      <pe-file path="**/dolisty.exe" product-name="Dolisty" product-version="${version}">
+        <authenticode-sign />
+      </pe-file>
+      <pe-file path="**/dolisty.com" product-name="Dolisty" product-version="${version}">
+        <authenticode-sign />
+      </pe-file>
+      <authenticode-sign />
+    </msi-file>
+  </zip-file>
+</artifact-configuration>
