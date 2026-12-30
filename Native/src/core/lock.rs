@@ -31,6 +31,12 @@ pub fn is_locked(bytes: &[u8]) -> bool {
     bytes.len() >= HEADER && bytes.starts_with(MAGIC)
 }
 
+/// Whether two locked files were locked with the same key, as far as their
+/// headers tell (the rounds and the salt).
+pub fn same_key(a: &[u8], b: &[u8]) -> bool {
+    is_locked(a) && is_locked(b) && a[..28] == b[..28]
+}
+
 /// Whether a passcode is long enough.
 pub fn valid_passcode(passcode: &str) -> bool {
     passcode.chars().count() >= MIN_LEN

@@ -1161,6 +1161,7 @@ impl Dolisty {
         settings.sync.enabled = false;
         settings.cloud.enabled = false;
         s.store.remove_all_attachments();
+        s.store.remove_good_copies();
         s.data = AppData {
             settings,
             ..AppData::default()

@@ -15,6 +15,8 @@ pub mod connect;
 pub mod demo;
 mod detail;
 mod flow;
+#[cfg(not(target_arch = "wasm32"))]
+mod going_back;
 mod integrations;
 mod lock;
 mod mailbox;

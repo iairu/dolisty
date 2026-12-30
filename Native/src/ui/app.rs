@@ -414,6 +414,8 @@ pub struct App {
     pub(crate) lock: super::lock::LockState,
     /// The weekly review's open step.
     pub(crate) review_step: usize,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) earlier_days: super::going_back::EarlierDays,
 }
 
 /// How long after a save that failed the next one is tried.
@@ -518,6 +520,8 @@ impl App {
             mail: Default::default(),
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
+            #[cfg(not(target_arch = "wasm32"))]
+            earlier_days: Default::default(),
             data,
         }
     }
@@ -1344,6 +1348,8 @@ impl App {
                 }
                 if let Some(store) = &self.store {
                     store.remove_all_attachments();
+                    #[cfg(not(target_arch = "wasm32"))]
+                    store.remove_good_copies();
                 }
                 self.data = AppData {
                     settings,
@@ -1533,7 +1539,7 @@ impl App {
             else {
                 return;
             };
-            match std::fs::write(&path, bytes) {
+            match crate::core::safe_write::write_export(&path, bytes.as_ref()) {
                 Ok(()) => self.toast(tf!("Exported to {path}.", path = path.display())),
                 Err(e) => self.toast(tf!(
                     "Could not write {path}: {error}",
