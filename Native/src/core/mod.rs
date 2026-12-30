@@ -19,6 +19,7 @@ pub mod outline;
 pub mod parser;
 pub mod recurrence;
 pub mod review;
+pub mod secrets;
 pub mod share;
 pub mod stats;
 pub mod store;

@@ -205,6 +205,12 @@ fn load(demo: bool, start: Start) -> App {
         let (data, note) = store.load();
         let mut app = App::new(data, Some(store));
         app.load_note = note;
+        // The sign-ins' key is kept by the system. Not for a folder named
+        // with DOLISTY_HOME: that one may move to another computer, whose
+        // system does not have the key.
+        if std::env::var_os("DOLISTY_HOME").is_none_or(|v| v.is_empty()) {
+            app.vault.source = Some(Arc::new(dolisty::keychain::key));
+        }
         app
     };
     app.system_frame = cfg!(target_os = "macos");

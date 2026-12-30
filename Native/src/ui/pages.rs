@@ -1105,6 +1105,7 @@ impl App {
                 ),
             };
 
+            self.settings_vault(ui);
             self.settings_lock(ui);
             self.settings_capture(ui);
 
