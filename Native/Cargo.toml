@@ -52,7 +52,7 @@ required-features = ["gui"]
 # build on (see Mobile/).
 [features]
 default = ["gui"]
-gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:libc", "dep:tray-icon", "dep:ksni", "dep:x11rb", "dep:zbus", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:signal-hook", "dep:secret-service", "dep:security-framework", "dep:egui-winit", "dep:epaint", "dep:fontique", "dep:skrifa", "dep:unicode-script"]
+gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:libc", "dep:tray-icon", "dep:ksni", "dep:x11rb", "dep:zbus", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:signal-hook", "dep:secret-service", "dep:age", "dep:zip", "dep:security-framework", "dep:egui-winit", "dep:epaint", "dep:fontique", "dep:skrifa", "dep:unicode-script"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
 cloud = ["dep:ureq", "dep:rustls", "dep:webpki-roots", "dep:pollster", "dep:roxmltree"]
@@ -87,6 +87,9 @@ rfd = { version = "0.18", default-features = false, features = ["xdg-portal"], o
 socket2 = { version = "0.6", features = ["all"] }
 global-hotkey = { version = "0.11.0", optional = true }
 sys-locale = "0.3"
+# Backups (src/backup.rs): a zip file, encrypted in the age format.
+age = { version = "0.13", default-features = false, optional = true }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"], optional = true }
 # The clipboard, for the Mac's Edit menu and for secrets, which stay out of
 # clipboard histories (src/clipboard.rs).
 arboard = { version = "3.7", default-features = false, optional = true }

@@ -555,6 +555,12 @@ pub struct AutoExport {
     pub interval_minutes: u32,
     pub folder: String,
     pub on_exit: bool,
+    /// Days with a backup that are kept.
+    pub keep: u32,
+    /// Encrypt them. Then nothing is written without the password, also
+    /// when it got lost.
+    pub encrypt: bool,
+    pub password: String,
 }
 
 impl Default for AutoExport {
@@ -564,6 +570,9 @@ impl Default for AutoExport {
             interval_minutes: 30,
             folder: String::new(),
             on_exit: false,
+            keep: 5,
+            encrypt: false,
+            password: String::new(),
         }
     }
 }

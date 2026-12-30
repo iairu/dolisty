@@ -228,6 +228,9 @@ pub enum Dialog {
     QuickAdd,
     Cheatsheet,
     Palette,
+    /// Bringing a backup back.
+    #[cfg(not(target_arch = "wasm32"))]
+    Restore,
     /// New keys for a command: the ones pressed so far.
     Shortcut {
         command: &'static str,
@@ -451,7 +454,10 @@ pub struct App {
     pub(crate) unread: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
+    #[cfg(not(target_arch = "wasm32"))]
     last_auto_export: Instant,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) backups: super::backups::Backups,
     applied_theme: Option<(Pal, u32, theme::Smooth)>,
     /// The language in use, and whether the fonts for every language are
     /// loaded (for the language list in Settings).
@@ -596,7 +602,10 @@ impl App {
             unread,
             changed_at: Instant::now(),
             last_due_check: None,
+            #[cfg(not(target_arch = "wasm32"))]
             last_auto_export: Instant::now(),
+            #[cfg(not(target_arch = "wasm32"))]
+            backups: Default::default(),
             applied_theme: None,
             applied_lang: None,
             zoom_rest: 0.0,
@@ -1757,13 +1766,19 @@ impl App {
         let Some(paths) = crate::freeze::file_dialog()
             .add_filter(
                 t("Dolisty backup, Todoist, TickTick, CSV, .ics or a text list"),
-                &["json", "csv", "ics", "txt", "md"],
+                &["json", "csv", "ics", "txt", "md", "zip", "age"],
             )
             .pick_files()
         else {
             return;
         };
         for path in paths {
+            // A backup of auto export has everything: it replaces, and asks.
+            let kind = path.extension().unwrap_or_default().to_ascii_lowercase();
+            if kind == "zip" || kind == "age" {
+                self.open_restore(Some(path));
+                continue;
+            }
             let text = match std::fs::read(&path) {
                 Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
                 Err(e) => {
@@ -2030,36 +2045,16 @@ impl App {
         self.system.ctx.get_or_insert_with(|| ctx.clone());
         self.job(&"Reminders", App::system_tick);
         self.open_requests();
-        let auto = self.data.settings.auto_export.clone();
-        if auto.enabled
-            && !self.unread
-            && !auto.folder.is_empty()
-            && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60
+        #[cfg(not(target_arch = "wasm32"))]
         {
-            self.last_auto_export = Instant::now();
-            self.job(&"Auto export", App::auto_export);
+            self.job(&"Auto export", |a| a.backup_tick(ctx));
+            let every = self.data.settings.auto_export.interval_minutes.max(1) as u64 * 60;
+            if self.last_auto_export.elapsed().as_secs() >= every && self.backup_due() {
+                self.last_auto_export = Instant::now();
+                self.job(&"Auto export", App::auto_export);
+            }
         }
         ctx.request_repaint_after(std::time::Duration::from_secs(20));
-    }
-
-    pub fn auto_export(&mut self) {
-        if crate::WEB {
-            return;
-        }
-        let folder = std::path::PathBuf::from(&self.data.settings.auto_export.folder);
-        let result = std::fs::create_dir_all(&folder).and_then(|_| {
-            std::fs::write(
-                folder.join("dolisty_backup_auto.json"),
-                store::export_json(&self.data),
-            )
-        });
-        if let Err(e) = result {
-            self.toast(tf!(
-                "Auto export to {path} failed: {error}",
-                path = folder.display(),
-                error = e
-            ));
-        }
     }
 
     /// Queue reminders for tasks that just came due. On the first check
@@ -2422,6 +2417,8 @@ impl App {
             | Dialog::PlanDay { .. }
             | Dialog::Palette
             | Dialog::Shortcut { .. } => {}
+            #[cfg(not(target_arch = "wasm32"))]
+            Dialog::Restore => {}
             Dialog::QuickAdd => {
                 let response = widgets::dialog(ctx, Id::unique("quick-add"), |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
@@ -2525,6 +2522,8 @@ impl App {
         match self.dialog {
             Dialog::Filter { .. } | Dialog::PlanDay { .. } => self.more_dialogs(ctx),
             Dialog::Palette => self.palette_dialog(ctx),
+            #[cfg(not(target_arch = "wasm32"))]
+            Dialog::Restore => self.restore_dialog(ctx),
             Dialog::Shortcut { .. } => self.shortcut_dialog(ctx),
             _ => {}
         }
@@ -2718,10 +2717,6 @@ impl App {
     }
 
     pub fn shutdown(&mut self) {
-        let auto = &self.data.settings.auto_export;
-        if auto.enabled && !self.unread && auto.on_exit && !auto.folder.is_empty() {
-            self.auto_export();
-        }
         // Calendar edits still waiting go out now.
         self.caldav_flush();
         #[cfg(not(target_arch = "wasm32"))]
@@ -2729,6 +2724,9 @@ impl App {
         #[cfg(target_arch = "wasm32")]
         let limit = Default::default();
         self.finish_saves(limit);
+        // Last: it can take seconds, and the data file is safe by now.
+        #[cfg(not(target_arch = "wasm32"))]
+        self.backup_on_exit();
     }
 }
 
