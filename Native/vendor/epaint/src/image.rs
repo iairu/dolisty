@@ -445,7 +445,8 @@ pub enum FontColorTransferFunction {
     #[default]
     TwoCoverageMinusCoverageSq,
 
-    /// No grey edges: a pixel at least half covered is solid, any other is empty.
+    /// No grey edges: a pixel about a third covered is solid, any other is
+    /// empty. (At a half, thin strokes between two pixels would vanish.)
     ///
     /// Dolisty patch, for its "Smooth font: Off" setting.
     Threshold,
@@ -478,7 +479,7 @@ impl FontColorTransferFunction {
             }
 
             Self::Threshold => {
-                if input_color.a() >= 128 {
+                if input_color.a() >= 90 {
                     Color32::WHITE
                 } else {
                     Color32::TRANSPARENT
@@ -495,7 +496,7 @@ impl FontColorTransferFunction {
             Self::Off | Self::Gamma(1.0) => coverage,
             Self::Gamma(gamma) => coverage.powf(gamma),
             Self::TwoCoverageMinusCoverageSq => 2.0 * coverage - coverage * coverage,
-            Self::Threshold => f32::from(coverage >= 0.5),
+            Self::Threshold => f32::from(coverage >= 0.35),
         }
     }
 
