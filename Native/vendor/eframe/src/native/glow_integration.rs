@@ -138,6 +138,11 @@ struct GlutinWindowContext {
 
     /// Asks the driver whether it was reset (Dolisty).
     reset_status: Option<ResetStatus>,
+
+    /// The main window's link to screen readers, made before the window can
+    /// be shown, until its `egui_winit::State` takes it (Dolisty).
+    #[cfg(feature = "accesskit")]
+    root_accesskit: Option<egui_winit::accesskit_winit::Adapter>,
 }
 
 struct Viewport {
@@ -268,6 +273,7 @@ impl<'app> GlowWinitApp<'app> {
         event_loop: &ActiveEventLoop,
         storage: Option<&dyn Storage>,
         native_options: &mut NativeOptions,
+        #[cfg(feature = "accesskit")] proxy: winit::event_loop::EventLoopProxy<UserEvent>,
     ) -> Result<(GlutinWindowContext, egui_glow::Painter)> {
         profiling::function_scope!();
         let _at_work = AtWork::begin();
@@ -282,7 +288,14 @@ impl<'app> GlowWinitApp<'app> {
         .with_visible(false); // Start hidden until we render the first frame to fix white flash on startup (https://github.com/emilk/egui/pull/3631)
 
         let mut glutin_window_context = unsafe {
-            GlutinWindowContext::new(egui_ctx, winit_window_builder, native_options, event_loop)?
+            GlutinWindowContext::new(
+                egui_ctx,
+                winit_window_builder,
+                native_options,
+                event_loop,
+                #[cfg(feature = "accesskit")]
+                proxy,
+            )?
         };
 
         // Creates the window - must come before we create our glow context
@@ -345,6 +358,8 @@ impl<'app> GlowWinitApp<'app> {
             event_loop,
             storage.as_deref(),
             &mut self.native_options,
+            #[cfg(feature = "accesskit")]
+            self.repaint_proxy.lock().clone(),
         )?;
         let gl = Arc::clone(painter.gl());
 
@@ -395,6 +410,7 @@ impl<'app> GlowWinitApp<'app> {
         #[cfg(feature = "accesskit")]
         {
             let event_loop_proxy = self.repaint_proxy.lock().clone();
+            let early = glutin.root_accesskit.take();
             let viewport = glutin.viewports.get_mut(&ViewportId::ROOT).unwrap(); // we always have a root
             if let Viewport {
                 window: Some(window),
@@ -402,7 +418,11 @@ impl<'app> GlowWinitApp<'app> {
                 ..
             } = viewport
             {
-                egui_winit.init_accesskit(event_loop, window, event_loop_proxy);
+                if early.is_some() {
+                    egui_winit.accesskit = early;
+                } else {
+                    egui_winit.init_accesskit(event_loop, window, event_loop_proxy);
+                }
             }
         }
 
@@ -1224,6 +1244,7 @@ impl GlutinWindowContext {
         viewport_builder: ViewportBuilder,
         native_options: &NativeOptions,
         event_loop: &ActiveEventLoop,
+        #[cfg(feature = "accesskit")] proxy: winit::event_loop::EventLoopProxy<UserEvent>,
     ) -> Result<Self> {
         profiling::function_scope!();
 
@@ -1309,8 +1330,14 @@ impl GlutinWindowContext {
                 )
                 .map_err(|e| crate::Error::NoGlutinConfigs(config_template_builder.build(), e))?
         };
+        #[cfg(feature = "accesskit")]
+        let mut root_accesskit = None;
         if let Some(window) = &window {
             egui_winit::apply_viewport_builder_to_window(egui_ctx, window, &viewport_builder);
+            #[cfg(feature = "accesskit")]
+            {
+                root_accesskit = Some(graphics::connect_accesskit(event_loop, window, proxy));
+            }
             graphics::window_created(window);
         }
 
@@ -1399,6 +1426,8 @@ impl GlutinWindowContext {
             window_from_viewport,
             focused_viewport: Some(ViewportId::ROOT),
             reset_status: None,
+            #[cfg(feature = "accesskit")]
+            root_accesskit,
         };
 
         slf.initialize_window(ViewportId::ROOT, event_loop)?;

@@ -1202,6 +1202,9 @@ fn calendar_sync_finds_calendars_and_starts() {
     let _ = std::process::Command::new("curl")
         .args([
             "-s",
+            // Its answer would run into the line with this test's result.
+            "-o",
+            "/dev/null",
             "-u",
             &format!("{}:{}", s.user, s.password),
             "-X",

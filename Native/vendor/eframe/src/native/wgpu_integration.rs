@@ -229,6 +229,7 @@ impl<'app> WgpuWinitApp<'app> {
         storage: Option<Box<dyn Storage>>,
         window: Window,
         builder: ViewportBuilder,
+        #[cfg(feature = "accesskit")] accesskit: accesskit_winit::Adapter,
     ) -> crate::Result<&mut WgpuWinitRunning<'app>> {
         profiling::function_scope!();
         let at_work = AtWork::begin();
@@ -335,8 +336,7 @@ impl<'app> WgpuWinitApp<'app> {
 
         #[cfg(feature = "accesskit")]
         {
-            let event_loop_proxy = self.repaint_proxy.lock().clone();
-            egui_winit.init_accesskit(event_loop, &window, event_loop_proxy);
+            egui_winit.accesskit = Some(accesskit);
         }
 
         let app_creator = core::mem::take(&mut self.app_creator)
@@ -503,7 +503,20 @@ impl WinitApp for WgpuWinitApp<'_> {
                 storage.as_deref(),
                 &mut self.native_options,
             )?;
-            self.init_run_state(egui_ctx, event_loop, storage, window, builder)?
+            // Dolisty: before the window can be shown.
+            #[cfg(feature = "accesskit")]
+            let accesskit =
+                graphics::connect_accesskit(event_loop, &window, self.repaint_proxy.lock().clone());
+            graphics::window_created(&window);
+            self.init_run_state(
+                egui_ctx,
+                event_loop,
+                storage,
+                window,
+                builder,
+                #[cfg(feature = "accesskit")]
+                accesskit,
+            )?
         };
 
         let viewport = &running.shared.borrow().viewports[&ViewportId::ROOT];
@@ -1220,7 +1233,6 @@ fn create_window(
 
     let window = egui_winit::create_window(egui_ctx, event_loop, &viewport_builder)?;
     epi_integration::apply_window_settings(&window, window_settings);
-    graphics::window_created(&window);
     Ok((window, viewport_builder))
 }
 
