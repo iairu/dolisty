@@ -1935,6 +1935,109 @@ fn a_new_version_shows_a_note_until_it_is_closed() {
     assert!(!t.has("New version 99.4.0"));
 }
 
+
+#[test]
+fn the_first_start_asks_for_the_main_choices() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(store.is_new());
+    let mut app = App::new(AppData::default(), Some(store));
+    app.start_setup();
+    let mut t = harness_sized(app, 420.0, 480.0);
+    assert!(t.has("Welcome to Dolisty"));
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    // Shortcuts wait until it is closed.
+    t.h.key_press(egui::Key::Comma);
+    t.steps();
+    assert_eq!(t.app().page, Page::Tasks);
+    // The buttons are in a low window too.
+    let button = t.h.get_by_label("Start using Dolisty").rect();
+    assert!(button.bottom() < 480.0, "{button:?}");
+    t.click("Start using Dolisty");
+    assert!(!t.has("Welcome to Dolisty"));
+    t.app().save_now();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(!store.is_new());
+    assert_eq!(store.load().0.settings.theme, "dark");
+}
+
+#[test]
+fn skipping_the_first_start_changes_nothing() {
+    let mut app = demo_app();
+    app.start_setup();
+    let mut t = harness(app);
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    t.click("Skip");
+    assert!(!t.has("Welcome to Dolisty"));
+    assert_eq!(t.app().data.settings.theme, "light");
+}
+
+#[test]
+fn profiles_are_made_switched_and_deleted() {
+    let mut t = start();
+    assert!(!t.has_text("Profile: "), "one profile needs no switch");
+    t.app().act(Action::Answer(
+        dolisty::ui::app::Prompt::NewProfile,
+        "Work".into(),
+    ));
+    t.steps();
+    t.app().data.settings.theme = "dark".into();
+    t.steps();
+    t.click("Profile: Work");
+    t.click("Default");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(t.has("Profile: Default"));
+    let work = t.app().profile_list()[1].0.clone();
+    t.app().act(Action::UseProfile(work.clone()));
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().act(Action::AskDeleteProfile(work));
+    t.steps();
+    t.click("Delete");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(!t.has_text("Profile: "));
+}
+
+#[test]
+fn a_background_picture_is_kept_shown_and_removed() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().into())));
+    app.data.settings.theme = "light".into();
+    let mut t = harness(app);
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(64, 32, image::Rgb([0, 0, 255]))
+        .write_to(&mut png, image::ImageFormat::Png)
+        .unwrap();
+    let ctx = t.h.ctx.clone();
+    t.app().pick_background(&ctx, png.into_inner());
+    for _ in 0..200 {
+        if t.app().has_backdrop() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        t.steps();
+    }
+    assert!(t.app().has_backdrop());
+    let folder = dir.path().join("backgrounds");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    // A second profile shows the same picture until it gets its own.
+    let work = t.app().data.settings.add_profile("Work");
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Remove picture");
+    assert!(!t.app().has_backdrop());
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    t.app().act(Action::UseProfile("default".into()));
+    t.steps();
+    t.app().act(Action::DeleteProfile(work));
+    t.steps();
+    t.click("Remove picture");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 0);
+}
+
 /// The background work of a window that is minimized: no frame is drawn.
 fn minimized(app: &mut App, focused: bool) -> egui::LogicOutput {
     let ctx = egui::Context::default();

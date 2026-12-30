@@ -588,6 +588,11 @@ pub struct Settings {
     /// `system` move between these two.
     pub last_light_theme: String,
     pub last_dark_theme: String,
+    /// A picture behind the pages: its stored name (see
+    /// `Store::keep_background`). Empty: none. Kept on this device.
+    pub background: String,
+    /// How strongly the picture shows, in percent.
+    pub background_strength: u8,
     /// `small`, `medium`, `large`.
     pub font_size: String,
     pub compact_mode: bool,
@@ -709,6 +714,13 @@ pub struct Settings {
     /// Ask GitHub once a day whether a newer Dolisty is out (the desktop
     /// app, see `crate::update`). Kept on this device.
     pub check_updates: bool,
+    /// Named sets of the settings above, once there is more than one (see
+    /// `core::profiles`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub profiles: Vec<super::profiles::Profile>,
+    /// The id of the profile in use on this device. Empty: the default one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub profile: String,
 }
 
 /// A mail folder read over IMAP whose new messages become tasks.
@@ -1016,6 +1028,10 @@ impl Default for SyncSettings {
     }
 }
 
+/// How strongly a new background picture shows, in percent: well visible,
+/// with the text on it still easy to read in every theme.
+pub const BACKGROUND_STRENGTH: u8 = 15;
+
 impl Default for Settings {
     fn default() -> Self {
         Settings {
@@ -1023,6 +1039,8 @@ impl Default for Settings {
             theme: "system".into(),
             last_light_theme: "light".into(),
             last_dark_theme: "dark".into(),
+            background: String::new(),
+            background_strength: BACKGROUND_STRENGTH,
             font_size: "medium".into(),
             compact_mode: true,
             keyboard_hints: true,
@@ -1074,6 +1092,8 @@ impl Default for Settings {
             view_prefs: Default::default(),
             mail_inbox: MailInboxSettings::default(),
             check_updates: true,
+            profiles: Vec::new(),
+            profile: String::new(),
         }
     }
 }

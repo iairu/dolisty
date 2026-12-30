@@ -117,6 +117,8 @@ The build is prepared for it and goes on unsigned until this is done:
    against SignPath yet.
 3. In the repository, add the secret `SIGNPATH_API_TOKEN` and the variable
    `SIGNPATH_ORGANIZATION_ID`.
+4. In `.github/workflows/dolisty.yml`, name the SignPath action by its commit
+   instead of `v3`, like the other actions there.
 
 From then on a release waits up to an hour for you to approve the request at
 SignPath. Without an approval its installer is published unsigned.

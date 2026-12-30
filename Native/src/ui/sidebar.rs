@@ -34,6 +34,7 @@ enum Glyph {
     Templates,
     Integrations,
     Review,
+    Profile,
 }
 
 fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color32) {
@@ -195,6 +196,13 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
                 ],
                 stroke,
             );
+        }
+        Glyph::Profile => {
+            // Two overlapping cards, one of them filled in.
+            let back = Rect::from_center_size(centre + vec2(-2.0, -2.0), vec2(9.0, 9.0));
+            let front = Rect::from_center_size(centre + vec2(2.0, 2.0), vec2(9.0, 9.0));
+            painter.rect_stroke(back, CornerRadius::same(2), stroke, StrokeKind::Inside);
+            painter.rect_filled(front, CornerRadius::same(2), colour);
         }
         Glyph::Templates => {
             let r = Rect::from_center_size(centre + vec2(1.5, 1.5), vec2(10.0, 10.0));
@@ -525,7 +533,12 @@ impl App {
             .show_separator_line(false)
             .frame(
                 egui::Frame::new()
-                    .fill(p.sidebar)
+                    .fill(if self.has_backdrop() {
+                        // The picture shows through.
+                        Color32::TRANSPARENT
+                    } else {
+                        p.sidebar
+                    })
                     .inner_margin(egui::Margin {
                         left: 0,
                         right: 0,
@@ -540,6 +553,16 @@ impl App {
                     ui.max_rect().top() - 3.0,
                     p.line_stroke(),
                 );
+                if self.data.settings.profiles.len() > 1 {
+                    let name = self
+                        .profile_list()
+                        .into_iter()
+                        .find(|(_, _, active)| *active)
+                        .map(|(_, name, _)| tf!("Profile: {name}", name = name))
+                        .unwrap_or_default();
+                    let row = self.nav_row(ui, &name, Glyph::Profile, None, None, false, 0.0);
+                    self.profile_menu(&row);
+                }
                 if self.data.settings.game_mode
                     && self
                         .nav_row(
