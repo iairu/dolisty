@@ -7,7 +7,7 @@ use super::recurrence;
 use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
 use chrono::{Duration, Local, NaiveDate, NaiveDateTime, Utc};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// Which list the main pane shows.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -209,7 +209,111 @@ pub fn day_label(date: NaiveDate, today: NaiveDate) -> String {
     }
 }
 
+/// Tasks by id and by parent, for whoever looks up many of them at once:
+/// [`AppData::task`] and [`AppData::children`] go through all tasks for
+/// each. It borrows the data, so it is made anew where it is needed.
+pub struct Index<'a> {
+    by_id: HashMap<&'a str, &'a Task>,
+    children: HashMap<&'a str, Vec<&'a Task>>,
+}
+
+impl<'a> Index<'a> {
+    pub fn task(&self, id: &str) -> Option<&'a Task> {
+        self.by_id.get(id).copied()
+    }
+
+    /// As [`AppData::children`].
+    pub fn children(&self, id: &str) -> &[&'a Task] {
+        self.children.get(id).map(Vec::as_slice).unwrap_or_default()
+    }
+
+    /// As [`AppData::subtask_progress`].
+    pub fn subtask_progress(&self, id: &str) -> (usize, usize) {
+        if self.children(id).is_empty() {
+            return (0, 0);
+        }
+        let mut seen: HashSet<&str> = HashSet::new();
+        let mut done = 0;
+        let mut queue = self.children(id).to_vec();
+        while let Some(t) = queue.pop() {
+            if seen.insert(&t.id) {
+                done += usize::from(t.is_checked);
+                queue.extend(self.children(&t.id));
+            }
+        }
+        (done, seen.len())
+    }
+
+    /// As [`AppData::blockers`].
+    pub fn blockers(&self, t: &Task) -> Vec<&'a Task> {
+        t.blocked_by
+            .iter()
+            .filter_map(|id| self.task(id))
+            .filter(|b| !b.is_checked)
+            .collect()
+    }
+}
+
+/// How many open tasks the sidebar shows beside its lists.
+#[derive(Debug, Default, PartialEq)]
+pub struct Counts {
+    pub inbox: usize,
+    pub today: usize,
+    pub upcoming: usize,
+    pub someday: usize,
+    /// By project id; those without open tasks are not in it.
+    pub projects: HashMap<String, usize>,
+}
+
 impl AppData {
+    pub fn index(&self) -> Index<'_> {
+        let mut by_id = HashMap::with_capacity(self.tasks.len());
+        let mut children: HashMap<&str, Vec<&Task>> = HashMap::new();
+        for t in &self.tasks {
+            by_id.entry(t.id.as_str()).or_insert(t);
+            if let Some(parent) = t.parent_id.as_deref() {
+                children.entry(parent).or_default().push(t);
+            }
+        }
+        for list in children.values_mut() {
+            list.sort_by(|a, b| a.kanban_order.total_cmp(&b.kanban_order));
+        }
+        Index { by_id, children }
+    }
+
+    /// [`AppData::count`] of all the sidebar's own lists, in one go.
+    pub fn counts(&self, today: NaiveDate) -> Counts {
+        let archived: HashSet<&str> = self
+            .projects
+            .iter()
+            .filter(|p| p.archived)
+            .map(|p| p.id.as_str())
+            .collect();
+        let mut projects: HashMap<&str, usize> = HashMap::new();
+        let mut counts = Counts::default();
+        for t in self.tasks.iter().filter(|t| !t.is_checked && !t.is_note()) {
+            let project = t.project_id.as_deref();
+            if let Some(id) = project.filter(|_| !t.not_started(today)) {
+                *projects.entry(id).or_default() += 1;
+            }
+            if project.is_some_and(|id| archived.contains(id)) {
+                continue;
+            }
+            let add = |count: &mut usize, view: View| {
+                *count += usize::from(self.shows(t, &view, today, None));
+            };
+            add(&mut counts.inbox, View::Inbox);
+            add(&mut counts.today, View::Today);
+            add(&mut counts.upcoming, View::Upcoming);
+            add(&mut counts.someday, View::Someday);
+        }
+        counts.projects = projects
+            .into_iter()
+            .map(|(id, count)| (id.to_string(), count))
+            .collect();
+        counts
+    }
+
     pub fn task(&self, id: &str) -> Option<&Task> {
         self.tasks.iter().find(|t| t.id == id)
     }
@@ -878,6 +982,17 @@ impl AppData {
         {
             return false;
         }
+        self.shows(t, view, today, query)
+    }
+
+    /// [`AppData::matches`] for a task whose project is not archived.
+    fn shows(
+        &self,
+        t: &Task,
+        view: &View,
+        today: NaiveDate,
+        query: Option<&super::filter::Query>,
+    ) -> bool {
         // A task that starts later waits in Upcoming (and search) until then.
         if t.not_started(today)
             && !matches!(view, View::Upcoming | View::Search(_))
@@ -1255,7 +1370,7 @@ impl AppData {
                 &t.reminders
             };
             for &before in offsets {
-                let at = due - Duration::minutes(before as i64);
+                let at = super::recurrence::later(due, Duration::minutes(-i64::from(before)));
                 if at >= from && at <= until {
                     out.push((
                         t.id.clone(),
@@ -1396,6 +1511,52 @@ mod tests {
         d.delete_task(&b);
         assert!(d.task(&c).unwrap().blocked_by.is_empty());
         assert!(!d.remove_blocker(&c, &b));
+    }
+
+    #[test]
+    fn the_index_and_the_counts_say_what_the_single_questions_do() {
+        let mut d = AppData::default();
+        let today = at().date();
+        let home = d.add_project("Home", DEFAULT_GROUP);
+        let old = d.add_project("Old", DEFAULT_GROUP);
+        let mut ids: Vec<String> = Vec::new();
+        for (i, when) in ["", "today", "friday", "start:friday", "yesterday"]
+            .iter()
+            .cycle()
+            .take(60)
+            .enumerate()
+        {
+            let id = add(&mut d, &format!("Task {i} {when}"));
+            let parent = (i % 3 == 0 && i > 6).then(|| ids[i - 5].clone());
+            let project = [None, Some(&home), Some(&old)][i % 7 % 3].cloned();
+            let task = d.task_mut(&id).unwrap();
+            task.project_id = project;
+            task.parent_id = parent;
+            task.someday = i % 11 == 0;
+            task.is_checked = i % 4 == 0;
+            task.kanban_order = (i * 7 % 13) as f64;
+            ids.push(id);
+        }
+        d.archive_project(&old, true);
+        // Two tasks under each other, as a merge could leave them.
+        d.task_mut(&ids[1]).unwrap().parent_id = Some(ids[2].clone());
+        d.task_mut(&ids[2]).unwrap().parent_id = Some(ids[1].clone());
+        let index = d.index();
+        for id in &ids {
+            assert_eq!(index.task(id), d.task(id));
+            assert_eq!(index.children(id), d.children(id));
+            assert_eq!(index.subtask_progress(id), d.subtask_progress(id), "{id}");
+        }
+        let counts = d.counts(today);
+        assert_eq!(counts.inbox, d.count(&View::Inbox, today));
+        assert_eq!(counts.today, d.count(&View::Today, today));
+        assert_eq!(counts.upcoming, d.count(&View::Upcoming, today));
+        assert_eq!(counts.someday, d.count(&View::Someday, today));
+        assert!(counts.inbox > 0 && counts.today > 0 && counts.upcoming > 0 && counts.someday > 0);
+        for id in [home, old] {
+            assert!(counts.projects[&id] > 0);
+            assert_eq!(counts.projects[&id], d.count(&View::Project(id), today));
+        }
     }
 
     #[test]

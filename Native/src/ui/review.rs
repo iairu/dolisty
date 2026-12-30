@@ -130,10 +130,7 @@ impl App {
                     if step.tasks.is_empty() {
                         ui.label(egui::RichText::new(t(step.kind.empty())).color(p.muted));
                     }
-                    let mut rows = Vec::new();
-                    for id in &step.tasks {
-                        self.rows_under_public(id, &mut rows);
-                    }
+                    let rows = self.rows_of(&step.tasks, &self.data.index());
                     ui.scope(|ui| {
                         ui.spacing_mut().item_spacing.y = 0.0;
                         for row in &rows {

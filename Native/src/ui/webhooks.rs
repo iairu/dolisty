@@ -40,6 +40,7 @@ fn words() -> webhook::Words<'static> {
 impl App {
     fn hooks_on(&self) -> bool {
         self.fixed_now.is_none()
+            && !self.safe
             && self
                 .data
                 .settings
@@ -63,6 +64,10 @@ impl App {
     pub(crate) fn hooks_fire(&mut self) {
         if !self.hooks_on() {
             self.hook_seen = None;
+            return;
+        }
+        if self.sign_ins_shut() {
+            // Sent once the signing secrets are there.
             return;
         }
         let Some(before) = &self.hook_seen else {

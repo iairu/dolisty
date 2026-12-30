@@ -67,6 +67,7 @@ impl App {
                             .hint_text(t("Task name"))
                             .id(Id::unique("detail-title")),
                     );
+                    super::a11y::field(&edit, t("Task name"));
                     if edit.gained_focus() {
                         self.checkpoint(t("Edit title"));
                     }
@@ -171,6 +172,10 @@ impl App {
                     });
                 });
             });
+        super::a11y::dialog(
+            &response.response,
+            &tf!("Task: {title}", title = task.display_title()),
+        );
         if keep && !response.should_close() {
             // Opening a subtask from inside replaces the open task next frame.
             self.detail = Some(d);
@@ -322,6 +327,7 @@ impl App {
                     .desired_width(full)
                     .id(Id::unique("detail-time")),
             );
+            super::a11y::field(&time, t("Time"));
             if time.lost_focus() {
                 let parsed = if d.time_input.trim().is_empty() {
                     Some(None)
@@ -404,6 +410,7 @@ impl App {
                             .desired_width(full)
                             .id(Id::unique("detail-repeat")),
                     );
+                    super::a11y::field(&edit, t("Repeat"));
                     if edit.lost_focus()
                         && ui.input(|i| i.key_pressed(Key::Enter))
                         && !d.repeat_input.trim().is_empty()
@@ -511,6 +518,7 @@ impl App {
                     .desired_width(full)
                     .id(Id::unique("detail-tag")),
             );
+            super::a11y::field(&edit, t("Tags"));
             if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
                 let tag = d.tag_input.trim().trim_start_matches('@').replace(' ', "-");
                 if !tag.is_empty() && !task.tags.contains(&tag) {
@@ -556,6 +564,7 @@ impl App {
                     .desired_width(if people.is_empty() { full } else { 160.0 })
                     .id(Id::unique("detail-assignee")),
             );
+            super::a11y::field(&edit, t("Assigned to"));
             if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
                 let typed = d.assignee_input.trim().trim_start_matches('+').trim();
                 if !typed.is_empty() {
@@ -694,6 +703,7 @@ impl App {
                         .desired_width(full)
                         .id(Id::unique("detail-deadline")),
                 );
+                super::a11y::field(&edit, t("Deadline"));
                 if edit.lost_focus()
                     && ui.input(|i| i.key_pressed(Key::Enter))
                     && !d.deadline_input.trim().is_empty()
@@ -730,6 +740,7 @@ impl App {
                         .desired_width(full)
                         .id(Id::unique("detail-start")),
                 );
+                super::a11y::field(&edit, t("Starts"));
                 if edit.lost_focus()
                     && ui.input(|i| i.key_pressed(Key::Enter))
                     && !d.start_input.trim().is_empty()
@@ -766,6 +777,7 @@ impl App {
                 .desired_width(full)
                 .id(duration_id),
         );
+        super::a11y::field(&edit, t("Duration"));
         if edit.lost_focus() {
             let typed = d.duration_input.trim().to_string();
             let value = if typed.is_empty() {
@@ -846,6 +858,7 @@ impl App {
                     .desired_width(full)
                     .id(Id::unique("detail-reminder")),
             );
+            super::a11y::field(&edit, t("Reminders"));
             if edit.lost_focus()
                 && ui.input(|i| i.key_pressed(Key::Enter))
                 && !d.reminder_input.trim().is_empty()
@@ -1012,6 +1025,7 @@ impl App {
                 )))
                 .id(Id::unique("detail-notes")),
         );
+        super::a11y::field(&edit, t("Notes"));
         if std::mem::take(&mut d.focus_notes) {
             edit.request_focus();
         }
@@ -1162,6 +1176,7 @@ impl App {
                 .desired_width(full)
                 .id(Id::unique("detail-spent")),
         );
+        super::a11y::field(&edit, t("Log time"));
         if edit.lost_focus()
             && ui.input(|i| i.key_pressed(Key::Enter))
             && !d.spent_input.trim().is_empty()
@@ -1207,11 +1222,8 @@ impl App {
             fill.set_width(bar.width() * done as f32 / total as f32);
             ui.painter().rect_filled(fill, 2.0, p.accent);
         }
-        let mut rows = Vec::new();
         let before = std::mem::replace(&mut self.completed_override, true);
-        for child in &children {
-            self.rows_under_public(child, &mut rows);
-        }
+        let rows = self.rows_of(&children, &self.data.index());
         self.completed_override = before;
         ui.scope(|ui| {
             ui.spacing_mut().item_spacing.y = 0.0;
@@ -1228,6 +1240,7 @@ impl App {
                 .desired_width(f32::INFINITY)
                 .id(Id::unique("detail-subtask")),
         );
+        super::a11y::field(&edit, t("+ Add a subtask, press Enter"));
         if edit.lost_focus()
             && ui.input(|i| i.key_pressed(Key::Enter))
             && !d.sub_input.trim().is_empty()
@@ -1257,7 +1270,7 @@ impl App {
         }
         #[cfg(not(target_arch = "wasm32"))]
         if attach {
-            match (&self.store, rfd::FileDialog::new().pick_file()) {
+            match (&self.store, crate::freeze::file_dialog().pick_file()) {
                 (Some(store), Some(path)) => match store.attach(&path) {
                     Ok(stored) => self.attached(&task.id, stored),
                     Err(e) => self.toast(tf!(
@@ -1273,7 +1286,7 @@ impl App {
         if task.attachments.is_empty() {
             ui.label(
                 egui::RichText::new(if crate::WEB {
-                    t("No files. Attached files are kept in this browser, up to a few megabytes in all.")
+                    t("No files. Attached files are kept in this browser.")
                 } else {
                     t("No files. Attached files are copied into Dolisty's data folder.")
                 })
@@ -1397,6 +1410,7 @@ impl App {
                     .desired_width(ui.available_width() - 100.0)
                     .id(Id::unique("detail-comment")),
             );
+            super::a11y::field(&edit, t("Write a comment"));
             let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
             if (widgets::primary_button(ui, &p, t("Comment")).clicked() || enter)
                 && !d.comment_input.trim().is_empty()

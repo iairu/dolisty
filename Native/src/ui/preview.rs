@@ -45,14 +45,23 @@ pub struct Cache {
     texts: HashMap<String, Option<String>>,
 }
 
-fn load_image(ctx: &egui::Context, bytes: &[u8], name: &str) -> Option<TextureHandle> {
+/// A picture's pixels, made smaller when it is large. `None` for a damaged
+/// file or one that is not a picture.
+pub fn decode_image(bytes: &[u8]) -> Option<egui::ColorImage> {
     let mut image = image::load_from_memory(bytes).ok()?;
     if image.width() > MAX_SIDE || image.height() > MAX_SIDE {
         image = image.thumbnail(MAX_SIDE, MAX_SIDE);
     }
     let rgba = image.to_rgba8();
     let size = [rgba.width() as usize, rgba.height() as usize];
-    let pixels = egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw());
+    Some(egui::ColorImage::from_rgba_unmultiplied(
+        size,
+        rgba.as_raw(),
+    ))
+}
+
+fn load_image(ctx: &egui::Context, bytes: &[u8], name: &str) -> Option<TextureHandle> {
+    let pixels = decode_image(bytes)?;
     Some(ctx.load_texture(
         format!("attachment-{name}"),
         pixels,
@@ -60,7 +69,8 @@ fn load_image(ctx: &egui::Context, bytes: &[u8], name: &str) -> Option<TextureHa
     ))
 }
 
-fn load_text(bytes: &[u8]) -> Option<String> {
+/// The start of a text file. `None` when it is not text after all.
+pub fn load_text(bytes: &[u8]) -> Option<String> {
     let cut = &bytes[..bytes.len().min(MAX_TEXT)];
     let text = String::from_utf8_lossy(cut).into_owned();
     // Mostly unreadable bytes: not a text file after all.
@@ -85,21 +95,31 @@ fn save_copy(source: &Path, path: &Path) -> std::io::Result<()> {
 
 impl App {
     fn preview_image(&mut self, ctx: &egui::Context, stored: &str) -> Option<TextureHandle> {
+        if let Some(known) = self.previews.images.get(stored) {
+            return known.clone();
+        }
         let store = self.store.as_ref()?;
-        self.previews
-            .images
-            .entry(stored.to_string())
-            .or_insert_with(|| load_image(ctx, &store.read_attachment(stored)?, stored))
-            .clone()
+        let bytes = store.read_attachment(stored);
+        if bytes.is_none() && store.on_its_way(stored) {
+            return None;
+        }
+        let image = bytes.and_then(|b| load_image(ctx, &b, stored));
+        self.previews.images.insert(stored.into(), image.clone());
+        image
     }
 
     fn preview_text(&mut self, stored: &str) -> Option<String> {
+        if let Some(known) = self.previews.texts.get(stored) {
+            return known.clone();
+        }
         let store = self.store.as_ref()?;
-        self.previews
-            .texts
-            .entry(stored.to_string())
-            .or_insert_with(|| load_text(&store.read_attachment(stored)?))
-            .clone()
+        let bytes = store.read_attachment(stored);
+        if bytes.is_none() && store.on_its_way(stored) {
+            return None;
+        }
+        let text = bytes.and_then(|b| load_text(&b));
+        self.previews.texts.insert(stored.into(), text.clone());
+        text
     }
 
     /// Put a file that was just attached on its task. With cloud sync on,
@@ -154,17 +174,12 @@ impl App {
         if !self.file_is_here(stored) {
             return;
         }
+        #[cfg(target_arch = "wasm32")]
+        crate::web::kept::download_file(stored, file_label(stored));
+        #[cfg(not(target_arch = "wasm32"))]
         let Some(store) = &self.store else {
             return;
         };
-        #[cfg(target_arch = "wasm32")]
-        if let Some(bytes) = store.read_attachment(stored) {
-            if let Err(e) =
-                crate::web::download(file_label(stored), &bytes, "application/octet-stream")
-            {
-                self.toast(e);
-            }
-        }
         #[cfg(not(target_arch = "wasm32"))]
         if open::that(store.attachment_path(stored)).is_err() {
             // The system's own words are a page of script on Windows.
@@ -188,7 +203,7 @@ impl App {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let Some(path) = rfd::FileDialog::new()
+        let Some(path) = crate::freeze::file_dialog()
             .set_file_name(file_label(&name))
             .save_file()
         else {
@@ -339,7 +354,11 @@ impl App {
                         if let Some(texture) = self.preview_image(ctx, &stored) {
                             let size = texture.resolution_vec2();
                             let scale = (room.x / size.x).min(room.y / size.y).min(1.0);
-                            ui.add(egui::Image::new(&texture).fit_to_exact_size(size * scale));
+                            ui.add(
+                                egui::Image::new(&texture)
+                                    .fit_to_exact_size(size * scale)
+                                    .alt_text(label.as_str()),
+                            );
                         }
                     }
                     _ => {
@@ -359,6 +378,7 @@ impl App {
                     }
                 }
             });
+        super::a11y::dialog(&response.response, &label);
         if !keep || response.should_close() {
             self.preview_open = None;
         }

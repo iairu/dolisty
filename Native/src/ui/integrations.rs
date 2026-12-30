@@ -92,32 +92,6 @@ impl App {
             self.read_calendars(false);
         }
     }
-
-    /// After each save: the .ics copy, if Settings ask for one.
-    pub(crate) fn write_ics_copy(&mut self) {
-        if crate::WEB {
-            return;
-        }
-        let path = self.data.settings.ics_export.trim().to_string();
-        if path.is_empty() {
-            return;
-        }
-        let text = ics::export(&self.data);
-        if self.ics_written.as_deref() == Some(text.as_str()) {
-            return;
-        }
-        match std::fs::write(&path, &text) {
-            Ok(()) => self.ics_written = Some(text),
-            Err(e) => {
-                self.ics_written = Some(text);
-                self.toast(crate::i18n::tf!(
-                    "Could not write the calendar file {path}: {error}",
-                    path = path,
-                    error = e
-                ));
-            }
-        }
-    }
 }
 
 /// In the web app a calendar file picked by the person is kept in the

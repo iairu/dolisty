@@ -22,6 +22,9 @@ on:
   # (the release PR) and on pushes to master. Feature branches are checked
   # locally before they are merged into develop.
   workflow_call:
+    secrets:
+      SIGNPATH_API_TOKEN:
+        required: false
 
 concurrency:
   group: dolisty-${{ github.ref }}
@@ -43,11 +46,11 @@ jobs:
     steps:
       # A full checkout: cargo cannot fingerprint Native/build.rs inside a
       # sparse checkout ("failed to update the excludes stack").
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: Native
           cache-on-failure: true
@@ -68,8 +71,7 @@ jobs:
           for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:5232/ && break; sleep 1; done
           echo "DOLISTY_CALDAV_TEST=http://tester:secret@127.0.0.1:5232/" >> "$GITHUB_ENV"
       - name: Unit and UI tests
-        working-directory: Native
-        run: cargo test --locked
+        run: python3 Scripts/test.py desktop
       - name: Clippy
         working-directory: Native
         run: cargo clippy --locked --all-targets -- -D warnings
@@ -86,7 +88,7 @@ jobs:
               test -s target/shots/$page-$theme.png
             done
           done
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v') || github.event_name == 'pull_request'
         with:
           name: dolisty-screenshots
@@ -111,11 +113,11 @@ jobs:
     steps:
       # A full checkout: cargo cannot fingerprint Native/build.rs inside a
       # sparse checkout ("failed to update the excludes stack").
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: ${{ matrix.target }}
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: Native
           cache-on-failure: true
@@ -141,7 +143,7 @@ jobs:
             chmod 755 "$HOME"/.cache/.cargo-packager/AppImage/AppRun-*
           fi
           cargo packager --release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dolisty-${{ matrix.target }}
           if-no-files-found: error
@@ -155,6 +157,25 @@ jobs:
         env:
           APPIMAGE_EXTRACT_AND_RUN: '1'
         run: packaging/verify.sh "${{ matrix.target }}"
+      # Install the last release, update to this build, use it, kill it while
+      # it saves, remove it (packaging/test/real-app.sh).
+      - name: Use the real packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get install -y desktop-file-utils
+          version=$(Scripts/version.sh)
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" --jq '.[] | select(.draft or .prerelease | not)
+            | select(.tag_name | startswith("dolisty-v")) | select(any(.assets[]; .name | endswith(".deb"))) | .tag_name' |
+            grep -vx "dolisty-v$version" | head -n1 || true)
+          if [ -n "$tag" ]; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern '*.deb' --pattern '*.AppImage' --dir previous
+          fi
+          shopt -s nullglob
+          for kind in AppImage deb; do
+            old=(previous/*."$kind")
+            packaging/test/real-app.sh Native/target/installers/*."$kind" ${old[@]:+"${old[0]}"}
+          done
 
   windows-msi:
     name: Windows installer (MSI with setup wizard)
@@ -162,16 +183,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Not the newest Rust: from 1.101 on, windows-gnu programs use native
       # thread-local storage, and linked by this Ubuntu's GNU ld (older than
       # 2.44) they crash as they start. build-msi.sh refuses that pair; go
       # back to stable once the runner has a newer mingw-w64 binutils.
-      - uses: dtolnay/rust-toolchain@master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.100.1
           targets: x86_64-pc-windows-gnu
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: Native
           cache-on-failure: true
@@ -180,7 +201,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 wixl msitools zip
       - name: Build the installer
         run: CARGO_BUILD_FLAGS=--locked packaging/windows/build-msi.sh
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dolisty-windows-installer
           if-no-files-found: error
@@ -188,19 +209,72 @@ jobs:
             dist/*.msi
             dist/*.zip
 
+  windows-sign:
+    name: Sign the Windows installer (SignPath)
+    # Free code signing by SignPath Foundation, for releases only, once
+    # Dolisty is accepted there and the repository has the variable
+    # SIGNPATH_ORGANIZATION_ID and the secret SIGNPATH_API_TOKEN
+    # (docs/RELEASING.md). Someone has to approve each request at SignPath
+    # within the hour; otherwise the installer goes out unsigned, as before.
+    if: github.ref == 'refs/heads/master' && vars.SIGNPATH_ORGANIZATION_ID != ''
+    needs: windows-msi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dolisty-windows-installer
+          path: dist
+      - name: Version
+        id: version
+        run: echo "version=$(Scripts/version.sh)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: unsigned
+        with:
+          name: dolisty-windows-unsigned
+          path: dist/*.msi
+      # Name its commit instead of the tag before the secret is added.
+      - uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: dolisty
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+          parameters: |
+            version: ${{ toJSON(steps.version.outputs.version) }}
+      - name: Pack the signed installer
+        run: |
+          cp signed/*.msi dist/
+          packaging/windows/pack-zip.sh dist/*.msi
+      # In place of the unsigned one, for the install test and the release.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dolisty-windows-installer
+          overwrite: true
+          if-no-files-found: error
+          path: |
+            dist/*.msi
+            dist/*.zip
+
   windows-install:
     name: Install on Windows (wizard, icons, window, uninstall)
-    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v') || github.event_name == 'pull_request'
-    needs: windows-msi
+    # Also when the signing before it was skipped.
+    if: "!cancelled() && needs.windows-msi.result == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v') || github.event_name == 'pull_request')"
+    needs: [windows-msi, windows-sign]
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
             /packaging/windows/
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dolisty-windows-installer
           path: dist
@@ -226,7 +300,7 @@ jobs:
           $extra = @{}
           if ($previous) { $extra.PreviousMsi = $previous.FullName }
           packaging\windows\verify-install.ps1 -Msi (Get-ChildItem dist\*.msi).FullName -Out report @extra
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: dolisty-windows-install-report
@@ -234,22 +308,22 @@ jobs:
 
   release:
     name: Publish release
-    if: startsWith(github.ref, 'refs/tags/dolisty-v')
+    if: "!cancelled() && startsWith(github.ref, 'refs/tags/dolisty-v') && needs.test.result == 'success' && needs.package.result == 'success' && needs.windows-install.result == 'success'"
     needs: [test, package, windows-install]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
             /Native/packaging/RELEASE_NOTES.md
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dolisty-x86_64-unknown-linux-gnu
           path: installers
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dolisty-windows-installer
           path: installers

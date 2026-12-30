@@ -86,7 +86,7 @@ pub fn parse_duration(text: &str) -> Option<u32> {
         .get(2)
         .map(|m| m.as_str().parse().unwrap_or(0))
         .unwrap_or(0);
-    let total = (hours * 60.0).round() as u32 + minutes;
+    let total = ((hours * 60.0).round() as u32).saturating_add(minutes);
     (total > 0 && total <= 24 * 60).then_some(total)
 }
 
@@ -217,8 +217,8 @@ fn find_english_date(text: &str, today: NaiveDate) -> Option<(std::ops::Range<us
     if let Some(c) = IN_N.captures(text) {
         let n: u32 = c[1].parse().ok()?;
         let d = match c[2].to_lowercase().as_str() {
-            "day" => today + Duration::days(n as i64),
-            "week" => today + Duration::weeks(n as i64),
+            "day" => today.checked_add_signed(Duration::days(n as i64))?,
+            "week" => today.checked_add_signed(Duration::weeks(n as i64))?,
             _ => today.checked_add_months(Months::new(n))?,
         };
         return Some((c.get(0)?.range(), d));
@@ -402,7 +402,8 @@ pub fn parse_lang(input: &str, now: NaiveDateTime, projects: &[String], code: &s
                 _ => today,
             });
             if is_hourly(&rule) {
-                let next = now + Duration::hours(rule.interval.unwrap_or(1) as i64);
+                let hours = Duration::hours(rule.interval.unwrap_or(1) as i64);
+                let next = super::recurrence::later(now, hours);
                 out.due_date = Some(next.date());
                 out.due_time = Some(format!("{:02}:00", next.hour()));
             }

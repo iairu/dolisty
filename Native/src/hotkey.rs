@@ -439,11 +439,11 @@ mod linux_tray {
             }
         }
         /// A click on the icon shows the window.
-        fn activate(&mut self, _x: i32, _y: i32) {
+        fn activate(&mut self, _x: i32, _y: i32, _token: Option<String>) {
             self.ask(Event::Show);
         }
         /// A middle click opens quick add.
-        fn secondary_activate(&mut self, _x: i32, _y: i32) {
+        fn secondary_activate(&mut self, _x: i32, _y: i32, _token: Option<String>) {
             self.ask(Event::QuickAdd);
         }
         fn menu(&self) -> Vec<ksni::MenuItem<Self>> {
@@ -451,7 +451,7 @@ mod linux_tray {
             let item = |label: &str, event: Event| -> ksni::MenuItem<Self> {
                 StandardItem {
                     label: label.to_string(),
-                    activate: Box::new(move |tray: &mut Self| tray.ask(event)),
+                    activate: Box::new(move |tray: &mut Self, _token| tray.ask(event)),
                     ..Default::default()
                 }
                 .into()
@@ -463,11 +463,11 @@ mod linux_tray {
                 item(crate::i18n::t("Quit"), Event::Quit),
             ]
         }
-        fn watcher_online(&self) {
+        fn tray_available(&self) {
             TRAY_UP.store(true, Ordering::Relaxed);
             (self.wake)();
         }
-        fn watcher_offline(&self, _reason: ksni::OfflineReason) -> bool {
+        fn tray_unavailable(&self, _reason: ksni::Error) -> bool {
             // The desktop's tray went away (its panel restarted, say):
             // closing the window quits again until it is back.
             TRAY_UP.store(false, Ordering::Relaxed);

@@ -48,6 +48,7 @@
 <link data-trunk rel="copy-file" href="icon-maskable-512.png" />
 <link data-trunk rel="copy-file" href="manifest.webmanifest" />
 <link data-trunk rel="copy-file" href="sw.js" />
+<link data-trunk rel="copy-dir" href="fonts" />
 
 <style>
   html, body {
@@ -109,6 +110,11 @@
   <noscript><p>Dolisty needs JavaScript and WebAssembly. <a href="/">Learn about Dolisty</a> or <a href="/#download">download the desktop app</a>.</p></noscript>
 </div>
 <script>
+  // Ctrl+K opens Dolisty's command palette, not the browser's search field.
+  // The key still reaches the app, which listens on the page too.
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") e.preventDefault();
+  }, { capture: true });
   // Work offline after the first visit. The service worker only caches the
   // app's own files; tasks stay in this browser's storage.
   if ("serviceWorker" in navigator && location.protocol === "https:") {

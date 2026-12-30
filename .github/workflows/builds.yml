@@ -45,6 +45,8 @@ jobs:
     # On pull requests, only the develop -> master release PR.
     if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/dolisty.yml
+    # SIGNPATH_API_TOKEN, once there is one.
+    secrets: inherit
     # Its own tag-release job asks for this; the workflow keeps the rest read-only.
     permissions:
       contents: write
@@ -71,6 +73,19 @@ jobs:
     # On pull requests, only the develop -> master release PR.
     if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/web-app.yml
+  packages:
+    name: Packages
+    # On pull requests, only the develop -> master release PR.
+    if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
+    uses: ./.github/workflows/package-scan.yml
+  codeql:
+    name: CodeQL
+    # Optional: nothing below waits for it (see codeql.yml).
+    if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
+    uses: ./.github/workflows/codeql.yml
+    permissions:
+      contents: read
+      security-events: write
 
   release:
     name: Publish the release
@@ -79,18 +94,22 @@ jobs:
     # (apple-files and ios-files below).
     # Published as long as the desktop builds (Windows and Linux) or Android
     # passed: whatever was built goes into the release, the rest is left out.
-    needs: [desktop, mobile, web]
+    # Never with a package that has a known vulnerability: update it on
+    # develop, or re-run the scan if it only failed to reach its database.
+    needs: [desktop, mobile, web, packages]
     if: >-
       !cancelled() && github.ref == 'refs/heads/master' &&
+      needs.packages.result == 'success' &&
       (needs.desktop.result == 'success' || needs.mobile.result == 'success')
     outputs:
       tag: ${{ steps.publish.outputs.tag }}
+      msi: ${{ steps.publish.outputs.msi }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Is this a release?
         id: gate
         env:
@@ -116,21 +135,21 @@ jobs:
             echo "$tag is this commit's release: finishing it."
           fi
           { echo "release=true"; echo "version=$version"; echo "tag=$tag"; echo "pr=$pr"; } >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.gate.outputs.release == 'true'
         # Missing when that build failed; the release goes out without it.
         continue-on-error: true
         with:
           name: dolisty-x86_64-unknown-linux-gnu
           path: installers
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.gate.outputs.release == 'true'
         # Missing when that build failed; the release goes out without it.
         continue-on-error: true
         with:
           name: dolisty-windows-installer
           path: installers
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.gate.outputs.release == 'true'
         # Missing when that build failed; the release goes out without it.
         continue-on-error: true
@@ -138,7 +157,7 @@ jobs:
           name: dolisty-android
           path: installers
       # Optional: there when the Wear OS app built.
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.gate.outputs.release == 'true'
         continue-on-error: true
         with:
@@ -162,6 +181,7 @@ jobs:
             exit 1
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if ls installers/*.msi > /dev/null 2>&1; then echo "msi=true" >> "$GITHUB_OUTPUT"; fi
           (cd installers && sha256sum -- * > SHA256SUMS.txt && ls -l)
           notes=()
           if head -n1 Native/packaging/RELEASE_NOTES.md | grep -qF "Dolisty $version"; then
@@ -173,6 +193,8 @@ jobs:
           # generated changelog after the first try, since that is the slow part.
           for try in 1 2 3 4; do
             if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              # A signature of the packages replaced here means nothing any more.
+              gh release delete-asset "$tag" SHA256SUMS.txt.sig --yes --repo "$GITHUB_REPOSITORY" 2> /dev/null || true
               gh release upload "$tag" installers/* --repo "$GITHUB_REPOSITORY" --clobber && break
             else
               generate=(--generate-notes)
@@ -184,6 +206,15 @@ jobs:
             sleep $((try * 30))
           done
           echo "Released $tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+          echo "Once every job here is done, sign it on your own computer: Scripts/sign_release.ps1 $version (docs/RELEASING.md)" >> "$GITHUB_STEP_SUMMARY"
+      # website-links.yml does this again as the Mac and iPhone apps arrive.
+      - name: Download links on top of the release notes
+        if: steps.publish.outputs.tag != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.publish.outputs.tag }}
+        run: node Scripts/release_downloads.mjs "$TAG"
 
   apple-files:
     name: Add the Mac app to the release
@@ -194,7 +225,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           name: dolisty-macos
@@ -225,6 +256,16 @@ jobs:
     permissions:
       contents: write
 
+  winget:
+    name: Offer the release to winget
+    # Does nothing without the secret WINGET_TOKEN (see winget.yml).
+    needs: [release]
+    if: always() && needs.release.result == 'success' && needs.release.outputs.tag != '' && needs.release.outputs.msi == 'true'
+    uses: ./.github/workflows/winget.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+    secrets: inherit
+
   ios-files:
     name: Add the iPhone app to the release
     needs: [release, ios]
@@ -233,7 +274,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           name: dolisty-ios

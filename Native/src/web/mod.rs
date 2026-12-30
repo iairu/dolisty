@@ -3,8 +3,10 @@
 //! sounds and notifications. Nothing here talks to a server; the page is
 //! static and the tasks never leave the browser.
 
+pub mod fonts;
 pub mod geo;
 pub mod hotkey;
+pub mod kept;
 pub mod net;
 pub mod speech;
 
@@ -12,8 +14,9 @@ use std::cell::RefCell;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 
-/// The localStorage key that holds the whole data file.
-pub const DATA_KEY: &str = "dolisty.data";
+/// The localStorage key of the data file: until IndexedDB has it, or for
+/// good in a browser without IndexedDB (see `kept`).
+const DATA_KEY: &str = "dolisty.data";
 
 pub(crate) fn window() -> Option<web_sys::Window> {
     web_sys::window()
@@ -23,41 +26,7 @@ fn storage() -> Option<web_sys::Storage> {
     window()?.local_storage().ok().flatten()
 }
 
-/// The saved data file, as the desktop app would have it in data.json.
-pub fn read_data() -> Option<String> {
-    storage()?.get_item(DATA_KEY).ok().flatten()
-}
-
-/// Keep the data file. Fails when the browser refuses (storage full or
-/// switched off, as in some private windows).
-pub fn write_data(text: &str) -> Result<(), String> {
-    LAST_WRITTEN.with(|w| w.set(hash(text)));
-    let storage = storage().ok_or("This browser does not allow the app to keep data.")?;
-    storage
-        .set_item(DATA_KEY, text)
-        .map_err(|e| format!("The browser did not keep the data: {e:?}"))
-}
-
-thread_local! {
-    static LAST_WRITTEN: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-}
-
-/// A hash of the data this tab saved last.
-pub fn last_written() -> u64 {
-    LAST_WRITTEN.with(|w| w.get())
-}
-
-/// A quick fingerprint of a text (FNV-1a), never 0.
-pub fn hash(text: &str) -> u64 {
-    let mut h: u64 = 0xcbf29ce484222325;
-    for b in text.bytes() {
-        h ^= b as u64;
-        h = h.wrapping_mul(0x100000001b3);
-    }
-    h.max(1)
-}
-
-/// Any other value the app keeps (attachments, calendar files).
+/// A small value the app keeps (calendar files, pictures behind the pages).
 pub fn read_key(key: &str) -> Option<String> {
     storage()?.get_item(key).ok().flatten()
 }
@@ -69,17 +38,20 @@ pub fn write_key(key: &str, text: &str) -> Result<(), String> {
         .map_err(|_| "The browser's storage for this page is full.".to_string())
 }
 
-/// Remove every key that starts with `prefix`.
-pub fn remove_keys_starting(prefix: &str) {
+fn keys_starting(prefix: &str) -> Vec<String> {
     let Some(s) = storage() else {
-        return;
+        return Vec::new();
     };
-    let keys: Vec<String> = (0..s.length().unwrap_or(0))
+    (0..s.length().unwrap_or(0))
         .filter_map(|i| s.key(i).ok().flatten())
         .filter(|k| k.starts_with(prefix))
-        .collect();
-    for key in keys {
-        let _ = s.remove_item(&key);
+        .collect()
+}
+
+/// Remove every key that starts with `prefix`.
+pub fn remove_keys_starting(prefix: &str) {
+    for key in keys_starting(prefix) {
+        remove_key(&key);
     }
 }
 
@@ -87,12 +59,6 @@ pub fn remove_key(key: &str) {
     if let Some(s) = storage() {
         let _ = s.remove_item(key);
     }
-}
-
-/// Set a broken copy aside under its own key, as the desktop app renames a
-/// file it cannot read.
-pub fn keep_aside(key: &str, text: &str) -> bool {
-    storage().is_some_and(|s| s.set_item(key, text).is_ok())
 }
 
 /// Ask the browser not to clear the app's storage when space runs low.
@@ -170,6 +136,8 @@ pub enum Purpose {
     Attach(String),
     /// A calendar whose events show in the calendar views.
     Calendar,
+    /// The picture behind the pages.
+    Background,
 }
 
 /// A file the person picked, read into memory.
@@ -458,12 +426,18 @@ pub fn start() {
                 }
             }
         }
+        if !demo {
+            kept::open().await;
+            kept::listen();
+            kept::guard_closing();
+        }
         let result = eframe::WebRunner::new()
             .start(
                 canvas,
                 eframe::WebOptions::default(),
                 Box::new(move |cc| {
                     crate::ui::theme::install_fonts(&cc.egui_ctx);
+                    fonts::install(&cc.egui_ctx);
                     set_context(&cc.egui_ctx);
                     let mut app = app(demo);
                     if let Some(page) = &page {
@@ -511,8 +485,13 @@ fn app(demo: bool) -> crate::ui::App {
         return app;
     }
     let store = Store::new(store::data_dir());
+    let first = store.is_new();
     let (data, note) = store.load();
     let mut app = App::new(data, Some(store));
     app.load_note = note;
+    app.take_up_history();
+    if first {
+        app.start_setup();
+    }
     app
 }

@@ -49,6 +49,8 @@ pub const DEVICE_ONLY: &[&str] = &[
     "cloud",
     "sync",
     "icsExport",
+    // The folder is one of this computer, and each writes its own backups.
+    "autoExport",
     "sidebarOpen",
     "assistant",
     "mcp",
@@ -65,7 +67,16 @@ pub const DEVICE_ONLY: &[&str] = &[
     "viewPrefs",
     // One computer reads the mail folder; the others would race it.
     "mailInbox",
+    // The picture is a file on this device.
+    "background",
+    "backgroundStrength",
+    // Each device picks its profile; the profiles themselves are shared.
+    "profile",
 ];
+
+/// In shared settings: the id of the profile in use on the device that
+/// sent them.
+const IN_PROFILE: &str = "inProfile";
 
 fn is_address(path: &str) -> bool {
     let p = path.trim().to_ascii_lowercase();
@@ -97,6 +108,16 @@ impl SharedSettings {
         obj.insert("calendarSyncs".into(), serde_json::to_value(syncs).ok()?);
         let feeds: Vec<&String> = s.calendar_files.iter().filter(|f| is_address(f)).collect();
         obj.insert("calendarFiles".into(), serde_json::to_value(feeds).ok()?);
+        // The profiles, the one in use as it is now and named in "inProfile".
+        if !s.profiles.is_empty() {
+            let mut kept = s.clone();
+            kept.keep_profile();
+            for p in &mut kept.profiles {
+                p.settings.retain(|k, _| !DEVICE_ONLY.contains(&k.as_str()));
+            }
+            obj.insert("profiles".into(), serde_json::to_value(kept.profiles).ok()?);
+        }
+        obj.insert(IN_PROFILE.into(), s.active_profile().into());
         Some(SharedSettings {
             updated_at,
             settings: v,
@@ -124,6 +145,14 @@ impl SharedSettings {
             .map(|mut c| {
                 if let Some(mine) = local.calendar_syncs.iter().find(|m| m.id == c.id) {
                     c.links = mine.links.clone();
+                    // The other device could not open its sign-ins (see
+                    // `core::secrets`), or they come from a backup: that is
+                    // no sign-out here.
+                    if c.password.is_empty() && c.google_refresh_token.is_empty() {
+                        c.password = mine.password.clone();
+                        c.google_client_secret = mine.google_client_secret.clone();
+                        c.google_refresh_token = mine.google_refresh_token.clone();
+                    }
                 }
                 c
             })
@@ -148,6 +177,11 @@ impl SharedSettings {
             }
         }
         out.calendar_files = files;
+        // Without "inProfile" they come from a Dolisty that knows no
+        // profiles, and count for the one in use here.
+        if let Some(sender) = self.settings.get(IN_PROFILE).and_then(|v| v.as_str()) {
+            out.follow_profile(sender, local, self.settings.get("profiles").is_some());
+        }
         out.updated_at = Some(self.updated_at);
         out
     }
@@ -352,6 +386,17 @@ pub fn merge(local: &mut AppData, remote: SyncDoc) -> Merged {
     out
 }
 
+/// Put what was added in `made`, an empty start made while the data file
+/// could not be read, into the saved data. Its settings are left out.
+pub fn carry_over(saved: &mut AppData, mut made: AppData) {
+    // The Default group is made at every empty start: the saved one counts.
+    made.project_groups
+        .retain(|g| g.id != crate::core::model::DEFAULT_GROUP);
+    made.shared_settings = None;
+    saved.trash.append(&mut made.trash);
+    merge(saved, SyncDoc::from_data(made));
+}
+
 fn hash_of<T: Record>(r: &T) -> u64 {
     let mut copy = r.clone();
     copy.set_stamp(DateTime::<Utc>::UNIX_EPOCH);
@@ -448,6 +493,42 @@ impl Tracker {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Going back to an earlier day reaches the other device, and nothing
+    /// of the present comes back from it.
+    #[test]
+    fn going_back_wins_on_the_other_device_too() {
+        let task = |id: &str, title: &str| Task {
+            id: id.into(),
+            title: title.into(),
+            ..Task::default()
+        };
+        let older = AppData {
+            tasks: vec![task("deleted", "Deleted since"), task("edited", "Before")],
+            ..AppData::default()
+        };
+        let mut here = older.clone();
+        let mut tracker = Tracker::new(&here);
+        here.tasks.remove(0);
+        here.tasks[0].title = "After".into();
+        here.tasks.push(task("new", "New since"));
+        here.settings.theme = "dark".into();
+        tracker.stamp(&mut here);
+        let mut there = here.clone();
+        std::thread::sleep(std::time::Duration::from_millis(5));
+
+        here.go_back(older);
+        tracker.stamp(&mut here);
+        assert_eq!(here.settings.theme, "dark");
+        // What the other device still has comes in, then goes the other way.
+        merge(&mut here, SyncDoc::of(&there));
+        merge(&mut there, SyncDoc::of(&here));
+        for d in [&here, &there] {
+            let mut titles: Vec<&str> = d.tasks.iter().map(|t| t.title.as_str()).collect();
+            titles.sort();
+            assert_eq!(titles, ["Before", "Deleted since"]);
+        }
+    }
 
     fn task(id: &str, title: &str, secs: i64) -> Task {
         Task {
@@ -632,6 +713,33 @@ mod tests {
             after.calendar_files,
             vec!["C:/cal.ics", "https://example.com/feed.ics"]
         );
+
+        // Profiles go along, but each device stays in its own.
+        let work = laptop.add_profile("Work");
+        laptop.theme = "dracula".into();
+        laptop.background = "laptop.jpg".into();
+        let shared_profiles = SharedSettings::of(&laptop).unwrap();
+        assert!(!serde_json::to_string(&shared_profiles)
+            .unwrap()
+            .contains("laptop.jpg"));
+        desk.background = "desk.jpg".into();
+        let mut after = shared_profiles.apply(&desk);
+        assert_eq!(after.theme, "nord", "the default profile, not Work");
+        assert_eq!(after.background, "desk.jpg");
+        assert!(after.switch_profile(&work));
+        assert_eq!(after.theme, "dracula");
+        after.background = "desk-work.jpg".into();
+        after.updated_at = Some(at(6));
+        // Back on the laptop, a change made in Work arrives, and its own
+        // picture stays.
+        after.focus_minutes = 40;
+        let back = SharedSettings::of(&after).unwrap().apply(&laptop);
+        assert_eq!(back.active_profile(), work);
+        assert_eq!((back.focus_minutes, back.background.as_str()), (40, "laptop.jpg"));
+        // Deleted on the laptop: the desk goes on in the one used there.
+        laptop.delete_profile(&work);
+        let after = SharedSettings::of(&laptop).unwrap().apply(&after);
+        assert_eq!((after.active_profile(), after.theme.as_str()), ("default", "nord"));
 
         // Merging copies keeps the newer settings.
         let mut merged = AppData::default();

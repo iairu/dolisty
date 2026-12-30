@@ -444,6 +444,12 @@ pub enum FontColorTransferFunction {
     /// See <https://www.desmos.com/calculator/w0ndf5blmn> for a comparison to gamma=0.5.
     #[default]
     TwoCoverageMinusCoverageSq,
+
+    /// No grey edges: a pixel about a third covered is solid, any other is
+    /// empty. (At a half, thin strokes between two pixels would vanish.)
+    ///
+    /// Dolisty patch, for its "Smooth font: Off" setting.
+    Threshold,
 }
 
 impl FontColorTransferFunction {
@@ -471,6 +477,14 @@ impl FontColorTransferFunction {
                 let alpha = 2.0 * coverage - coverage * coverage;
                 Color32::from_white_alpha(ecolor::linear_u8_from_linear_f32(alpha))
             }
+
+            Self::Threshold => {
+                if input_color.a() >= 90 {
+                    Color32::WHITE
+                } else {
+                    Color32::TRANSPARENT
+                }
+            }
         }
     }
 
@@ -482,6 +496,7 @@ impl FontColorTransferFunction {
             Self::Off | Self::Gamma(1.0) => coverage,
             Self::Gamma(gamma) => coverage.powf(gamma),
             Self::TwoCoverageMinusCoverageSq => 2.0 * coverage - coverage * coverage,
+            Self::Threshold => f32::from(coverage >= 0.35),
         }
     }
 
@@ -497,6 +512,7 @@ impl FontColorTransferFunction {
             Self::Off => 1.0,
             Self::Gamma(gamma) => gamma,
             Self::TwoCoverageMinusCoverageSq => 0.5, // approximately the same
+            Self::Threshold => 1.0,
         }
     }
 }

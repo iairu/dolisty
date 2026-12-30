@@ -231,6 +231,9 @@ pub fn keycap(ui: &mut Ui, p: &Pal, keys: &str) -> Response {
         .painter()
         .layout_no_wrap(keys, theme::mono(10.0), p.muted);
     let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(10.0, 5.0), Sense::hover());
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Label, true, galley.text())
+    });
     if ui.is_rect_visible(rect) {
         let painter = ui.painter();
         painter.rect(
@@ -256,6 +259,9 @@ pub fn chip(ui: &mut Ui, text: &str, colour: Color32, fill: Color32) -> Response
         .painter()
         .layout_no_wrap(text.to_string(), theme::body(11.5), colour);
     let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(12.0, 4.0), Sense::click());
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Button, true, text.trim_end_matches(" ×").trim_end())
+    });
     if ui.is_rect_visible(rect) {
         ui.painter().rect_filled(rect, CornerRadius::same(9), fill);
         ui.painter()
@@ -283,6 +289,37 @@ pub fn fit(
 }
 
 /// A filled button in the accent colour.
+/// A dialog in the middle of the window. One that is taller than the window
+/// scrolls, so that its buttons can be reached on a small screen.
+pub fn dialog<R>(
+    ctx: &egui::Context,
+    id: egui::Id,
+    add: impl FnOnce(&mut Ui) -> R,
+) -> egui::ModalResponse<R> {
+    let room = (ctx.content_rect().height() - 40.0).max(60.0);
+    egui::Modal::new(id).show(ctx, |ui| {
+        egui::ScrollArea::vertical()
+            .id_salt("dialog")
+            .max_height(room)
+            // Grows with what is in it: not held to the size it had before.
+            .min_scrolled_height(room)
+            .show(ui, add)
+            .inner
+    })
+}
+
+/// The part of a dialog above its buttons: scrolls when the window is too
+/// low for it and `below` (the height the buttons and the title need).
+pub fn dialog_body<R>(ui: &mut Ui, below: f32, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let room = (ui.ctx().content_rect().height() - 40.0 - below).max(60.0);
+    egui::ScrollArea::vertical()
+        .id_salt("dialog-body")
+        .max_height(room)
+        .min_scrolled_height(room)
+        .show(ui, add)
+        .inner
+}
+
 pub fn primary_button(ui: &mut Ui, p: &Pal, text: &str) -> Response {
     let button = egui::Button::new(
         egui::RichText::new(text)

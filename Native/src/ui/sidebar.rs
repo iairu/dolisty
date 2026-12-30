@@ -34,6 +34,7 @@ enum Glyph {
     Templates,
     Integrations,
     Review,
+    Profile,
 }
 
 fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color32) {
@@ -195,6 +196,13 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
                 ],
                 stroke,
             );
+        }
+        Glyph::Profile => {
+            // Two overlapping cards, one of them filled in.
+            let back = Rect::from_center_size(centre + vec2(-2.0, -2.0), vec2(9.0, 9.0));
+            let front = Rect::from_center_size(centre + vec2(2.0, 2.0), vec2(9.0, 9.0));
+            painter.rect_stroke(back, CornerRadius::same(2), stroke, StrokeKind::Inside);
+            painter.rect_filled(front, CornerRadius::same(2), colour);
         }
         Glyph::Templates => {
             let r = Rect::from_center_size(centre + vec2(1.5, 1.5), vec2(10.0, 10.0));
@@ -518,13 +526,19 @@ impl App {
             }
         }
         ui.add_space(8.0);
+        self.update_note(ui);
 
         egui::Panel::bottom("sidebar-foot")
             .resizable(false)
             .show_separator_line(false)
             .frame(
                 egui::Frame::new()
-                    .fill(p.sidebar)
+                    .fill(if self.has_backdrop() {
+                        // The picture shows through.
+                        Color32::TRANSPARENT
+                    } else {
+                        p.sidebar
+                    })
                     .inner_margin(egui::Margin {
                         left: 0,
                         right: 0,
@@ -539,6 +553,16 @@ impl App {
                     ui.max_rect().top() - 3.0,
                     p.line_stroke(),
                 );
+                if self.data.settings.profiles.len() > 1 {
+                    let name = self
+                        .profile_list()
+                        .into_iter()
+                        .find(|(_, _, active)| *active)
+                        .map(|(_, name, _)| tf!("Profile: {name}", name = name))
+                        .unwrap_or_default();
+                    let row = self.nav_row(ui, &name, Glyph::Profile, None, None, false, 0.0);
+                    self.profile_menu(&row);
+                }
                 if self.data.settings.game_mode
                     && self
                         .nav_row(
@@ -546,7 +570,7 @@ impl App {
                             t("Karma & Activity"),
                             Glyph::Karma,
                             None,
-                            Some("G K"),
+                            self.keys_of("karma").as_deref(),
                             self.page == Page::Karma,
                             0.0,
                         )
@@ -560,7 +584,7 @@ impl App {
                         t("History Log"),
                         Glyph::History,
                         None,
-                        Some("G H"),
+                        self.keys_of("history").as_deref(),
                         self.page == Page::History,
                         0.0,
                     )
@@ -579,7 +603,7 @@ impl App {
                         t("Settings"),
                         Glyph::Settings,
                         None,
-                        Some(","),
+                        self.keys_of("settings").as_deref(),
                         self.page == Page::Settings,
                         0.0,
                     )
@@ -593,15 +617,21 @@ impl App {
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 let on_tasks = self.page == Page::Tasks;
+                let counts = self.data.counts(today);
                 for (label, glyph, view, keys) in [
-                    (t("Inbox"), Glyph::Inbox, View::Inbox, "G I"),
-                    (t("Today"), Glyph::Today, View::Today, "G T"),
-                    (t("Upcoming"), Glyph::Upcoming, View::Upcoming, "G U"),
+                    (t("Inbox"), Glyph::Inbox, View::Inbox, "inbox"),
+                    (t("Today"), Glyph::Today, View::Today, "today"),
+                    (t("Upcoming"), Glyph::Upcoming, View::Upcoming, "upcoming"),
                 ] {
-                    let count = self.data.count(&view, today);
+                    let keys = self.keys_of(keys);
+                    let count = match view {
+                        View::Inbox => counts.inbox,
+                        View::Today => counts.today,
+                        _ => counts.upcoming,
+                    };
                     let active = on_tasks && self.view == view;
                     let response =
-                        self.nav_row(ui, label, glyph, Some(count), Some(keys), active, 0.0);
+                        self.nav_row(ui, label, glyph, Some(count), keys.as_deref(), active, 0.0);
                     if response.clicked() {
                         self.act(Action::Go(view.clone()));
                     }
@@ -616,13 +646,12 @@ impl App {
                 }
 
                 {
-                    let count = self.data.count(&View::Someday, today);
                     let active = on_tasks && self.view == View::Someday;
                     let response = self.nav_row(
                         ui,
                         t("Someday"),
                         Glyph::Someday,
-                        Some(count),
+                        Some(counts.someday),
                         None,
                         active,
                         0.0,
@@ -670,7 +699,7 @@ impl App {
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if widgets::quiet_button(ui, &p, t("+ Project"))
-                            .on_hover_text(t("New project (C P)"))
+                            .on_hover_text(self.with_keys(t("New project (C P)"), "new-project"))
                             .clicked()
                         {
                             self.act(Action::Ask(
@@ -679,7 +708,7 @@ impl App {
                             ));
                         }
                         if widgets::quiet_button(ui, &p, t("+ Group"))
-                            .on_hover_text(t("New project group (C G)"))
+                            .on_hover_text(self.with_keys(t("New project group (C G)"), "new-group"))
                             .clicked()
                         {
                             self.act(Action::Ask(Prompt::NewGroup, String::new()));
@@ -703,7 +732,7 @@ impl App {
                                 pr.id.clone(),
                                 pr.name.clone(),
                                 theme::parse_hex(&pr.color).unwrap_or(p.muted),
-                                self.data.count(&View::Project(pr.id.clone()), today),
+                                counts.projects.get(&pr.id).copied().unwrap_or(0),
                             )
                         })
                         .collect();

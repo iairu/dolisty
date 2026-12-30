@@ -1,3 +1,44 @@
+## Dolisty 0.9.2
+
+This version makes Dolisty harder to break, faster with long lists, sharper on every screen and easier to use from the keyboard. It installs over an earlier version and keeps your tasks.
+
+### Nothing is lost
+
+* **A data file that cannot be read for a moment is never overwritten.** Dolisty says so, waits and tries again.
+* **Saves survive power cuts**, and Dolisty keeps a copy of each of the last five days it was used. A damaged file is replaced by the newest good copy, and *Settings → Data → Go back to an earlier day* brings an older one back.
+* **Backups** are dated, checked after writing, can have a password and include attached files. A window restores them, also on a new computer.
+* **Undo works after a restart.**
+* **Dolisty recovers from crashes, freezes and graphics driver resets.** Reports stay on your computer; nothing is sent by itself.
+* **The web app has room for more:** tasks and attached files moved to a larger storage in the browser.
+
+### Window, text and speed
+
+* **Interface zoom from 50% to 300%** (Ctrl +, Ctrl -, Ctrl 0) replaces the three text sizes.
+* **The window opens where it was**, stays sharp when Windows scales the screen, and fits small laptop screens.
+* **Choose the interface font** and how smooth letters are. Characters of other scripts and colour emoji come from your system's fonts.
+* **Long lists are about ten times faster**, and the window closes at once.
+* **A background picture**, profiles for your settings, and a short setup at the first start.
+
+### Keyboard and accessibility
+
+* **Command palette:** Ctrl+K (⌘K) finds commands, projects, tasks and settings.
+* **Every shortcut can be changed**, and Settings can be searched.
+* **Screen readers** hear messages and dialog names, and Dolisty follows the system's setting for less motion.
+
+### Reminders and sync
+
+* **Reminders, sync and saving go on while the window is minimized or covered.**
+* **On Linux, reminders are notifications of your desktop**, with Done and Snooze buttons.
+* **A small cloud in the title bar shows the state of sync**, the first sync shows its progress, and changes from Dropbox arrive within seconds.
+
+### Security
+
+* **Saved sign-ins are encrypted** with a key kept in Windows Credential Manager, the macOS Keychain or the Linux keyring.
+* **Dolisty looks for a new version once a day** and shows a link. Nothing is downloaded by itself; the switch is in *Settings → About*.
+* All packages are updated, and known vulnerabilities in them now stop a release.
+
+The builds are not code-signed, so Windows SmartScreen and macOS Gatekeeper may warn the first time. On a Mac, right-click Dolisty and choose *Open*. The Android APK is signed with a development key.
+
 ## Dolisty 0.5.5
 
 **Windows:** download `Dolisty-0.5.5-x64.msi` (or the zip that holds it) and run it. It replaces any installed 0.4 or 0.5 and keeps your tasks.

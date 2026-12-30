@@ -5,11 +5,11 @@ use chrono::NaiveDate;
 use dolisty::core::model::AppData;
 use dolisty::core::ops::View;
 use dolisty::core::store::Store;
-use dolisty::ui::app::{Action, Layout, Mode};
+use dolisty::ui::app::{Action, Dialog, Layout, Mode};
 use dolisty::ui::{demo, theme, App, Page};
 use eframe::egui;
 use eframe::egui::accesskit::Role;
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::Harness;
 
 fn noon() -> chrono::NaiveDateTime {
@@ -862,7 +862,7 @@ fn pasting_a_dashed_list_adds_tasks_and_subtasks() {
 #[test]
 fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
     // Tall enough that the whole Settings page is on screen.
-    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
     t.app().page = Page::Settings;
     t.steps();
     assert!(t.has("Cloud sync"));
@@ -896,7 +896,7 @@ fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
 
 #[test]
 fn ai_access_is_off_until_turned_on_in_integrations() {
-    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
     t.app().page = Page::Settings;
     t.steps();
     // Settings points to the page.
@@ -949,7 +949,7 @@ fn integrations_page_sets_up_webhooks_and_opens_each_card() {
 
 #[test]
 fn settings_offer_the_terminal_command() {
-    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
     t.app().page = Page::Settings;
     t.steps();
     assert!(t.has("Terminal command"));
@@ -1202,6 +1202,9 @@ fn calendar_sync_finds_calendars_and_starts() {
     let _ = std::process::Command::new("curl")
         .args([
             "-s",
+            // Its answer would run into the line with this test's result.
+            "-o",
+            "/dev/null",
             "-u",
             &format!("{}:{}", s.user, s.password),
             "-X",
@@ -1777,6 +1780,132 @@ fn a_locked_data_file_opens_with_its_passcode() {
     assert!(t.has("Dolisty is locked"));
 }
 
+/// The data file is there but cannot be read (a folder in its place).
+fn held_app(dir: &std::path::Path) -> App {
+    let store = Store::new(dir.to_path_buf());
+    std::fs::create_dir(store.file()).unwrap();
+    let (data, _) = store.load();
+    let mut app = App::new(data, Some(store));
+    app.fixed_now = Some(noon());
+    app
+}
+
+#[test]
+fn a_held_data_file_is_waited_for_and_never_overwritten() {
+    const HELD: &str = "Your saved tasks cannot be read right now. Nothing is saved over them, and Dolisty tries again every few seconds. What you add until then joins them.";
+    let dir = tempfile::tempdir().unwrap();
+    let mut t = harness(held_app(dir.path()));
+    let file = dir.path().join("data.json");
+    assert!(t.has(HELD));
+    t.type_into_quick_add("Added meanwhile");
+    t.app().save_now();
+    t.app().read_again();
+    t.app().act(Action::ClearAll);
+    t.steps();
+    assert!(file.is_dir());
+    assert!(t.has(HELD));
+    // The file can be read again: the saved tasks are back, with the new one.
+    let mut saved = AppData::default();
+    saved.project_groups[0].name = "Renamed".into();
+    saved.settings.theme = "dark".into();
+    saved.tasks.push(dolisty::core::model::Task::new("Saved before"));
+    std::fs::remove_dir(&file).unwrap();
+    Store::new(dir.path().to_path_buf()).save(&saved).unwrap();
+    t.app().read_again();
+    t.steps();
+    assert!(!t.has(HELD));
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().shutdown();
+    let (back, note) = Store::new(dir.path().to_path_buf()).load();
+    assert!(note.is_none());
+    let titles: Vec<&str> = back.tasks.iter().map(|t| t.title.as_str()).collect();
+    assert_eq!(titles, ["Saved before", "Added meanwhile"]);
+    assert_eq!(back.project_groups[0].name, "Renamed");
+}
+
+#[test]
+fn a_held_locked_file_asks_for_its_passcode_later() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut t = harness(held_app(dir.path()));
+    t.type_into_quick_add("Added meanwhile");
+    std::fs::remove_dir(dir.path().join("data.json")).unwrap();
+    let mut saved = AppData::default();
+    saved.tasks.push(dolisty::core::model::Task::new("Secret plan"));
+    let mut store = Store::new(dir.path().to_path_buf());
+    store.set_passcode_rounds(Some("2468"), &saved, 10).unwrap();
+    t.app().read_again();
+    t.steps();
+    assert!(t.has("Dolisty is locked"));
+    t.h.get_by(|n| n.role() == Role::PasswordInput || (n.is_focused() && n.role() == Role::TextInput))
+        .type_text("2468");
+    t.steps();
+    t.click("Unlock");
+    t.steps();
+    let titles: Vec<&str> = t.app().data.tasks.iter().map(|t| t.title.as_str()).collect();
+    assert_eq!(titles, ["Secret plan", "Added meanwhile"]);
+}
+
+#[test]
+fn a_save_takes_in_what_another_program_added_just_before() {
+    let dir = tempfile::tempdir().unwrap();
+    let task = dolisty::core::model::Task::new;
+    let store = Store::new(dir.path().to_path_buf());
+    store.save(&AppData::default()).unwrap();
+    let mut app = App::new(store.load().0, Some(store.clone()));
+    app.fixed_now = Some(noon());
+    let mut t = harness(app);
+    // `dolisty add` in a terminal, a moment before the window saves.
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    let mut other = store.load().0;
+    other.tasks.push(task("From the terminal"));
+    store.save(&other).unwrap();
+    t.type_into_quick_add("From the window");
+    t.app().save_now();
+    assert!(t.app().finish_saves(std::time::Duration::from_secs(20)));
+    for data in [store.load().0, t.app().data.clone()] {
+        let mut titles: Vec<&str> = data.tasks.iter().map(|t| t.title.as_str()).collect();
+        titles.sort();
+        assert_eq!(titles, ["From the terminal", "From the window"]);
+    }
+}
+
+#[test]
+fn settings_go_back_to_an_earlier_day_and_undo_returns() {
+    let dir = tempfile::tempdir().unwrap();
+    let task = dolisty::core::model::Task::new;
+    let mut data = AppData {
+        tasks: vec![task("Kept"), task("Lost by mistake")],
+        ..AppData::default()
+    };
+    let store = Store::new(dir.path().to_path_buf());
+    store.save(&data).unwrap();
+    data.tasks.pop();
+    let label = store.good_copies()[0].label(store.good_copies()[0].day());
+    let mut app = App::new(data, Some(store));
+    app.fixed_now = Some(chrono::Local::now().naive_local());
+    app.data.settings.compact_mode = false;
+    let mut t = harness_sized(app, 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Go back to an earlier day…");
+    assert!(t.has("2 open tasks"));
+    t.click(&format!("Go back to {label}"));
+    let titles = |t: &mut T| -> Vec<String> {
+        t.app().data.tasks.iter().map(|t| t.title.clone()).collect()
+    };
+    assert_eq!(titles(&mut t), ["Kept", "Lost by mistake"]);
+    assert!(!t.app().data.settings.compact_mode);
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(titles(&mut t), ["Kept"]);
+    // Erase means erase: the copies go too.
+    t.app().act(Action::ClearAll);
+    t.steps();
+    let (left, _) = Store::new(dir.path().to_path_buf()).load();
+    assert!(!left.tasks.iter().any(|t| t.title == "Lost by mistake"));
+    assert!(Store::new(dir.path().to_path_buf()).good_copies().is_empty());
+}
+
 #[test]
 fn the_weekly_review_walks_its_steps_and_finishes() {
     let mut t = start();
@@ -1836,4 +1965,746 @@ fn files_show_their_progress_and_whether_they_are_here() {
     t.steps();
     assert!(t.has("Uploading 25%"));
     assert!(t.has("Downloading 50%"));
+}
+
+#[test]
+fn a_new_version_shows_a_note_until_it_is_closed() {
+    use dolisty::update::Found;
+    let folder = tempfile::tempdir().unwrap();
+    let mut app = demo_app();
+    app.updates.start(folder.path());
+    app.update_take(Ok(Found::Newer("99.1.0".into())));
+    let mut t = harness(app);
+    assert!(t.has("New version 99.1.0"));
+    t.click("Hide until the next version");
+    assert!(!t.has("New version 99.1.0"));
+
+    // Closed stays closed after a restart; the one after it shows again.
+    let mut app = demo_app();
+    app.updates.start(folder.path());
+    assert_eq!(app.new_version().as_deref(), Some("99.1.0"));
+    let mut t = harness(app);
+    assert!(!t.has("New version 99.1.0"));
+    t.app().update_take(Ok(Found::Newer("99.2.0".into())));
+    t.steps();
+    assert!(t.has("New version 99.2.0"));
+
+    // Unsigned or switched off: no note.
+    t.app().update_take(Ok(Found::Unsigned("99.3.0".into())));
+    t.steps();
+    assert!(!t.has("New version 99.3.0") && !t.has("New version 99.2.0"));
+    t.app().update_take(Ok(Found::Newer("99.4.0".into())));
+    t.app().data.settings.check_updates = false;
+    t.steps();
+    assert!(!t.has("New version 99.4.0"));
+}
+
+/// Every control a person can reach says what it is: a screen reader has
+/// only the name to go by.
+fn unnamed(t: &T) -> Vec<String> {
+    fn walk(node: egui_kittest::Node<'_>, out: &mut Vec<String>) {
+        let n = node.accesskit_node();
+        // Something to click that does not even say what kind of thing it is.
+        let nameless = n.role() == Role::Unknown && node.rect().width() > 1.0 && n.data().supports_action(egui::accesskit::Action::Click);
+        let wants = nameless || matches!(
+            n.role(),
+            Role::Button
+                | Role::CheckBox
+                | Role::RadioButton
+                | Role::ComboBox
+                | Role::Link
+                | Role::Slider
+                | Role::SpinButton
+                | Role::TextInput
+                | Role::MultilineTextInput
+                | Role::ColorWell
+                | Role::Image
+        );
+        // The hint of a text field is gone once something is typed, so it
+        // does not count.
+        let named = n.label().is_some_and(|l| !l.trim().is_empty());
+        if wants && !named {
+            out.push(format!("{:?} {:?} {:?} at {:?}", n.role(), n.value(), n.placeholder(), node.rect()));
+        }
+        for child in node.children() {
+            walk(child, out);
+        }
+    }
+    let mut out = Vec::new();
+    walk(t.h.root(), &mut out);
+    out
+}
+
+#[test]
+fn every_control_has_a_name_for_screen_readers() {
+    let pages = [
+        "today", "upcoming", "board", "calendar", "week", "matrix", "timeline", "karma", "history",
+        "tags", "settings", "stats", "habits", "focus", "review", "logbook", "trash", "templates",
+        "integrations", "integrations-ai", "integrations-webhooks", "integrations-email", "plan",
+        "setup",
+        "task",
+    ];
+    let mut wrong = Vec::new();
+    for page in pages {
+        // Tall, so that what is below the fold is looked at too.
+        let mut t = harness_sized(demo_app(), 1240.0, if page == "settings" { 7000.0 } else { 1600.0 });
+        dolisty::ui::open_page(t.app(), page);
+        t.steps();
+        wrong.extend(unnamed(&t).into_iter().map(|w| format!("{page}: {w}")));
+    }
+    assert!(wrong.is_empty(), "no name:\n{}", wrong.join("\n"));
+}
+
+const PALETTE: &str = "Type a command, project, setting or task";
+
+#[test]
+fn the_palette_finds_commands_places_settings_and_tasks() {
+    let mut t = start();
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+    t.steps();
+    t.h.get_by_role_and_label(Role::TextInput, PALETTE)
+        .type_text("board v");
+    t.steps();
+    assert!(t.has("Board view"));
+    // The keyboard is in the field, and a screen reader on the chosen row.
+    t.h.get_by(|n| n.is_focused() && n.label().as_deref() == Some("Board view"));
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert!(t.app().mode == Mode::Board && matches!(t.app().dialog, Dialog::None));
+
+    let mut pick = |query: &str| {
+        t.app().toggle_palette();
+        t.steps();
+        t.h.get_by_role_and_label(Role::TextInput, PALETTE)
+            .type_text(query);
+        t.steps();
+        t.h.key_press(egui::Key::Enter);
+        t.steps();
+        (t.app().page, t.app().view.clone(), t.app().detail.is_some())
+    };
+    let (page, view, _) = pick("launch");
+    assert!(page == Page::Tasks && matches!(view, View::Project(_)));
+    let (_, _, open) = pick("finish the brand");
+    assert!(open, "a task opens its details");
+    // Over the open task: it makes way.
+    let (page, _, open) = pick("week starts");
+    assert!(page == Page::Settings && !open);
+}
+
+#[test]
+fn the_palette_opens_while_typing_and_arrows_choose() {
+    let mut t = start();
+    t.app().focus_quick = true;
+    t.steps();
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::Palette));
+    let first = t.app().palette.hits[0].name.clone();
+    t.h.key_press(egui::Key::ArrowDown);
+    t.steps();
+    assert_eq!(t.app().palette.at, 1);
+    t.h.key_press(egui::Key::ArrowUp);
+    t.h.key_press(egui::Key::ArrowUp);
+    t.steps();
+    let last = t.app().palette.hits.len() - 1;
+    assert_eq!(t.app().palette.at, last, "around from {first}");
+    t.h.key_press(egui::Key::Escape);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::None));
+    // Back in the field it was opened from.
+    t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+        .type_text("Water plants");
+    t.steps();
+    assert_eq!(t.app().quick, "Water plants");
+}
+
+#[test]
+fn the_keys_that_can_follow_are_shown() {
+    let mut t = start();
+    t.h.event(egui::Event::Text("v".into()));
+    t.h.step();
+    assert!(!t.has("and then"), "not for somebody who knows the keys");
+    t.h.run_steps(3);
+    assert!(t.has("and then") && t.has("Priority matrix"));
+    t.h.event(egui::Event::Text("m".into()));
+    t.steps();
+    assert!(t.app().mode == Mode::Matrix && !t.has("and then"));
+    // Escape only closes the box.
+    t.h.event(egui::Event::Text("g".into()));
+    t.h.run_steps(3);
+    assert!(t.has("Go to Today"));
+    t.h.key_press(egui::Key::Escape);
+    t.steps();
+    assert!(!t.has("and then"));
+    t.h.event(egui::Event::Text("t".into()));
+    t.steps();
+    assert!(t.app().mode == Mode::Matrix);
+}
+
+#[test]
+fn shortcuts_can_be_changed_and_say_who_had_the_keys() {
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Change the keys of Go to Today");
+    assert!(t.has("New keys for Go to Today"));
+    t.h.event(egui::Event::Text("q".into()));
+    t.steps();
+    assert!(t.has_text("Used by: Quick add"));
+    t.h.get_by_role_and_label(Role::Button, "Save").click();
+    t.steps();
+    assert_eq!(t.app().keys_of("today").as_deref(), Some("Q"));
+    assert_eq!(t.app().keys_of("quick-add"), None);
+    t.h.event(egui::Event::Text("q".into()));
+    t.steps();
+    assert!(t.app().page == Page::Tasks && t.app().view == View::Today);
+
+    // A combination, saved with Enter, that works at once.
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Change the keys of Logbook");
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, egui::Key::B);
+    t.steps();
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert_eq!(t.app().keys_of("logbook").as_deref(), Some("Ctrl+Shift+B"));
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, egui::Key::B);
+    t.steps();
+    assert!(t.app().page == Page::Logbook);
+
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Reset all shortcuts");
+    assert!(t.app().data.settings.shortcuts.is_empty());
+}
+
+#[test]
+fn the_settings_search_leads_to_every_setting() {
+    use dolisty::ui::settings_search::SETTINGS;
+    let mut t = start();
+    t.app().page = Page::Settings;
+    t.steps();
+    for (i, setting) in SETTINGS.iter().enumerate().filter(|(_, s)| s.shown()) {
+        // The app lock needs a data file, which the demo does not have.
+        if setting.section == "App lock" {
+            continue;
+        }
+        let ctx = t.h.ctx.clone();
+        t.app().open_setting(&ctx, i);
+        t.steps();
+        let lit = dolisty::ui::settings_search::lit(&ctx);
+        assert!(
+            setting.name == setting.section || lit == Some(setting.name),
+            "{} is not marked on the page with .named(…)",
+            setting.name
+        );
+        assert!(t.has(setting.name), "{} is not on screen", setting.name);
+    }
+}
+
+#[test]
+fn typing_in_the_settings_search_lists_what_fits() {
+    for width in [1240.0, 420.0] {
+        let mut t = harness_sized(demo_app(), width, 800.0);
+        t.app().page = Page::Settings;
+        t.steps();
+        t.h.get_by_role_and_label(Role::TextInput, "Search settings").focus();
+        t.steps();
+        t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+            .type_text("pomodoro");
+        t.steps();
+        t.h.get_by_role_and_label(Role::Button, "Focus timer").click();
+        t.steps();
+        assert_eq!(
+            dolisty::ui::settings_search::lit(&t.h.ctx),
+            Some("Focus timer"),
+            "{width} wide"
+        );
+    }
+}
+
+#[test]
+fn nothing_moves_with_animations_off() {
+    let mut t = start();
+    assert!(t.h.ctx.global_style().animation_time > 0.0);
+    t.app().data.settings.animations = false;
+    t.steps();
+    let style = t.h.ctx.global_style();
+    assert_eq!(style.animation_time, 0.0);
+    assert!(!style.visuals.text_cursor.blink);
+    // Another theme brings its own style, and stays still.
+    t.app().data.settings.theme = "dark".into();
+    t.steps();
+    assert_eq!(t.h.ctx.global_style().animation_time, 0.0);
+}
+
+#[test]
+fn messages_and_dialogs_speak_to_screen_readers() {
+    use eframe::egui::accesskit::Live;
+    let mut t = start();
+    t.app().toast("Saved.");
+    t.steps();
+    let live = t
+        .h
+        .query_all(egui_kittest::kittest::by().value("Saved."))
+        .any(|n| n.accesskit_node().live() == Live::Polite);
+    assert!(live, "a message is read out as it appears");
+
+    // A question asked from the keyboard: it has a name, the keyboard is on
+    // the button that changes nothing, and goes back afterwards.
+    let id = t.task("Finish the brand book").id;
+    t.app().selected.insert(id);
+    t.steps();
+    t.h.key_press(egui::Key::Delete);
+    t.h.run_steps(6);
+    t.h.get_by_role_and_label(Role::Dialog, "Delete \"Finish the brand book\"?");
+    t.h.get_by(|n| n.is_focused() && n.label().as_deref() == Some("Cancel"));
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::None));
+    t.task("Finish the brand book");
+}
+
+#[test]
+fn a_reminder_is_inside_the_window_for_a_screen_reader() {
+    let mut t = start();
+    t.app().test_reminder();
+    t.steps();
+    assert!(t.app().said().contains("This is how reminders look"));
+    assert!(t.has("Dismiss"));
+    // It waits: finding the button takes longer than 8 seconds.
+    t.h.run_steps(60);
+    t.h.run_steps(600);
+    t.click("Dismiss");
+    assert!(t.app().reminders.is_empty());
+}
+
+#[test]
+fn the_first_start_asks_for_the_main_choices() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(store.is_new());
+    let mut app = App::new(AppData::default(), Some(store));
+    app.start_setup();
+    let mut t = harness_sized(app, 420.0, 480.0);
+    t.h.get_by_role_and_label(Role::Dialog, "Welcome to Dolisty");
+    // Nor does the palette open over it.
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::None));
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    // Shortcuts wait until it is closed.
+    t.h.key_press(egui::Key::Comma);
+    t.steps();
+    assert_eq!(t.app().page, Page::Tasks);
+    // The buttons are in a low window too.
+    let button = t.h.get_by_label("Start using Dolisty").rect();
+    assert!(button.bottom() < 480.0, "{button:?}");
+    t.click("Start using Dolisty");
+    assert!(!t.has("Welcome to Dolisty"));
+    t.app().save_now();
+    assert!(t.app().finish_saves(std::time::Duration::from_secs(20)));
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(!store.is_new());
+    assert_eq!(store.load().0.settings.theme, "dark");
+}
+
+#[test]
+fn skipping_the_first_start_changes_nothing() {
+    let mut app = demo_app();
+    app.start_setup();
+    let mut t = harness(app);
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    t.click("Skip");
+    assert!(!t.has("Welcome to Dolisty"));
+    assert_eq!(t.app().data.settings.theme, "light");
+}
+
+#[test]
+fn profiles_are_made_switched_and_deleted() {
+    let mut t = start();
+    assert!(!t.has_text("Profile: "), "one profile needs no switch");
+    t.app().act(Action::Answer(
+        dolisty::ui::app::Prompt::NewProfile,
+        "Work".into(),
+    ));
+    t.steps();
+    t.app().data.settings.theme = "dark".into();
+    t.steps();
+    t.click("Profile: Work");
+    t.click("Default");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(t.has("Profile: Default"));
+    let work = t.app().profile_list()[1].0.clone();
+    t.app().act(Action::UseProfile(work.clone()));
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().act(Action::AskDeleteProfile(work));
+    t.steps();
+    t.click("Delete");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(!t.has_text("Profile: "));
+}
+
+#[test]
+fn a_background_picture_is_kept_shown_and_removed() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().into())));
+    app.data.settings.theme = "light".into();
+    let mut t = harness(app);
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(64, 32, image::Rgb([0, 0, 255]))
+        .write_to(&mut png, image::ImageFormat::Png)
+        .unwrap();
+    let ctx = t.h.ctx.clone();
+    t.app().pick_background(&ctx, png.into_inner());
+    for _ in 0..200 {
+        if t.app().has_backdrop() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        t.steps();
+    }
+    assert!(t.app().has_backdrop());
+    let folder = dir.path().join("backgrounds");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    // A second profile shows the same picture until it gets its own.
+    let work = t.app().data.settings.add_profile("Work");
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Remove picture");
+    assert!(!t.app().has_backdrop());
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    t.app().act(Action::UseProfile("default".into()));
+    t.steps();
+    t.app().act(Action::DeleteProfile(work));
+    t.steps();
+    t.click("Remove picture");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 0);
+}
+
+/// The background work of a window that is minimized: no frame is drawn.
+fn minimized(app: &mut App, focused: bool) -> egui::LogicOutput {
+    let ctx = egui::Context::default();
+    let mut input = egui::RawInput {
+        focused,
+        ..Default::default()
+    };
+    let window = input.viewports.entry(egui::ViewportId::ROOT).or_default();
+    window.minimized = Some(true);
+    window.occluded = Some(false);
+    ctx.run_logic(&input, |ctx| app.background(ctx))
+}
+
+#[test]
+fn a_minimized_window_saves_and_asks_for_one_frame_for_a_reminder() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().to_path_buf())));
+    app.data.settings.notification_sound = false;
+    app.act(Action::Add("Buy bulbs".into(), Default::default()));
+    minimized(&mut app, false);
+    assert!(app.data.tasks.iter().any(|t| t.title == "Buy bulbs"));
+    std::thread::sleep(std::time::Duration::from_millis(700));
+    minimized(&mut app, false);
+    // Written on another thread.
+    let start = std::time::Instant::now();
+    let saved = || {
+        std::fs::read_to_string(dir.path().join("data.json"))
+            .is_ok_and(|text| text.contains("Buy bulbs"))
+    };
+    while !saved() && start.elapsed().as_secs() < 20 {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(saved());
+
+    let asks = |out: egui::LogicOutput| {
+        out.viewport_commands
+            .values()
+            .flatten()
+            .filter(|c| **c == egui::ViewportCommand::RequestPaintWhileHidden)
+            .count()
+    };
+    assert_eq!(asks(minimized(&mut app, false)), 0);
+    app.fixed_now = Some(noon());
+    app.test_reminder();
+    assert_eq!(asks(minimized(&mut app, false)), 1);
+    assert_eq!(asks(minimized(&mut app, false)), 0, "once for each reminder");
+}
+
+#[test]
+fn a_minimized_window_locks_itself() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut store = Store::new(dir.path().to_path_buf());
+    let data = AppData::default();
+    store.set_passcode_rounds(Some("2468"), &data, 10).unwrap();
+    assert!(store.unlock("2468"));
+    let mut app = App::new(data, Some(store));
+    app.data.settings.lock_after_minutes = 0;
+    minimized(&mut app, true);
+    assert!(!app.is_locked());
+    minimized(&mut app, false);
+    assert!(app.is_locked());
+}
+
+#[test]
+fn undo_works_after_a_restart() {
+    let dir = tempfile::tempdir().unwrap();
+    let open = || {
+        let store = Store::new(dir.path().to_path_buf());
+        let (data, note) = store.load();
+        let mut app = App::new(data, Some(store));
+        app.load_note = note;
+        app.take_up_history();
+        harness(app)
+    };
+    let mut t = open();
+    t.type_into_quick_add("Buy milk");
+    let id = t.task("Buy milk").id;
+    t.app().act(Action::Priority(vec![id.clone()], 1));
+    t.steps();
+    t.app().act(Action::Delete(vec![id]));
+    t.steps();
+    t.app().shutdown();
+
+    let mut t = open();
+    assert!(t.app().data.tasks.is_empty());
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Z);
+    t.steps();
+    assert_eq!(t.task("Buy milk").priority, 1);
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(t.task("Buy milk").priority, 4);
+    t.app().shutdown();
+
+    let mut t = open();
+    t.app().act(Action::Redo);
+    t.steps();
+    assert_eq!(t.task("Buy milk").priority, 1);
+
+    // Deleting everything takes the steps along.
+    t.app().act(Action::ClearAll);
+    t.steps();
+    t.app().shutdown();
+    assert!(!dir.path().join("undo.jsonl").exists());
+}
+
+#[test]
+fn an_error_on_a_page_leaves_the_rest_of_the_window_working() {
+    let mut t = start();
+    dolisty::crash::watch_this_thread(true);
+    t.app().break_page();
+    t.steps();
+    t.h.get_by_label("List stopped because of an error.");
+    // Another view is drawn again, and so is this one when asked.
+    t.app().view = View::Inbox;
+    t.steps();
+    assert!(t.h.query_by_label("List stopped because of an error.").is_none());
+    t.app().break_page();
+    t.steps();
+    t.click("Try again");
+    assert!(t.h.query_by_label("List stopped because of an error.").is_none());
+    dolisty::crash::watch_this_thread(false);
+}
+
+#[test]
+fn a_crash_is_told_with_its_likely_cause_and_the_report() {
+    let dir = tempfile::tempdir().unwrap();
+    let reports = dir.path().join("reports");
+    std::fs::create_dir_all(&reports).unwrap();
+    let file = reports.join("crash-20261207-120000.txt");
+    std::fs::write(&file, "Kind: crash\nWhen: 2026-12-07 12:00:00 +00:00\nDoing: Window > Calendar\nIn: nvoglv64.dll\n").unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().into())));
+    app.open_reports(dolisty::crash::Report::read(&file));
+    let mut t = harness(app);
+    t.h.get_by_label("Dolisty closed unexpectedly");
+    t.h.get_by_label_contains("graphics driver (nvoglv64.dll)");
+    t.click_first("2026-12-07 12:00  ·  Crash: Calendar");
+    t.h.get_by_label("Report on GitHub…");
+    t.steps();
+    t.click("Delete all reports");
+    assert!(!file.exists());
+    t.click("Close");
+    assert!(t.app().reports.is_none());
+}
+
+#[test]
+fn the_title_bar_shows_how_sync_is_doing() {
+    let mut t = start();
+    assert!(t.app().sync_mark().is_none(), "no sync, no mark");
+    t.app().data.settings.cloud.enabled = true;
+    t.steps();
+    t.click("Cloud sync: The passphrase is missing.");
+    assert_eq!(t.app().page, Page::Integrations);
+    assert!(t.has("Turn off and sign out"), "the details are open");
+    t.app().data.settings.cloud.passphrase = "long enough".into();
+    t.steps();
+    assert!(t.has("Cloud sync: Waiting to sync."));
+}
+
+/// Runs the window's background work until `done`, or fails after a while.
+fn work_until(app: &mut App, done: impl Fn(&App) -> bool) {
+    for _ in 0..200 {
+        minimized(app, true);
+        if done(app) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    panic!("nothing came of it: {:?}", app.toast_texts());
+}
+
+#[test]
+fn sign_ins_are_sealed_in_the_file_and_open_at_the_next_start() {
+    use dolisty::core::secrets::SecretKey;
+    use std::sync::Arc;
+    let dir = tempfile::tempdir().unwrap();
+    let file = dir.path().join("data.json");
+    let open = || {
+        let store = Store::new(dir.path().to_path_buf());
+        let (data, note) = store.load();
+        assert_eq!(note, None);
+        App::new(data, Some(store))
+    };
+    let mut old = AppData::default();
+    old.settings.mail_inbox.password = "hush".into();
+    Store::new(dir.path().to_path_buf()).save(&old).unwrap();
+    assert!(std::fs::read_to_string(&file).unwrap().contains("hush"));
+
+    // The first start with a credential store seals what was in the open.
+    let key = SecretKey::random().unwrap();
+    let source = {
+        let key = key.clone();
+        Arc::new(move || Ok(key.clone()))
+    };
+    let mut app = open();
+    app.vault.source = Some(source.clone());
+    work_until(&mut app, |_| {
+        !std::fs::read_to_string(&file).unwrap().contains("hush")
+    });
+    assert_eq!(app.data.settings.mail_inbox.password, "hush");
+    // Nor do the daily copies keep any in the open.
+    let copies: Vec<_> = std::fs::read_dir(dir.path().join("good-copies"))
+        .unwrap()
+        .flatten()
+        .map(|e| std::fs::read_to_string(e.path()).unwrap())
+        .collect();
+    assert!(!copies.is_empty() && copies.iter().all(|c| !c.contains("hush")));
+
+    // Another program (the command line) keeps them as they are.
+    let outside = Store::new(dir.path().to_path_buf());
+    let (data, _) = outside.load();
+    assert_eq!(data.settings.mail_inbox.password, "");
+    outside.save(&data).unwrap();
+
+    // A store that takes its time: the tasks can be used and saved
+    // meanwhile, and the sign-ins survive that.
+    let (give, wait) = std::sync::mpsc::channel::<()>();
+    let wait = std::sync::Mutex::new(wait);
+    let mut app = open();
+    app.vault.source = Some(Arc::new(move || {
+        wait.lock().unwrap().recv().unwrap();
+        Ok(key.clone())
+    }));
+    app.act(Action::Add("Buy bulbs".into(), Default::default()));
+    work_until(&mut app, |_| {
+        std::fs::read_to_string(&file).unwrap().contains("Buy bulbs")
+    });
+    assert_eq!(app.data.settings.mail_inbox.password, "");
+    give.send(()).unwrap();
+    work_until(&mut app, |a| a.data.settings.mail_inbox.password == "hush");
+
+    // Without the store the file keeps them for later, and says so.
+    let mut app = open();
+    app.vault.source = Some(Arc::new(|| Err("switched off".into())));
+    work_until(&mut app, |a| {
+        a.toast_texts().iter().any(|t| t.contains("switched off"))
+    });
+    app.save_now();
+    let mut app = open();
+    app.vault.source = Some(source);
+    work_until(&mut app, |a| a.data.settings.mail_inbox.password == "hush");
+
+    // On another computer the key is another one.
+    let mut app = open();
+    app.vault.source = Some(Arc::new(|| Ok(SecretKey::random().unwrap())));
+    work_until(&mut app, |a| {
+        a.toast_texts().iter().any(|t| t.contains("another computer"))
+    });
+}
+
+/// Draw until a label is there.
+fn until_shown(t: &mut T, label: &str) {
+    for _ in 0..200 {
+        t.steps();
+        if t.h.query_all_by_label_contains(label).next().is_some() {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    panic!("{label} did not come up: {:?}", t.app().toast_texts());
+}
+
+#[test]
+fn a_backup_brings_everything_back_on_a_new_computer() {
+    let dir = tempfile::tempdir().unwrap();
+    let folder = dir.path().join("backups");
+    let start = |home: &str, data: AppData| App::new(data, Some(Store::new(dir.path().join(home))));
+
+    let mut data = AppData::default();
+    data.tasks.push(dolisty::core::model::Task::new("Buy bulbs"));
+    data.settings.theme = "dark".into();
+    data.settings.updated_at = Some(chrono::Utc::now());
+    let auto = &mut data.settings.auto_export;
+    auto.enabled = true;
+    auto.folder = folder.display().to_string();
+    auto.encrypt = true;
+    let mut old = start("old", data);
+    let stored = Store::new(dir.path().join("old"))
+        .attach_bytes("bulb.txt", b"E27")
+        .unwrap();
+    // Encrypted without a password: nothing is written in the open.
+    old.back_up_now();
+    assert!(old.toast_texts().iter().any(|t| t.contains("password")));
+    assert!(!folder.exists());
+    old.data.settings.auto_export.password = "correct horse".into();
+    old.back_up_now();
+    work_until(&mut old, |a| {
+        a.toast_texts().iter().any(|t| t.contains("written and checked"))
+    });
+    old.shutdown();
+    let files: Vec<_> = std::fs::read_dir(&folder).unwrap().flatten().collect();
+    assert_eq!(files.len(), 1);
+    let file = files[0].path();
+    assert!(file.display().to_string().ends_with(".zip.age"));
+
+    let mut t = harness(start("new", AppData::default()));
+    t.app().open_restore(Some(file));
+    let field = "Backup password";
+    until_shown(&mut t, field);
+    for (password, then) in [
+        ("wrong horse", "This is not the password"),
+        ("correct horse", "1 attached file"),
+    ] {
+        t.h.get_by_role_and_label(Role::PasswordInput, field).focus();
+        t.steps();
+        t.h.get_by_role_and_label(Role::PasswordInput, field)
+            .type_text(password);
+        t.steps();
+        t.click("Open");
+        until_shown(&mut t, then);
+    }
+    t.click("Restore");
+    until_shown(&mut t, "The backup is restored");
+    let new = t.app();
+    assert_eq!(new.data.tasks[0].title, "Buy bulbs");
+    assert_eq!(new.data.settings.theme, "dark");
+    assert_eq!(new.data.settings.auto_export.folder, "");
+    let there = Store::new(dir.path().join("new"));
+    assert_eq!(there.read_attachment(&stored).unwrap(), b"E27");
+    new.act(Action::Undo);
+    t.steps();
+    assert!(t.app().data.tasks.is_empty());
 }

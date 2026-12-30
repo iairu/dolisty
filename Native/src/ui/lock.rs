@@ -3,14 +3,15 @@
 //! With a passcode set, the data file is encrypted with it (see
 //! `core::lock`). Dolisty asks for it when it starts (the data cannot be
 //! read before) and again after the window was left alone, or hidden, for
-//! the minutes Settings give. Ctrl+Shift+L (⌘⇧L on a Mac) locks at once.
+//! the minutes Settings give. Ctrl+Shift+L (see `super::commands`) locks
+//! at once.
 
 use super::app::App;
 use super::pages::heading;
 use super::theme;
 use crate::core::lock::{self, LOCK_AFTER};
 use crate::i18n::{t, tf, tn};
-use eframe::egui::{self, vec2, Align, Id, Key, Layout, Modifiers, Rect, Ui};
+use eframe::egui::{self, vec2, Align, Id, Key, Layout, Rect, Ui};
 use web_time::{Duration, Instant};
 
 #[derive(Debug)]
@@ -35,6 +36,9 @@ pub struct LockState {
     pub changing: bool,
     /// Settings: what the last change did (an error when `true`).
     pub message: Option<(bool, String)>,
+    /// What was added before the data file could be read and turned out to
+    /// be locked (see `App::read_again`).
+    pub made: Option<crate::core::model::AppData>,
 }
 
 impl LockState {
@@ -51,6 +55,7 @@ impl LockState {
             repeat: String::new(),
             changing: false,
             message: None,
+            made: None,
         }
     }
 }
@@ -70,6 +75,11 @@ impl App {
         self.store.as_ref().is_some_and(|s| s.is_locked())
     }
 
+    /// Whether the lock screen is up.
+    pub fn is_locked(&self) -> bool {
+        self.lock.locked
+    }
+
     /// Ask for the passcode now.
     pub fn lock_now(&mut self) {
         if self.lock_enabled() {
@@ -80,6 +90,21 @@ impl App {
             self.lock.focus = true;
             self.detail = None;
         }
+    }
+
+    /// Lock when the window was left alone, or hidden, for long enough.
+    /// Returns whether it is locked now.
+    pub(crate) fn lock_if_away(&mut self, focused: bool) -> bool {
+        if !self.lock.locked && self.lock_enabled() {
+            let minutes = self.data.settings.lock_after_minutes;
+            let away = self.hidden || !focused;
+            let idle =
+                self.lock.last_active.elapsed() >= Duration::from_secs(u64::from(minutes) * 60);
+            if (minutes == 0 && away) || (minutes > 0 && idle) {
+                self.lock_now();
+            }
+        }
+        self.lock.locked
     }
 
     /// Locks when the window was left alone long enough, and draws the lock
@@ -107,28 +132,16 @@ impl App {
             if focused && used && !self.hidden {
                 self.lock.last_active = Instant::now();
             }
-            let minutes = self.data.settings.lock_after_minutes;
-            let away = self.hidden || !focused;
-            let asked = ctx.input_mut(|i| {
-                i.consume_key(Modifiers::COMMAND | Modifiers::SHIFT, Key::L)
-            });
-            let idle = self.lock.last_active.elapsed() >= Duration::from_secs(u64::from(minutes) * 60);
-            if asked || (minutes == 0 && away) || (minutes > 0 && idle) {
-                self.lock_now();
-            } else {
+            if !self.lock_if_away(focused) {
                 ctx.request_repaint_after(Duration::from_secs(15));
             }
         }
         if !self.lock.locked {
             return false;
         }
-        if self.lock.at_start {
-            self.looks_tick(&ctx);
-        } else {
-            // Reminders, sync and saving go on behind the lock screen.
-            self.looks_tick(&ctx);
-            self.work_tick(&ctx);
-        }
+        // Reminders, sync and saving go on behind the lock screen
+        // (`App::background`).
+        self.looks_tick(&ctx);
         self.lock_screen(ui);
         true
     }
@@ -213,12 +226,11 @@ impl App {
                 return;
             }
             let (data, note) = store.load();
-            let mut app = App::new(data, Some(store));
-            app.chrome = self.chrome;
-            app.system_frame = self.system_frame;
-            app.maximized = self.maximized;
-            app.load_note = note;
-            *self = app;
+            let made = self.lock.made.take();
+            self.reopen(data, store, note);
+            if let Some(made) = made.filter(|_| !self.unread) {
+                self.take_made(made);
+            }
             return;
         }
         let right = self.store.as_ref().is_some_and(|s| s.check_passcode(&code));
@@ -262,6 +274,7 @@ impl App {
             });
         } else {
             muted(ui, t("The data file on this device is encrypted with your passcode."));
+            let lock_keys = self.keys_shown("lock");
             ui.horizontal(|ui| {
                 ui.label(t("Ask again after"));
                 let s = &mut self.data.settings;
@@ -274,7 +287,7 @@ impl App {
                     });
                 if ui
                     .button(t("Lock now"))
-                    .on_hover_text(if cfg!(target_os = "macos") { "⌘⇧L" } else { "Ctrl+Shift+L" })
+                    .on_hover_text(lock_keys.as_str())
                     .clicked()
                 {
                     self.lock_now();
@@ -308,12 +321,14 @@ impl App {
         if let Some((error, text)) = &self.lock.message {
             ui.label(egui::RichText::new(text).color(if *error { p.accent_text } else { p.muted }));
         }
-        muted(ui, t("A forgotten passcode cannot be recovered: without it the data file cannot be read. Exports, auto export, .ics copies and attached files are not encrypted."));
+        muted(ui, t("A forgotten passcode cannot be recovered: without it the data file cannot be read. Exports, .ics copies and attached files are not encrypted; the backups of auto export have a password of their own."));
     }
 
     /// Turn the lock on, change its passcode or (`new` = `None`) turn it
     /// off. Returns whether it failed, and what to show.
     fn set_passcode(&mut self, current: Option<&str>, new: Option<&str>, repeat: &str) -> (bool, String) {
+        // A save still on its way would be in the old passcode.
+        self.finish_saves(Duration::from_secs(10));
         let Some(store) = &mut self.store else {
             return (true, String::new());
         };
@@ -336,6 +351,11 @@ impl App {
         let was = store.is_locked();
         match store.set_passcode(new, &self.data) {
             Ok(()) => {
+                store.save_history(&self.history, &self.data);
+                #[cfg(not(target_arch = "wasm32"))]
+                {
+                    self.file_written = crate::core::saving::modified(store);
+                }
                 self.lock.current.clear();
                 self.lock.new_code.clear();
                 self.lock.repeat.clear();

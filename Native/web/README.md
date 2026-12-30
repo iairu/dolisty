@@ -4,10 +4,12 @@ The same Rust app as the desktop one, compiled to WebAssembly with
 [trunk](https://trunkrs.dev) and drawn by egui on a canvas. It is served at
 [dolisty.app/app](https://dolisty.app/app/) from `website/app`.
 
-* **Local only.** Tasks are kept in the browser's `localStorage`
-  (`dolisty.data`, the same JSON as the desktop app's `data.json`). There is
-  no server and no account. Attachments and calendar files picked in the app
-  are kept there too, so the space is a few megabytes.
+* **Local only.** Tasks (the same JSON as the desktop app's `data.json`)
+  and attached files are kept in the browser's IndexedDB, in the database
+  `dolisty` (see `src/web/kept.rs`). There is no server and no account. Each
+  save also goes into `localStorage` until IndexedDB has it, so closing the
+  tab loses nothing. Calendar files and background pictures stay in
+  `localStorage`, which holds a few megabytes.
 * **Files.** Export downloads the file; Import, Attach a file and Add .ics
   file open the browser's file picker.
 * **Reminders** show inside the app, with a sound, and as system notifications

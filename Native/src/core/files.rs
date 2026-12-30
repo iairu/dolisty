@@ -134,22 +134,26 @@ impl Files {
     }
 
     /// `len` bytes from `offset`; an error if the file is shorter.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn read(&self, name: &str, offset: u64, len: usize) -> io::Result<Vec<u8>> {
+        use std::io::{Read, Seek, SeekFrom};
+        let mut file = std::fs::File::open(self.0.store.attachment_path(name))?;
+        file.seek(SeekFrom::Start(offset))?;
+        let mut out = vec![0u8; len];
+        file.read_exact(&mut out)?;
+        Ok(out)
+    }
+
+    /// The same for the cloud, which can wait for the browser to give it.
+    pub async fn piece(&self, name: &str, offset: u64, len: usize) -> io::Result<Vec<u8>> {
         #[cfg(not(target_arch = "wasm32"))]
         {
-            use std::io::{Read, Seek, SeekFrom};
-            let mut file = std::fs::File::open(self.0.store.attachment_path(name))?;
-            file.seek(SeekFrom::Start(offset))?;
-            let mut out = vec![0u8; len];
-            file.read_exact(&mut out)?;
-            Ok(out)
+            self.read(name, offset, len)
         }
         #[cfg(target_arch = "wasm32")]
         {
-            let all = self
-                .0
-                .store
-                .read_attachment(name)
+            let all = crate::web::kept::file(name)
+                .await
                 .ok_or(io::ErrorKind::NotFound)?;
             let from = offset as usize;
             all.get(from..from + len)
@@ -315,6 +319,9 @@ impl Writer {
     pub fn finish(mut self) -> io::Result<()> {
         #[cfg(not(target_arch = "wasm32"))]
         {
+            if let Some(file) = &self.file {
+                super::safe_write::flush(file)?;
+            }
             // Closed first: Windows does not rename an open file.
             drop(self.file.take());
             std::fs::rename(&self.part, self.files.0.store.attachment_path(&self.name))?;

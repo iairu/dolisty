@@ -203,7 +203,7 @@ fn write_config(file: &std::path::Path, config: &Value) -> Result<(), String> {
     if let Some(dir) = file.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    std::fs::write(file, text + "\n")
+    crate::core::safe_write::write(file, (text + "\n").as_bytes())
         .map_err(|e| format!("Could not write {}: {e}", file.display()))
 }
 
@@ -264,7 +264,7 @@ pub fn codex_command(command: &str) -> String {
 
 /// Run the server until Claude closes standard input. Returns the exit code.
 pub fn main() -> i32 {
-    let store = Store::new(store::data_dir());
+    let store = Store::patient(store::data_dir(), store::PATIENCE);
     if store.needs_passcode() {
         eprintln!(
             "{} {}",
@@ -276,6 +276,9 @@ pub fn main() -> i32 {
     let (data, note) = store.load();
     if let Some(note) = note {
         eprintln!("{note}");
+    }
+    if store.unreadable() {
+        return 1;
     }
     if !data.settings.mcp.enabled {
         eprintln!("{OFF}");

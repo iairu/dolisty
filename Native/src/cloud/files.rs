@@ -215,7 +215,8 @@ impl Mover {
             let len = head.piece.min(total - from) as usize;
             let plain = self
                 .files
-                .read(name, from, len)
+                .piece(name, from, len)
+                .await
                 .map_err(|e| Failure::Other(e.to_string()))?;
             let place = format!("{id}.{i}");
             let sealed = sealer.seal(&place, &plain)?;
@@ -343,6 +344,7 @@ pub(super) async fn run(
             backend: config.backend,
             access: None,
             file: String::new(),
+            watch: None,
         },
         shared,
         files,

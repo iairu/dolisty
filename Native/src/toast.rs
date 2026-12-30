@@ -181,7 +181,7 @@ fn task_of(content: &XmlDocument) -> Option<String> {
         .ok()?
         .GetAttribute(&HSTRING::from("launch"))
         .ok()?
-        .to_string();
+        .to_string_lossy();
     let id = launch.strip_prefix(SCHEME)?.strip_prefix("open/")?;
     Some(decode(id))
 }
@@ -196,11 +196,9 @@ fn document(note: &Note, style: &Style) -> windows::core::Result<XmlDocument> {
     Ok(doc)
 }
 
-/// Seconds since 1970 as a Windows time (100 ns steps since 1601).
+/// Seconds since 1970 as a Windows time.
 fn windows_time(unix: i64) -> DateTime {
-    DateTime {
-        UniversalTime: (unix + 11_644_473_600) * 10_000_000,
-    }
+    DateTime::from_unix_secs(unix)
 }
 
 fn unix_now() -> i64 {
@@ -252,10 +250,10 @@ fn sync(notes: &[Note], style: &Style, open: &HashSet<String>) -> windows::core:
     let wanted: HashSet<String> = notes.iter().map(|n| tag(&n.key)).collect();
     let mut have = HashSet::new();
     for scheduled in notifier.GetScheduledToastNotifications()? {
-        let group = scheduled.Group()?.to_string();
+        let group = scheduled.Group()?.to_string_lossy();
         let keep = match group.as_str() {
             GROUP => {
-                let t = scheduled.Tag()?.to_string();
+                let t = scheduled.Tag()?.to_string_lossy();
                 let keep = wanted.contains(&t) && !have.contains(&t);
                 have.insert(t);
                 keep
@@ -413,8 +411,8 @@ pub fn scheduled() -> windows::core::Result<Vec<String>> {
     for s in notifier()?.GetScheduledToastNotifications()? {
         out.push(format!(
             "{}\t{}\t{}",
-            s.Group()?,
-            s.Tag()?,
+            s.Group()?.to_string_lossy(),
+            s.Tag()?.to_string_lossy(),
             task_of(&s.Content()?).unwrap_or_default()
         ));
     }
@@ -425,7 +423,7 @@ pub fn scheduled() -> windows::core::Result<Vec<String>> {
 /// --notifications-test`, for the install check).
 pub fn show_test() -> windows::core::Result<()> {
     register();
-    let store = Store::new(store::data_dir());
+    let store = Store::patient(store::data_dir(), store::PATIENCE);
     let (data, _) = store.load();
     crate::i18n::set(&data.settings.language);
     let note = Note {
@@ -571,7 +569,7 @@ pub fn activate(url: &str) -> Next {
             Next::Exit
         }
         Link::Snooze(minutes, id) => {
-            let store = Store::new(store::data_dir());
+            let store = Store::patient(store::data_dir(), store::PATIENCE);
             let (data, _) = store.load();
             crate::i18n::set(&data.settings.language);
             if let Some(task) = data.task(&id).filter(|t| !t.is_checked) {
@@ -660,6 +658,7 @@ pub(crate) fn running_window() -> Option<windows_sys::Win32::Foundation::HWND> {
 }
 
 pub(crate) fn bring_forward(hwnd: windows_sys::Win32::Foundation::HWND) {
+    use windows_sys::Win32::Graphics::Gdi::InvalidateRect;
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         IsIconic, SetForegroundWindow, ShowWindow, SW_RESTORE, SW_SHOW,
     };
@@ -670,6 +669,10 @@ pub(crate) fn bring_forward(hwnd: windows_sys::Win32::Foundation::HWND) {
             ShowWindow(hwnd, SW_RESTORE);
         }
         SetForegroundWindow(hwnd);
+        // A window that is in front already, or that Windows does not let
+        // come forward, notices nothing of the above. It looks for what was
+        // left for it when it draws, so have it draw.
+        InvalidateRect(hwnd, std::ptr::null(), 0);
     }
 }
 

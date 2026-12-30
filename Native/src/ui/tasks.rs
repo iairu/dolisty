@@ -5,7 +5,7 @@ use super::app::{Action, App, Dialog, Export, Layout, Mode, Prompt, TaskDrag};
 use super::theme;
 use super::widgets;
 use crate::core::model::Task;
-use crate::core::ops::{self, AddContext, Group, GroupBy, SortBy, Target, View};
+use crate::core::ops::{self, AddContext, Group, GroupBy, Index, SortBy, Target, View};
 use crate::core::{parser, recurrence, store};
 use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
@@ -59,12 +59,8 @@ pub(crate) struct Row {
 }
 
 impl App {
-    pub(crate) fn row_for(&self, t: &Task) -> Row {
-        self.row_of(t, 0)
-    }
-
-    fn row_of(&self, t: &Task, depth: usize) -> Row {
-        let progress = self.data.subtask_progress(&t.id);
+    pub(crate) fn row_of(&self, t: &Task, depth: usize, index: &Index) -> Row {
+        let progress = index.subtask_progress(&t.id);
         Row {
             id: t.id.clone(),
             title: t.display_title().to_string(),
@@ -100,8 +96,7 @@ impl App {
                 .and_then(|id| self.data.project(id))
                 .and_then(|pr| theme::parse_hex(&pr.color)),
             cancelled: t.cancelled,
-            blocked_by: self
-                .data
+            blocked_by: index
                 .blockers(t)
                 .iter()
                 .map(|b| b.display_title().to_string())
@@ -227,24 +222,29 @@ impl App {
         self.set_colour_by_priority(pick);
     }
 
-    pub(crate) fn rows_under_public(&self, id: &str, out: &mut Vec<Row>) {
-        self.rows_under(id, 0, out);
+    /// The rows of some tasks and of what is unfolded below them.
+    pub(crate) fn rows_of(&self, ids: &[String], index: &Index) -> Vec<Row> {
+        let mut rows = Vec::new();
+        for id in ids {
+            self.rows_under(id, 0, index, &mut rows);
+        }
+        rows
     }
 
     /// A task and, unless folded, its subtasks below it.
-    fn rows_under(&self, id: &str, depth: usize, out: &mut Vec<Row>) {
-        let Some(task) = self.data.task(id) else {
+    fn rows_under(&self, id: &str, depth: usize, index: &Index, out: &mut Vec<Row>) {
+        let Some(task) = index.task(id) else {
             return;
         };
-        out.push(self.row_of(task, depth));
+        out.push(self.row_of(task, depth, index));
         if task.collapsed || depth > 12 {
             return;
         }
-        for child in self.data.children(id) {
+        for child in index.children(id) {
             if child.is_checked && !self.show_completed() {
                 continue;
             }
-            self.rows_under(&child.id, depth + 1, out);
+            self.rows_under(&child.id, depth + 1, index, out);
         }
     }
 
@@ -369,8 +369,9 @@ impl App {
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if !self.data.settings.assistant.open
                                 && widgets::quiet_button(ui, &p, t("Assistant"))
-                                    .on_hover_text(t(
-                                        "Ask a local Ollama model about your tasks (A)",
+                                    .on_hover_text(self.with_keys(
+                                        t("Ask a local Ollama model about your tasks (A)"),
+                                        "assistant",
                                     ))
                                     .clicked()
                             {
@@ -391,7 +392,10 @@ impl App {
                                 let mut show = self.show_completed();
                                 if ui
                                     .checkbox(&mut show, t("Completed"))
-                                    .on_hover_text(t("Show completed tasks (H)"))
+                                    .on_hover_text(self.with_keys(
+                                        t("Show completed tasks (H)"),
+                                        "completed",
+                                    ))
                                     .changed()
                                 {
                                     self.set_show_completed(show);
@@ -430,7 +434,7 @@ impl App {
         if !self.chrome
             && !self.data.settings.sidebar_open
             && widgets::quiet_button(ui, &p, t("Menu"))
-                .on_hover_text(t("Show the sidebar (M)"))
+                .on_hover_text(self.with_keys(t("Show the sidebar (M)"), "sidebar"))
                 .clicked()
         {
             self.toggle_sidebar();
@@ -474,17 +478,17 @@ impl App {
     fn mode_switch(&mut self, ui: &mut Ui, hints: bool, left_to_right: bool) {
         let p = self.pal;
         let mut modes = [
-            (Mode::List, t("List"), "V L"),
-            (Mode::Board, t("Board"), "V B"),
-            (Mode::Calendar, t("Calendar"), "V C"),
+            (Mode::List, t("List"), self.keys_of("list")),
+            (Mode::Board, t("Board"), self.keys_of("board")),
+            (Mode::Calendar, t("Calendar"), self.keys_of("calendar")),
         ];
         if !left_to_right {
             self.more_modes(ui);
             modes.reverse();
         }
         for (mode, label, keys) in modes {
-            if hints && !left_to_right {
-                widgets::keycap(ui, &p, keys);
+            if let Some(keys) = keys.filter(|_| hints && !left_to_right) {
+                widgets::keycap(ui, &p, &keys);
             }
             let active = self.mode == mode;
             let text = egui::RichText::new(label)
@@ -529,8 +533,8 @@ impl App {
             .stroke(Stroke::NONE);
         egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
             for (mode, label) in [
-                (Mode::Matrix, t("Priority matrix  (V M)")),
-                (Mode::Timeline, t("Timeline  (V T)")),
+                (Mode::Matrix, self.with_keys(t("Priority matrix  (V M)"), "matrix")),
+                (Mode::Timeline, self.with_keys(t("Timeline  (V T)"), "timeline")),
             ] {
                 if ui.selectable_label(self.mode == mode, label).clicked() {
                     self.act(Action::SetMode(mode));
@@ -648,7 +652,10 @@ impl App {
             }
             if ui
                 .button(t("Print or save as PDF…"))
-                .on_hover_text(t("Print this list as it is shown, or save it as a PDF (Ctrl+P)"))
+                .on_hover_text(self.with_keys(
+                    t("Print this list as it is shown, or save it as a PDF (Ctrl+P)"),
+                    "print",
+                ))
                 .clicked()
             {
                 self.act(Action::Print);
@@ -722,6 +729,7 @@ impl App {
                         edit
                     })
                     .inner;
+                super::a11y::field(&edit, t("Add task"));
                 if self.focus_quick {
                     edit.request_focus();
                     self.focus_quick = false;
@@ -1097,6 +1105,11 @@ impl App {
             self.show_completed(),
         );
         let empty = groups.iter().all(|g| g.task_ids.is_empty());
+        let rows: Vec<Vec<Row>> = {
+            let index = self.data.index();
+            let rows = |g: &Group| self.rows_of(&g.task_ids, &index);
+            groups.iter().map(rows).collect()
+        };
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .id_salt("task-list")
@@ -1105,18 +1118,14 @@ impl App {
                 if empty {
                     self.empty_state(ui);
                 }
-                for group in &groups {
+                for (group, rows) in groups.iter().zip(&rows) {
                     if group.task_ids.is_empty()
                         && !matches!(group.target, Target::Section(Some(_)))
                     {
                         continue;
                     }
                     self.group_header(ui, group);
-                    let mut rows = Vec::new();
-                    for id in &group.task_ids {
-                        self.rows_under(id, 0, &mut rows);
-                    }
-                    for row in &rows {
+                    for row in rows {
                         self.task_row(ui, row, true);
                     }
                 }
@@ -1274,7 +1283,7 @@ impl App {
             } else {
                 // Hover: a fill that fades in, with a glassy sheen that
                 // follows the pointer when animations are on.
-                let animate = self.data.settings.animations;
+                let animate = self.animate();
                 let hot = response.hovered() || nesting;
                 let t = if animate {
                     ui.ctx().animate_bool_with_time(id.with("glass"), hot, 0.18)
@@ -1530,6 +1539,12 @@ impl App {
             }
             groups.sort_by(|a, b| a.key.cmp(&b.key));
         }
+        let rows: Vec<Vec<Row>> = {
+            let index = self.data.index();
+            let row = |id: &String| Some(self.row_of(index.task(id)?, 0, &index));
+            let rows = |g: &Group| g.task_ids.iter().filter_map(row).collect();
+            groups.iter().map(rows).collect()
+        };
         let height = ui.available_height();
         let side = if self.narrow() { 12.0 } else { 20.0 };
         // A narrow window shows one column at a time; scroll sideways for the rest.
@@ -1540,7 +1555,7 @@ impl App {
             .show(ui, |ui| {
                 ui.horizontal_top(|ui| {
                     ui.add_space(side);
-                    for group in &groups {
+                    for (group, rows) in groups.iter().zip(&rows) {
                         let column = egui::Frame::new()
                             .fill(p.sidebar)
                             .corner_radius(CornerRadius::same(10))
@@ -1575,12 +1590,8 @@ impl App {
                                         .max_height(height - 110.0)
                                         .show(ui, |ui| {
                                             ui.spacing_mut().item_spacing.y = 6.0;
-                                            for id in &group.task_ids {
-                                                if let Some(row) =
-                                                    self.data.task(id).map(|t| self.row_of(t, 0))
-                                                {
-                                                    self.card(ui, &row);
-                                                }
+                                            for row in rows {
+                                                self.card(ui, row);
                                             }
                                         });
                                     ui.add_space(4.0);
@@ -1781,17 +1792,18 @@ impl App {
         } else {
             self.data.tasks.iter().collect()
         };
+        let index = self.data.index();
         for t in tasks {
             let Some(due) = t.due_date else { continue };
             if t.is_checked && !self.show_completed() {
                 continue;
             }
             if due >= from && due <= to {
-                out.entry(due).or_default().push((self.row_of(t, 0), false));
+                out.entry(due).or_default().push((self.row_of(t, 0, &index), false));
             }
             if !t.is_checked {
                 for date in recurrence::occurrences(t, from, to) {
-                    out.entry(date).or_default().push((self.row_of(t, 0), true));
+                    out.entry(date).or_default().push((self.row_of(t, 0, &index), true));
                 }
             }
         }
@@ -1809,7 +1821,7 @@ impl App {
                 };
                 while day <= last && day <= to {
                     if day >= from {
-                        let mut row = self.row_of(&Task::new(&e.title), 0);
+                        let mut row = self.row_of(&Task::new(&e.title), 0, &index);
                         row.id = format!("event:{}", e.id);
                         row.project = e.source.clone();
                         if !e.all_day {
@@ -2320,6 +2332,14 @@ impl App {
                         Rect::from_min_size(pos2(x, grid.top() + h as f32 * HOUR), vec2(col, HOUR));
                     let response =
                         ui.interact(slot, Id::unique(("week-slot", i, h)), Sense::click());
+                    response.widget_info(|| {
+                        let label = format!(
+                            "{}, {}",
+                            day.lformat(t("%A %-d %B")),
+                            recurrence::format_time(&clock(h * 60))
+                        );
+                        WidgetInfo::labeled(Role::Button, true, label)
+                    });
                     if let (Some(drag), Some(at)) =
                         (response.dnd_hover_payload::<TaskDrag>(), pointer)
                     {

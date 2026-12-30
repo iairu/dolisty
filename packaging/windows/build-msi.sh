@@ -104,8 +104,5 @@ if command -v msiinfo >/dev/null; then
     echo "the MSI does not put the install folder on the PATH" >&2; exit 1; }
 fi
 
-(cd "$out" && sha256sum "$(basename "$msi")" > SHA256SUMS.txt \
-  && zip -j -9 "$zip" "$(basename "$msi")" SHA256SUMS.txt "$here/INSTALL.txt")
-
 echo "built $msi"
-echo "built $zip"
+"$here/pack-zip.sh" "$msi"

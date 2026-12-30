@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -9,14 +8,16 @@ val jniLibs = layout.projectDirectory.dir("src/main/jniLibs")
 
 android {
     namespace = "app.dolisty"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "app.dolisty"
         minSdk = 26
         targetSdk = 36
-        versionCode = 901
-        versionName = "0.9.1"
+        versionCode = 902
+        versionName = "0.9.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
@@ -55,7 +56,7 @@ android {
         compose = true
         buildConfig = true
     }
-    sourceSets["main"].java.srcDir(generatedKotlin)
+    sourceSets["main"].kotlin.directories.add(generatedKotlin.get().asFile.path)
     packaging {
         jniLibs.useLegacyPackaging = false
     }
@@ -69,7 +70,7 @@ kotlin {
 
 // The Rust core: built with cargo-ndk into jniLibs, with its Kotlin bindings.
 // Set DOLISTY_SKIP_RUST=1 when CI has built it already.
-val buildRust by tasks.registering(Exec::class) {
+val buildRust = tasks.register<Exec>("buildRust") {
     val profile = if (gradle.startParameter.taskNames.any { it.contains("Release", true) }) "release" else "debug"
     workingDir = rootDir.parentFile
     commandLine("bash", "build-android-core.sh", profile, jniLibs.asFile.path, generatedKotlin.get().asFile.path)
@@ -81,7 +82,7 @@ val buildRust by tasks.registering(Exec::class) {
     outputs.dir(jniLibs)
 }
 // The texts in every language, from Mobile/strings and the i18n/ catalogs.
-val generateStrings by tasks.registering(Exec::class) {
+val generateStrings = tasks.register<Exec>("generateStrings") {
     workingDir = rootDir.parentFile
     commandLine("python3", "strings/generate.py")
     inputs.dir(rootDir.parentFile.resolve("strings"))
@@ -91,23 +92,23 @@ val generateStrings by tasks.registering(Exec::class) {
 tasks.named("preBuild") { dependsOn(buildRust, generateStrings) }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2025.10.01")
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.activity:activity-compose:1.11.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.activity:activity-compose:1.13.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     // UniFFI's Kotlin bindings call the Rust library through JNA.
-    implementation("net.java.dev.jna:jna:5.17.0@aar")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // The Wear OS app's link to the phone (WearLink.kt).
-    implementation("com.google.android.gms:play-services-wearable:19.0.0")
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
     // Play services bring an old Fragment, which breaks the activity results.
-    implementation("androidx.fragment:fragment:1.8.9")
+    implementation("androidx.fragment:fragment:1.9.2")
 
     androidTestImplementation(composeBom)
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

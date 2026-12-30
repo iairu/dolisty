@@ -3,6 +3,7 @@
 
 use super::app::App;
 use crate::core::model::AppData;
+use crate::core::store::Store;
 use crate::core::sync;
 #[cfg(not(target_arch = "wasm32"))]
 use crate::i18n::t;
@@ -51,6 +52,7 @@ impl App {
                 settings_changed = true;
             }
         }
+        let mark = self.history.mark(&self.data);
         let merged = sync::merge(&mut self.data, doc);
         self.hooks_rebase();
         if settings_changed && !merged.any() {
@@ -58,6 +60,7 @@ impl App {
             return true;
         }
         if merged.any() {
+            self.history.rebase(mark, &self.data);
             self.reset_tracker();
             self.after_history();
             self.touch();
@@ -95,11 +98,15 @@ impl App {
         self.watch_file();
     }
 
-    fn watch_file(&mut self) {
+    pub(crate) fn watch_file(&mut self) {
         if self.last_file_check.elapsed() < Duration::from_secs(2) {
             return;
         }
         self.last_file_check = Instant::now();
+        if self.unread {
+            self.read_again();
+            return;
+        }
         let Some(store) = &self.store else {
             return;
         };
@@ -107,50 +114,143 @@ impl App {
         #[cfg(target_arch = "wasm32")]
         {
             let _ = store;
-            let Some(text) = crate::web::read_data() else {
-                return;
-            };
-            let hash = crate::web::hash(&text);
-            if self.web_seen == 0 {
-                self.web_seen = hash;
-                return;
-            }
-            if hash == self.web_seen || hash == crate::web::last_written() {
-                self.web_seen = hash;
-                return;
-            }
-            self.web_seen = hash;
-            let (data, note) = store.load();
-            if note.is_none() {
-                let changed = self.merge_in(sync::SyncDoc::from_data(AppData {
-                    settings: self.data.settings.clone(),
-                    ..data
-                }));
-                if changed {
-                    self.toast("Took in changes made in another tab.");
-                }
-            }
+            crate::web::kept::look();
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = store;
+            // This window's own saves are no news.
+            if self.saver.busy() {
+                return;
+            }
             self.watch_disk();
         }
     }
 
+    /// What the browser's storage has to say: how saves went, what other
+    /// tabs saved, and files that were attached.
+    #[cfg(target_arch = "wasm32")]
+    pub(crate) fn kept_tick(&mut self) {
+        use crate::i18n::{t, tf};
+        use crate::web::kept;
+        match kept::take_saved() {
+            Some(Ok(())) => self.save_trouble = None,
+            Some(Err(e)) => self.save_failed(e),
+            None => {}
+        }
+        for trouble in kept::take_troubles() {
+            self.toast(trouble);
+        }
+        for file in kept::take_attached() {
+            match file.stored {
+                Ok(stored) => self.attached(&file.task, stored),
+                Err(e) => self.toast(tf!(
+                    "Could not attach {path}: {error}",
+                    path = file.name,
+                    error = e
+                )),
+            }
+        }
+        // Data that needs a passcode first is taken in after it was given.
+        let open = self.store.as_ref().is_some_and(|s| !s.needs_passcode());
+        if !open || self.unread || !kept::has_outside() {
+            return;
+        }
+        let (texts, again) = kept::take_outside();
+        let mut changed = false;
+        for text in texts {
+            let Some(data) = self.store.as_ref().and_then(|s| s.read_text(&text)) else {
+                // Not to be opened with this passcode, or damaged.
+                let at = chrono::Utc::now().format("%Y%m%d-%H%M%S");
+                kept::keep_aside(&format!("dolisty.data.broken-{at}"), &text);
+                continue;
+            };
+            changed |= self.merge_in(sync::SyncDoc::from_data(AppData {
+                settings: self.data.settings.clone(),
+                ..data
+            }));
+        }
+        if changed {
+            self.toast(t("Took in changes made in another tab."));
+        }
+        if again {
+            self.touch();
+        }
+        if !self.dirty {
+            kept::settled();
+        }
+    }
+
+    /// The data file could not be read at the start: try again. Once it can
+    /// be, the window shows it, with what was added in the meantime.
+    pub fn read_again(&mut self) {
+        let Some(store) = self.store.take() else {
+            return;
+        };
+        let (data, note) = store.load();
+        if store.unreadable() {
+            self.store = Some(store);
+            return;
+        }
+        self.stamp_changes();
+        let made = std::mem::take(&mut self.data);
+        if store.needs_passcode() {
+            // `try_unlock` puts them together.
+            self.reopen(data, store, None);
+            self.lock.made = Some(made);
+        } else {
+            self.reopen(data, store, note);
+            self.take_made(made);
+        }
+    }
+
+    /// Put what was added while the data file could not be read into it.
+    pub(crate) fn take_made(&mut self, made: AppData) {
+        let before = sync::SyncDoc::of(&self.data);
+        sync::carry_over(&mut self.data, made);
+        self.reset_tracker();
+        if sync::SyncDoc::of(&self.data) != before {
+            self.touch();
+        }
+    }
+
+    /// Start over with other data in the same window.
+    pub(crate) fn reopen(&mut self, data: AppData, store: Store, note: Option<String>) {
+        let mut app = App::new(data, Some(store));
+        app.chrome = self.chrome;
+        app.system_frame = self.system_frame;
+        app.maximized = self.maximized;
+        app.hidden = self.hidden;
+        app.fixed_now = self.fixed_now;
+        app.window_cmd = std::mem::take(&mut self.window_cmd);
+        app.quick = std::mem::take(&mut self.quick);
+        app.load_note = note;
+        app.take_up_history();
+        app.vault = super::vault::Vault::with(self.vault.source.take());
+        *self = app;
+    }
+
     #[cfg(not(target_arch = "wasm32"))]
-    fn watch_disk(&mut self) {
+    pub(crate) fn watch_disk(&mut self) {
         let Some(store) = &self.store else {
             return;
         };
-        let Ok(modified) = std::fs::metadata(store.file()).and_then(|m| m.modified()) else {
+        let modified = std::fs::metadata(store.file())
+            .and_then(|m| m.modified())
+            .ok();
+        // A program that changed the file may still hold it: look again.
+        let held = store.unreadable();
+        if modified.is_none() && !held {
             return;
-        };
+        }
         match self.file_written {
-            None => self.file_written = Some(modified),
-            Some(ours) if ours != modified => {
-                self.file_written = Some(modified);
+            None if !held => self.file_written = modified,
+            ours if ours != modified || held => {
                 let (data, note) = store.load();
+                if store.unreadable() {
+                    return;
+                }
+                self.file_written = modified;
                 if note.is_none() {
                     let changed = self.merge_in(sync::SyncDoc::from_data(AppData {
                         settings: self.data.settings.clone(),
@@ -159,6 +259,9 @@ impl App {
                     if changed {
                         self.toast(t("Took in changes made outside this window."));
                     }
+                } else {
+                    // It was damaged or is gone; the data here is whole.
+                    self.touch();
                 }
             }
             _ => {}

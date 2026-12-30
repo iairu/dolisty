@@ -1,6 +1,7 @@
 //! The window: its state, the actions the views ask for, keyboard
 //! shortcuts, dialogs, toasts and the frame loop that ties them together.
 
+use super::a11y;
 use super::theme::{self, Pal};
 use super::widgets;
 use crate::core::history::History;
@@ -8,8 +9,10 @@ use crate::core::karma;
 use crate::core::model::*;
 use crate::core::ops::{self, AddContext, GroupBy, SortBy, Target, View};
 use crate::core::parser;
+#[cfg(not(target_arch = "wasm32"))]
+use crate::core::saving;
 use crate::core::store::{self, Store};
-use crate::i18n::{mark, t, tf, tn};
+use crate::i18n::{t, tf, tn};
 use chrono::{Duration, NaiveDate};
 use eframe::egui::{self, vec2, Align2, Color32, CornerRadius, Id, Key, Pos2, Stroke, Ui};
 use std::collections::{BTreeSet, HashSet};
@@ -35,6 +38,29 @@ pub enum Page {
     Review,
 }
 
+impl Page {
+    const ALL: [Page; 13] = [
+        Page::Tasks,
+        Page::Karma,
+        Page::History,
+        Page::Labels,
+        Page::Settings,
+        Page::Logbook,
+        Page::Trash,
+        Page::Stats,
+        Page::Templates,
+        Page::Habits,
+        Page::Focus,
+        Page::Integrations,
+        Page::Review,
+    ];
+
+    /// The page by its name in the code, such as `Settings`.
+    pub fn from_name(name: &str) -> Option<Page> {
+        Page::ALL.into_iter().find(|p| format!("{p:?}") == name)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
     List,
@@ -54,6 +80,16 @@ impl Mode {
             "matrix" => Mode::Matrix,
             "timeline" => Mode::Timeline,
             _ => Mode::List,
+        }
+    }
+
+    pub fn id(self) -> &'static str {
+        match self {
+            Mode::List => "list",
+            Mode::Board => "board",
+            Mode::Calendar => "calendar",
+            Mode::Matrix => "matrix",
+            Mode::Timeline => "timeline",
         }
     }
 }
@@ -99,6 +135,8 @@ pub enum Prompt {
     NewSection(String),
     RenameSection(String),
     RenameTag(String),
+    NewProfile,
+    RenameProfile(String),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -179,12 +217,25 @@ pub enum Action {
     SaveTemplate(Option<String>, Option<String>),
     FocusOn(String),
     PlanDay,
+    /// Switch to another settings profile.
+    UseProfile(String),
+    AskDeleteProfile(String),
+    DeleteProfile(String),
 }
 
 pub enum Dialog {
     None,
     QuickAdd,
     Cheatsheet,
+    Palette,
+    /// Bringing a backup back.
+    #[cfg(not(target_arch = "wasm32"))]
+    Restore,
+    /// New keys for a command: the ones pressed so far.
+    Shortcut {
+        command: &'static str,
+        presses: Vec<super::commands::Press>,
+    },
     Confirm {
         title: String,
         body: String,
@@ -254,8 +305,8 @@ pub struct Detail {
     pub link_from: Option<String>,
 }
 
-struct Toast {
-    text: String,
+pub(crate) struct Toast {
+    pub(crate) text: String,
     until: f64,
     karma: bool,
 }
@@ -322,11 +373,19 @@ pub struct App {
     pub(crate) focus_search: bool,
     pub focus_quick: bool,
     pub(crate) focus_dialog: bool,
-    toasts: Vec<Toast>,
+    pub(crate) toasts: Vec<Toast>,
     sparkles: Vec<Sparkle>,
-    pending_key: Option<(char, f64)>,
+    /// Keys pressed that wait for the rest of their shortcut.
+    pub(crate) pending: super::commands::Pending,
+    pub palette: super::palette::Palette,
+    pub(crate) motion: super::motion::Motion,
+    pub(crate) a11y: super::a11y::Focus,
     notified: HashSet<String>,
     pub(crate) previews: super::preview::Cache,
+    /// The picture behind the pages.
+    pub(crate) backdrop: super::backdrop::Backdrop,
+    /// The first start's choices, while they are asked for.
+    pub(crate) setup: Option<super::setup::Setup>,
     /// The attached file shown large, by stored name.
     pub preview_open: Option<String>,
     /// Reminders waiting to be shown, the first one on screen.
@@ -357,17 +416,14 @@ pub struct App {
         std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
     pub(crate) shares: crate::cloud::shares::Shares,
     pub share_ui: super::share::ShareUi,
-    /// When the data file was last written by this window.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) saver: saving::Saver,
+    /// The time the data file had when this window last read or wrote it.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
-    /// The web app: a hash of the saved data last seen in the browser's storage.
-    #[allow(dead_code)]
-    pub(crate) web_seen: u64,
     pub(crate) last_file_check: Instant,
     /// When calendar files were last read, and which.
     pub(crate) calendars_read: Option<(Instant, Vec<String>)>,
-    /// The .ics copy as last written.
-    pub(crate) ics_written: Option<String>,
     pub(crate) focus: super::more::FocusTimer,
     pub(crate) habit_draft: super::more::HabitDraft,
     pub(crate) logbook_search: String,
@@ -378,14 +434,36 @@ pub struct App {
     pub quick_return: Option<bool>,
     /// The window is hidden in the tray.
     pub hidden: bool,
-    dirty: bool,
+    /// A frame was asked for to open a reminder over an unseen window.
+    pub(crate) reminder_asked: bool,
+    /// The free part of the screen Dolisty is on, read before a reminder
+    /// opens.
+    pub(crate) work_area: Option<crate::screen::WorkArea>,
+    /// Where the open reminder window belongs.
+    pub(crate) reminder_spot: Option<super::reminder::Spot>,
+    pub(crate) dirty: bool,
+    /// Why the last save did not work. It is tried again by itself, and
+    /// the window says so until it works.
+    pub save_trouble: Option<String>,
+    /// The data file was there at the start but could not be read, so the
+    /// open data is an empty start and not what is saved (see
+    /// `App::read_again`).
+    pub(crate) unread: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
+    #[cfg(not(target_arch = "wasm32"))]
     last_auto_export: Instant,
-    applied_theme: Option<(Pal, String)>,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) backups: super::backups::Backups,
+    applied_theme: Option<(Pal, u32, theme::Smooth)>,
     /// The language in use, and whether the fonts for every language are
     /// loaded (for the language list in Settings).
-    applied_lang: Option<(String, bool)>,
+    applied_lang: Option<(String, theme::Letters)>,
+    /// Ctrl with the mouse wheel: what is left of a zoom step.
+    pub(crate) zoom_rest: f32,
+    /// The list of installed fonts, while it is open.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) font_list: Option<super::fontlist::FontList>,
     /// The header width the full set of header controls needed when they
     /// last did not fit (longer labels in some languages); below it the
     /// header folds the view options into one menu.
@@ -399,13 +477,29 @@ pub struct App {
     pub(crate) hook_seen: Option<crate::core::webhook::Snapshot>,
     /// The integration open on the Integrations page.
     pub integration: super::connect::Integration,
+    /// Parts that had an error (see `ui::reports`).
+    pub(crate) stopped: super::reports::Stopped,
+    /// Started safely: no sync, calendars, email or webhooks.
+    pub safe: bool,
+    /// The list of reports, while it is open.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub reports: Option<super::reports::ReportsWindow>,
     /// Email to task: the looks at the mail folder.
     pub(crate) mail: super::mailbox::MailCheck,
+    /// The daily look for a new version.
+    pub updates: super::updates::Updates,
     /// App lock: whether the passcode is being asked for, and its forms.
     pub(crate) lock: super::lock::LockState,
     /// The weekly review's open step.
     pub(crate) review_step: usize,
+    /// The key of the saved sign-ins.
+    pub vault: super::vault::Vault,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) earlier_days: super::going_back::EarlierDays,
 }
+
+/// How long after a save that failed the next one is tried.
+const SAVE_AGAIN_MS: u128 = 5_000;
 
 /// The web app keeps little in the browser's storage, so there a file is
 /// fetched only when it is asked for.
@@ -419,6 +513,11 @@ impl App {
         let today = ops::today();
         let settings = data.settings.clone();
         let files = store.as_ref().map(attached_files);
+        let unread = store.as_ref().is_some_and(|s| s.unreadable());
+        #[cfg(not(target_arch = "wasm32"))]
+        let file_written = store.as_ref().filter(|_| !unread).and_then(saving::modified);
+        #[cfg(target_arch = "wasm32")]
+        let file_written = None;
         crate::i18n::set(&settings.language);
         let store_locked = store.as_ref().is_some_and(|s| s.needs_passcode());
         App {
@@ -457,9 +556,14 @@ impl App {
             focus_dialog: false,
             toasts: Vec::new(),
             sparkles: Vec::new(),
-            pending_key: None,
+            pending: Default::default(),
+            palette: Default::default(),
+            motion: Default::default(),
+            a11y: Default::default(),
             notified: HashSet::new(),
             previews: Default::default(),
+            backdrop: Default::default(),
+            setup: None,
             preview_open: None,
             reminders: Default::default(),
             snoozed: Vec::new(),
@@ -476,11 +580,11 @@ impl App {
             caldav_events: Default::default(),
             shares: Default::default(),
             share_ui: Default::default(),
-            file_written: None,
+            #[cfg(not(target_arch = "wasm32"))]
+            saver: Default::default(),
+            file_written,
             last_file_check: Instant::now(),
-            web_seen: 0,
             calendars_read: None,
-            ics_written: None,
             focus: Default::default(),
             habit_draft: Default::default(),
             logbook_search: String::new(),
@@ -488,20 +592,39 @@ impl App {
             stats_days: 30,
             quick_return: None,
             hidden: false,
+            reminder_asked: false,
+            work_area: None,
+            reminder_spot: None,
             dirty: false,
+            save_trouble: None,
+            unread,
             changed_at: Instant::now(),
             last_due_check: None,
+            #[cfg(not(target_arch = "wasm32"))]
             last_auto_export: Instant::now(),
+            #[cfg(not(target_arch = "wasm32"))]
+            backups: Default::default(),
             applied_theme: None,
             applied_lang: None,
+            zoom_rest: 0.0,
+            #[cfg(not(target_arch = "wasm32"))]
+            font_list: None,
             wide_header_needs: 0.0,
             header_row_needs: 0.0,
             assistant: Default::default(),
             hook_seen: None,
             integration: Default::default(),
+            stopped: Default::default(),
+            safe: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            reports: None,
             mail: Default::default(),
+            updates: Default::default(),
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
+            vault: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            earlier_days: Default::default(),
             data,
         }
     }
@@ -532,8 +655,9 @@ impl App {
         self.actions.push(action);
     }
     pub fn toast(&mut self, text: impl Into<String>) {
+        let text = self.with_undo_keys(text.into());
         self.toasts.push(Toast {
-            text: text.into(),
+            text,
             until: -1.0,
             karma: false,
         });
@@ -612,6 +736,8 @@ impl App {
         };
         self.settings_changed();
     }
+    /// Hand the data to sync and save it. The writing is done on another
+    /// thread; `take_saves` hears how it went.
     pub fn save_now(&mut self) {
         self.tracker.stamp(&mut self.data);
         if let Some(sync) = &mut self.sync {
@@ -622,27 +748,137 @@ impl App {
         }
         self.caldav_publish();
         self.shares.publish(&self.data);
+        #[cfg(target_arch = "wasm32")]
         if let Some(store) = &self.store {
-            let result = store.save(&self.data);
-            #[cfg(not(target_arch = "wasm32"))]
-            {
-                self.file_written = std::fs::metadata(store.file())
-                    .and_then(|m| m.modified())
-                    .ok();
-            }
-            if let Err(e) = result {
-                self.toasts.push(Toast {
-                    text: tf!("Could not save: {error}", error = e),
-                    until: -1.0,
-                    karma: false,
-                });
+            if let Err(e) = store.save(&self.data) {
+                self.save_failed(e.to_string());
                 return;
             }
+            store.save_history(&self.history, &self.data);
+            self.save_trouble = None;
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(store) = &self.store {
+            let ics = self.data.settings.ics_export.trim();
+            self.saver.save(saving::Job {
+                store: store.clone(),
+                data: self.data.clone(),
+                seen: self.file_written,
+                undo: self.history.save(&self.data),
+                ics: (!ics.is_empty()).then(|| ics.into()),
+            });
         }
         self.dirty = false;
-        self.write_ics_copy();
         self.publish_feed();
         self.hooks_fire();
+    }
+
+    /// Still to be saved: `work_tick` tries again in a few seconds.
+    pub(crate) fn save_failed(&mut self, error: String) {
+        self.save_trouble = Some(error);
+        self.dirty = true;
+        self.changed_at = Instant::now();
+    }
+
+    /// Look at how the saves on the other thread went.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn take_saves(&mut self) {
+        for saved in self.saver.results() {
+            match saved {
+                saving::Saved::Done(at) => {
+                    self.file_written = at;
+                    self.save_trouble = None;
+                }
+                saving::Saved::Failed(error) => self.save_failed(error),
+                saving::Saved::ChangedOutside => {
+                    self.touch();
+                    self.watch_disk();
+                }
+                saving::Saved::NoCalendar { path, error } => self.toast(tf!(
+                    "Could not write the calendar file {path}: {error}",
+                    path = path.display(),
+                    error = error
+                )),
+            }
+        }
+    }
+
+    /// Save what is not saved yet and wait for it, at most for `limit`.
+    /// Returns whether everything is saved.
+    pub fn finish_saves(&mut self, limit: std::time::Duration) -> bool {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = limit;
+            if self.dirty {
+                self.save_now();
+            }
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let end = Instant::now() + limit;
+            loop {
+                if self.dirty {
+                    self.save_now();
+                }
+                let done = self
+                    .saver
+                    .wait(end.saturating_duration_since(Instant::now()));
+                self.take_saves();
+                if !self.dirty || !done || self.unread {
+                    break;
+                }
+                // It failed, or another program's change came first.
+                if self.save_trouble.is_some() {
+                    if Instant::now() >= end {
+                        break;
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(200));
+                }
+            }
+        }
+        !self.dirty
+    }
+
+    /// Take up the undo steps from before the restart. Not when the data
+    /// could not be read: they belong to other data than what is shown.
+    pub fn take_up_history(&mut self) {
+        if let Some(store) = &self.store {
+            if self.load_note.is_none() && !self.unread && !store.needs_passcode() {
+                self.history = store.load_history(&self.data);
+            }
+        }
+    }
+
+    /// Over every page while the data file cannot be read or written: what
+    /// is wrong, and that nothing is lost.
+    fn trouble_strip(&mut self, ui: &mut Ui) {
+        let unreadable = self.store.as_ref().is_some_and(|s| s.unreadable());
+        let text = if unreadable {
+            t("Your saved tasks cannot be read right now. Nothing is saved over them, and Dolisty tries again every few seconds. What you add until then joins them.").to_string()
+        } else if let Some(error) = &self.save_trouble {
+            tf!("Your latest changes could not be saved: {error} Dolisty tries again every few seconds.", error = format!("{}.", error.trim_end_matches('.')))
+        } else {
+            return;
+        };
+        let p = self.pal;
+        egui::Panel::top("trouble")
+            .resizable(false)
+            .show_separator_line(false)
+            .frame(
+                egui::Frame::new()
+                    .fill(p.accent.gamma_multiply(if p.dark { 0.28 } else { 0.14 }))
+                    .inner_margin(egui::Margin::symmetric(16, 8)),
+            )
+            .show(ui, |ui| {
+                ui.add(
+                    egui::Label::new(
+                        egui::RichText::new(text)
+                            .color(p.text)
+                            .font(theme::body(13.0)),
+                    )
+                    .wrap(),
+                );
+            });
     }
 
     /// Where a task typed into quick add lands, given what is on screen.
@@ -761,7 +997,7 @@ impl App {
         if self.data.settings.completion_sound && self.fixed_now.is_none() {
             crate::sound::play(crate::sound::Sound::Complete);
         }
-        if self.data.settings.sparkles && self.data.settings.animations {
+        if self.data.settings.sparkles && self.animate() {
             if let Some(origin) = at {
                 for i in 0..12 {
                     self.sparkles.push(Sparkle {
@@ -993,6 +1229,7 @@ impl App {
                 } else {
                     t("You can undo this with Ctrl+Z.").to_string()
                 };
+                let body = self.with_undo_keys(body);
                 self.dialog = Dialog::Confirm {
                     title,
                     body,
@@ -1026,6 +1263,7 @@ impl App {
                 self.change(t("Delete for good"), |d| {
                     d.delete_forever(&id);
                 });
+                self.history.deleted_for_good();
             }
             Action::AskEmptyTrash => {
                 self.dialog = Dialog::Confirm {
@@ -1039,6 +1277,7 @@ impl App {
                 self.change(t("Empty trash"), |d| {
                     d.empty_trash();
                 });
+                self.history.deleted_for_good();
             }
             Action::Print => self.print_list(),
             Action::Delete(ids) => {
@@ -1160,6 +1399,8 @@ impl App {
                     Prompt::NewSection(_) => t("New section"),
                     Prompt::RenameSection(_) => t("Rename section"),
                     Prompt::RenameTag(_) => t("Rename tag"),
+                    Prompt::NewProfile => t("New profile"),
+                    Prompt::RenameProfile(_) => t("Rename profile"),
                 };
                 self.dialog = Dialog::Prompt {
                     kind,
@@ -1200,6 +1441,15 @@ impl App {
                             s.name = value;
                         }
                     }),
+                    Prompt::NewProfile => {
+                        self.data.settings.add_profile(&value);
+                        self.settings_changed();
+                        self.toast(tf!("Now using the profile \"{name}\".", name = value));
+                    }
+                    Prompt::RenameProfile(id) => {
+                        self.data.settings.rename_profile(&id, &value);
+                        self.settings_changed();
+                    }
                     Prompt::RenameTag(old) => {
                         let new = value.trim_start_matches('@').replace(' ', "-");
                         self.change(t("Rename tag"), |d| {
@@ -1279,6 +1529,9 @@ impl App {
                     action: Box::new(Action::ClearAll),
                 };
             }
+            Action::ClearAll if self.unread => {
+                self.toast(t(store::UNREADABLE_NOTE));
+            }
             Action::ClearAll => {
                 let mut settings = self.data.settings.clone();
                 // Erase means erase: attached files go too, and sync stops so
@@ -1302,7 +1555,13 @@ impl App {
                 self.detail = None;
                 self.selected.clear();
                 self.view = View::Inbox;
+                // Saved first: saving keeps a copy of what was there before.
                 self.touch();
+                self.finish_saves(std::time::Duration::from_secs(5));
+                #[cfg(not(target_arch = "wasm32"))]
+                if let Some(store) = &self.store {
+                    store.remove_good_copies();
+                }
                 self.toast(t("All data deleted."));
             }
             Action::OpenDataFolder =>
@@ -1320,6 +1579,9 @@ impl App {
                 }
             }
             Action::Toast(text) => self.toast(text),
+            Action::UseProfile(id) => self.use_profile(&id),
+            Action::AskDeleteProfile(id) => self.ask_delete_profile(id),
+            Action::DeleteProfile(id) => self.delete_profile(&id),
             other => self.apply_more(other),
         }
     }
@@ -1475,14 +1737,14 @@ impl App {
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let Some(path) = rfd::FileDialog::new()
+            let Some(path) = crate::freeze::file_dialog()
                 .set_file_name(name)
                 .add_filter(filter, &[filter])
                 .save_file()
             else {
                 return;
             };
-            match std::fs::write(&path, bytes) {
+            match crate::core::safe_write::write_export(&path, bytes) {
                 Ok(()) => self.toast(tf!("Exported to {path}.", path = path.display())),
                 Err(e) => self.toast(tf!(
                     "Could not write {path}: {error}",
@@ -1514,16 +1776,22 @@ impl App {
 
     #[cfg(not(target_arch = "wasm32"))]
     fn import(&mut self) {
-        let Some(paths) = rfd::FileDialog::new()
+        let Some(paths) = crate::freeze::file_dialog()
             .add_filter(
                 t("Dolisty backup, Todoist, TickTick, CSV, .ics or a text list"),
-                &["json", "csv", "ics", "txt", "md"],
+                &["json", "csv", "ics", "txt", "md", "zip", "age"],
             )
             .pick_files()
         else {
             return;
         };
         for path in paths {
+            // A backup of auto export has everything: it replaces, and asks.
+            let kind = path.extension().unwrap_or_default().to_ascii_lowercase();
+            if kind == "zip" || kind == "age" {
+                self.open_restore(Some(path));
+                continue;
+            }
             let text = match std::fs::read(&path) {
                 Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
                 Err(e) => {
@@ -1591,13 +1859,27 @@ impl App {
         }
     }
 
-    /// The interface language, and the computer's fonts for its script.
+    /// The interface font picked in Settings and how smooth its letters are.
+    fn letters(&self) -> theme::Letters {
+        theme::Letters {
+            smooth: theme::Smooth::from_setting(&self.data.settings.smooth_font),
+            #[cfg(not(target_arch = "wasm32"))]
+            faces: match self.data.settings.interface_font.as_str() {
+                "" => None,
+                name => match crate::fonts::faces(name) {
+                    crate::fonts::Answer::Ready(faces) => Some(faces),
+                    // Dolisty's own until it is read, or when it is gone.
+                    _ => None,
+                },
+            },
+        }
+    }
+
+    /// The interface language, and the fonts for it.
     fn lang_tick(&mut self, ctx: &egui::Context) {
         let code = crate::i18n::resolve(&self.data.settings.language);
         crate::i18n::set(&code);
-        let all =
-            self.page == Page::Settings || self.applied_lang.as_ref().is_some_and(|(_, all)| *all);
-        let want = (code, all);
+        let want = (code, self.letters());
         if self.applied_lang.as_ref() == Some(&want) {
             return;
         }
@@ -1609,24 +1891,82 @@ impl App {
         if script.is_rtl() {
             super::mirror::install(ctx);
         }
-        let had_extra = self.applied_lang.as_ref().is_some_and(|(c, all)| {
-            *all || crate::i18n::by_code(c)
-                .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
+        let had_extra = self.applied_lang.as_ref().is_some_and(|(c, letters)| {
+            *letters != want.1
+                || crate::i18n::by_code(c)
+                    .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
         });
-        if script != crate::i18n::Script::Bundled || all || had_extra || was_rtl {
-            theme::install_fonts_with(ctx, &theme::scripts_for(script, all));
+        let extra = script != crate::i18n::Script::Bundled;
+        if extra || had_extra || was_rtl || want.1 != theme::Letters::default() {
+            let scripts = if extra { vec![script] } else { Vec::new() };
+            theme::install_fonts_with(ctx, &scripts, &want.1);
         }
         self.applied_lang = Some(want);
     }
 
-    /// Background work once per frame: theme, saving, due reminders, auto export.
-    fn tick(&mut self, ctx: &egui::Context) {
-        self.looks_tick(ctx);
+    /// Everything that goes on whether the window is seen or not: saving,
+    /// sync, due reminders, locking and auto export. The window calls this
+    /// from `eframe::App::logic`, which also runs while it is minimized or
+    /// covered, when nothing is drawn. So nothing here may draw.
+    pub fn background(&mut self, ctx: &egui::Context) {
+        let (unseen, focused) = ctx.input(|i| {
+            (
+                i.viewport().visible() == Some(false),
+                // `i.focused` is only brought up to date by a drawn frame.
+                i.raw.focused,
+            )
+        });
+        let unseen = unseen || self.hidden;
+        crate::i18n::set(&crate::i18n::resolve(&self.data.settings.language));
+        if unseen {
+            self.lock_if_away(focused);
+        }
+        // Locked since the start: the data file has not been read yet.
+        if self.lock.locked && self.lock.at_start {
+            return;
+        }
         self.work_tick(ctx);
+        if self.lock.locked {
+            return;
+        }
+        if unseen {
+            self.do_actions(ctx);
+            // Nobody sees the messages yet; `draw_toasts` keeps the last few.
+            let extra = self.toasts.len().saturating_sub(4);
+            self.toasts.drain(..extra);
+        }
+        // A reminder has a window of its own, but egui opens it while the
+        // main window is drawn: ask for that once. From then on the open
+        // reminder keeps the frames coming.
+        let waiting = unseen && !self.reminders.is_empty();
+        if waiting && !self.reminder_asked {
+            ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaintWhileHidden);
+            ctx.request_repaint();
+        }
+        self.reminder_asked = waiting;
+    }
+
+    /// Bring the window back from the tray or the taskbar, to the front.
+    pub(crate) fn show_window(&mut self) {
+        self.hidden = false;
+        self.window_cmd.extend([
+            egui::ViewportCommand::Visible(true),
+            egui::ViewportCommand::Minimized(false),
+            egui::ViewportCommand::Focus,
+        ]);
+        // Wayland lets no program raise its own window: ask the desktop to
+        // bring it forward (KDE does; GNOME says Dolisty is ready).
+        if crate::hotkey::wayland() {
+            self.window_cmd
+                .push(egui::ViewportCommand::RequestUserAttention(
+                    egui::UserAttentionType::Informational,
+                ));
+        }
     }
 
     /// The theme, text size and language as Settings want them.
     pub(crate) fn looks_tick(&mut self, ctx: &egui::Context) {
+        self.zoom_input(ctx);
         let system_dark = ctx
             .system_theme()
             .map(|t| t == egui::Theme::Dark)
@@ -1638,36 +1978,67 @@ impl App {
             &s.last_light_theme,
             &s.last_dark_theme,
         );
-        let size = self.data.settings.font_size.clone();
-        if self.applied_theme.as_ref() != Some(&(pal, size.clone())) {
+        self.backdrop_tick(ctx);
+        let s = &self.data.settings;
+        let zoom = super::zoom::percent(s);
+        let smooth = theme::Smooth::from_setting(&s.smooth_font);
+        let restyled = self.applied_theme != Some((pal, zoom, smooth));
+        if restyled {
             self.pal = pal;
-            theme::apply(ctx, &pal);
-            ctx.set_zoom_factor(theme::scale(&size));
-            self.applied_theme = Some((pal, size));
+            theme::apply(ctx, &pal, smooth);
+            ctx.set_zoom_factor(super::zoom::factor(&self.data.settings));
+            self.applied_theme = Some((pal, zoom, smooth));
         }
+        self.motion_tick(ctx, restyled);
         self.lang_tick(ctx);
     }
 
     /// Saving, sync, reminders and the other work that goes on in the
     /// background (also while the app is locked).
     pub(crate) fn work_tick(&mut self, ctx: &egui::Context) {
-        self.sync_tick(ctx);
-        self.cloud_tick(ctx);
-        self.caldav_tick(ctx);
-        self.share_tick(ctx);
-        self.attached_tick(ctx);
-        self.files_tick();
-        self.hooks_tick();
-        self.mail_tick(ctx);
-        self.focus_tick(ctx);
-        self.plan_day_tick();
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let wake = ctx.clone();
+            self.saver.on_saved(move || wake.request_repaint());
+            self.take_saves();
+        }
+        // A safe start leaves out whatever talks to other computers.
+        let opened = self.vault_tick(ctx);
+        if !opened || self.safe {
+            self.watch_file();
+        } else {
+            self.job(&"Sync", |a| {
+                a.sync_tick(ctx);
+                a.cloud_tick(ctx);
+            });
+            self.job(&"Calendars", |a| a.caldav_tick(ctx));
+            self.job(&"Sharing", |a| a.share_tick(ctx));
+            self.job(&"Email", |a| a.mail_tick(ctx));
+        }
+        if !self.safe {
+            self.job(&"Webhooks", App::hooks_tick);
+            self.job(&"Files", |a| {
+                a.attached_tick(ctx);
+                a.files_tick();
+            });
+        }
+        self.job(&"Focus", |a| {
+            a.focus_tick(ctx);
+            a.plan_day_tick();
+        });
+        // In safe mode too: a newer version may be the cure.
+        self.job(&"About", |a| a.update_tick(ctx));
         #[cfg(target_arch = "wasm32")]
-        self.web_tick();
+        self.web_tick(ctx);
         // A browser tab can be closed at any moment, so the web app saves
         // sooner.
-        let wait = if crate::WEB { 150 } else { 600 };
+        let wait = match self.save_trouble {
+            Some(_) => SAVE_AGAIN_MS,
+            None if crate::WEB => 150,
+            None => 600,
+        };
         if self.dirty && self.changed_at.elapsed().as_millis() > wait {
-            self.save_now();
+            self.job(&"Saving", App::save_now);
         }
         if self.dirty {
             ctx.request_repaint_after(std::time::Duration::from_millis(if crate::WEB {
@@ -1683,39 +2054,22 @@ impl App {
         {
             let first = self.last_due_check.is_none();
             self.last_due_check = Some(Instant::now());
-            self.check_due(first);
+            self.job(&"Reminders", |a| a.check_due(first));
         }
-        self.system_tick();
+        #[cfg(target_os = "linux")]
+        self.system.ctx.get_or_insert_with(|| ctx.clone());
+        self.job(&"Reminders", App::system_tick);
         self.open_requests();
-        let auto = self.data.settings.auto_export.clone();
-        if auto.enabled
-            && !auto.folder.is_empty()
-            && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60
+        #[cfg(not(target_arch = "wasm32"))]
         {
-            self.last_auto_export = Instant::now();
-            self.auto_export();
+            self.job(&"Auto export", |a| a.backup_tick(ctx));
+            let every = self.data.settings.auto_export.interval_minutes.max(1) as u64 * 60;
+            if self.last_auto_export.elapsed().as_secs() >= every && self.backup_due() {
+                self.last_auto_export = Instant::now();
+                self.job(&"Auto export", App::auto_export);
+            }
         }
         ctx.request_repaint_after(std::time::Duration::from_secs(20));
-    }
-
-    pub fn auto_export(&mut self) {
-        if crate::WEB {
-            return;
-        }
-        let folder = std::path::PathBuf::from(&self.data.settings.auto_export.folder);
-        let result = std::fs::create_dir_all(&folder).and_then(|_| {
-            std::fs::write(
-                folder.join("dolisty_backup_auto.json"),
-                store::export_json(&self.data),
-            )
-        });
-        if let Err(e) = result {
-            self.toast(tf!(
-                "Auto export to {path} failed: {error}",
-                path = folder.display(),
-                error = e
-            ));
-        }
     }
 
     /// Queue reminders for tasks that just came due. On the first check
@@ -1738,22 +2092,16 @@ impl App {
     }
 
     fn keys(&mut self, ctx: &egui::Context) {
-        let typing = ctx.egui_wants_keyboard_input();
-        let (command, shift, z, y, escape, delete, time) = ctx.input(|i| {
-            (
-                i.modifiers.command,
-                i.modifiers.shift,
-                i.key_pressed(Key::Z),
-                i.key_pressed(Key::Y),
-                i.key_pressed(Key::Escape),
-                // A Mac's Delete key is Backspace.
-                i.key_pressed(Key::Delete)
-                    || (cfg!(target_os = "macos") && i.key_pressed(Key::Backspace)),
-                i.time,
-            )
-        });
-        if escape {
-            if !matches!(self.dialog, Dialog::None) {
+        // A button that has the keyboard does not take the letters.
+        let typing = ctx.text_edit_focused();
+        // The first start's window takes the keys, Esc included.
+        if self.setup_shown() {
+            return;
+        }
+        if ctx.input(|i| i.key_pressed(Key::Escape)) {
+            if !self.pending.presses.is_empty() {
+                self.pending.presses.clear();
+            } else if !matches!(self.dialog, Dialog::None) {
                 self.dialog = Dialog::None;
             } else if self.detail.is_some() {
                 self.close_detail();
@@ -1767,89 +2115,17 @@ impl App {
             }
             return;
         }
-        if typing {
-            return;
+        self.shortcut_keys(ctx, typing);
+    }
+
+    /// The keyboard into the search field, showing the sidebar it is in.
+    pub(crate) fn start_search(&mut self) {
+        if self.narrow() {
+            self.drawer_open = true;
+        } else {
+            self.data.settings.sidebar_open = true;
         }
-        if command && z && !shift {
-            return self.act(Action::Undo);
-        }
-        if command && (y || (z && shift)) {
-            return self.act(Action::Redo);
-        }
-        if command
-            && self.page == Page::Tasks
-            && self.detail.is_none()
-            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, Key::P))
-        {
-            return self.act(Action::Print);
-        }
-        if !matches!(self.dialog, Dialog::None) || self.detail.is_some() || command {
-            return;
-        }
-        if delete && !self.selected.is_empty() {
-            return self.act(Action::AskDelete(self.selected.iter().cloned().collect()));
-        }
-        let typed: Vec<char> = ctx.input(|i| {
-            i.events
-                .iter()
-                .filter_map(|e| {
-                    if let egui::Event::Text(t) = e {
-                        t.chars().next()
-                    } else {
-                        None
-                    }
-                })
-                .collect()
-        });
-        for c in typed {
-            let c = c.to_ascii_lowercase();
-            if let Some((prefix, at)) = self.pending_key.take() {
-                if time - at <= 0.8 {
-                    let action = match (prefix, c) {
-                        ('g', 'i') => Some(Action::Go(View::Inbox)),
-                        ('g', 't') => Some(Action::Go(View::Today)),
-                        ('g', 'u') => Some(Action::Go(View::Upcoming)),
-                        ('g', 'k') => Some(Action::GoPage(Page::Karma)),
-                        ('g', 'h') => Some(Action::GoPage(Page::History)),
-                        ('g', 'l') => Some(Action::GoPage(Page::Labels)),
-                        ('g', 'w') => Some(Action::GoPage(Page::Review)),
-                        ('v', 'l') => Some(Action::SetMode(Mode::List)),
-                        ('v', 'b') => Some(Action::SetMode(Mode::Board)),
-                        ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
-                        ('v', m) => self.more_mode_key(m),
-                        ('c', 'p') => Some(Action::Ask(
-                            Prompt::NewProject(DEFAULT_GROUP.into()),
-                            String::new(),
-                        )),
-                        ('c', 'g') => Some(Action::Ask(Prompt::NewGroup, String::new())),
-                        _ => None,
-                    };
-                    if let Some(action) = action {
-                        self.act(action);
-                        continue;
-                    }
-                }
-            }
-            match c {
-                'g' | 'v' | 'c' => self.pending_key = Some((c, time)),
-                'q' => self.open_quick_add(),
-                '?' => self.dialog = Dialog::Cheatsheet,
-                'm' => self.toggle_sidebar(),
-                'a' => self.toggle_assistant(),
-                '/' => {
-                    if self.narrow() {
-                        self.drawer_open = true;
-                    } else {
-                        self.data.settings.sidebar_open = true;
-                    }
-                    self.focus_search = true;
-                }
-                ',' => self.act(Action::GoPage(Page::Settings)),
-                'h' => self.toggle_completed(),
-                'n' => self.focus_quick = true,
-                _ => {}
-            }
-        }
+        self.focus_search = true;
     }
 
     /// A command from the Mac's menu bar. The editing ones go to the text
@@ -1885,14 +2161,7 @@ impl App {
             C::Copy => return vec![egui::Event::Copy],
             C::SelectAll => return vec![key(Key::A, false)],
             C::Paste => {} // the window reads the clipboard
-            C::Find => {
-                if self.narrow() {
-                    self.drawer_open = true;
-                } else {
-                    self.data.settings.sidebar_open = true;
-                }
-                self.focus_search = true;
-            }
+            C::Find => self.start_search(),
             C::Inbox => self.act(Action::Go(View::Inbox)),
             C::Today => self.act(Action::Go(View::Today)),
             C::Upcoming => self.act(Action::Go(View::Upcoming)),
@@ -1941,17 +2210,25 @@ impl App {
         }
     }
 
-    /// One frame.
+    /// One frame with its background work, as the tests run it.
     pub fn draw(&mut self, ui: &mut Ui) {
+        self.background(&ui.ctx().clone());
+        self.paint(ui);
+    }
+
+    /// Draw the window.
+    pub fn paint(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
         if let Some(rows) = &mut self.drawn_rows {
             rows.clear();
         }
         self.shown_rows.clear();
+        a11y::install(&ctx);
         if self.lock_gate(ui) {
             return;
         }
-        self.tick(&ctx);
+        self.looks_tick(&ctx);
+        self.focus_before(&ctx);
         self.keys(&ctx);
         let p = self.pal;
         let full = ui.max_rect();
@@ -1977,6 +2254,9 @@ impl App {
                 .show(ui, |_| {});
             bar = Some(response.response.rect);
         }
+        self.trouble_strip(ui);
+        #[cfg(not(target_arch = "wasm32"))]
+        self.safe_strip(ui);
         let page = ui.available_rect_before_wrap();
         if self.data.settings.sidebar_open && !self.narrow() {
             egui::Panel::left("sidebar")
@@ -1993,10 +2273,12 @@ impl App {
                         let rect = ui.max_rect().expand2(vec2(10.0, 12.0));
                         theme::paint_noise(ui.painter(), rect);
                     }
-                    self.sidebar(ui)
+                    self.paint_backdrop(ui.painter(), ui.max_rect().expand2(vec2(10.0, 12.0)));
+                    self.plain_scroll_edges(ui);
+                    self.part(ui, &"Sidebar", App::sidebar)
                 });
         }
-        self.assistant_tick(&ctx);
+        self.job(&"Assistant", |a| a.assistant_tick(&ctx));
         if self.data.settings.assistant.open {
             let narrow = window_narrow;
             let mut panel = egui::Panel::right("assistant")
@@ -2016,7 +2298,10 @@ impl App {
                     .default_size(pane)
                     .size_range(super::assistant::MIN_WIDTH..=most)
             };
-            let shown = panel.show(ui, |ui| self.assistant_pane(ui));
+            let shown = panel.show(ui, |ui| {
+                self.paint_backdrop(ui.painter(), ui.max_rect().expand(12.0));
+                self.part(ui, &"Assistant", App::assistant_pane)
+            });
             let width = shown.response.rect.width();
             if !narrow && (width - self.data.settings.assistant.width).abs() > 1.0 {
                 self.data.settings.assistant.width = width;
@@ -2029,29 +2314,61 @@ impl App {
                 if p.look == theme::Look::Classic2012 {
                     theme::paint_noise(ui.painter(), ui.max_rect());
                 }
-                self.main(ui)
+                self.paint_backdrop(ui.painter(), ui.max_rect());
+                self.plain_scroll_edges(ui);
+                self.page_contained(ui)
             });
-        self.drawer(&ctx, page);
+        self.overlay(
+            &ctx,
+            &"Sidebar",
+            |a| a.drawer(&ctx, page),
+            |a| a.drawer_open = false,
+        );
         if let Some(bar) = bar {
             self.titlebar(&ctx, bar);
             if !crate::WEB && !self.system_frame {
                 self.window_edges(ui, full);
             }
         }
-        self.detail_modal(&ctx);
-        self.preview_modal(&ctx);
-        self.dialogs(&ctx);
-        self.share_dialog(&ctx);
+        self.overlay(&ctx, &"Task details", |a| a.detail_modal(&ctx), App::close_detail);
+        self.overlay(&ctx, &"Preview", |a| a.preview_modal(&ctx), |a| a.preview_open = None);
+        self.overlay(&ctx, &"Dialog", |a| a.dialogs(&ctx), App::no_dialog);
+        self.overlay(
+            &ctx,
+            &"Sharing",
+            |a| a.share_dialog(&ctx),
+            |a| a.share_ui = Default::default(),
+        );
+        #[cfg(not(target_arch = "wasm32"))]
+        self.overlay(&ctx, &"Dialog", |a| a.font_dialog(&ctx), |a| a.font_list = None);
+        self.overlay(&ctx, &"Dialog", |a| a.setup_window(&ctx), |a| a.setup = None);
         self.drag_ghost(&ctx);
+        self.following_keys(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
-        self.reminder_window(&ctx);
+        self.overlay(
+            &ctx,
+            &"Reminders",
+            |a| a.reminder_window(&ctx),
+            |a| {
+                a.reminders.pop_front();
+            },
+        );
+        #[cfg(not(target_arch = "wasm32"))]
+        self.reports_window(&ctx);
+        self.announce(&ctx);
+        self.do_actions(&ctx);
+    }
+
+    /// Do what the frame asked for. One action that fails does not keep
+    /// the others from being done.
+    fn do_actions(&mut self, ctx: &egui::Context) {
         for action in std::mem::take(&mut self.actions) {
-            self.apply(action);
+            self.overlay(ctx, &"Action", |a| a.apply(action), |_| {});
         }
     }
 
-    fn main(&mut self, ui: &mut Ui) {
+    pub(crate) fn main(&mut self, ui: &mut Ui) {
         match self.page {
             Page::Tasks => self.tasks_page(ui),
             Page::Karma => self.karma_page(ui),
@@ -2108,16 +2425,24 @@ impl App {
         let mut close = false;
         let mut run: Option<Action> = None;
         let mut pasted: Option<String> = None;
+        let mut cheatsheet = false;
         match &mut self.dialog {
-            Dialog::None | Dialog::Filter { .. } | Dialog::PlanDay { .. } => {}
+            Dialog::None
+            | Dialog::Filter { .. }
+            | Dialog::PlanDay { .. }
+            | Dialog::Palette
+            | Dialog::Shortcut { .. } => {}
+            #[cfg(not(target_arch = "wasm32"))]
+            Dialog::Restore => {}
             Dialog::QuickAdd => {
-                let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("quick-add"), |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
                     ui.label(egui::RichText::new(t("Quick add")).font(theme::display(18.0)));
                     if let Some(text) = pasted_outline(ui.ctx(), Id::unique("quick-add-input")) {
                         pasted = Some(text);
                     }
                     let edit = ui.add(egui::TextEdit::singleline(&mut self.dialog_text).hint_text("Buy milk tmrw p1 #Personal").desired_width(f32::INFINITY).id(Id::unique("quick-add-input")));
+                    a11y::field(&edit, t("Add task"));
                     if self.focus_dialog {
                         edit.request_focus();
                         self.focus_dialog = false;
@@ -2134,6 +2459,7 @@ impl App {
                     });
                     add
                 });
+                a11y::dialog(&response.response, t("Quick add"));
                 if response.inner && !self.dialog_text.trim().is_empty() {
                     run = Some(Action::Add(
                         std::mem::take(&mut self.dialog_text),
@@ -2144,28 +2470,14 @@ impl App {
                     close = true;
                 }
             }
-            Dialog::Cheatsheet => {
-                let response = egui::Modal::new(Id::unique("cheatsheet")).show(ctx, |ui| {
-                    ui.set_width(dialog_width(460.0, ctx));
-                    ui.label(
-                        egui::RichText::new(t("Keyboard shortcuts")).font(theme::display(18.0)),
-                    );
-                    ui.add_space(4.0);
-                    shortcut_table(ui, &p);
-                    ui.add_space(6.0);
-                    if widgets::quiet_button(ui, &p, t("Close")).clicked() {
-                        close = true;
-                    }
-                });
-                close |= response.should_close();
-            }
+            Dialog::Cheatsheet => cheatsheet = true,
             Dialog::Confirm {
                 title,
                 body,
                 confirm,
                 action,
             } => {
-                let response = egui::Modal::new(Id::unique("confirm")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("confirm"), |ui| {
                     ui.set_width(dialog_width(380.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     ui.label(egui::RichText::new(body.as_str()).color(p.muted));
@@ -2175,15 +2487,21 @@ impl App {
                             run = Some((**action).clone());
                             close = true;
                         }
-                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
+                        let cancel = widgets::quiet_button(ui, &p, t("Cancel"));
+                        // Enter does not delete by accident.
+                        if self.a11y.choosing() {
+                            cancel.request_focus();
+                        }
+                        if cancel.clicked() {
                             close = true;
                         }
                     });
                 });
+                a11y::dialog(&response.response, title);
                 close |= response.should_close();
             }
             Dialog::Prompt { kind, title, value } => {
-                let response = egui::Modal::new(Id::unique("prompt")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("prompt"), |ui| {
                     ui.set_width(dialog_width(340.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     let edit = ui.add(
@@ -2209,11 +2527,20 @@ impl App {
                         close = true;
                     }
                 });
+                a11y::dialog(&response.response, title);
                 close |= response.should_close();
             }
         }
-        if let Dialog::Filter { .. } | Dialog::PlanDay { .. } = self.dialog {
-            self.more_dialogs(ctx);
+        if cheatsheet {
+            close |= self.cheatsheet(ctx);
+        }
+        match self.dialog {
+            Dialog::Filter { .. } | Dialog::PlanDay { .. } => self.more_dialogs(ctx),
+            Dialog::Palette => self.palette_dialog(ctx),
+            #[cfg(not(target_arch = "wasm32"))]
+            Dialog::Restore => self.restore_dialog(ctx),
+            Dialog::Shortcut { .. } => self.shortcut_dialog(ctx),
+            _ => {}
         }
         if let Some(text) = pasted {
             run = Some(Action::AddOutline(text, AddContext::default()));
@@ -2237,6 +2564,33 @@ impl App {
         }
     }
 
+    /// The list of shortcuts; returns whether to close it.
+    fn cheatsheet(&mut self, ctx: &egui::Context) -> bool {
+        let p = self.pal;
+        let mut close = false;
+        let response = egui::Modal::new(Id::unique("cheatsheet")).show(ctx, |ui| {
+            ui.set_width(dialog_width(460.0, ctx));
+            ui.label(egui::RichText::new(t("Keyboard shortcuts")).font(theme::display(18.0)));
+            ui.add_space(4.0);
+            egui::ScrollArea::vertical()
+                .max_height((ctx.content_rect().height() - 180.0).max(120.0))
+                .auto_shrink([false, true])
+                .show(ui, |ui| self.shortcut_table(ui));
+            ui.add_space(6.0);
+            ui.horizontal(|ui| {
+                if widgets::quiet_button(ui, &p, t("Close")).clicked() {
+                    close = true;
+                }
+                if widgets::quiet_button(ui, &p, t("Change shortcuts…")).clicked() {
+                    close = true;
+                    self.open_settings_at(ctx, t("Keyboard shortcuts"));
+                }
+            });
+        });
+        a11y::dialog(&response.response, t("Keyboard shortcuts"));
+        close | response.should_close()
+    }
+
     fn draw_toasts(&mut self, ctx: &egui::Context) {
         let now = ctx.input(|i| i.time);
         for t in &mut self.toasts {
@@ -2258,6 +2612,8 @@ impl App {
             .anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0))
             .order(egui::Order::Tooltip)
             .show(ctx, |ui| {
+                // As wide as it needs: not as the message shown before it.
+                ui.set_max_width((ctx.content_rect().width() - 40.0).clamp(120.0, 520.0));
                 for (i, toast) in self.toasts.iter().enumerate() {
                     let (fill, text) = if toast.karma {
                         (p.karma, if p.dark { p.bg } else { Color32::WHITE })
@@ -2271,11 +2627,12 @@ impl App {
                         .corner_radius(CornerRadius::same(10))
                         .inner_margin(egui::Margin::symmetric(14, 8))
                         .show(ui, |ui| {
-                            ui.label(
+                            let label = ui.label(
                                 egui::RichText::new(&toast.text)
                                     .color(text)
                                     .font(theme::body(13.5)),
-                            )
+                            );
+                            a11y::live(&label);
                         })
                         .response;
                     if response.interact(egui::Sense::click()).clicked() {
@@ -2323,21 +2680,19 @@ impl App {
     /// Save on the way out, with a final auto export if that is switched on.
     /// The web app: take in files the browser has read for us.
     #[cfg(target_arch = "wasm32")]
-    fn web_tick(&mut self) {
+    fn web_tick(&mut self, ctx: &egui::Context) {
         use crate::web::Purpose;
         self.places_tick();
+        self.kept_tick();
         for picked in crate::web::take_picked() {
             match picked.purpose {
                 Purpose::Import => self.import_file(&picked.name, &picked.bytes),
                 Purpose::Attach(id) => {
-                    let Some(store) = &self.store else {
-                        continue;
-                    };
-                    match store.attach_bytes(&picked.name, &picked.bytes) {
-                        Ok(stored) => self.attached(&id, stored),
-                        Err(e) => self.toast(format!("Could not attach {}: {e}", picked.name)),
+                    if self.store.is_some() {
+                        crate::web::kept::attach(id, picked.name, picked.bytes);
                     }
                 }
+                Purpose::Background => self.pick_background(ctx, picked.bytes),
                 Purpose::Calendar => {
                     let path = format!("browser:{}", picked.name);
                     let text = String::from_utf8_lossy(&picked.bytes);
@@ -2359,60 +2714,32 @@ impl App {
         }
     }
 
-    pub fn shutdown(&mut self) {
-        let auto = &self.data.settings.auto_export;
-        if auto.enabled && auto.on_exit && !auto.folder.is_empty() {
-            self.auto_export();
-        }
-        // Calendar edits still waiting go out now.
-        self.caldav_flush();
-        if self.dirty {
-            self.save_now();
+    /// Once on this computer: how to turn off that Windows stretches the
+    /// window.
+    #[cfg(windows)]
+    pub(crate) fn tell_stretched(&mut self) {
+        let Some(store) = &self.store else {
+            return;
+        };
+        let told = store.dir.join(".stretched-told");
+        if crate::sharpness::read().is_some_and(|s| s.stretched()) && !told.exists() {
+            let _ = std::fs::write(told, "");
+            self.toast(t(STRETCHED));
         }
     }
-}
 
-pub const SHORTCUTS: [(&str, &str); 27] = [
-    ("Q", mark("Quick add from anywhere")),
-    ("N", mark("Type in the add field")),
-    ("/", mark("Search")),
-    ("G I", mark("Go to Inbox")),
-    ("G T", mark("Go to Today")),
-    ("G U", mark("Go to Upcoming")),
-    ("G K", mark("Karma & Activity")),
-    ("G H", mark("History Log")),
-    ("G L", mark("Tags")),
-    ("G W", mark("Weekly review")),
-    ("Ctrl+Shift+L", mark("Lock Dolisty (with app lock on)")),
-    ("V L", mark("List view")),
-    ("V B", mark("Board view")),
-    ("V C", mark("Calendar view")),
-    ("V M", mark("Priority matrix")),
-    ("V T", mark("Timeline")),
-    ("C P", mark("New project")),
-    ("C G", mark("New project group")),
-    ("H", mark("Show or hide completed tasks")),
-    ("M", mark("Show or hide the sidebar")),
-    ("A", mark("Show or hide the assistant")),
-    (",", mark("Settings")),
-    ("?", mark("This list")),
-    ("Ctrl+Z", mark("Undo")),
-    ("Ctrl+Y", mark("Redo")),
-    ("Del", mark("Delete the selected tasks")),
-    ("Esc", mark("Close, or clear the selection")),
-];
-
-pub fn shortcut_table(ui: &mut Ui, p: &Pal) {
-    egui::Grid::new("shortcut-table")
-        .num_columns(2)
-        .spacing(vec2(18.0, 6.0))
-        .show(ui, |ui| {
-            for (keys, what) in SHORTCUTS {
-                widgets::keycap(ui, p, keys);
-                ui.label(t(what));
-                ui.end_row();
-            }
-        });
+    pub fn shutdown(&mut self) {
+        // Calendar edits still waiting go out now.
+        self.caldav_flush();
+        #[cfg(not(target_arch = "wasm32"))]
+        let limit = saving::LAST_SAVE;
+        #[cfg(target_arch = "wasm32")]
+        let limit = Default::default();
+        self.finish_saves(limit);
+        // Last: it can take seconds, and the data file is safe by now.
+        #[cfg(not(target_arch = "wasm32"))]
+        self.backup_on_exit();
+    }
 }
 
 /// Seven days from `from`, for the week strip.
@@ -2420,9 +2747,14 @@ pub fn week_from(from: NaiveDate) -> Vec<NaiveDate> {
     (0..7).map(|i| from + Duration::days(i)).collect()
 }
 
+/// Said once, and in Settings, while Windows stretches the window.
+pub(crate) const STRETCHED: &str = crate::i18n::mark("Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".");
+
 /// A dialog's width: as designed, or the window's width less a margin.
-fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
-    designed.min(ctx.content_rect().width() - 56.0).max(200.0)
+pub(crate) fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
+    designed
+        .min(ctx.content_rect().width() - 56.0)
+        .max(120.0)
 }
 
 /// A paste of several lines into the add field with this id: taken out of

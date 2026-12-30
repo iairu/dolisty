@@ -20,7 +20,9 @@ description: Eksportuj Dolisty jako kopię zapasową JSON, plik CSV do ponownego
 <h2>Automatyczny eksport</h2>
 <div class="os">
 <div data-os="windows,mac,linux" data-label="Komputer">
-<p>W <span class="path">Ustawienia → Automatyczny eksport</span> zaznacz <span class="path">Zapisuj kopię zapasową według harmonogramu</span>, ustaw odstęp w minutach i kliknij <span class="path">Wybierz folder…</span>. Dolisty będzie zapisywać tam kopię zapasową JSON według tego harmonogramu i przy zamykaniu. Wskaż folder, który jest archiwizowany lub synchronizowany (OneDrive, iCloud Drive, Dropbox, NAS), a będziesz mieć kopie zapasowe, o których nie musisz pamiętać.</p>
+<p>W <span class="path">Ustawienia → Automatyczny eksport</span> zaznacz <span class="path">Zapisuj kopię zapasową według harmonogramu</span>, ustaw odstęp w minutach i kliknij <span class="path">Wybierz folder…</span>. Dolisty będzie zapisywać tam kopię zapasową według tego harmonogramu i przy zamykaniu. Wskaż folder, który jest archiwizowany lub synchronizowany (OneDrive, iCloud Drive, Dropbox, NAS), a będziesz mieć kopie zapasowe, o których nie musisz pamiętać.</p>
+<p>Każdy dzień ze zmianami ma jeden plik z zadaniami, projektami, ustawieniami i załączonymi plikami. Dolisty odczytuje nową kopię, zanim usunie starsze. Logowań w niej nie ma.</p>
+<p><span class="path">Szyfruj kopie zapasowe hasłem</span>: Zapisz hasło także w bezpiecznym miejscu: bez niego nikt nie otworzy kopii, a na nowym komputerze Dolisty o nie zapyta. Pliki są w formacie age, więc otworzy je też program age.</p>
 </div> <!-- /panel -->
 <div data-os="web,android,ios" data-label="Telefony i przeglądarka">
 <p>Automatyczny eksport wymaga folderu, w którym można zapisywać, więc jest dostępny tylko w aplikacjach na komputer. Na telefonach i w aplikacji webowej co jakiś czas eksportuj kopię zapasową albo włącz <a href="/docs/sync">synchronizację</a>, aby kopię miało inne urządzenie.</p>
@@ -29,3 +31,5 @@ description: Eksportuj Dolisty jako kopię zapasową JSON, plik CSV do ponownego
 
 <h2>Przywracanie kopii zapasowej</h2>
 <p>Zaimportuj kopię zapasową JSON przez <span class="path">Ustawienia → Dane → Importuj…</span>. Jej rekordy są scalane z tym, co masz, więc dwukrotny import tej samej kopii niczego nie podwaja.</p>
+<p><span class="path">Ustawienia → Automatyczny eksport → Przywróć kopię zapasową…</span>: Zastępuje to wszystkie zadania i projekty, także na zsynchronizowanych urządzeniach. Cofnij je przywraca. Na nowym komputerze zaloguj się ponownie na swoje konta.</p>
+<p><span class="path">Ustawienia → Dane → Wróć do wcześniejszego dnia…</span>: Dolisty przechowuje kopię zadań z każdego z ostatnich pięciu dni, w których się zmieniły. Powrót zastępuje wszystkie zadania i projekty, także na zsynchronizowanych urządzeniach. Ustawienia zostają, a Cofnij przywraca obecny stan.</p>

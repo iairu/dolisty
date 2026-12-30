@@ -429,7 +429,7 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Repeats** every few hours, days, weeks or months, on chosen weekdays, at a set time, until an end date. Tick one and the next is ready.
 * **Deadlines** separate from the due date, and **durations** that size the task in the week view.
 * **Time tracking:** a start/stop timer on each task, time logged by hand (`15m`, `1h 30m`) and focus sessions add up to the time spent, shown next to the duration as the estimate ("1h 10m of 2h").
-* **Reminders in their own window** in the corner of the screen: complete the task, open it, or snooze for 10, 30 or 60 minutes. Several reminders per task, a default reminder time, optional sound, and a choice of closing after 8 seconds or staying until closed.
+* **Reminders** as notifications of the system, or in Dolisty's own window in the corner of the screen, also while Dolisty is minimized: complete the task, open it, or snooze for 10, 30 or 60 minutes. Several reminders per task, a default reminder time, optional sound, and a choice of closing after 8 seconds or staying until closed.
 * **Location reminders:** "remind me when I arrive at / leave a place", fired by the phone apps and by the web app while it is open. The desktop keeps and shows them.
 * **Plan my day** walks through overdue and unscheduled tasks and lets you send each one to today, tomorrow, next week or Someday in one click.
 * **Weekly review**, a guided walk through everything once a week (Getting Things Done style): empty the Inbox, look back at what you finished, catch up on overdue tasks, look at the next two weeks, check that every project has a next step, go through Someday, and mark the week reviewed. Pick its day; the sidebar marks it when it is due. `G W` opens it on the desktop.
@@ -452,7 +452,11 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Tray** on Windows and Linux: close Dolisty into the tray and keep getting reminders. On Linux the icon shows on KDE, Xfce, Cinnamon, MATE, LXQt and GNOME with the AppIndicator extension (Ubuntu has it on); under Wayland, closing minimises the window instead of hiding it, and `dolisty --quick-add` bound to a key in the system's keyboard settings stands in for the global shortcut.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.
-* **Text size, animations and keyboard hints** on buttons can all be adjusted in Settings.
+* **Sharp at every size:** zoom the whole interface from 50% to 300% (Ctrl++, Ctrl+-, Ctrl+0 or Ctrl and the mouse wheel), pick any installed font, and choose how smooth letters look.
+* **Opens where you left it:** the window comes back at its place and size, on the same monitor.
+* **Every script:** Dolisty draws characters its own fonts lack, emoji included, with the fonts of your computer.
+* **Animations and keyboard hints** on buttons can be adjusted in Settings. Animations follow the system's reduce-motion setting unless you choose otherwise.
+* **Screen readers:** dialogs, messages, reminders, fields and task rows have names a screen reader can say, and the keyboard goes into a dialog and back to where it was.
 
 ### Themes
 
@@ -501,6 +505,8 @@ A repeating task comes back a set time after you tick it off. In the task, **Cou
 
 Press <kbd>?</kbd> in the app for the full list. Hints are also shown on the buttons (switchable in Settings).
 
+<kbd>Ctrl</kbd>+<kbd>K</kbd> opens the command palette, which finds every command, project, filter, tag, setting and task. After the first key of a two-key shortcut, a small box shows the keys that can follow. Every shortcut can be changed in Settings → Keyboard shortcuts, with a warning when the keys are already in use.
+
 | Keys | Action | Keys | Action |
 | --- | --- | --- | --- |
 | <kbd>Q</kbd> | Quick add | <kbd>V</kbd> <kbd>L</kbd> | List view |
@@ -515,7 +521,7 @@ Press <kbd>?</kbd> in the app for the full list. Hints are also shown on the but
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo | <kbd>,</kbd> | Settings |
 | <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Redo | <kbd>Del</kbd> | Delete selected tasks |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | Quick add from anywhere (global) | <kbd>Esc</kbd> | Close or clear selection |
-| <kbd>A</kbd> | Show or hide the assistant | | |
+| <kbd>A</kbd> | Show or hide the assistant | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Command palette |
 
 On a Mac the same single keys work, <kbd>⌘</kbd> takes the place of <kbd>Ctrl</kbd> (<kbd>⌘</kbd><kbd>Z</kbd> undo, <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd> redo), <kbd>⌫</kbd> deletes the selected tasks, and the menu bar adds <kbd>⌘</kbd><kbd>N</kbd> new task, <kbd>⌘</kbd><kbd>,</kbd> Settings, <kbd>⌘</kbd><kbd>F</kbd> search, <kbd>⌘</kbd><kbd>1</kbd>–<kbd>3</kbd> Inbox, Today and Upcoming, and <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd>–<kbd>5</kbd> list, board, calendar, matrix and timeline.
 
@@ -684,9 +690,13 @@ Everything lives in one JSON file you can back up, version, or read with any too
 
 Set `DOLISTY_HOME` to keep it somewhere else.
 
-**App lock.** Settings → App lock locks Dolisty with a passcode, on every platform. The data file is then encrypted with it (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), and Dolisty asks for it when it starts and after you have been away for the minutes you pick (Ctrl+Shift+L locks at once on the desktop). On Android and iPhone a fingerprint, Face ID or Touch ID can open it, the passcode is kept in the phone's keychain so reminders still come, and the widget shows no tasks while the lock is on. The command line and the MCP server read a locked file when `DOLISTY_PASSCODE` holds the passcode. A forgotten passcode cannot be recovered. Exports, auto export, .ics copies and attached files are not encrypted. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
+**App lock.** Settings → App lock locks Dolisty with a passcode, on every platform. The data file is then encrypted with it (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), and Dolisty asks for it when it starts and after you have been away for the minutes you pick (Ctrl+Shift+L locks at once on the desktop). On Android and iPhone a fingerprint, Face ID or Touch ID can open it, the passcode is kept in the phone's keychain so reminders still come, and the widget shows no tasks while the lock is on. The command line and the MCP server read a locked file when `DOLISTY_PASSCODE` holds the passcode. A forgotten passcode cannot be recovered. Exports, .ics copies and attached files are not encrypted. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
 
-Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
+**Sign-ins.** Passwords, tokens and sync codes are encrypted in the data file with a key that Windows Credential Manager, the macOS Keychain or the Linux keyring (Secret Service) keeps, so a copied file does not give them away. Without such a store, and with `DOLISTY_HOME` set, they stay as plain text; Settings → Data says which.
+
+**Backups.** Settings → Auto export writes one zip file for each day with changes (`dolisty-backup_<computer>_<date>.zip`) with tasks, projects, settings and attached files, without sign-ins. It reads each new one back before deleting older ones and keeps as many days as you pick (5). With a password the files are encrypted in the [age](https://age-encryption.org) format: `age -d -o backup.zip backup.zip.age` opens one without Dolisty. Restore a backup… brings one back, on a new computer too.
+
+Nothing is ever sent to us: no account, no telemetry. Once a day the desktop app asks GitHub whether a newer version is out and, if so, shows a note with a link; Settings → About turns that off. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
 
 **Coming from 2DoListy?** Export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
 
@@ -733,6 +743,8 @@ Work happens on feature branches, which are squash-merged into `develop`; `devel
 
 - **Feature branches, feature pull requests into `develop` and pushes to `develop`** run no CI. They are checked locally before they are squash-merged: `cargo test` and `cargo clippy` in `Native/` and `Mobile/core/`, and any build the change touches.
 - **`develop` → `master` pull requests** (the release PR) and **pushes to `master`** run all of CI (`.github/workflows/builds.yml`): unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, the Swift 5.7 and generated-files check, and the app builds kept as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. To run the basic checks on GitHub for a feature branch anyway, start a workflow by hand (Actions → Run workflow).
+- **After a release**, sign it on your own computer with `Scripts/sign_release.ps1`; winget and Windows code signing are prepared and switched on with secrets. See [docs/RELEASING.md](docs/RELEASING.md).
+- **All failures in one list:** `python3 Scripts/test.py` runs the tests, goes on after a failure or a crash, and lists what failed; `--failed` runs only those again.
 - **Releases** come only from a merged `develop` → `master` pull request, published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`), as `dolisty-v<version>` (the version in `Native/Cargo.toml`). Other pushes to `master`, such as hotfixes, are built and tested but publish nothing; website-only changes run no CI. Each release needs a new version: bump it on `develop` with `Scripts/version.sh bump` (or `bump minor`, or `set 0.6.0`), which updates the desktop, phone, Android and Apple versions together. The release PR's "Release version" check fails if that version is already released, and the release job refuses to publish a version twice rather than adding a suffix.
 
 ## Roadmap
@@ -753,6 +765,8 @@ Next:
 | [`Mobile/`](Mobile/) | The Android app (Kotlin, Compose), and `core/`, the phone API over `Native/` that the Apple apps use too |
 | [`Apple/`](Apple/) | The native iPhone and iPad app (SwiftUI). Its Mac target is no longer shipped: the Mac app is `Native/` (`Native/packaging/macos/`) |
 | [`i18n/`](i18n/) | Translation catalogs shared by every Dolisty app |
+| [`packaging/test/`](packaging/test/) | Installs, updates, uses, kills and removes the real Linux and Mac packages |
+| [`packaging/winget/`](packaging/winget/) | The winget manifest |
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
 | [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), the comparison pages in `vs/` and the built web app in `app/`, plain files with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark and app icons |
