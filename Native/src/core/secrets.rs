@@ -55,6 +55,7 @@ fn each(s: &mut Settings, f: &mut dyn FnMut(String, &mut String)) {
     f("cloud.passphrase".into(), &mut s.cloud.passphrase);
     f("cloud.dropboxToken".into(), &mut s.cloud.dropbox_token);
     f("cloud.webdavPassword".into(), &mut s.cloud.webdav_password);
+    f("backup.password".into(), &mut s.auto_export.password);
     f("mail.password".into(), &mut s.mail_inbox.password);
     // Two entries with the same id (from an old or edited file) still get
     // names of their own.
@@ -102,6 +103,7 @@ impl SecretsOnly {
         SecretsOnly(Settings {
             sync: s.sync.clone(),
             cloud: s.cloud.clone(),
+            auto_export: s.auto_export.clone(),
             mail_inbox: s.mail_inbox.clone(),
             calendar_syncs: s
                 .calendar_syncs
@@ -200,6 +202,7 @@ mod tests {
         s.cloud.passphrase = "hush-phrase".into();
         s.cloud.dropbox_token = "hush-token".into();
         s.cloud.webdav_password = "hush-dav".into();
+        s.auto_export.password = "hush-backup".into();
         s.mail_inbox.password = "hush-mail".into();
         // Two calendars with the same id do not mix up their passwords.
         for password in ["hush-one", "hush-two"] {

@@ -49,6 +49,8 @@ pub const DEVICE_ONLY: &[&str] = &[
     "cloud",
     "sync",
     "icsExport",
+    // The folder is one of this computer, and each writes its own backups.
+    "autoExport",
     "sidebarOpen",
     "assistant",
     "mcp",
@@ -143,6 +145,14 @@ impl SharedSettings {
             .map(|mut c| {
                 if let Some(mine) = local.calendar_syncs.iter().find(|m| m.id == c.id) {
                     c.links = mine.links.clone();
+                    // The other device could not open its sign-ins (see
+                    // `core::secrets`), or they come from a backup: that is
+                    // no sign-out here.
+                    if c.password.is_empty() && c.google_refresh_token.is_empty() {
+                        c.password = mine.password.clone();
+                        c.google_client_secret = mine.google_client_secret.clone();
+                        c.google_refresh_token = mine.google_refresh_token.clone();
+                    }
                 }
                 c
             })
