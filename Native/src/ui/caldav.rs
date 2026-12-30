@@ -11,6 +11,7 @@
 //! told once in a notice; the rest of the app works as usual.
 #![cfg_attr(target_arch = "wasm32", allow(dead_code))]
 
+use super::settings_search::Named;
 use super::app::{App, Page};
 use super::pages::heading;
 use super::theme;
@@ -1269,7 +1270,7 @@ impl App {
             .num_columns(2)
             .spacing(vec2(24.0, 6.0))
             .show(ui, |ui| {
-                ui.label(t("Calendar events"));
+                ui.label(t("Calendar events")).named("Calendar events");
                 ui.vertical(|ui| {
                     ui.radio_value(&mut adopt, false, t("Show them beside the tasks"));
                     ui.radio_value(&mut adopt, true, t("Every event is a task"));
@@ -1277,7 +1278,7 @@ impl App {
                 });
                 ui.end_row();
 
-                ui.label(t("Days kept in step"));
+                ui.label(t("Days kept in step")).named("Days kept in step");
                 ui.vertical(|ui| {
                     ui.horizontal(|ui| {
                         ui.add(egui::DragValue::new(&mut back).range(0..=365));
@@ -1290,7 +1291,7 @@ impl App {
                 });
                 ui.end_row();
 
-                ui.label(t("Send edits after"));
+                ui.label(t("Send edits after")).named("Send edits after");
                 ui.vertical(|ui| {
                     ui.horizontal(|ui| {
                         ui.add(egui::DragValue::new(&mut delay).range(1..=600));
@@ -1393,7 +1394,7 @@ impl App {
                     if google_out {
                         let busy = self.caldav_ui.google_signing.as_ref().is_some_and(|s| s.sync == c.id);
                         if busy {
-                            ui.spinner();
+                            App::busy(ui);
                         } else if ui.button(t("Sign in with Google again")).clicked() {
                             resign = Some(c.clone());
                         }
@@ -1549,7 +1550,7 @@ impl App {
                                 let signing = self.caldav_ui.google_signing.as_ref().is_some_and(|s| s.sync.is_empty());
                                 ui.horizontal_wrapped(|ui| {
                                     if signing {
-                                        ui.spinner();
+                                        App::busy(ui);
                                         ui.label(t("Finish signing in in your browser…"));
                                         if ui.button(t("Cancel")).clicked() {
                                             if let Some(s) = self.caldav_ui.google_signing.take() {
@@ -1728,7 +1729,7 @@ impl App {
                 .add_enabled(ready, egui::Button::new(t("Find calendars")))
                 .clicked();
             if waiting {
-                ui.spinner();
+                App::busy(ui);
             }
         });
         if find && ready {

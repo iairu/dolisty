@@ -231,6 +231,9 @@ pub fn keycap(ui: &mut Ui, p: &Pal, keys: &str) -> Response {
         .painter()
         .layout_no_wrap(keys, theme::mono(10.0), p.muted);
     let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(10.0, 5.0), Sense::hover());
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Label, true, galley.text())
+    });
     if ui.is_rect_visible(rect) {
         let painter = ui.painter();
         painter.rect(
@@ -256,6 +259,9 @@ pub fn chip(ui: &mut Ui, text: &str, colour: Color32, fill: Color32) -> Response
         .painter()
         .layout_no_wrap(text.to_string(), theme::body(11.5), colour);
     let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(12.0, 4.0), Sense::click());
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::accesskit::Role::Button, true, text.trim_end_matches(" ×").trim_end())
+    });
     if ui.is_rect_visible(rect) {
         ui.painter().rect_filled(rect, CornerRadius::same(9), fill);
         ui.painter()

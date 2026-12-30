@@ -5,11 +5,11 @@ use chrono::NaiveDate;
 use dolisty::core::model::AppData;
 use dolisty::core::ops::View;
 use dolisty::core::store::Store;
-use dolisty::ui::app::{Action, Layout, Mode};
+use dolisty::ui::app::{Action, Dialog, Layout, Mode};
 use dolisty::ui::{demo, theme, App, Page};
 use eframe::egui;
 use eframe::egui::accesskit::Role;
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::Harness;
 
 fn noon() -> chrono::NaiveDateTime {
@@ -1836,4 +1836,283 @@ fn files_show_their_progress_and_whether_they_are_here() {
     t.steps();
     assert!(t.has("Uploading 25%"));
     assert!(t.has("Downloading 50%"));
+}
+
+/// Every control a person can reach says what it is: a screen reader has
+/// only the name to go by.
+fn unnamed(t: &T) -> Vec<String> {
+    fn walk(node: egui_kittest::Node<'_>, out: &mut Vec<String>) {
+        let n = node.accesskit_node();
+        // Something to click that does not even say what kind of thing it is.
+        let nameless = n.role() == Role::Unknown && node.rect().width() > 1.0 && n.data().supports_action(egui::accesskit::Action::Click);
+        let wants = nameless || matches!(
+            n.role(),
+            Role::Button
+                | Role::CheckBox
+                | Role::RadioButton
+                | Role::ComboBox
+                | Role::Link
+                | Role::Slider
+                | Role::SpinButton
+                | Role::TextInput
+                | Role::MultilineTextInput
+                | Role::ColorWell
+                | Role::Image
+        );
+        // The hint of a text field is gone once something is typed, so it
+        // does not count.
+        let named = n.label().is_some_and(|l| !l.trim().is_empty());
+        if wants && !named {
+            out.push(format!("{:?} {:?} {:?} at {:?}", n.role(), n.value(), n.placeholder(), node.rect()));
+        }
+        for child in node.children() {
+            walk(child, out);
+        }
+    }
+    let mut out = Vec::new();
+    walk(t.h.root(), &mut out);
+    out
+}
+
+#[test]
+fn every_control_has_a_name_for_screen_readers() {
+    let pages = [
+        "today", "upcoming", "board", "calendar", "week", "matrix", "timeline", "karma", "history",
+        "tags", "settings", "stats", "habits", "focus", "review", "logbook", "trash", "templates",
+        "integrations", "integrations-ai", "integrations-webhooks", "integrations-email", "plan",
+        "task",
+    ];
+    let mut wrong = Vec::new();
+    for page in pages {
+        // Tall, so that what is below the fold is looked at too.
+        let mut t = harness_sized(demo_app(), 1240.0, if page == "settings" { 6000.0 } else { 1600.0 });
+        dolisty::ui::open_page(t.app(), page);
+        t.steps();
+        wrong.extend(unnamed(&t).into_iter().map(|w| format!("{page}: {w}")));
+    }
+    assert!(wrong.is_empty(), "no name:\n{}", wrong.join("\n"));
+}
+
+const PALETTE: &str = "Type a command, project, setting or task";
+
+#[test]
+fn the_palette_finds_commands_places_settings_and_tasks() {
+    let mut t = start();
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+    t.steps();
+    t.h.get_by_role_and_label(Role::TextInput, PALETTE)
+        .type_text("board v");
+    t.steps();
+    assert!(t.has("Board view"));
+    // The keyboard is in the field, and a screen reader on the chosen row.
+    t.h.get_by(|n| n.is_focused() && n.label().as_deref() == Some("Board view"));
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert!(t.app().mode == Mode::Board && matches!(t.app().dialog, Dialog::None));
+
+    let mut pick = |query: &str| {
+        t.app().toggle_palette();
+        t.steps();
+        t.h.get_by_role_and_label(Role::TextInput, PALETTE)
+            .type_text(query);
+        t.steps();
+        t.h.key_press(egui::Key::Enter);
+        t.steps();
+        (t.app().page, t.app().view.clone(), t.app().detail.is_some())
+    };
+    let (page, view, _) = pick("launch");
+    assert!(page == Page::Tasks && matches!(view, View::Project(_)));
+    let (_, _, open) = pick("finish the brand");
+    assert!(open, "a task opens its details");
+    // Over the open task: it makes way.
+    let (page, _, open) = pick("week starts");
+    assert!(page == Page::Settings && !open);
+}
+
+#[test]
+fn the_palette_opens_while_typing_and_arrows_choose() {
+    let mut t = start();
+    t.app().focus_quick = true;
+    t.steps();
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::K);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::Palette));
+    let first = t.app().palette.hits[0].name.clone();
+    t.h.key_press(egui::Key::ArrowDown);
+    t.steps();
+    assert_eq!(t.app().palette.at, 1);
+    t.h.key_press(egui::Key::ArrowUp);
+    t.h.key_press(egui::Key::ArrowUp);
+    t.steps();
+    let last = t.app().palette.hits.len() - 1;
+    assert_eq!(t.app().palette.at, last, "around from {first}");
+    t.h.key_press(egui::Key::Escape);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::None));
+    // Back in the field it was opened from.
+    t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+        .type_text("Water plants");
+    t.steps();
+    assert_eq!(t.app().quick, "Water plants");
+}
+
+#[test]
+fn the_keys_that_can_follow_are_shown() {
+    let mut t = start();
+    t.h.event(egui::Event::Text("v".into()));
+    t.h.step();
+    assert!(!t.has("and then"), "not for somebody who knows the keys");
+    t.h.run_steps(3);
+    assert!(t.has("and then") && t.has("Priority matrix"));
+    t.h.event(egui::Event::Text("m".into()));
+    t.steps();
+    assert!(t.app().mode == Mode::Matrix && !t.has("and then"));
+    // Escape only closes the box.
+    t.h.event(egui::Event::Text("g".into()));
+    t.h.run_steps(3);
+    assert!(t.has("Go to Today"));
+    t.h.key_press(egui::Key::Escape);
+    t.steps();
+    assert!(!t.has("and then"));
+    t.h.event(egui::Event::Text("t".into()));
+    t.steps();
+    assert!(t.app().mode == Mode::Matrix);
+}
+
+#[test]
+fn shortcuts_can_be_changed_and_say_who_had_the_keys() {
+    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Change the keys of Go to Today");
+    assert!(t.has("New keys for Go to Today"));
+    t.h.event(egui::Event::Text("q".into()));
+    t.steps();
+    assert!(t.has_text("Used by: Quick add"));
+    t.h.get_by_role_and_label(Role::Button, "Save").click();
+    t.steps();
+    assert_eq!(t.app().keys_of("today").as_deref(), Some("Q"));
+    assert_eq!(t.app().keys_of("quick-add"), None);
+    t.h.event(egui::Event::Text("q".into()));
+    t.steps();
+    assert!(t.app().page == Page::Tasks && t.app().view == View::Today);
+
+    // A combination, saved with Enter, that works at once.
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Change the keys of Logbook");
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, egui::Key::B);
+    t.steps();
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert_eq!(t.app().keys_of("logbook").as_deref(), Some("Ctrl+Shift+B"));
+    t.h.key_press_modifiers(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, egui::Key::B);
+    t.steps();
+    assert!(t.app().page == Page::Logbook);
+
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Reset all shortcuts");
+    assert!(t.app().data.settings.shortcuts.is_empty());
+}
+
+#[test]
+fn the_settings_search_leads_to_every_setting() {
+    use dolisty::ui::settings_search::SETTINGS;
+    let mut t = start();
+    t.app().page = Page::Settings;
+    t.steps();
+    for (i, setting) in SETTINGS.iter().enumerate().filter(|(_, s)| s.shown()) {
+        // The app lock needs a data file, which the demo does not have.
+        if setting.section == "App lock" {
+            continue;
+        }
+        let ctx = t.h.ctx.clone();
+        t.app().open_setting(&ctx, i);
+        t.steps();
+        let lit = dolisty::ui::settings_search::lit(&ctx);
+        assert!(
+            setting.name == setting.section || lit == Some(setting.name),
+            "{} is not marked on the page with .named(…)",
+            setting.name
+        );
+        assert!(t.has(setting.name), "{} is not on screen", setting.name);
+    }
+}
+
+#[test]
+fn typing_in_the_settings_search_lists_what_fits() {
+    for width in [1240.0, 420.0] {
+        let mut t = harness_sized(demo_app(), width, 800.0);
+        t.app().page = Page::Settings;
+        t.steps();
+        t.h.get_by_role_and_label(Role::TextInput, "Search settings").focus();
+        t.steps();
+        t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+            .type_text("pomodoro");
+        t.steps();
+        t.h.get_by_role_and_label(Role::Button, "Focus timer").click();
+        t.steps();
+        assert_eq!(
+            dolisty::ui::settings_search::lit(&t.h.ctx),
+            Some("Focus timer"),
+            "{width} wide"
+        );
+    }
+}
+
+#[test]
+fn nothing_moves_with_animations_off() {
+    let mut t = start();
+    assert!(t.h.ctx.global_style().animation_time > 0.0);
+    t.app().data.settings.animations = false;
+    t.steps();
+    let style = t.h.ctx.global_style();
+    assert_eq!(style.animation_time, 0.0);
+    assert!(!style.visuals.text_cursor.blink);
+    // Another theme brings its own style, and stays still.
+    t.app().data.settings.theme = "dark".into();
+    t.steps();
+    assert_eq!(t.h.ctx.global_style().animation_time, 0.0);
+}
+
+#[test]
+fn messages_and_dialogs_speak_to_screen_readers() {
+    use eframe::egui::accesskit::Live;
+    let mut t = start();
+    t.app().toast("Saved.");
+    t.steps();
+    let live = t
+        .h
+        .query_all(egui_kittest::kittest::by().value("Saved."))
+        .any(|n| n.accesskit_node().live() == Live::Polite);
+    assert!(live, "a message is read out as it appears");
+
+    // A question asked from the keyboard: it has a name, the keyboard is on
+    // the button that changes nothing, and goes back afterwards.
+    let id = t.task("Finish the brand book").id;
+    t.app().selected.insert(id);
+    t.steps();
+    t.h.key_press(egui::Key::Delete);
+    t.h.run_steps(6);
+    t.h.get_by_role_and_label(Role::Dialog, "Delete \"Finish the brand book\"?");
+    t.h.get_by(|n| n.is_focused() && n.label().as_deref() == Some("Cancel"));
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert!(matches!(t.app().dialog, Dialog::None));
+    t.task("Finish the brand book");
+}
+
+#[test]
+fn a_reminder_is_inside_the_window_for_a_screen_reader() {
+    let mut t = start();
+    t.app().test_reminder();
+    t.steps();
+    assert!(t.app().said().contains("This is how reminders look"));
+    assert!(t.has("Dismiss"));
+    // It waits: finding the button takes longer than 8 seconds.
+    t.h.run_steps(60);
+    t.h.run_steps(600);
+    t.click("Dismiss");
+    assert!(t.app().reminders.is_empty());
 }

@@ -1,6 +1,7 @@
 //! The egui front end. `App::draw` paints the whole window into one `Ui`,
 //! so the same code runs in the real window and in the headless UI tests.
 
+pub mod a11y;
 pub mod app;
 pub mod assistant;
 pub mod assistant_changes;
@@ -12,6 +13,7 @@ mod claude;
 pub mod cloud;
 pub mod connect;
 pub mod demo;
+pub mod commands;
 mod detail;
 mod flow;
 mod integrations;
@@ -19,14 +21,18 @@ mod lock;
 mod mailbox;
 mod mirror;
 mod more;
+mod motion;
 mod notify;
 mod pages;
+pub mod palette;
 mod places;
 mod planning;
 mod preview;
 pub mod reminder;
 mod review;
 pub mod share;
+pub mod settings_search;
+mod shortcut_editor;
 mod sidebar;
 mod syncing;
 mod tasks;
