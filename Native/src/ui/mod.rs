@@ -333,17 +333,8 @@ impl Window {
     }
 
     fn show(&mut self, ctx: &egui::Context) {
-        self.app.hidden = false;
-        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
-        ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
-        ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
-        // Wayland lets no program raise its own window: ask the desktop to
-        // bring it forward (KDE does; GNOME says Dolisty is ready).
-        if crate::hotkey::wayland() {
-            ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(
-                egui::UserAttentionType::Informational,
-            ));
-        }
+        self.app.show_window();
+        self.window_commands(ctx);
     }
 }
 
@@ -429,7 +420,7 @@ impl eframe::App for Window {
         }
     }
 
-    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
         #[cfg(not(target_arch = "wasm32"))]
         crate::freeze::frame_begins();
         let _doing = crate::crash::doing(&"Window");
@@ -439,6 +430,9 @@ impl eframe::App for Window {
         let dropped = capture::dropped_files(&ctx);
         if !dropped.is_empty() && self.screenshot.is_none() {
             self.app.take_dropped(dropped);
+        }
+        if self.app.reminder_opens() {
+            self.app.work_area = crate::screen::WorkArea::of(frame);
         }
         self.app.paint(ui);
         open_links(&ctx);
