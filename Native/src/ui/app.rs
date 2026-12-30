@@ -401,6 +401,8 @@ pub struct App {
     pub integration: super::connect::Integration,
     /// Email to task: the looks at the mail folder.
     pub(crate) mail: super::mailbox::MailCheck,
+    /// The daily look for a new version.
+    pub updates: super::updates::Updates,
     /// App lock: whether the passcode is being asked for, and its forms.
     pub(crate) lock: super::lock::LockState,
     /// The weekly review's open step.
@@ -500,6 +502,7 @@ impl App {
             hook_seen: None,
             integration: Default::default(),
             mail: Default::default(),
+            updates: Default::default(),
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
             data,
@@ -1659,6 +1662,7 @@ impl App {
         self.files_tick();
         self.hooks_tick();
         self.mail_tick(ctx);
+        self.update_tick(ctx);
         self.focus_tick(ctx);
         self.plan_day_tick();
         #[cfg(target_arch = "wasm32")]

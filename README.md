@@ -686,7 +686,7 @@ Set `DOLISTY_HOME` to keep it somewhere else.
 
 **App lock.** Settings → App lock locks Dolisty with a passcode, on every platform. The data file is then encrypted with it (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), and Dolisty asks for it when it starts and after you have been away for the minutes you pick (Ctrl+Shift+L locks at once on the desktop). On Android and iPhone a fingerprint, Face ID or Touch ID can open it, the passcode is kept in the phone's keychain so reminders still come, and the widget shows no tasks while the lock is on. The command line and the MCP server read a locked file when `DOLISTY_PASSCODE` holds the passcode. A forgotten passcode cannot be recovered. Exports, auto export, .ics copies and attached files are not encrypted. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
 
-Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
+Nothing is ever sent to us: no account, no telemetry. Once a day the desktop app asks GitHub whether a newer version is out and, if so, shows a note with a link; Settings → About turns that off. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
 
 **Coming from 2DoListy?** Export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
 
@@ -733,6 +733,8 @@ Work happens on feature branches, which are squash-merged into `develop`; `devel
 
 - **Feature branches, feature pull requests into `develop` and pushes to `develop`** run no CI. They are checked locally before they are squash-merged: `cargo test` and `cargo clippy` in `Native/` and `Mobile/core/`, and any build the change touches.
 - **`develop` → `master` pull requests** (the release PR) and **pushes to `master`** run all of CI (`.github/workflows/builds.yml`): unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, the Swift 5.7 and generated-files check, and the app builds kept as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. To run the basic checks on GitHub for a feature branch anyway, start a workflow by hand (Actions → Run workflow).
+- **After a release**, sign it on your own computer with `Scripts/sign_release.ps1`; winget and Windows code signing are prepared and switched on with secrets. See [docs/RELEASING.md](docs/RELEASING.md).
+- **All failures in one list:** `python3 Scripts/test.py` runs the tests, goes on after a failure or a crash, and lists what failed; `--failed` runs only those again.
 - **Releases** come only from a merged `develop` → `master` pull request, published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`), as `dolisty-v<version>` (the version in `Native/Cargo.toml`). Other pushes to `master`, such as hotfixes, are built and tested but publish nothing; website-only changes run no CI. Each release needs a new version: bump it on `develop` with `Scripts/version.sh bump` (or `bump minor`, or `set 0.6.0`), which updates the desktop, phone, Android and Apple versions together. The release PR's "Release version" check fails if that version is already released, and the release job refuses to publish a version twice rather than adding a suffix.
 
 ## Roadmap
@@ -753,6 +755,8 @@ Next:
 | [`Mobile/`](Mobile/) | The Android app (Kotlin, Compose), and `core/`, the phone API over `Native/` that the Apple apps use too |
 | [`Apple/`](Apple/) | The native iPhone and iPad app (SwiftUI). Its Mac target is no longer shipped: the Mac app is `Native/` (`Native/packaging/macos/`) |
 | [`i18n/`](i18n/) | Translation catalogs shared by every Dolisty app |
+| [`packaging/test/`](packaging/test/) | Installs, updates, uses, kills and removes the real Linux and Mac packages |
+| [`packaging/winget/`](packaging/winget/) | The winget manifest |
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
 | [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), the comparison pages in `vs/` and the built web app in `app/`, plain files with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark and app icons |

@@ -1125,6 +1125,8 @@ impl App {
                 }
             });
 
+            self.settings_about(ui);
+
             heading(ui, t("Keyboard shortcuts"));
             shortcut_table(ui, &p);
 
@@ -1135,12 +1137,6 @@ impl App {
             {
                 self.actions.push(Action::AskClearAll);
             }
-            ui.add_space(8.0);
-            ui.label(
-                egui::RichText::new(format!("Dolisty {}", env!("CARGO_PKG_VERSION")))
-                    .font(theme::mono(11.0))
-                    .color(p.muted),
-            );
         }));
         let seen = SECTIONS.with(|s| s.borrow_mut().take()).unwrap_or_default();
         let page = out.inner;

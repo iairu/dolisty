@@ -1472,5 +1472,21 @@
   "Uploaded": "업로드됨",
   "Uploading {percent}%": "업로드 중 {percent}%",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name}이(가) 아직 이 기기에 없습니다. 여기와 파일을 첨부한 기기에서 Dolisty가 열려 있으면 자동으로 도착합니다.",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name}이(가) 이 기기에 없습니다. 가져오려면 여기와 파일을 첨부한 기기에서 동기화를 켜세요."
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name}이(가) 이 기기에 없습니다. 가져오려면 여기와 파일을 첨부한 기기에서 동기화를 켜세요.",
+  "About": "정보",
+  "Add to the applications menu": "애플리케이션 메뉴에 추가",
+  "Could not look for a new version: {error}": "새 버전을 확인할 수 없습니다: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty가 GitHub에 최신 버전을 물어봅니다. 사용자나 할 일에 관한 정보는 전송되지 않으며, 저절로 설치되는 것도 없습니다.",
+  "Dolisty is in the applications menu.": "Dolisty가 애플리케이션 메뉴에 있습니다.",
+  "Dolisty is no longer in the applications menu.": "Dolisty가 더 이상 애플리케이션 메뉴에 없습니다.",
+  "Hide until the next version": "다음 버전까지 숨기기",
+  "Look for a new version once a day": "하루에 한 번 새 버전 확인",
+  "Look now": "지금 확인",
+  "New version {version}": "새 버전 {version}",
+  "Remove from the applications menu": "애플리케이션 메뉴에서 제거",
+  "See what is new and download it": "새로운 기능을 보고 다운로드",
+  "The applications menu could not be changed: {error}": "애플리케이션 메뉴를 변경할 수 없습니다: {error}",
+  "This is the newest version.": "최신 버전입니다.",
+  "Version {version} is available.": "버전 {version}을(를) 사용할 수 있습니다.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "버전 {version}이(가) 나왔지만 서명이 없거나 올바르지 않습니다. 아직 설치하지 마세요. Dolisty가 내일 다시 확인합니다."
 }

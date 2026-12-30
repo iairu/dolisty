@@ -518,6 +518,7 @@ impl App {
             }
         }
         ui.add_space(8.0);
+        self.update_note(ui);
 
         egui::Panel::bottom("sidebar-foot")
             .resizable(false)

@@ -1472,5 +1472,21 @@
   "Uploaded": "已上传",
   "Uploading {percent}%": "正在上传 {percent}%",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} 尚未在此设备上。只要 Dolisty 在这里和您附加该文件的设备上都打开着，它就会自动传来。",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} 不在此设备上。请在这里和您附加该文件的设备上开启同步以将其传来。"
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} 不在此设备上。请在这里和您附加该文件的设备上开启同步以将其传来。",
+  "About": "关于",
+  "Add to the applications menu": "添加到应用程序菜单",
+  "Could not look for a new version: {error}": "无法检查新版本：{error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty 会向 GitHub 查询最新版本。不会发送任何关于你或你的任务的信息，也不会自动安装任何内容。",
+  "Dolisty is in the applications menu.": "Dolisty 已在应用程序菜单中。",
+  "Dolisty is no longer in the applications menu.": "Dolisty 已不在应用程序菜单中。",
+  "Hide until the next version": "隐藏到下一个版本",
+  "Look for a new version once a day": "每天检查一次新版本",
+  "Look now": "立即检查",
+  "New version {version}": "新版本 {version}",
+  "Remove from the applications menu": "从应用程序菜单中移除",
+  "See what is new and download it": "查看新功能并下载",
+  "The applications menu could not be changed: {error}": "无法更改应用程序菜单：{error}",
+  "This is the newest version.": "这是最新版本。",
+  "Version {version} is available.": "版本 {version} 现已可用。",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "版本 {version} 已发布，但其签名缺失或不正确。请先不要安装；Dolisty 明天会再次检查。"
 }

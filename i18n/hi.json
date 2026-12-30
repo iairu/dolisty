@@ -1565,5 +1565,21 @@
   "Uploaded": "अपलोड हो गया",
   "Uploading {percent}%": "अपलोड हो रहा है {percent}%",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} अभी इस डिवाइस पर नहीं है। जब तक Dolisty यहाँ और उस डिवाइस पर खुला है जिस पर आपने इसे जोड़ा था, यह अपने आप आ जाएगी।",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} इस डिवाइस पर नहीं है। इसे लाने के लिए यहाँ और उस डिवाइस पर सिंक चालू करें जिस पर आपने इसे जोड़ा था।"
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} इस डिवाइस पर नहीं है। इसे लाने के लिए यहाँ और उस डिवाइस पर सिंक चालू करें जिस पर आपने इसे जोड़ा था।",
+  "About": "परिचय",
+  "Add to the applications menu": "ऐप्लिकेशन मेन्यू में जोड़ें",
+  "Could not look for a new version: {error}": "नया संस्करण नहीं खोजा जा सका: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty GitHub से पूछता है कि सबसे नया संस्करण कौन सा है। आपके या आपके कार्यों के बारे में कुछ नहीं भेजा जाता, और कुछ भी अपने आप इंस्टॉल नहीं होता।",
+  "Dolisty is in the applications menu.": "Dolisty ऐप्लिकेशन मेन्यू में है।",
+  "Dolisty is no longer in the applications menu.": "Dolisty अब ऐप्लिकेशन मेन्यू में नहीं है।",
+  "Hide until the next version": "अगले संस्करण तक छिपाएँ",
+  "Look for a new version once a day": "दिन में एक बार नया संस्करण खोजें",
+  "Look now": "अभी खोजें",
+  "New version {version}": "नया संस्करण {version}",
+  "Remove from the applications menu": "ऐप्लिकेशन मेन्यू से हटाएँ",
+  "See what is new and download it": "देखें क्या नया है और डाउनलोड करें",
+  "The applications menu could not be changed: {error}": "ऐप्लिकेशन मेन्यू बदला नहीं जा सका: {error}",
+  "This is the newest version.": "यह सबसे नया संस्करण है।",
+  "Version {version} is available.": "संस्करण {version} उपलब्ध है।",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "संस्करण {version} आ गया है, लेकिन उसका हस्ताक्षर मौजूद नहीं है या गलत है। उसे अभी इंस्टॉल न करें; Dolisty कल फिर देखेगा।"
 }

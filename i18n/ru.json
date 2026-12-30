@@ -1604,5 +1604,21 @@
   "Uploaded": "Отправлено",
   "Uploading {percent}%": "Отправка: {percent} %",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} ещё нет на этом устройстве. Файл придёт сам, пока Dolisty открыт здесь и на устройстве, где вы его прикрепили.",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} нет на этом устройстве. Чтобы перенести файл, включите синхронизацию здесь и на устройстве, где вы его прикрепили."
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} нет на этом устройстве. Чтобы перенести файл, включите синхронизацию здесь и на устройстве, где вы его прикрепили.",
+  "About": "О программе",
+  "Add to the applications menu": "Добавить в меню приложений",
+  "Could not look for a new version: {error}": "Не удалось проверить наличие новой версии: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty спрашивает у GitHub, какая версия самая новая. Ничего о вас и ваших задачах не отправляется, и ничего не устанавливается само.",
+  "Dolisty is in the applications menu.": "Dolisty есть в меню приложений.",
+  "Dolisty is no longer in the applications menu.": "Dolisty больше нет в меню приложений.",
+  "Hide until the next version": "Скрыть до следующей версии",
+  "Look for a new version once a day": "Проверять наличие новой версии раз в день",
+  "Look now": "Проверить сейчас",
+  "New version {version}": "Новая версия {version}",
+  "Remove from the applications menu": "Убрать из меню приложений",
+  "See what is new and download it": "Посмотреть, что нового, и скачать",
+  "The applications menu could not be changed: {error}": "Не удалось изменить меню приложений: {error}",
+  "This is the newest version.": "Это самая новая версия.",
+  "Version {version} is available.": "Доступна версия {version}.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Версия {version} вышла, но её подпись отсутствует или неверна. Пока не устанавливайте её; Dolisty проверит снова завтра."
 }

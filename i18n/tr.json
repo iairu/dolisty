@@ -1565,5 +1565,21 @@
   "Uploaded": "Yüklendi",
   "Uploading {percent}%": "Yükleniyor: %{percent}",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} henüz bu cihazda değil. Dolisty burada ve dosyayı eklediğiniz cihazda açıkken kendiliğinden gelir.",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} bu cihazda değil. Getirmek için burada ve dosyayı eklediğiniz cihazda eşitlemeyi açın."
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} bu cihazda değil. Getirmek için burada ve dosyayı eklediğiniz cihazda eşitlemeyi açın.",
+  "About": "Hakkında",
+  "Add to the applications menu": "Uygulamalar menüsüne ekle",
+  "Could not look for a new version: {error}": "Yeni sürüm aranamadı: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty, en yeni sürümün hangisi olduğunu GitHub'a sorar. Siz veya görevleriniz hakkında hiçbir şey gönderilmez ve hiçbir şey kendiliğinden yüklenmez.",
+  "Dolisty is in the applications menu.": "Dolisty uygulamalar menüsünde.",
+  "Dolisty is no longer in the applications menu.": "Dolisty artık uygulamalar menüsünde değil.",
+  "Hide until the next version": "Sonraki sürüme kadar gizle",
+  "Look for a new version once a day": "Günde bir kez yeni sürüm ara",
+  "Look now": "Şimdi ara",
+  "New version {version}": "Yeni sürüm {version}",
+  "Remove from the applications menu": "Uygulamalar menüsünden kaldır",
+  "See what is new and download it": "Yenilikleri görün ve indirin",
+  "The applications menu could not be changed: {error}": "Uygulamalar menüsü değiştirilemedi: {error}",
+  "This is the newest version.": "Bu en yeni sürüm.",
+  "Version {version} is available.": "{version} sürümü kullanılabilir.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "{version} sürümü çıktı, ancak imzası eksik veya hatalı. Henüz yüklemeyin; Dolisty yarın yeniden bakacak."
 }

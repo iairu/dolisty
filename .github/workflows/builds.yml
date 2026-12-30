@@ -45,6 +45,8 @@ jobs:
     # On pull requests, only the develop -> master release PR.
     if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/dolisty.yml
+    # SIGNPATH_API_TOKEN, once there is one.
+    secrets: inherit
     # Its own tag-release job asks for this; the workflow keeps the rest read-only.
     permissions:
       contents: write
@@ -85,6 +87,7 @@ jobs:
       (needs.desktop.result == 'success' || needs.mobile.result == 'success')
     outputs:
       tag: ${{ steps.publish.outputs.tag }}
+      msi: ${{ steps.publish.outputs.msi }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -162,6 +165,7 @@ jobs:
             exit 1
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if ls installers/*.msi > /dev/null 2>&1; then echo "msi=true" >> "$GITHUB_OUTPUT"; fi
           (cd installers && sha256sum -- * > SHA256SUMS.txt && ls -l)
           notes=()
           if head -n1 Native/packaging/RELEASE_NOTES.md | grep -qF "Dolisty $version"; then
@@ -173,6 +177,8 @@ jobs:
           # generated changelog after the first try, since that is the slow part.
           for try in 1 2 3 4; do
             if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              # A signature of the packages replaced here means nothing any more.
+              gh release delete-asset "$tag" SHA256SUMS.txt.sig --yes --repo "$GITHUB_REPOSITORY" 2> /dev/null || true
               gh release upload "$tag" installers/* --repo "$GITHUB_REPOSITORY" --clobber && break
             else
               generate=(--generate-notes)
@@ -184,6 +190,15 @@ jobs:
             sleep $((try * 30))
           done
           echo "Released $tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+          echo "Once every job here is done, sign it on your own computer: Scripts/sign_release.ps1 $version (docs/RELEASING.md)" >> "$GITHUB_STEP_SUMMARY"
+      # website-links.yml does this again as the Mac and iPhone apps arrive.
+      - name: Download links on top of the release notes
+        if: steps.publish.outputs.tag != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.publish.outputs.tag }}
+        run: node Scripts/release_downloads.mjs "$TAG"
 
   apple-files:
     name: Add the Mac app to the release
@@ -224,6 +239,16 @@ jobs:
     secrets: inherit
     permissions:
       contents: write
+
+  winget:
+    name: Offer the release to winget
+    # Does nothing without the secret WINGET_TOKEN (see winget.yml).
+    needs: [release]
+    if: always() && needs.release.result == 'success' && needs.release.outputs.tag != '' && needs.release.outputs.msi == 'true'
+    uses: ./.github/workflows/winget.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+    secrets: inherit
 
   ios-files:
     name: Add the iPhone app to the release

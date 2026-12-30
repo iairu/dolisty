@@ -1721,5 +1721,21 @@
   "Uploaded": "تم الرفع",
   "Uploading {percent}%": "جارٍ الرفع {percent}%",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} ليس على هذا الجهاز بعد. سيصل تلقائيًا ما دام Dolisty مفتوحًا هنا وعلى الجهاز الذي أرفقته منه.",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} ليس على هذا الجهاز. لإحضاره، فعّل المزامنة هنا وعلى الجهاز الذي أرفقته منه."
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} ليس على هذا الجهاز. لإحضاره، فعّل المزامنة هنا وعلى الجهاز الذي أرفقته منه.",
+  "About": "حول",
+  "Add to the applications menu": "إضافة إلى قائمة التطبيقات",
+  "Could not look for a new version: {error}": "تعذّر البحث عن إصدار جديد: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "يسأل Dolisty موقع GitHub عن أحدث إصدار. لا يُرسَل أي شيء عنك أو عن مهامك، ولا يُثبَّت شيء من تلقاء نفسه.",
+  "Dolisty is in the applications menu.": "Dolisty موجود في قائمة التطبيقات.",
+  "Dolisty is no longer in the applications menu.": "لم يعد Dolisty في قائمة التطبيقات.",
+  "Hide until the next version": "إخفاء حتى الإصدار التالي",
+  "Look for a new version once a day": "البحث عن إصدار جديد مرة في اليوم",
+  "Look now": "البحث الآن",
+  "New version {version}": "إصدار جديد {version}",
+  "Remove from the applications menu": "إزالة من قائمة التطبيقات",
+  "See what is new and download it": "اطّلع على الجديد ونزّله",
+  "The applications menu could not be changed: {error}": "تعذّر تغيير قائمة التطبيقات: {error}",
+  "This is the newest version.": "هذا هو أحدث إصدار.",
+  "Version {version} is available.": "الإصدار {version} متاح.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "صدر الإصدار {version}، لكن توقيعه مفقود أو غير صحيح. لا تثبّته بعد؛ سيبحث Dolisty مرة أخرى غدًا."
 }

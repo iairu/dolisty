@@ -1472,5 +1472,21 @@
   "Uploaded": "アップロード済み",
   "Uploading {percent}%": "アップロード中 {percent}%",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} はまだこのデバイスにありません。ここと添付したデバイスの両方で Dolisty を開いていると自動的に届きます。",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} はこのデバイスにありません。取り込むには、ここと添付したデバイスの両方で同期をオンにしてください。"
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} はこのデバイスにありません。取り込むには、ここと添付したデバイスの両方で同期をオンにしてください。",
+  "About": "Dolisty について",
+  "Add to the applications menu": "アプリケーションメニューに追加",
+  "Could not look for a new version: {error}": "新しいバージョンを確認できませんでした: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty は最新のバージョンを GitHub に問い合わせます。あなたやタスクに関する情報は送信されず、自動でインストールされることもありません。",
+  "Dolisty is in the applications menu.": "Dolisty をアプリケーションメニューに追加しました。",
+  "Dolisty is no longer in the applications menu.": "Dolisty をアプリケーションメニューから削除しました。",
+  "Hide until the next version": "次のバージョンまで表示しない",
+  "Look for a new version once a day": "1 日に 1 回新しいバージョンを確認する",
+  "Look now": "今すぐ確認",
+  "New version {version}": "新しいバージョン {version}",
+  "Remove from the applications menu": "アプリケーションメニューから削除",
+  "See what is new and download it": "新機能を見てダウンロード",
+  "The applications menu could not be changed: {error}": "アプリケーションメニューを変更できませんでした: {error}",
+  "This is the newest version.": "最新のバージョンです。",
+  "Version {version} is available.": "バージョン {version} を利用できます。",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "バージョン {version} が公開されていますが、署名がないか正しくありません。まだインストールしないでください。明日もう一度確認します。"
 }

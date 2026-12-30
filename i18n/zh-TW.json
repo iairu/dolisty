@@ -1472,5 +1472,21 @@
   "Uploaded": "已上傳",
   "Uploading {percent}%": "正在上傳 {percent}%",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} 尚未在此裝置上。只要 Dolisty 在這裡和您附加該檔案的裝置上都開著，它就會自動傳來。",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} 不在此裝置上。請在這裡和您附加該檔案的裝置上開啟同步以將其傳來。"
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} 不在此裝置上。請在這裡和您附加該檔案的裝置上開啟同步以將其傳來。",
+  "About": "關於",
+  "Add to the applications menu": "加入應用程式選單",
+  "Could not look for a new version: {error}": "無法檢查新版本：{error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty 會向 GitHub 查詢最新版本。不會傳送任何關於你或你的任務的資訊，也不會自動安裝任何內容。",
+  "Dolisty is in the applications menu.": "Dolisty 已在應用程式選單中。",
+  "Dolisty is no longer in the applications menu.": "Dolisty 已不在應用程式選單中。",
+  "Hide until the next version": "隱藏到下一個版本",
+  "Look for a new version once a day": "每天檢查一次新版本",
+  "Look now": "立即檢查",
+  "New version {version}": "新版本 {version}",
+  "Remove from the applications menu": "從應用程式選單中移除",
+  "See what is new and download it": "查看新功能並下載",
+  "The applications menu could not be changed: {error}": "無法變更應用程式選單：{error}",
+  "This is the newest version.": "這是最新版本。",
+  "Version {version} is available.": "版本 {version} 現已推出。",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "版本 {version} 已發布，但其簽章遺失或不正確。請先不要安裝；Dolisty 明天會再次檢查。"
 }

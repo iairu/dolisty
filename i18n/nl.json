@@ -1565,5 +1565,21 @@
   "Uploaded": "Geüpload",
   "Uploading {percent}%": "Uploaden: {percent}%",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} staat nog niet op dit apparaat. Het komt vanzelf zolang Dolisty hier open is en op het apparaat waarop je het hebt toegevoegd.",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} staat niet op dit apparaat. Zet synchronisatie hier aan en op het apparaat waarop je het hebt toegevoegd om het over te zetten."
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} staat niet op dit apparaat. Zet synchronisatie hier aan en op het apparaat waarop je het hebt toegevoegd om het over te zetten.",
+  "About": "Over",
+  "Add to the applications menu": "Toevoegen aan het toepassingenmenu",
+  "Could not look for a new version: {error}": "Kan niet naar een nieuwe versie zoeken: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty vraagt GitHub welke versie de nieuwste is. Er wordt niets over jou of je taken verstuurd en er wordt niets vanzelf geïnstalleerd.",
+  "Dolisty is in the applications menu.": "Dolisty staat in het toepassingenmenu.",
+  "Dolisty is no longer in the applications menu.": "Dolisty staat niet meer in het toepassingenmenu.",
+  "Hide until the next version": "Verbergen tot de volgende versie",
+  "Look for a new version once a day": "Eén keer per dag naar een nieuwe versie zoeken",
+  "Look now": "Nu zoeken",
+  "New version {version}": "Nieuwe versie {version}",
+  "Remove from the applications menu": "Verwijderen uit het toepassingenmenu",
+  "See what is new and download it": "Bekijk wat er nieuw is en download",
+  "The applications menu could not be changed: {error}": "Het toepassingenmenu kon niet worden gewijzigd: {error}",
+  "This is the newest version.": "Dit is de nieuwste versie.",
+  "Version {version} is available.": "Versie {version} is beschikbaar.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Versie {version} is uit, maar de handtekening ontbreekt of klopt niet. Installeer hem nog niet; Dolisty kijkt morgen opnieuw."
 }

@@ -1,0 +1,86 @@
+name: winget
+
+# Offers a release to winget, so that "winget install iairu.Dolisty" gets
+# it: a pull request to microsoft/winget-pkgs from the account the token
+# belongs to.
+#
+# Called by builds.yml after a release, and by hand for an older one. It does
+# nothing until the repository has the secret WINGET_TOKEN: a classic GitHub
+# token with the scope "public_repo" (docs/RELEASING.md, "winget").
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      WINGET_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release, such as dolisty-v0.9.2
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    name: Write the manifest
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.token.outputs.ready }}
+    steps:
+      - name: Is there a token?
+        id: token
+        env:
+          TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "No WINGET_TOKEN: not offered to winget (see docs/RELEASING.md)" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/checkout@v7
+        if: steps.token.outputs.ready == 'true'
+      - name: Read the installer
+        if: steps.token.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y msitools
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*-x64.msi' --dir msi
+          RELEASE_DATE=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.published_at[:10]')
+          export RELEASE_DATE
+          node Scripts/winget_manifest.mjs msi/*.msi manifest
+      - uses: actions/upload-artifact@v7
+        if: steps.token.outputs.ready == 'true'
+        with:
+          name: winget-manifest
+          path: manifest
+
+  submit:
+    name: Check and submit it
+    needs: manifest
+    if: needs.manifest.outputs.ready == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: winget-manifest
+          path: manifest
+      - name: Submit
+        shell: pwsh
+        env:
+          # wingetcreate reads the token from here.
+          WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          if (Get-Command winget -ErrorAction SilentlyContinue) {
+            winget validate --manifest manifest
+            if ($LASTEXITCODE -ne 0) { throw 'winget does not accept the manifest' }
+          }
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          ./wingetcreate.exe submit --no-open manifest
+          exit $LASTEXITCODE

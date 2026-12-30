@@ -1565,5 +1565,21 @@
   "Uploaded": "Uppladdad",
   "Uploading {percent}%": "Laddar upp: {percent} %",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} finns inte på den här enheten än. Filen kommer av sig själv medan Dolisty är öppet här och på enheten där du bifogade den.",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} finns inte på den här enheten. Slå på synkronisering här och på enheten där du bifogade filen för att få hit den."
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} finns inte på den här enheten. Slå på synkronisering här och på enheten där du bifogade filen för att få hit den.",
+  "About": "Om",
+  "Add to the applications menu": "Lägg till i programmenyn",
+  "Could not look for a new version: {error}": "Det gick inte att söka efter en ny version: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty frågar GitHub vilken version som är nyast. Inget om dig eller dina uppgifter skickas, och inget installeras av sig självt.",
+  "Dolisty is in the applications menu.": "Dolisty finns i programmenyn.",
+  "Dolisty is no longer in the applications menu.": "Dolisty finns inte längre i programmenyn.",
+  "Hide until the next version": "Dölj till nästa version",
+  "Look for a new version once a day": "Sök efter en ny version en gång om dagen",
+  "Look now": "Sök nu",
+  "New version {version}": "Ny version {version}",
+  "Remove from the applications menu": "Ta bort från programmenyn",
+  "See what is new and download it": "Se nyheterna och ladda ner",
+  "The applications menu could not be changed: {error}": "Programmenyn kunde inte ändras: {error}",
+  "This is the newest version.": "Det här är den nyaste versionen.",
+  "Version {version} is available.": "Version {version} är tillgänglig.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Version {version} är ute, men dess signatur saknas eller är fel. Installera den inte än; Dolisty tittar igen i morgon."
 }

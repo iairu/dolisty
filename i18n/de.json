@@ -1565,5 +1565,21 @@
   "Uploaded": "Hochgeladen",
   "Uploading {percent}%": "Wird hochgeladen: {percent} %",
   "{name} is not on this device yet. It comes by itself while Dolisty is open here and on the device you attached it on.": "{name} ist noch nicht auf diesem Gerät. Die Datei kommt von selbst, solange Dolisty hier und auf dem Gerät geöffnet ist, auf dem du sie angehängt hast.",
-  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} ist nicht auf diesem Gerät. Schalte die Synchronisierung hier und auf dem Gerät ein, auf dem du die Datei angehängt hast."
+  "{name} is not on this device. Turn on sync here and on the device you attached it on to bring it over.": "{name} ist nicht auf diesem Gerät. Schalte die Synchronisierung hier und auf dem Gerät ein, auf dem du die Datei angehängt hast.",
+  "About": "Über Dolisty",
+  "Add to the applications menu": "Zum Anwendungsmenü hinzufügen",
+  "Could not look for a new version: {error}": "Suche nach einer neuen Version fehlgeschlagen: {error}",
+  "Dolisty asks GitHub which version is the newest. Nothing about you or your tasks is sent, and nothing is installed by itself.": "Dolisty fragt GitHub, welche Version die neueste ist. Nichts über dich oder deine Aufgaben wird gesendet, und nichts wird von selbst installiert.",
+  "Dolisty is in the applications menu.": "Dolisty ist im Anwendungsmenü.",
+  "Dolisty is no longer in the applications menu.": "Dolisty ist nicht mehr im Anwendungsmenü.",
+  "Hide until the next version": "Bis zur nächsten Version ausblenden",
+  "Look for a new version once a day": "Einmal am Tag nach einer neuen Version suchen",
+  "Look now": "Jetzt suchen",
+  "New version {version}": "Neue Version {version}",
+  "Remove from the applications menu": "Aus dem Anwendungsmenü entfernen",
+  "See what is new and download it": "Neuerungen ansehen und herunterladen",
+  "The applications menu could not be changed: {error}": "Das Anwendungsmenü konnte nicht geändert werden: {error}",
+  "This is the newest version.": "Das ist die neueste Version.",
+  "Version {version} is available.": "Version {version} ist verfügbar.",
+  "Version {version} is out, but its signature is missing or wrong. Do not install it yet; Dolisty looks again tomorrow.": "Version {version} ist erschienen, aber ihre Signatur fehlt oder ist falsch. Installiere sie noch nicht; Dolisty sieht morgen wieder nach."
 }

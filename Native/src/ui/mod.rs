@@ -34,6 +34,7 @@ mod trash;
 #[cfg(not(target_arch = "wasm32"))]
 mod terminal;
 pub mod theme;
+pub mod updates;
 pub mod webhooks;
 pub mod widgets;
 
