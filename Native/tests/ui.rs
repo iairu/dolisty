@@ -1838,6 +1838,7 @@ fn files_show_their_progress_and_whether_they_are_here() {
     assert!(t.has("Downloading 50%"));
 }
 
+
 #[test]
 fn the_first_start_asks_for_the_main_choices() {
     let dir = tempfile::tempdir().unwrap();
@@ -1938,4 +1939,59 @@ fn a_background_picture_is_kept_shown_and_removed() {
     t.steps();
     t.click("Remove picture");
     assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 0);
+}
+
+/// The background work of a window that is minimized: no frame is drawn.
+fn minimized(app: &mut App, focused: bool) -> egui::LogicOutput {
+    let ctx = egui::Context::default();
+    let mut input = egui::RawInput {
+        focused,
+        ..Default::default()
+    };
+    let window = input.viewports.entry(egui::ViewportId::ROOT).or_default();
+    window.minimized = Some(true);
+    window.occluded = Some(false);
+    ctx.run_logic(&input, |ctx| app.background(ctx))
+}
+
+#[test]
+fn a_minimized_window_saves_and_asks_for_one_frame_for_a_reminder() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().to_path_buf())));
+    app.data.settings.notification_sound = false;
+    app.act(Action::Add("Buy bulbs".into(), Default::default()));
+    minimized(&mut app, false);
+    assert!(app.data.tasks.iter().any(|t| t.title == "Buy bulbs"));
+    std::thread::sleep(std::time::Duration::from_millis(700));
+    minimized(&mut app, false);
+    let saved = std::fs::read_to_string(dir.path().join("data.json")).unwrap();
+    assert!(saved.contains("Buy bulbs"));
+
+    let asks = |out: egui::LogicOutput| {
+        out.viewport_commands
+            .values()
+            .flatten()
+            .filter(|c| **c == egui::ViewportCommand::RequestPaintWhileHidden)
+            .count()
+    };
+    assert_eq!(asks(minimized(&mut app, false)), 0);
+    app.fixed_now = Some(noon());
+    app.test_reminder();
+    assert_eq!(asks(minimized(&mut app, false)), 1);
+    assert_eq!(asks(minimized(&mut app, false)), 0, "once for each reminder");
+}
+
+#[test]
+fn a_minimized_window_locks_itself() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut store = Store::new(dir.path().to_path_buf());
+    let data = AppData::default();
+    store.set_passcode_rounds(Some("2468"), &data, 10).unwrap();
+    assert!(store.unlock("2468"));
+    let mut app = App::new(data, Some(store));
+    app.data.settings.lock_after_minutes = 0;
+    minimized(&mut app, true);
+    assert!(!app.is_locked());
+    minimized(&mut app, false);
+    assert!(app.is_locked());
 }

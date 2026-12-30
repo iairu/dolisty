@@ -192,12 +192,7 @@ impl App {
                 return;
             };
             let _ = std::fs::remove_file(&file);
-            self.hidden = false;
-            self.window_cmd
-                .push(eframe::egui::ViewportCommand::Visible(true));
-            self.window_cmd
-                .push(eframe::egui::ViewportCommand::Minimized(false));
-            self.window_cmd.push(eframe::egui::ViewportCommand::Focus);
+            self.show_window();
             let id = id.trim();
             if !id.is_empty() {
                 self.open_detail(id);
@@ -237,12 +232,7 @@ impl App {
                         .show(note, style);
                 }
                 Response::Open(id) => {
-                    self.hidden = false;
-                    self.window_cmd
-                        .push(eframe::egui::ViewportCommand::Visible(true));
-                    self.window_cmd
-                        .push(eframe::egui::ViewportCommand::Minimized(false));
-                    self.window_cmd.push(eframe::egui::ViewportCommand::Focus);
+                    self.show_window();
                     if !id.is_empty() {
                         self.open_detail(&id);
                     }

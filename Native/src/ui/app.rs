@@ -388,6 +388,8 @@ pub struct App {
     pub quick_return: Option<bool>,
     /// The window is hidden in the tray.
     pub hidden: bool,
+    /// A frame was asked for to open a reminder over an unseen window.
+    pub(crate) reminder_asked: bool,
     dirty: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
@@ -500,6 +502,7 @@ impl App {
             stats_days: 30,
             quick_return: None,
             hidden: false,
+            reminder_asked: false,
             dirty: false,
             changed_at: Instant::now(),
             last_due_check: None,
@@ -1645,10 +1648,58 @@ impl App {
         self.applied_lang = Some(want);
     }
 
-    /// Background work once per frame: theme, saving, due reminders, auto export.
-    fn tick(&mut self, ctx: &egui::Context) {
-        self.looks_tick(ctx);
+    /// Everything that goes on whether the window is seen or not: saving,
+    /// sync, due reminders, locking and auto export. The window calls this
+    /// from `eframe::App::logic`, which also runs while it is minimized or
+    /// covered, when nothing is drawn. So nothing here may draw.
+    pub fn background(&mut self, ctx: &egui::Context) {
+        let (unseen, focused) = ctx.input(|i| {
+            (
+                i.viewport().visible() == Some(false),
+                // `i.focused` is only brought up to date by a drawn frame.
+                i.raw.focused,
+            )
+        });
+        let unseen = unseen || self.hidden;
+        crate::i18n::set(&crate::i18n::resolve(&self.data.settings.language));
+        if unseen {
+            self.lock_if_away(focused);
+        }
+        // Locked since the start: the data file has not been read yet.
+        if self.lock.locked && self.lock.at_start {
+            return;
+        }
         self.work_tick(ctx);
+        if self.lock.locked {
+            return;
+        }
+        if unseen {
+            for action in std::mem::take(&mut self.actions) {
+                self.apply(action);
+            }
+            // Nobody sees the messages yet; `draw_toasts` keeps the last few.
+            let extra = self.toasts.len().saturating_sub(4);
+            self.toasts.drain(..extra);
+        }
+        // A reminder has a window of its own, but egui opens it while the
+        // main window is drawn: ask for that once. From then on the open
+        // reminder keeps the frames coming.
+        let waiting = unseen && !self.reminders.is_empty();
+        if waiting && !self.reminder_asked {
+            ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaintWhileHidden);
+            ctx.request_repaint();
+        }
+        self.reminder_asked = waiting;
+    }
+
+    /// Bring the window back from the tray or the taskbar, to the front.
+    pub(crate) fn show_window(&mut self) {
+        self.hidden = false;
+        self.window_cmd.extend([
+            egui::ViewportCommand::Visible(true),
+            egui::ViewportCommand::Minimized(false),
+            egui::ViewportCommand::Focus,
+        ]);
     }
 
     /// The theme, text size and language as Settings want them.
@@ -1972,8 +2023,14 @@ impl App {
         }
     }
 
-    /// One frame.
+    /// One frame with its background work, as the tests run it.
     pub fn draw(&mut self, ui: &mut Ui) {
+        self.background(&ui.ctx().clone());
+        self.paint(ui);
+    }
+
+    /// Draw the window.
+    pub fn paint(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
         if let Some(rows) = &mut self.drawn_rows {
             rows.clear();
@@ -1982,7 +2039,7 @@ impl App {
         if self.lock_gate(ui) {
             return;
         }
-        self.tick(&ctx);
+        self.looks_tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
         let full = ui.max_rect();

@@ -658,7 +658,6 @@ mod tests {
         );
 
         // Profiles go along, but each device stays in its own.
-        let mut laptop = laptop;
         let work = laptop.add_profile("Work");
         laptop.theme = "dracula".into();
         laptop.background = "laptop.jpg".into();
