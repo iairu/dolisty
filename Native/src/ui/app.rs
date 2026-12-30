@@ -35,6 +35,29 @@ pub enum Page {
     Review,
 }
 
+impl Page {
+    const ALL: [Page; 13] = [
+        Page::Tasks,
+        Page::Karma,
+        Page::History,
+        Page::Labels,
+        Page::Settings,
+        Page::Logbook,
+        Page::Trash,
+        Page::Stats,
+        Page::Templates,
+        Page::Habits,
+        Page::Focus,
+        Page::Integrations,
+        Page::Review,
+    ];
+
+    /// The page by its name in the code, such as `Settings`.
+    pub fn from_name(name: &str) -> Option<Page> {
+        Page::ALL.into_iter().find(|p| format!("{p:?}") == name)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
     List,
@@ -54,6 +77,16 @@ impl Mode {
             "matrix" => Mode::Matrix,
             "timeline" => Mode::Timeline,
             _ => Mode::List,
+        }
+    }
+
+    pub fn id(self) -> &'static str {
+        match self {
+            Mode::List => "list",
+            Mode::Board => "board",
+            Mode::Calendar => "calendar",
+            Mode::Matrix => "matrix",
+            Mode::Timeline => "timeline",
         }
     }
 }
@@ -408,6 +441,13 @@ pub struct App {
     pub(crate) hook_seen: Option<crate::core::webhook::Snapshot>,
     /// The integration open on the Integrations page.
     pub integration: super::connect::Integration,
+    /// Parts that had an error (see `ui::reports`).
+    pub(crate) stopped: super::reports::Stopped,
+    /// Started safely: no sync, calendars, email or webhooks.
+    pub safe: bool,
+    /// The list of reports, while it is open.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub reports: Option<super::reports::ReportsWindow>,
     /// Email to task: the looks at the mail folder.
     pub(crate) mail: super::mailbox::MailCheck,
     /// App lock: whether the passcode is being asked for, and its forms.
@@ -515,6 +555,10 @@ impl App {
             assistant: Default::default(),
             hook_seen: None,
             integration: Default::default(),
+            stopped: Default::default(),
+            safe: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            reports: None,
             mail: Default::default(),
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
@@ -1526,7 +1570,7 @@ impl App {
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let Some(path) = rfd::FileDialog::new()
+            let Some(path) = crate::freeze::file_dialog()
                 .set_file_name(name)
                 .add_filter(filter, &[filter])
                 .save_file()
@@ -1565,7 +1609,7 @@ impl App {
 
     #[cfg(not(target_arch = "wasm32"))]
     fn import(&mut self) {
-        let Some(paths) = rfd::FileDialog::new()
+        let Some(paths) = crate::freeze::file_dialog()
             .add_filter(
                 t("Dolisty backup, Todoist, TickTick, CSV, .ics or a text list"),
                 &["json", "csv", "ics", "txt", "md"],
@@ -1696,9 +1740,7 @@ impl App {
             return;
         }
         if unseen {
-            for action in std::mem::take(&mut self.actions) {
-                self.apply(action);
-            }
+            self.do_actions(ctx);
             // Nobody sees the messages yet; `draw_toasts` keeps the last few.
             let extra = self.toasts.len().saturating_sub(4);
             self.toasts.drain(..extra);
@@ -1750,16 +1792,25 @@ impl App {
     /// Saving, sync, reminders and the other work that goes on in the
     /// background (also while the app is locked).
     pub(crate) fn work_tick(&mut self, ctx: &egui::Context) {
-        self.sync_tick(ctx);
-        self.cloud_tick(ctx);
-        self.caldav_tick(ctx);
-        self.share_tick(ctx);
-        self.attached_tick(ctx);
-        self.files_tick();
-        self.hooks_tick();
-        self.mail_tick(ctx);
-        self.focus_tick(ctx);
-        self.plan_day_tick();
+        // A safe start leaves out whatever talks to other computers.
+        if !self.safe {
+            self.job(&"Sync", |a| {
+                a.sync_tick(ctx);
+                a.cloud_tick(ctx);
+            });
+            self.job(&"Calendars", |a| a.caldav_tick(ctx));
+            self.job(&"Sharing", |a| a.share_tick(ctx));
+            self.job(&"Files", |a| {
+                a.attached_tick(ctx);
+                a.files_tick();
+            });
+            self.job(&"Webhooks", App::hooks_tick);
+            self.job(&"Email", |a| a.mail_tick(ctx));
+        }
+        self.job(&"Focus", |a| {
+            a.focus_tick(ctx);
+            a.plan_day_tick();
+        });
         #[cfg(target_arch = "wasm32")]
         self.web_tick();
         // A browser tab can be closed at any moment, so the web app saves
@@ -1770,7 +1821,7 @@ impl App {
             None => 600,
         };
         if self.dirty && self.changed_at.elapsed().as_millis() > wait {
-            self.save_now();
+            self.job(&"Saving", App::save_now);
         }
         if self.dirty {
             ctx.request_repaint_after(std::time::Duration::from_millis(if crate::WEB {
@@ -1786,9 +1837,9 @@ impl App {
         {
             let first = self.last_due_check.is_none();
             self.last_due_check = Some(Instant::now());
-            self.check_due(first);
+            self.job(&"Reminders", |a| a.check_due(first));
         }
-        self.system_tick();
+        self.job(&"Reminders", App::system_tick);
         self.open_requests();
         let auto = self.data.settings.auto_export.clone();
         if auto.enabled
@@ -1797,7 +1848,7 @@ impl App {
             && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60
         {
             self.last_auto_export = Instant::now();
-            self.auto_export();
+            self.job(&"Auto export", App::auto_export);
         }
         ctx.request_repaint_after(std::time::Duration::from_secs(20));
     }
@@ -2088,6 +2139,8 @@ impl App {
             bar = Some(response.response.rect);
         }
         self.trouble_strip(ui);
+        #[cfg(not(target_arch = "wasm32"))]
+        self.safe_strip(ui);
         let page = ui.available_rect_before_wrap();
         if self.data.settings.sidebar_open && !self.narrow() {
             egui::Panel::left("sidebar")
@@ -2104,10 +2157,10 @@ impl App {
                         let rect = ui.max_rect().expand2(vec2(10.0, 12.0));
                         theme::paint_noise(ui.painter(), rect);
                     }
-                    self.sidebar(ui)
+                    self.part(ui, &"Sidebar", App::sidebar)
                 });
         }
-        self.assistant_tick(&ctx);
+        self.job(&"Assistant", |a| a.assistant_tick(&ctx));
         if self.data.settings.assistant.open {
             let narrow = window_narrow;
             let mut panel = egui::Panel::right("assistant")
@@ -2127,7 +2180,7 @@ impl App {
                     .default_size(pane)
                     .size_range(super::assistant::MIN_WIDTH..=most)
             };
-            let shown = panel.show(ui, |ui| self.assistant_pane(ui));
+            let shown = panel.show(ui, |ui| self.part(ui, &"Assistant", App::assistant_pane));
             let width = shown.response.rect.width();
             if !narrow && (width - self.data.settings.assistant.width).abs() > 1.0 {
                 self.data.settings.assistant.width = width;
@@ -2140,29 +2193,54 @@ impl App {
                 if p.look == theme::Look::Classic2012 {
                     theme::paint_noise(ui.painter(), ui.max_rect());
                 }
-                self.main(ui)
+                self.page_contained(ui)
             });
-        self.drawer(&ctx, page);
+        self.overlay(
+            &ctx,
+            &"Sidebar",
+            |a| a.drawer(&ctx, page),
+            |a| a.drawer_open = false,
+        );
         if let Some(bar) = bar {
             self.titlebar(&ctx, bar);
             if !crate::WEB && !self.system_frame {
                 self.window_edges(ui, full);
             }
         }
-        self.detail_modal(&ctx);
-        self.preview_modal(&ctx);
-        self.dialogs(&ctx);
-        self.share_dialog(&ctx);
+        self.overlay(&ctx, &"Task details", |a| a.detail_modal(&ctx), App::close_detail);
+        self.overlay(&ctx, &"Preview", |a| a.preview_modal(&ctx), |a| a.preview_open = None);
+        self.overlay(&ctx, &"Dialog", |a| a.dialogs(&ctx), App::no_dialog);
+        self.overlay(
+            &ctx,
+            &"Sharing",
+            |a| a.share_dialog(&ctx),
+            |a| a.share_ui = Default::default(),
+        );
         self.drag_ghost(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
-        self.reminder_window(&ctx);
+        self.overlay(
+            &ctx,
+            &"Reminders",
+            |a| a.reminder_window(&ctx),
+            |a| {
+                a.reminders.pop_front();
+            },
+        );
+        #[cfg(not(target_arch = "wasm32"))]
+        self.reports_window(&ctx);
+        self.do_actions(&ctx);
+    }
+
+    /// Do what the frame asked for. One action that fails does not keep
+    /// the others from being done.
+    fn do_actions(&mut self, ctx: &egui::Context) {
         for action in std::mem::take(&mut self.actions) {
-            self.apply(action);
+            self.overlay(ctx, &"Action", |a| a.apply(action), |_| {});
         }
     }
 
-    fn main(&mut self, ui: &mut Ui) {
+    pub(crate) fn main(&mut self, ui: &mut Ui) {
         match self.page {
             Page::Tasks => self.tasks_page(ui),
             Page::Karma => self.karma_page(ui),

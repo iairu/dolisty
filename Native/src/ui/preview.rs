@@ -188,7 +188,7 @@ impl App {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let Some(path) = rfd::FileDialog::new()
+        let Some(path) = crate::freeze::file_dialog()
             .set_file_name(file_label(&name))
             .save_file()
         else {

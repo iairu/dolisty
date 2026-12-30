@@ -65,6 +65,44 @@ pub fn decorate(window: &impl HasWindowHandle) {
     }
 }
 
+/// Show a window that was made hidden, filled with one colour.
+pub fn show_filled(
+    window: &eframe::graphics::winit::window::Window,
+    colour: eframe::egui::Color32,
+) {
+    use windows_sys::Win32::Foundation::RECT;
+    use windows_sys::Win32::Graphics::Gdi::{
+        CreateSolidBrush, DeleteObject, FillRect, GdiFlush, GetDC, ReleaseDC,
+    };
+    use windows_sys::Win32::UI::WindowsAndMessaging::{GetClientRect, GCLP_HBRBACKGROUND};
+    let Ok(handle) = window.window_handle() else {
+        return;
+    };
+    let RawWindowHandle::Win32(win32) = handle.as_raw() else {
+        return;
+    };
+    let hwnd = win32.hwnd.get() as HWND;
+    let [r, g, b, _] = colour.to_array();
+    // SAFETY: plain Win32 calls on a window this thread owns. The brush is
+    // taken off the window class again before it is deleted.
+    unsafe {
+        let brush = CreateSolidBrush(u32::from_le_bytes([r, g, b, 0]));
+        // Windows itself fills the window with it as it appears.
+        let before = SetClassLongPtrW(hwnd, GCLP_HBRBACKGROUND, brush as isize);
+        window.set_visible(true);
+        let dc = GetDC(hwnd);
+        if !dc.is_null() {
+            let mut area: RECT = std::mem::zeroed();
+            GetClientRect(hwnd, &mut area);
+            FillRect(dc, &area, brush);
+            GdiFlush();
+            ReleaseDC(hwnd, dc);
+        }
+        SetClassLongPtrW(hwnd, GCLP_HBRBACKGROUND, before as isize);
+        DeleteObject(brush);
+    }
+}
+
 /// Ask Explorer to drop the icons it cached for Dolisty. An exe at the same
 /// path from an older install (one without an icon) otherwise keeps its
 /// blank icon in the taskbar, the Start menu and search until the cache is

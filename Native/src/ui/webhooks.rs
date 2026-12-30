@@ -40,6 +40,7 @@ fn words() -> webhook::Words<'static> {
 impl App {
     fn hooks_on(&self) -> bool {
         self.fixed_now.is_none()
+            && !self.safe
             && self
                 .data
                 .settings

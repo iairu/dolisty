@@ -1093,7 +1093,7 @@ impl App {
                 }
             })
             .collect();
-        let Some(path) = rfd::FileDialog::new()
+        let Some(path) = crate::freeze::file_dialog()
             .set_file_name(format!("Dolisty {}.ics", name.trim()))
             .add_filter(t("Calendar"), &["ics"])
             .save_file()
@@ -1681,7 +1681,7 @@ impl App {
                         }
                     })
                     .collect();
-                if let Some(path) = rfd::FileDialog::new()
+                if let Some(path) = crate::freeze::file_dialog()
                     .set_file_name(format!("Dolisty {}.ics", name.trim()))
                     .add_filter(t("Calendar"), &["ics"])
                     .save_file()
