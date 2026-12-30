@@ -65,6 +65,10 @@ impl App {
             self.hook_seen = None;
             return;
         }
+        if self.sign_ins_shut() {
+            // Sent once the signing secrets are there.
+            return;
+        }
         let Some(before) = &self.hook_seen else {
             self.hook_seen = Some(Snapshot::of(&self.data));
             return;
