@@ -344,7 +344,10 @@ impl App {
         let s = &self.data.settings;
         if s.cloud.enabled {
             let status = self.cloud.as_ref().map(|c| c.status()).unwrap_or_default();
-            let (mark, text) = if s.cloud.passphrase.trim().is_empty() {
+            let (mark, text) = if self.sign_ins_shut() {
+                // The keyring has not opened the sign-ins yet.
+                (SyncMark::Busy(None), t("Waiting to sync.").to_string())
+            } else if s.cloud.passphrase.trim().is_empty() {
                 (SyncMark::Needs, t("The passphrase is missing.").to_string())
             } else if let Some(e) = status.error {
                 let yours = status.wrong_passphrase || status.signed_out;
