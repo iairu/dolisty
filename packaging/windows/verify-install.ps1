@@ -173,6 +173,7 @@ function Wait-Title([string]$title) {
     try { if ((Get-Titles) -contains $title) { return } } catch { }
     Start-Sleep -Milliseconds 250
   }
+  Save-Screenshot 'not-saved.png'
   throw "FAILED `"$title`" was not saved"
 }
 $saved = @()

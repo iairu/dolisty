@@ -658,6 +658,7 @@ pub(crate) fn running_window() -> Option<windows_sys::Win32::Foundation::HWND> {
 }
 
 pub(crate) fn bring_forward(hwnd: windows_sys::Win32::Foundation::HWND) {
+    use windows_sys::Win32::Graphics::Gdi::InvalidateRect;
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         IsIconic, SetForegroundWindow, ShowWindow, SW_RESTORE, SW_SHOW,
     };
@@ -668,6 +669,10 @@ pub(crate) fn bring_forward(hwnd: windows_sys::Win32::Foundation::HWND) {
             ShowWindow(hwnd, SW_RESTORE);
         }
         SetForegroundWindow(hwnd);
+        // A window that is in front already, or that Windows does not let
+        // come forward, notices nothing of the above. It looks for what was
+        // left for it when it draws, so have it draw.
+        InvalidateRect(hwnd, std::ptr::null(), 0);
     }
 }
 
