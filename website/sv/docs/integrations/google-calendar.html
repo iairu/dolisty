@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sv/docs/integrations/google-calendar#page","url":"https://dolisty.app/sv/docs/integrations/google-calendar","name":"Synk med Google Kalender och CalDAV","headline":"Synk med Google Kalender och CalDAV","description":"Tvåvägssynk av valfri kalendervy i Dolisty med Google Kalender, iCloud, Fastmail eller Nextcloud, även uppgifter med tid och flera dagar, utan betalt API.","inLanguage":"sv","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sv/docs/integrations/google-calendar#page","url":"https://dolisty.app/sv/docs/integrations/google-calendar","name":"Synk med Google Kalender och CalDAV","headline":"Synk med Google Kalender och CalDAV","description":"Tvåvägssynk av valfri kalendervy i Dolisty med Google Kalender, iCloud, Fastmail eller Nextcloud, även uppgifter med tid och flera dagar, utan betalt API.","inLanguage":"sv","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://dolisty.app/sv/docs"},{"@type":"ListItem","position":3,"name":"Integrationer","item":"https://dolisty.app/sv/docs/integrations"},{"@type":"ListItem","position":4,"name":"Synk med Google Kalender","item":"https://dolisty.app/sv/docs/integrations/google-calendar"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kostar synk med Google Kalender något?","acceptedAnswer":{"@type":"Answer","text":"Nej. Dolisty använder den CalDAV-åtkomst som alla Google-konton har, med ett applösenord, inte Googles betalda Calendar API, och det finns ingen Dolisty-server emellan."}},{"@type":"Question","name":"Varför behöver Dolisty ett applösenord och inte mitt Google-lösenord?","acceptedAnswer":{"@type":"Answer","text":"Google låter inte appar logga in i kalendrar med ditt vanliga lösenord. Ett applösenord fungerar bara för det här, kan återkallas på myaccount.google.com/apppasswords när som helst och sparas på din dator (och i din krypterade molnsynkfil, om du använder en)."}},{"@type":"Question","name":"Kan jag synka på mobilen?","acceptedAnswer":{"@type":"Answer","text":"Kalendersynken körs i datorappen. De synkade händelserna visas i Google Kalender på mobilen precis som andra händelser, och dina uppgifter når Dolistys mobilapp via Dolistys egen synk."}}]}</script>
 </head>
@@ -143,7 +143,7 @@
 </div>
 </div>
 
-<h2 id="borja-fran-en-kalendervy"><a class="anchor" href="#borja-fran-en-kalendervy" aria-hidden="true" tabindex="-1">#</a>Börja från en kalendervy</h2>
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Börja från en kalendervy</h2>
 <ol class="steps">
 <li>Öppna listan du vill ha i kalendern, till exempel <span class="path">Kommande</span>, ett projekt, en etikett eller ett sparat filter, och byt till <a href="/sv/docs/views/calendar">kalendervyn</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
 <li>Klicka på <span class="path">Synkronisera…</span> längst till höger i kalenderfältet och välj <span class="path">Synkronisera med Google Kalender…</span> eller <span class="path">Synkronisera med iCloud, Fastmail, Nextcloud eller CalDAV…</span>.</li>
@@ -151,7 +151,7 @@
 </ol>
 <p>När en vy synkas visar dess knapp <span class="path">Synkroniserad · N</span>. Du kan också börja i <span class="path">Inställningar → Kalendersynk</span> och välja vyn där: Alla uppgifter, Kommande, I dag, Inkorg, Någon gång, valfritt projekt, valfritt sparat filter eller valfri etikett.</p>
 
-<h2 id="anslut-google-kalender"><a class="anchor" href="#anslut-google-kalender" aria-hidden="true" tabindex="-1">#</a>Anslut Google Kalender</h2>
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Anslut Google Kalender</h2>
 <p>Google släpper in kalenderappar med ett <em>applösenord</em>, ett separat lösenord bara för Dolisty som du kan återkalla när som helst. Det är gratis och kräver inget Google Cloud-projekt.</p>
 <ol class="steps">
 <li>Slå på tvåstegsverifiering för ditt Google-konto, om den inte redan är på. Klicka sedan på <span class="path">Skapa ett applösenord</span> i Dolisty, som öppnar <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, och skapa ett som heter Dolisty.</li>
@@ -163,10 +163,10 @@
 <p>Om du vill synka flera projekt samtidigt, vart och ett med sin egen Google-kalender, använder du i stället <span class="path">Projekt och deras Google-kalendrar</span>: bocka för projekten, välj en kalender för vart och ett och klicka på <span class="path">Börja synkronisera de förbockade projekten</span>. <span class="path">Nytt projekt för:</span> skapar ett Dolisty-projekt för en Google-kalender som inte har något än.</p>
 <div class="callout warn"><p><b>Bra att veta.</b> Google-kalendrar innehåller bara händelser, inga att göra-poster. Nya Google-kalendrar måste skapas i Google Kalender först. Jobb- och skolkonton blockerar ofta applösenord; fråga din administratör, eller använd en <a href="/sv/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">levande .ics-fil</a>. Om Google någon gång vägrar anslutningen säger Dolisty det och föreslår den levande filen i stället.</p></div>
 
-<h2 id="icloud-fastmail-nextcloud-och-andra-caldav-servrar"><a class="anchor" href="#icloud-fastmail-nextcloud-och-andra-caldav-servrar" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud och andra CalDAV-servrar</h2>
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud och andra CalDAV-servrar</h2>
 <p>Välj tjänsten under <span class="path">Synkronisera med</span>, logga in med ditt kontonamn och ett applösenord (iCloud och Fastmail skapar ett i kontoinställningarna; Nextcloud under <span class="path">Inställningar → Säkerhet</span>), klicka på <span class="path">Hitta kalendrar</span>, välj en och klicka på <span class="path">Starta kalendersynk</span>. <span class="path">Annan CalDAV</span> frågar också efter serverns adress.</p>
 
-<h2 id="det-har-synkas"><a class="anchor" href="#det-har-synkas" aria-hidden="true" tabindex="-1">#</a>Det här synkas</h2>
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Det här synkas</h2>
 <ul>
 <li>Uppgifterna i vyn som du synkade, och inget annat.</li>
 <li>Titel, anteckningar, datum och tid, längd, prioritet, etiketter (som kategorier) och upprepningar.</li>
@@ -175,14 +175,14 @@
 </ul>
 <p>Dolisty letar efter ändringar var 60:e sekund och skickar dina ändringar ungefär 3 sekunder efter att du har gjort dem. Varje synk har <span class="path">Synka nu</span> och <span class="path">Stoppa</span>. Om du stoppar lämnas kalendern som den är.</p>
 
-<h2 id="handelser-som-uppgifter"><a class="anchor" href="#handelser-som-uppgifter" aria-hidden="true" tabindex="-1">#</a>Händelser som uppgifter</h2>
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Händelser som uppgifter</h2>
 <p><span class="path">Inställningar → Kalendersynk → Kalenderhändelser</span> bestämmer vad som händer med händelser som skapades i den andra appen:</p>
 <ul>
 <li><b>Visa dem bredvid uppgifterna</b> (standard): de visas gråade i Dolistys kalendervyer, som <a href="/sv/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">kalendrar du följer</a>.</li>
 <li><b>Varje händelse är en uppgift</b>: varje händelse i en synkad kalender blir en uppgift, och varje uppgift med datum blir en händelse (heldag när den saknar tid). Om du bockar av en uppgift behålls dess händelse.</li>
 </ul>
 
-<h2 id="fragor"><a class="anchor" href="#fragor" aria-hidden="true" tabindex="-1">#</a>Frågor</h2>
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Frågor</h2>
 <details class="faq"><summary>Kostar synk med Google Kalender något?</summary>
 <p>Nej. Dolisty använder den CalDAV-åtkomst som alla Google-konton har, med ett applösenord, inte Googles betalda Calendar API, och det finns ingen Dolisty-server emellan.</p></details>
 <details class="faq"><summary>Varför behöver Dolisty ett applösenord och inte mitt Google-lösenord?</summary>
@@ -192,7 +192,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Uppdaterad 2026-12-12</span>
+        <span>Uppdaterad 2026-12-11</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/sv/integrations/google-calendar.html">Redigera den här sidan på GitHub</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Är något fel eller saknas? Berätta för oss</a>
       </div>
@@ -204,7 +204,7 @@
   </main>
   <aside class="toc" aria-label="På den här sidan">
     <p class="toc__title">På den här sidan</p>
-    <nav><ul><li class="l2"><a href="#borja-fran-en-kalendervy">Börja från en kalendervy</a></li><li class="l2"><a href="#anslut-google-kalender">Anslut Google Kalender</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-och-andra-caldav-servrar">iCloud, Fastmail, Nextcloud och andra CalDAV-servrar</a></li><li class="l2"><a href="#det-har-synkas">Det här synkas</a></li><li class="l2"><a href="#handelser-som-uppgifter">Händelser som uppgifter</a></li><li class="l2"><a href="#fragor">Frågor</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Börja från en kalendervy</a></li><li class="l2"><a href="#connect-google-calendar">Anslut Google Kalender</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud och andra CalDAV-servrar</a></li><li class="l2"><a href="#what-syncs">Det här synkas</a></li><li class="l2"><a href="#events-as-tasks">Händelser som uppgifter</a></li><li class="l2"><a href="#questions">Frågor</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="Inga träffar för ”{q}”. Prova ett annat ord, eller &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;fråga på GitHub&lt;/a&gt;.">

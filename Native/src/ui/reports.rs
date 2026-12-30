@@ -326,6 +326,7 @@ impl App {
                 }
             });
         });
+        super::a11y::dialog(&response.response, t("Problem reports"));
         if !close && !response.should_close() && self.reports.is_none() {
             self.reports = Some(window);
         }

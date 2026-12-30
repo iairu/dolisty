@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ro/docs/integrations/google-calendar#page","url":"https://dolisty.app/ro/docs/integrations/google-calendar","name":"Sincronizare cu Google Calendar și CalDAV","headline":"Sincronizare cu Google Calendar și CalDAV","description":"Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.","inLanguage":"ro","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ro/docs/integrations/google-calendar#page","url":"https://dolisty.app/ro/docs/integrations/google-calendar","name":"Sincronizare cu Google Calendar și CalDAV","headline":"Sincronizare cu Google Calendar și CalDAV","description":"Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.","inLanguage":"ro","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentație","item":"https://dolisty.app/ro/docs"},{"@type":"ListItem","position":3,"name":"Integrări","item":"https://dolisty.app/ro/docs/integrations"},{"@type":"ListItem","position":4,"name":"Sincronizare cu Google Calendar","item":"https://dolisty.app/ro/docs/integrations/google-calendar"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Costă ceva sincronizarea cu Google Calendar?","acceptedAnswer":{"@type":"Answer","text":"Nu. Dolisty folosește accesul CalDAV pe care îl are orice cont Google, cu o parolă de aplicație, nu API-ul plătit Google Calendar, și nu există niciun server Dolisty la mijloc."}},{"@type":"Question","name":"De ce are Dolisty nevoie de o parolă de aplicație și nu de parola mea Google?","acceptedAnswer":{"@type":"Answer","text":"Google nu permite aplicațiilor să se conecteze la calendare cu parola obișnuită. O parolă de aplicație funcționează doar pentru acest lucru, poate fi revocată oricând la myaccount.google.com/apppasswords și este păstrată pe computer (și în fișierul criptat al sincronizării prin cloud, dacă o folosiți)."}},{"@type":"Question","name":"Pot sincroniza pe telefon?","acceptedAnswer":{"@type":"Answer","text":"Sincronizarea calendarului rulează în aplicația pentru computer. Evenimentele sincronizate apar în Google Calendar pe telefon ca orice alte evenimente, iar sarcinile ajung în aplicația Dolisty de pe telefon prin sincronizarea proprie Dolisty."}}]}</script>
 </head>
@@ -143,7 +143,7 @@
 </div>
 </div>
 
-<h2 id="porniti-de-la-o-vizualizare-de-calendar"><a class="anchor" href="#porniti-de-la-o-vizualizare-de-calendar" aria-hidden="true" tabindex="-1">#</a>Porniți de la o vizualizare de calendar</h2>
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Porniți de la o vizualizare de calendar</h2>
 <ol class="steps">
 <li>Deschideți lista pe care o vreți în calendar, de exemplu <span class="path">Următoare</span>, un proiect, o etichetă sau un filtru salvat, și comutați-o la <a href="/ro/docs/views/calendar">vizualizarea calendar</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
 <li>Faceți clic pe <span class="path">Sincronizează…</span> în capătul drept al barei calendarului și alegeți <span class="path">Sincronizează cu Google Calendar…</span> sau <span class="path">Sincronizează cu iCloud, Fastmail, Nextcloud sau CalDAV…</span>.</li>
@@ -151,7 +151,7 @@
 </ol>
 <p>După ce o vizualizare se sincronizează, butonul ei afișează <span class="path">Sincronizat · N</span>. Puteți porni și din <span class="path">Setări → Sincronizare calendar</span> și alege vizualizarea acolo: Toate sarcinile, Următoare, Azi, Inbox, Cândva, orice proiect, orice filtru salvat sau orice etichetă.</p>
 
-<h2 id="conectati-google-calendar"><a class="anchor" href="#conectati-google-calendar" aria-hidden="true" tabindex="-1">#</a>Conectați Google Calendar</h2>
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Conectați Google Calendar</h2>
 <p>Google permite accesul aplicațiilor de calendar cu o <em>parolă de aplicație</em>, o parolă separată doar pentru Dolisty, pe care o puteți revoca oricând. Este gratuită și nu necesită un proiect Google Cloud.</p>
 <ol class="steps">
 <li>Activați verificarea în doi pași pentru contul Google, dacă nu este deja activă. Apoi faceți clic pe <span class="path">Creează o parolă pentru aplicație</span> în Dolisty, care deschide <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, și creați una numită Dolisty.</li>
@@ -163,10 +163,10 @@
 <p>Pentru a sincroniza mai multe proiecte deodată, fiecare cu propriul calendar Google, folosiți în schimb <span class="path">Proiectele și calendarele lor Google</span>: bifați proiectele, alegeți un calendar pentru fiecare și faceți clic pe <span class="path">Începe sincronizarea proiectelor bifate</span>. <span class="path">Proiect nou pentru:</span> creează un proiect Dolisty pentru un calendar Google care nu are încă unul.</p>
 <div class="callout warn"><p><b>Bine de știut.</b> Calendarele Google conțin doar evenimente, nu și sarcini. Calendarele Google noi trebuie create mai întâi în Google Calendar. Conturile de serviciu și de școală blochează adesea parolele de aplicație; întrebați administratorul sau folosiți un <a href="/ro/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">fișier .ics în timp real</a>. Dacă Google refuză vreodată conexiunea, Dolisty vă spune și vă sugerează în schimb fișierul în timp real.</p></div>
 
-<h2 id="icloud-fastmail-nextcloud-si-alte-servere-caldav"><a class="anchor" href="#icloud-fastmail-nextcloud-si-alte-servere-caldav" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud și alte servere CalDAV</h2>
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud și alte servere CalDAV</h2>
 <p>Alegeți serviciul la <span class="path">Sincronizează cu</span>, conectați-vă cu numele contului și o parolă de aplicație (iCloud și Fastmail o creează în setările contului; Nextcloud la <span class="path">Setări → Securitate</span>), faceți clic pe <span class="path">Caută calendare</span>, alegeți unul și faceți clic pe <span class="path">Pornește sincronizarea calendarului</span>. <span class="path">Alt CalDAV</span> cere și adresa serverului.</p>
 
-<h2 id="ce-se-sincronizeaza"><a class="anchor" href="#ce-se-sincronizeaza" aria-hidden="true" tabindex="-1">#</a>Ce se sincronizează</h2>
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Ce se sincronizează</h2>
 <ul>
 <li>Sarcinile vizualizării sincronizate și nimic altceva.</li>
 <li>Titlul, notele, data și ora, durata, prioritatea, etichetele (ca categorii) și repetările.</li>
@@ -175,14 +175,14 @@
 </ul>
 <p>Dolisty caută modificări la fiecare 60 de secunde și trimite modificările dumneavoastră la circa 3 secunde după ce le faceți. Fiecare sincronizare are <span class="path">Sincronizați acum</span> și <span class="path">Oprire</span>. Oprirea lasă calendarul așa cum este.</p>
 
-<h2 id="evenimente-ca-sarcini"><a class="anchor" href="#evenimente-ca-sarcini" aria-hidden="true" tabindex="-1">#</a>Evenimente ca sarcini</h2>
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Evenimente ca sarcini</h2>
 <p><span class="path">Setări → Sincronizare calendar → Evenimente din calendar</span> decide ce se întâmplă cu evenimentele create în cealaltă aplicație:</p>
 <ul>
 <li><b>Arată-le lângă sarcini</b> (implicit): apar estompate în vizualizările de calendar ale Dolisty, ca <a href="/ro/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">calendarele pe care le urmăriți</a>.</li>
 <li><b>Fiecare eveniment este o sarcină</b>: fiecare eveniment dintr-un calendar sincronizat devine o sarcină, iar fiecare sarcină cu dată este un eveniment (de o zi întreagă dacă nu are oră). Bifarea unei sarcini îi păstrează evenimentul.</li>
 </ul>
 
-<h2 id="intrebari"><a class="anchor" href="#intrebari" aria-hidden="true" tabindex="-1">#</a>Întrebări</h2>
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Întrebări</h2>
 <details class="faq"><summary>Costă ceva sincronizarea cu Google Calendar?</summary>
 <p>Nu. Dolisty folosește accesul CalDAV pe care îl are orice cont Google, cu o parolă de aplicație, nu API-ul plătit Google Calendar, și nu există niciun server Dolisty la mijloc.</p></details>
 <details class="faq"><summary>De ce are Dolisty nevoie de o parolă de aplicație și nu de parola mea Google?</summary>
@@ -192,7 +192,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Actualizat 2026-12-12</span>
+        <span>Actualizat 2026-12-11</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/ro/integrations/google-calendar.html">Editați această pagină pe GitHub</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Ceva greșit sau lipsă? Spuneți-ne</a>
       </div>
@@ -204,7 +204,7 @@
   </main>
   <aside class="toc" aria-label="Pe această pagină">
     <p class="toc__title">Pe această pagină</p>
-    <nav><ul><li class="l2"><a href="#porniti-de-la-o-vizualizare-de-calendar">Porniți de la o vizualizare de calendar</a></li><li class="l2"><a href="#conectati-google-calendar">Conectați Google Calendar</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-si-alte-servere-caldav">iCloud, Fastmail, Nextcloud și alte servere CalDAV</a></li><li class="l2"><a href="#ce-se-sincronizeaza">Ce se sincronizează</a></li><li class="l2"><a href="#evenimente-ca-sarcini">Evenimente ca sarcini</a></li><li class="l2"><a href="#intrebari">Întrebări</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Porniți de la o vizualizare de calendar</a></li><li class="l2"><a href="#connect-google-calendar">Conectați Google Calendar</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud și alte servere CalDAV</a></li><li class="l2"><a href="#what-syncs">Ce se sincronizează</a></li><li class="l2"><a href="#events-as-tasks">Evenimente ca sarcini</a></li><li class="l2"><a href="#questions">Întrebări</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="Nu s-a găsit nimic pentru „{q}”. Încercați alt cuvânt sau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;întrebați pe GitHub&lt;/a&gt;.">

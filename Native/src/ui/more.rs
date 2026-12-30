@@ -2,6 +2,7 @@
 //! Templates, Habits and Focus, the focus timer itself, and the Settings
 //! sections for sync, calendars and the global shortcut.
 
+use super::settings_search::Named;
 use super::app::{Action, App, Export, Page};
 use super::pages::{heading, page_frame};
 use super::theme;
@@ -312,6 +313,14 @@ impl App {
                             self.focus.task_id = Some(id.clone());
                         }
                     }
+                })
+                .response
+                .widget_info(|| {
+                    egui::WidgetInfo::labeled(
+                        egui::accesskit::Role::ComboBox,
+                        true,
+                        t("Working on"),
+                    )
                 });
             ui.label(
                 egui::RichText::new(t("Lists tasks due today, overdue ones and P1 or P2. Any task can be picked from its menu: Focus on this."))
@@ -990,7 +999,7 @@ impl App {
                     });
                     ui.end_row();
                 }
-                ui.label(t("Tasks with only a date"));
+                ui.label(t("Tasks with only a date")).named("Tasks with only a date");
                 ui.vertical(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(&mut s.default_reminder_time)
@@ -1007,7 +1016,7 @@ impl App {
                     );
                 });
                 ui.end_row();
-                ui.label(t("Focus timer"));
+                ui.label(t("Focus timer")).named("Focus timer");
                 ui.horizontal(|ui| {
                     ui.add(
                         egui::DragValue::new(&mut s.focus_minutes)
@@ -1021,7 +1030,7 @@ impl App {
                     );
                 });
                 ui.end_row();
-                ui.label(t("Planning"));
+                ui.label(t("Planning")).named("Planning");
                 ui.checkbox(
                     &mut s.plan_day_prompt,
                     t("Offer \"Plan my day\" on the first start of each day"),
@@ -1036,12 +1045,13 @@ impl App {
                 .font(theme::body(12.5))
                 .color(p.muted),
         );
-            ui.checkbox(&mut s.sync.enabled, t("Sync with my other computers"));
+            ui.checkbox(&mut s.sync.enabled, t("Sync with my other computers"))
+                .named("Sync with my other computers");
             egui::Grid::new("settings-sync")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label(t("Sync code"));
+                ui.label(t("Sync code")).named("Sync code");
                 ui.horizontal(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(&mut s.sync.code)
@@ -1057,14 +1067,14 @@ impl App {
                     }
                 });
                 ui.end_row();
-                ui.label(t("This computer's name"));
+                ui.label(t("This computer's name")).named("This computer's name");
                 ui.add(
                     egui::TextEdit::singleline(&mut s.sync.device_name)
                         .desired_width(240.0)
                         .id(Id::unique("sync-name")),
                 );
                 ui.end_row();
-                ui.label(t("Other computers"));
+                ui.label(t("Other computers")).named("Other computers");
                 ui.vertical(|ui| {
                     let mut text = s.sync.peers.join(", ");
                     if ui
@@ -1139,7 +1149,7 @@ impl App {
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
                 if !crate::WEB {
-                ui.label(t("Keep an .ics copy"));
+                ui.label(t("Keep an .ics copy")).named("Keep an .ics copy");
                 ui.vertical(|ui| {
                     ui.horizontal(|ui| {
                         ui.label(if s.ics_export.is_empty() {
@@ -1169,7 +1179,7 @@ impl App {
                 });
                 ui.end_row();
                 }
-                ui.label(t("Show events from"));
+                ui.label(t("Show events from")).named("Show events from");
                 ui.vertical(|ui| {
                     let mut remove = None;
                     for (i, path) in s.calendar_files.iter().enumerate() {
@@ -1291,7 +1301,7 @@ impl App {
                     ui.checkbox(&mut s.close_to_tray, t("Keep Dolisty running in the tray, for reminders, sync and the shortcut"));
                     ui.end_row();
                 }
-                ui.label(t("Command line"));
+                ui.label(t("Command line")).named("Command line");
                 ui.vertical(|ui| {
                     ui.set_max_width(room);
                     ui.label(

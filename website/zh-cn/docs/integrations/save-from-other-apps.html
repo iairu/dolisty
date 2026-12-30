@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-cn/docs/integrations/save-from-other-apps#page","url":"https://dolisty.app/zh-cn/docs/integrations/save-from-other-apps","name":"从其他应用保存","headline":"从其他应用保存","description":"把网页、选中的文字、电子邮件或分享的消息变成 Dolisty 任务：“保存到 Dolisty”书签、.eml 文件、Mac 服务菜单和分享菜单。","inLanguage":"zh-CN","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/save-from-other-apps#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-cn/docs/integrations/save-from-other-apps#page","url":"https://dolisty.app/zh-cn/docs/integrations/save-from-other-apps","name":"从其他应用保存","headline":"从其他应用保存","description":"把网页、选中的文字、电子邮件或分享的消息变成 Dolisty 任务：“保存到 Dolisty”书签、.eml 文件、Mac 服务菜单和分享菜单。","inLanguage":"zh-CN","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/save-from-other-apps#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://dolisty.app/zh-cn/docs"},{"@type":"ListItem","position":3,"name":"集成","item":"https://dolisty.app/zh-cn/docs/integrations"},{"@type":"ListItem","position":4,"name":"从其他应用保存","item":"https://dolisty.app/zh-cn/docs/integrations/save-from-other-apps"}]}</script>
 </head>
 <body>
@@ -132,7 +132,7 @@
       <div class="prose">
 <p>你保存的任何内容都会作为任务落在<a href="/zh-cn/docs/organize/smart-views#inbox">收件箱</a>中：标题、链接，以及备注中的任何选中文字或消息。</p>
 
-<h2 id="dolisty"><a class="anchor" href="#dolisty" aria-hidden="true" tabindex="-1">#</a>从浏览器保存：“保存到 Dolisty”书签</h2>
+<h2 id="from-the-browser-the-save-to-dolisty-bookmark"><a class="anchor" href="#from-the-browser-the-save-to-dolisty-bookmark" aria-hidden="true" tabindex="-1">#</a>从浏览器保存：“保存到 Dolisty”书签</h2>
 <ol class="steps">
 <li>打开 <span class="path">设置 → 从其他应用保存</span>，点击 <span class="path">复制“保存到 Dolisty”书签</span>。</li>
 <li>在浏览器中新建一个书签（按 <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> 显示书签栏），命名为<em>保存到 Dolisty</em>，并把复制的文字粘贴为它的网址。</li>
@@ -141,10 +141,10 @@
 <p>该书签在所有浏览器中都能使用，它会把内容送到 Windows、Linux 或 Mac 应用（如果应用已关闭，会自动启动），或者送到网页应用。它的原理是打开一个 <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> 链接，脚本和其他应用也可以打开这种链接；网页应用则从 <code>https://dolisty.app/app/?add&amp;title=…</code> 读取同样的字段。</p>
 <figure><img src="/assets/docs/settings-data.webp" alt="设置中的数据和从其他应用保存，带有复制“保存到 Dolisty”书签的按钮" style="width:min(100%,820px)" width="966" height="228" loading="lazy" decoding="async"></figure>
 
-<h2 id="section"><a class="anchor" href="#section" aria-hidden="true" tabindex="-1">#</a>电子邮件</h2>
+<h2 id="emails"><a class="anchor" href="#emails" aria-hidden="true" tabindex="-1">#</a>电子邮件</h2>
 <p>把电子邮件保存为 <code>.eml</code> 文件，然后拖放到 Dolisty 的窗口上：邮件主题会变成标题，发件人、日期和邮件内容会放进备注。可以直接从 Thunderbird 或 Apple 邮件中拖出邮件，或者在 Gmail 中使用 <span class="path">下载邮件</span>，在 Outlook 网页版中使用 <span class="path">另存为</span>。</p>
 
-<h2 id="section-2"><a class="anchor" href="#section-2" aria-hidden="true" tabindex="-1">#</a>各平台</h2>
+<h2 id="per-platform"><a class="anchor" href="#per-platform" aria-hidden="true" tabindex="-1">#</a>各平台</h2>
 <div class="os-tabs" data-os-group>
 <div class="os-tabs__bar" role="tablist" aria-label="平台"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows linux">Windows 和 Linux</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="ios">iPhone 和 iPad</button><button type="button" role="tab" id="os1-t4" aria-controls="os1-p4" aria-selected="false" data-os="web">网页应用</button></div>
 <div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="mac"><p class="os-tabs__label">macOS</p>
@@ -170,7 +170,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>更新于 2026-12-12</span>
+        <span>更新于 2026-12-11</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-CN/integrations/save-from-other-apps.html">在 GitHub 上编辑此页</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">有错误或遗漏？告诉我们</a>
       </div>
@@ -182,7 +182,7 @@
   </main>
   <aside class="toc" aria-label="本页内容">
     <p class="toc__title">本页内容</p>
-    <nav><ul><li class="l2"><a href="#dolisty">从浏览器保存：“保存到 Dolisty”书签</a></li><li class="l2"><a href="#section">电子邮件</a></li><li class="l2"><a href="#section-2">各平台</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#from-the-browser-the-save-to-dolisty-bookmark">从浏览器保存：“保存到 Dolisty”书签</a></li><li class="l2"><a href="#emails">电子邮件</a></li><li class="l2"><a href="#per-platform">各平台</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="没有找到与“{q}”相关的内容。换个词试试，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;在 GitHub 上提问&lt;/a&gt;。">

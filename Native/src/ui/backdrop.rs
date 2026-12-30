@@ -4,6 +4,7 @@
 //! for the title bar, the sidebar and the page each, so it costs next to
 //! nothing per frame. The parts line up as one picture across the window.
 
+use super::settings_search::Named;
 use super::app::App;
 use super::theme;
 use crate::core::model::BACKGROUND_STRENGTH;
@@ -219,9 +220,10 @@ impl App {
         let p = self.pal;
         ui.add_space(4.0);
         ui.horizontal_wrapped(|ui| {
-            ui.label(t("Background picture"));
+            ui.label(t("Background picture"))
+                .named("Background picture");
             if self.backdrop.picking.is_some() {
-                ui.spinner();
+                App::busy(ui);
             } else if ui.button(t("Choose picture…")).clicked() {
                 self.choose_background(ui.ctx());
             }

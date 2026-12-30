@@ -1,6 +1,7 @@
 //! The window: its state, the actions the views ask for, keyboard
 //! shortcuts, dialogs, toasts and the frame loop that ties them together.
 
+use super::a11y;
 use super::theme::{self, Pal};
 use super::widgets;
 use crate::core::history::History;
@@ -9,7 +10,7 @@ use crate::core::model::*;
 use crate::core::ops::{self, AddContext, GroupBy, SortBy, Target, View};
 use crate::core::parser;
 use crate::core::store::{self, Store};
-use crate::i18n::{mark, t, tf, tn};
+use crate::i18n::{t, tf, tn};
 use chrono::{Duration, NaiveDate};
 use eframe::egui::{self, vec2, Align2, Color32, CornerRadius, Id, Key, Pos2, Stroke, Ui};
 use std::collections::{BTreeSet, HashSet};
@@ -224,6 +225,12 @@ pub enum Dialog {
     None,
     QuickAdd,
     Cheatsheet,
+    Palette,
+    /// New keys for a command: the ones pressed so far.
+    Shortcut {
+        command: &'static str,
+        presses: Vec<super::commands::Press>,
+    },
     Confirm {
         title: String,
         body: String,
@@ -363,7 +370,11 @@ pub struct App {
     pub(crate) focus_dialog: bool,
     toasts: Vec<Toast>,
     sparkles: Vec<Sparkle>,
-    pending_key: Option<(char, f64)>,
+    /// Keys pressed that wait for the rest of their shortcut.
+    pub(crate) pending: super::commands::Pending,
+    pub palette: super::palette::Palette,
+    pub(crate) motion: super::motion::Motion,
+    pub(crate) a11y: super::a11y::Focus,
     notified: HashSet<String>,
     pub(crate) previews: super::preview::Cache,
     /// The picture behind the pages.
@@ -464,6 +475,8 @@ pub struct App {
     pub(crate) lock: super::lock::LockState,
     /// The weekly review's open step.
     pub(crate) review_step: usize,
+    /// The key of the saved sign-ins.
+    pub vault: super::vault::Vault,
     #[cfg(not(target_arch = "wasm32"))]
     pub(crate) earlier_days: super::going_back::EarlierDays,
 }
@@ -522,7 +535,10 @@ impl App {
             focus_dialog: false,
             toasts: Vec::new(),
             sparkles: Vec::new(),
-            pending_key: None,
+            pending: Default::default(),
+            palette: Default::default(),
+            motion: Default::default(),
+            a11y: Default::default(),
             notified: HashSet::new(),
             previews: Default::default(),
             backdrop: Default::default(),
@@ -576,6 +592,7 @@ impl App {
             mail: Default::default(),
             lock: super::lock::LockState::new(store_locked),
             review_step: 0,
+            vault: Default::default(),
             #[cfg(not(target_arch = "wasm32"))]
             earlier_days: Default::default(),
             data,
@@ -608,8 +625,9 @@ impl App {
         self.actions.push(action);
     }
     pub fn toast(&mut self, text: impl Into<String>) {
+        let text = self.with_undo_keys(text.into());
         self.toasts.push(Toast {
-            text: text.into(),
+            text,
             until: -1.0,
             karma: false,
         });
@@ -869,7 +887,7 @@ impl App {
         if self.data.settings.completion_sound && self.fixed_now.is_none() {
             crate::sound::play(crate::sound::Sound::Complete);
         }
-        if self.data.settings.sparkles && self.data.settings.animations {
+        if self.data.settings.sparkles && self.animate() {
             if let Some(origin) = at {
                 for i in 0..12 {
                     self.sparkles.push(Sparkle {
@@ -1101,6 +1119,7 @@ impl App {
                 } else {
                     t("You can undo this with Ctrl+Z.").to_string()
                 };
+                let body = self.with_undo_keys(body);
                 self.dialog = Dialog::Confirm {
                     title,
                     body,
@@ -1816,12 +1835,14 @@ impl App {
         );
         let size = self.data.settings.font_size.clone();
         self.backdrop_tick(ctx);
-        if self.applied_theme.as_ref() != Some(&(pal, size.clone())) {
+        let restyled = self.applied_theme.as_ref() != Some(&(pal, size.clone()));
+        if restyled {
             self.pal = pal;
             theme::apply(ctx, &pal);
             ctx.set_zoom_factor(theme::scale(&size));
             self.applied_theme = Some((pal, size));
         }
+        self.motion_tick(ctx, restyled);
         self.lang_tick(ctx);
     }
 
@@ -1829,19 +1850,24 @@ impl App {
     /// background (also while the app is locked).
     pub(crate) fn work_tick(&mut self, ctx: &egui::Context) {
         // A safe start leaves out whatever talks to other computers.
-        if !self.safe {
+        let opened = self.vault_tick(ctx);
+        if !opened || self.safe {
+            self.watch_file();
+        } else {
             self.job(&"Sync", |a| {
                 a.sync_tick(ctx);
                 a.cloud_tick(ctx);
             });
             self.job(&"Calendars", |a| a.caldav_tick(ctx));
             self.job(&"Sharing", |a| a.share_tick(ctx));
+            self.job(&"Email", |a| a.mail_tick(ctx));
+        }
+        if !self.safe {
+            self.job(&"Webhooks", App::hooks_tick);
             self.job(&"Files", |a| {
                 a.attached_tick(ctx);
                 a.files_tick();
             });
-            self.job(&"Webhooks", App::hooks_tick);
-            self.job(&"Email", |a| a.mail_tick(ctx));
         }
         self.job(&"Focus", |a| {
             a.focus_tick(ctx);
@@ -1929,26 +1955,16 @@ impl App {
     }
 
     fn keys(&mut self, ctx: &egui::Context) {
-        let typing = ctx.egui_wants_keyboard_input();
-        let (command, shift, z, y, escape, delete, time) = ctx.input(|i| {
-            (
-                i.modifiers.command,
-                i.modifiers.shift,
-                i.key_pressed(Key::Z),
-                i.key_pressed(Key::Y),
-                i.key_pressed(Key::Escape),
-                // A Mac's Delete key is Backspace.
-                i.key_pressed(Key::Delete)
-                    || (cfg!(target_os = "macos") && i.key_pressed(Key::Backspace)),
-                i.time,
-            )
-        });
+        // A button that has the keyboard does not take the letters.
+        let typing = ctx.text_edit_focused();
         // The first start's window takes the keys, Esc included.
         if self.setup_shown() {
             return;
         }
-        if escape {
-            if !matches!(self.dialog, Dialog::None) {
+        if ctx.input(|i| i.key_pressed(Key::Escape)) {
+            if !self.pending.presses.is_empty() {
+                self.pending.presses.clear();
+            } else if !matches!(self.dialog, Dialog::None) {
                 self.dialog = Dialog::None;
             } else if self.detail.is_some() {
                 self.close_detail();
@@ -1962,89 +1978,17 @@ impl App {
             }
             return;
         }
-        if typing {
-            return;
+        self.shortcut_keys(ctx, typing);
+    }
+
+    /// The keyboard into the search field, showing the sidebar it is in.
+    pub(crate) fn start_search(&mut self) {
+        if self.narrow() {
+            self.drawer_open = true;
+        } else {
+            self.data.settings.sidebar_open = true;
         }
-        if command && z && !shift {
-            return self.act(Action::Undo);
-        }
-        if command && (y || (z && shift)) {
-            return self.act(Action::Redo);
-        }
-        if command
-            && self.page == Page::Tasks
-            && self.detail.is_none()
-            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, Key::P))
-        {
-            return self.act(Action::Print);
-        }
-        if !matches!(self.dialog, Dialog::None) || self.detail.is_some() || command {
-            return;
-        }
-        if delete && !self.selected.is_empty() {
-            return self.act(Action::AskDelete(self.selected.iter().cloned().collect()));
-        }
-        let typed: Vec<char> = ctx.input(|i| {
-            i.events
-                .iter()
-                .filter_map(|e| {
-                    if let egui::Event::Text(t) = e {
-                        t.chars().next()
-                    } else {
-                        None
-                    }
-                })
-                .collect()
-        });
-        for c in typed {
-            let c = c.to_ascii_lowercase();
-            if let Some((prefix, at)) = self.pending_key.take() {
-                if time - at <= 0.8 {
-                    let action = match (prefix, c) {
-                        ('g', 'i') => Some(Action::Go(View::Inbox)),
-                        ('g', 't') => Some(Action::Go(View::Today)),
-                        ('g', 'u') => Some(Action::Go(View::Upcoming)),
-                        ('g', 'k') => Some(Action::GoPage(Page::Karma)),
-                        ('g', 'h') => Some(Action::GoPage(Page::History)),
-                        ('g', 'l') => Some(Action::GoPage(Page::Labels)),
-                        ('g', 'w') => Some(Action::GoPage(Page::Review)),
-                        ('v', 'l') => Some(Action::SetMode(Mode::List)),
-                        ('v', 'b') => Some(Action::SetMode(Mode::Board)),
-                        ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
-                        ('v', m) => self.more_mode_key(m),
-                        ('c', 'p') => Some(Action::Ask(
-                            Prompt::NewProject(DEFAULT_GROUP.into()),
-                            String::new(),
-                        )),
-                        ('c', 'g') => Some(Action::Ask(Prompt::NewGroup, String::new())),
-                        _ => None,
-                    };
-                    if let Some(action) = action {
-                        self.act(action);
-                        continue;
-                    }
-                }
-            }
-            match c {
-                'g' | 'v' | 'c' => self.pending_key = Some((c, time)),
-                'q' => self.open_quick_add(),
-                '?' => self.dialog = Dialog::Cheatsheet,
-                'm' => self.toggle_sidebar(),
-                'a' => self.toggle_assistant(),
-                '/' => {
-                    if self.narrow() {
-                        self.drawer_open = true;
-                    } else {
-                        self.data.settings.sidebar_open = true;
-                    }
-                    self.focus_search = true;
-                }
-                ',' => self.act(Action::GoPage(Page::Settings)),
-                'h' => self.toggle_completed(),
-                'n' => self.focus_quick = true,
-                _ => {}
-            }
-        }
+        self.focus_search = true;
     }
 
     /// A command from the Mac's menu bar. The editing ones go to the text
@@ -2080,14 +2024,7 @@ impl App {
             C::Copy => return vec![egui::Event::Copy],
             C::SelectAll => return vec![key(Key::A, false)],
             C::Paste => {} // the window reads the clipboard
-            C::Find => {
-                if self.narrow() {
-                    self.drawer_open = true;
-                } else {
-                    self.data.settings.sidebar_open = true;
-                }
-                self.focus_search = true;
-            }
+            C::Find => self.start_search(),
             C::Inbox => self.act(Action::Go(View::Inbox)),
             C::Today => self.act(Action::Go(View::Today)),
             C::Upcoming => self.act(Action::Go(View::Upcoming)),
@@ -2149,10 +2086,12 @@ impl App {
             rows.clear();
         }
         self.shown_rows.clear();
+        a11y::install(&ctx);
         if self.lock_gate(ui) {
             return;
         }
         self.looks_tick(&ctx);
+        self.focus_before(&ctx);
         self.keys(&ctx);
         let p = self.pal;
         let full = ui.max_rect();
@@ -2265,6 +2204,7 @@ impl App {
         );
         self.overlay(&ctx, &"Dialog", |a| a.setup_window(&ctx), |a| a.setup = None);
         self.drag_ghost(&ctx);
+        self.following_keys(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
         self.overlay(
@@ -2277,6 +2217,7 @@ impl App {
         );
         #[cfg(not(target_arch = "wasm32"))]
         self.reports_window(&ctx);
+        self.announce(&ctx);
         self.do_actions(&ctx);
     }
 
@@ -2345,8 +2286,13 @@ impl App {
         let mut close = false;
         let mut run: Option<Action> = None;
         let mut pasted: Option<String> = None;
+        let mut cheatsheet = false;
         match &mut self.dialog {
-            Dialog::None | Dialog::Filter { .. } | Dialog::PlanDay { .. } => {}
+            Dialog::None
+            | Dialog::Filter { .. }
+            | Dialog::PlanDay { .. }
+            | Dialog::Palette
+            | Dialog::Shortcut { .. } => {}
             Dialog::QuickAdd => {
                 let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
@@ -2355,6 +2301,7 @@ impl App {
                         pasted = Some(text);
                     }
                     let edit = ui.add(egui::TextEdit::singleline(&mut self.dialog_text).hint_text("Buy milk tmrw p1 #Personal").desired_width(f32::INFINITY).id(Id::unique("quick-add-input")));
+                    a11y::field(&edit, t("Add task"));
                     if self.focus_dialog {
                         edit.request_focus();
                         self.focus_dialog = false;
@@ -2371,6 +2318,7 @@ impl App {
                     });
                     add
                 });
+                a11y::dialog(&response.response, t("Quick add"));
                 if response.inner && !self.dialog_text.trim().is_empty() {
                     run = Some(Action::Add(
                         std::mem::take(&mut self.dialog_text),
@@ -2381,21 +2329,7 @@ impl App {
                     close = true;
                 }
             }
-            Dialog::Cheatsheet => {
-                let response = egui::Modal::new(Id::unique("cheatsheet")).show(ctx, |ui| {
-                    ui.set_width(dialog_width(460.0, ctx));
-                    ui.label(
-                        egui::RichText::new(t("Keyboard shortcuts")).font(theme::display(18.0)),
-                    );
-                    ui.add_space(4.0);
-                    shortcut_table(ui, &p);
-                    ui.add_space(6.0);
-                    if widgets::quiet_button(ui, &p, t("Close")).clicked() {
-                        close = true;
-                    }
-                });
-                close |= response.should_close();
-            }
+            Dialog::Cheatsheet => cheatsheet = true,
             Dialog::Confirm {
                 title,
                 body,
@@ -2412,11 +2346,17 @@ impl App {
                             run = Some((**action).clone());
                             close = true;
                         }
-                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
+                        let cancel = widgets::quiet_button(ui, &p, t("Cancel"));
+                        // Enter does not delete by accident.
+                        if self.a11y.choosing() {
+                            cancel.request_focus();
+                        }
+                        if cancel.clicked() {
                             close = true;
                         }
                     });
                 });
+                a11y::dialog(&response.response, title);
                 close |= response.should_close();
             }
             Dialog::Prompt { kind, title, value } => {
@@ -2446,11 +2386,18 @@ impl App {
                         close = true;
                     }
                 });
+                a11y::dialog(&response.response, title);
                 close |= response.should_close();
             }
         }
-        if let Dialog::Filter { .. } | Dialog::PlanDay { .. } = self.dialog {
-            self.more_dialogs(ctx);
+        if cheatsheet {
+            close |= self.cheatsheet(ctx);
+        }
+        match self.dialog {
+            Dialog::Filter { .. } | Dialog::PlanDay { .. } => self.more_dialogs(ctx),
+            Dialog::Palette => self.palette_dialog(ctx),
+            Dialog::Shortcut { .. } => self.shortcut_dialog(ctx),
+            _ => {}
         }
         if let Some(text) = pasted {
             run = Some(Action::AddOutline(text, AddContext::default()));
@@ -2472,6 +2419,33 @@ impl App {
         if let Some(action) = run {
             self.act(action);
         }
+    }
+
+    /// The list of shortcuts; returns whether to close it.
+    fn cheatsheet(&mut self, ctx: &egui::Context) -> bool {
+        let p = self.pal;
+        let mut close = false;
+        let response = egui::Modal::new(Id::unique("cheatsheet")).show(ctx, |ui| {
+            ui.set_width(dialog_width(460.0, ctx));
+            ui.label(egui::RichText::new(t("Keyboard shortcuts")).font(theme::display(18.0)));
+            ui.add_space(4.0);
+            egui::ScrollArea::vertical()
+                .max_height((ctx.content_rect().height() - 180.0).max(120.0))
+                .auto_shrink([false, true])
+                .show(ui, |ui| self.shortcut_table(ui));
+            ui.add_space(6.0);
+            ui.horizontal(|ui| {
+                if widgets::quiet_button(ui, &p, t("Close")).clicked() {
+                    close = true;
+                }
+                if widgets::quiet_button(ui, &p, t("Change shortcuts…")).clicked() {
+                    close = true;
+                    self.open_settings_at(ctx, t("Keyboard shortcuts"));
+                }
+            });
+        });
+        a11y::dialog(&response.response, t("Keyboard shortcuts"));
+        close | response.should_close()
     }
 
     fn draw_toasts(&mut self, ctx: &egui::Context) {
@@ -2508,11 +2482,12 @@ impl App {
                         .corner_radius(CornerRadius::same(10))
                         .inner_margin(egui::Margin::symmetric(14, 8))
                         .show(ui, |ui| {
-                            ui.label(
+                            let label = ui.label(
                                 egui::RichText::new(&toast.text)
                                     .color(text)
                                     .font(theme::body(13.5)),
-                            )
+                            );
+                            a11y::live(&label);
                         })
                         .response;
                     if response.interact(egui::Sense::click()).clicked() {
@@ -2610,56 +2585,13 @@ impl App {
     }
 }
 
-pub const SHORTCUTS: [(&str, &str); 27] = [
-    ("Q", mark("Quick add from anywhere")),
-    ("N", mark("Type in the add field")),
-    ("/", mark("Search")),
-    ("G I", mark("Go to Inbox")),
-    ("G T", mark("Go to Today")),
-    ("G U", mark("Go to Upcoming")),
-    ("G K", mark("Karma & Activity")),
-    ("G H", mark("History Log")),
-    ("G L", mark("Tags")),
-    ("G W", mark("Weekly review")),
-    ("Ctrl+Shift+L", mark("Lock Dolisty (with app lock on)")),
-    ("V L", mark("List view")),
-    ("V B", mark("Board view")),
-    ("V C", mark("Calendar view")),
-    ("V M", mark("Priority matrix")),
-    ("V T", mark("Timeline")),
-    ("C P", mark("New project")),
-    ("C G", mark("New project group")),
-    ("H", mark("Show or hide completed tasks")),
-    ("M", mark("Show or hide the sidebar")),
-    ("A", mark("Show or hide the assistant")),
-    (",", mark("Settings")),
-    ("?", mark("This list")),
-    ("Ctrl+Z", mark("Undo")),
-    ("Ctrl+Y", mark("Redo")),
-    ("Del", mark("Delete the selected tasks")),
-    ("Esc", mark("Close, or clear the selection")),
-];
-
-pub fn shortcut_table(ui: &mut Ui, p: &Pal) {
-    egui::Grid::new("shortcut-table")
-        .num_columns(2)
-        .spacing(vec2(18.0, 6.0))
-        .show(ui, |ui| {
-            for (keys, what) in SHORTCUTS {
-                widgets::keycap(ui, p, keys);
-                ui.label(t(what));
-                ui.end_row();
-            }
-        });
-}
-
 /// Seven days from `from`, for the week strip.
 pub fn week_from(from: NaiveDate) -> Vec<NaiveDate> {
     (0..7).map(|i| from + Duration::days(i)).collect()
 }
 
 /// A dialog's width: as designed, or the window's width less a margin.
-fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
+pub(crate) fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
     designed.min(ctx.content_rect().width() - 56.0).max(200.0)
 }
 

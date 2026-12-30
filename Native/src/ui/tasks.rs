@@ -369,8 +369,9 @@ impl App {
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if !self.data.settings.assistant.open
                                 && widgets::quiet_button(ui, &p, t("Assistant"))
-                                    .on_hover_text(t(
-                                        "Ask a local Ollama model about your tasks (A)",
+                                    .on_hover_text(self.with_keys(
+                                        t("Ask a local Ollama model about your tasks (A)"),
+                                        "assistant",
                                     ))
                                     .clicked()
                             {
@@ -391,7 +392,10 @@ impl App {
                                 let mut show = self.show_completed();
                                 if ui
                                     .checkbox(&mut show, t("Completed"))
-                                    .on_hover_text(t("Show completed tasks (H)"))
+                                    .on_hover_text(self.with_keys(
+                                        t("Show completed tasks (H)"),
+                                        "completed",
+                                    ))
                                     .changed()
                                 {
                                     self.set_show_completed(show);
@@ -430,7 +434,7 @@ impl App {
         if !self.chrome
             && !self.data.settings.sidebar_open
             && widgets::quiet_button(ui, &p, t("Menu"))
-                .on_hover_text(t("Show the sidebar (M)"))
+                .on_hover_text(self.with_keys(t("Show the sidebar (M)"), "sidebar"))
                 .clicked()
         {
             self.toggle_sidebar();
@@ -474,17 +478,17 @@ impl App {
     fn mode_switch(&mut self, ui: &mut Ui, hints: bool, left_to_right: bool) {
         let p = self.pal;
         let mut modes = [
-            (Mode::List, t("List"), "V L"),
-            (Mode::Board, t("Board"), "V B"),
-            (Mode::Calendar, t("Calendar"), "V C"),
+            (Mode::List, t("List"), self.keys_of("list")),
+            (Mode::Board, t("Board"), self.keys_of("board")),
+            (Mode::Calendar, t("Calendar"), self.keys_of("calendar")),
         ];
         if !left_to_right {
             self.more_modes(ui);
             modes.reverse();
         }
         for (mode, label, keys) in modes {
-            if hints && !left_to_right {
-                widgets::keycap(ui, &p, keys);
+            if let Some(keys) = keys.filter(|_| hints && !left_to_right) {
+                widgets::keycap(ui, &p, &keys);
             }
             let active = self.mode == mode;
             let text = egui::RichText::new(label)
@@ -529,8 +533,8 @@ impl App {
             .stroke(Stroke::NONE);
         egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
             for (mode, label) in [
-                (Mode::Matrix, t("Priority matrix  (V M)")),
-                (Mode::Timeline, t("Timeline  (V T)")),
+                (Mode::Matrix, self.with_keys(t("Priority matrix  (V M)"), "matrix")),
+                (Mode::Timeline, self.with_keys(t("Timeline  (V T)"), "timeline")),
             ] {
                 if ui.selectable_label(self.mode == mode, label).clicked() {
                     self.act(Action::SetMode(mode));
@@ -648,7 +652,10 @@ impl App {
             }
             if ui
                 .button(t("Print or save as PDF…"))
-                .on_hover_text(t("Print this list as it is shown, or save it as a PDF (Ctrl+P)"))
+                .on_hover_text(self.with_keys(
+                    t("Print this list as it is shown, or save it as a PDF (Ctrl+P)"),
+                    "print",
+                ))
                 .clicked()
             {
                 self.act(Action::Print);
@@ -722,6 +729,7 @@ impl App {
                         edit
                     })
                     .inner;
+                super::a11y::field(&edit, t("Add task"));
                 if self.focus_quick {
                     edit.request_focus();
                     self.focus_quick = false;
@@ -1274,7 +1282,7 @@ impl App {
             } else {
                 // Hover: a fill that fades in, with a glassy sheen that
                 // follows the pointer when animations are on.
-                let animate = self.data.settings.animations;
+                let animate = self.animate();
                 let hot = response.hovered() || nesting;
                 let t = if animate {
                     ui.ctx().animate_bool_with_time(id.with("glass"), hot, 0.18)
@@ -2320,6 +2328,14 @@ impl App {
                         Rect::from_min_size(pos2(x, grid.top() + h as f32 * HOUR), vec2(col, HOUR));
                     let response =
                         ui.interact(slot, Id::unique(("week-slot", i, h)), Sense::click());
+                    response.widget_info(|| {
+                        let label = format!(
+                            "{}, {}",
+                            day.lformat(t("%A %-d %B")),
+                            recurrence::format_time(&clock(h * 60))
+                        );
+                        WidgetInfo::labeled(Role::Button, true, label)
+                    });
                     if let (Some(drag), Some(at)) =
                         (response.dnd_hover_payload::<TaskDrag>(), pointer)
                     {
