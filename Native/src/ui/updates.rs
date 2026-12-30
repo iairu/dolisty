@@ -81,9 +81,8 @@ impl App {
     /// The version to tell about, if a newer one is known.
     pub fn new_version(&self) -> Option<String> {
         let version = &self.updates.memory.version;
-        (self.data.settings.check_updates
-            && crate::update::newer(version, crate::update::CURRENT))
-        .then(|| version.clone())
+        (self.data.settings.check_updates && crate::update::newer(version, crate::update::CURRENT))
+            .then(|| version.clone())
     }
 
     /// Take in a finished check, and start one when a day went by.
@@ -268,7 +267,10 @@ impl App {
             };
             match done {
                 Ok(text) => self.toast(text.to_string()),
-                Err(e) => self.toast(tf!("The applications menu could not be changed: {error}", error = e)),
+                Err(e) => self.toast(tf!(
+                    "The applications menu could not be changed: {error}",
+                    error = e
+                )),
             }
         }
     }

@@ -80,10 +80,7 @@ fn releases(json: &[u8], current: &str) -> Result<Vec<Release>, String> {
                 return None;
             }
             let asset = |name: &str| {
-                r["assets"]
-                    .as_array()?
-                    .iter()
-                    .find(|a| a["name"] == name)?["browser_download_url"]
+                r["assets"].as_array()?.iter().find(|a| a["name"] == name)?["browser_download_url"]
                     .as_str()
                     .map(str::to_string)
             };
@@ -203,7 +200,9 @@ fn check_signature(keys: &str, message: &[u8], signature: &str) -> Option<()> {
         .strip_prefix("-----BEGIN SSH SIGNATURE-----")?
         .strip_suffix("-----END SSH SIGNATURE-----")?;
     let blob = base64_decode(body)?;
-    let mut rest = blob.strip_prefix(b"SSHSIG")?.strip_prefix(&1u32.to_be_bytes())?;
+    let mut rest = blob
+        .strip_prefix(b"SSHSIG")?
+        .strip_prefix(&1u32.to_be_bytes())?;
     let signer = field(&mut rest)?;
     let namespace = field(&mut rest)?;
     let reserved = field(&mut rest)?;
@@ -311,12 +310,17 @@ mod tests {
         assert!(!lists(LIST, "0.9.3"));
         assert!(!lists(LIST, "0.9"));
         assert!(!lists(b"", "0.9.2"));
-        assert!(!lists(b"aa  Dolisty-0.9.2-x64.msi\nbb  Dolisty-0.9.1-x64.msi\n", "0.9.2"));
+        assert!(!lists(
+            b"aa  Dolisty-0.9.2-x64.msi\nbb  Dolisty-0.9.1-x64.msi\n",
+            "0.9.2"
+        ));
     }
 
     #[test]
     fn the_key_file_is_empty_or_holds_a_usable_key() {
-        let lines = KEYS.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#'));
+        let lines = KEYS
+            .lines()
+            .filter(|l| !l.trim().is_empty() && !l.starts_with('#'));
         assert_eq!(lines.count(), public_keys(KEYS).len());
     }
 
@@ -340,7 +344,9 @@ mod tests {
                 let (status, body) = match page {
                     Some((_, body)) => (
                         "200 OK",
-                        String::from_utf8_lossy(body).replace("HOST", &base).into_bytes(),
+                        String::from_utf8_lossy(body)
+                            .replace("HOST", &base)
+                            .into_bytes(),
                     ),
                     None => ("404 Not Found", Vec::new()),
                 };
@@ -378,7 +384,10 @@ mod tests {
             ("/bad/sig", SIG.as_bytes().to_vec()),
         ]);
         let look = |page: &str, current, keys| look(&format!("{address}/{page}"), current, keys);
-        assert_eq!(look("one", "0.9.1", KEY), Ok(Found::Unsigned("0.9.3".into())));
+        assert_eq!(
+            look("one", "0.9.1", KEY),
+            Ok(Found::Unsigned("0.9.3".into()))
+        );
         assert_eq!(look("two", "0.9.1", KEY), Ok(Found::Newer("0.9.2".into())));
         // Before there is a key, the newest is offered as it is.
         assert_eq!(look("two", "0.9.1", ""), Ok(Found::Newer("0.9.3".into())));

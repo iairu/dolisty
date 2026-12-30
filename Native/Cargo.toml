@@ -22,6 +22,11 @@ name = "ui"
 path = "tests/ui.rs"
 required-features = ["gui"]
 
+[[test]]
+name = "covered"
+path = "tests/covered.rs"
+required-features = ["gui"]
+
 # `gui` is the desktop window. Without it the crate is the data model, the
 # parser, storage and network sync alone, which is what the phone apps
 # build on (see Mobile/).
@@ -115,6 +120,10 @@ objc2-user-notifications = { version = "0.3", default-features = false, features
 [dev-dependencies]
 egui_kittest = "0.38"
 tempfile = "3"
+
+# The test with a covered window (tests/covered.rs).
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+x11rb = "0.13"
 
 [profile.release]
 opt-level = 2

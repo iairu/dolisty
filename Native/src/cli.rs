@@ -56,7 +56,7 @@ pub fn wants(args: &[String]) -> bool {
 
 /// Run a command against the data file. Prints and returns the exit code.
 pub fn main(args: &[String]) -> i32 {
-    let store = Store::new(store::data_dir());
+    let store = Store::patient(store::data_dir(), store::PATIENCE);
     if store.needs_passcode() {
         eprintln!(
             "{} {}",
@@ -68,6 +68,9 @@ pub fn main(args: &[String]) -> i32 {
     let (mut data, note) = store.load();
     if let Some(note) = note {
         eprintln!("{note}");
+    }
+    if store.unreadable() {
+        return 1;
     }
     let mut tracker = Tracker::new(&data);
     let reminding = data.reminding();

@@ -120,7 +120,11 @@ fn refresh(data: &Path) {
     );
     run(
         "gtk-update-icon-cache",
-        &["-q".as_ref(), "-t".as_ref(), data.join("icons/hicolor").as_os_str()],
+        &[
+            "-q".as_ref(),
+            "-t".as_ref(),
+            data.join("icons/hicolor").as_os_str(),
+        ],
     );
 }
 

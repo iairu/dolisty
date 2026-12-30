@@ -35,6 +35,9 @@ pub struct LockState {
     pub changing: bool,
     /// Settings: what the last change did (an error when `true`).
     pub message: Option<(bool, String)>,
+    /// What was added before the data file could be read and turned out to
+    /// be locked (see `App::read_again`).
+    pub made: Option<crate::core::model::AppData>,
 }
 
 impl LockState {
@@ -51,6 +54,7 @@ impl LockState {
             repeat: String::new(),
             changing: false,
             message: None,
+            made: None,
         }
     }
 }
@@ -70,6 +74,11 @@ impl App {
         self.store.as_ref().is_some_and(|s| s.is_locked())
     }
 
+    /// Whether the lock screen is up.
+    pub fn is_locked(&self) -> bool {
+        self.lock.locked
+    }
+
     /// Ask for the passcode now.
     pub fn lock_now(&mut self) {
         if self.lock_enabled() {
@@ -80,6 +89,21 @@ impl App {
             self.lock.focus = true;
             self.detail = None;
         }
+    }
+
+    /// Lock when the window was left alone, or hidden, for long enough.
+    /// Returns whether it is locked now.
+    pub(crate) fn lock_if_away(&mut self, focused: bool) -> bool {
+        if !self.lock.locked && self.lock_enabled() {
+            let minutes = self.data.settings.lock_after_minutes;
+            let away = self.hidden || !focused;
+            let idle =
+                self.lock.last_active.elapsed() >= Duration::from_secs(u64::from(minutes) * 60);
+            if (minutes == 0 && away) || (minutes > 0 && idle) {
+                self.lock_now();
+            }
+        }
+        self.lock.locked
     }
 
     /// Locks when the window was left alone long enough, and draws the lock
@@ -107,28 +131,21 @@ impl App {
             if focused && used && !self.hidden {
                 self.lock.last_active = Instant::now();
             }
-            let minutes = self.data.settings.lock_after_minutes;
-            let away = self.hidden || !focused;
             let asked = ctx.input_mut(|i| {
                 i.consume_key(Modifiers::COMMAND | Modifiers::SHIFT, Key::L)
             });
-            let idle = self.lock.last_active.elapsed() >= Duration::from_secs(u64::from(minutes) * 60);
-            if asked || (minutes == 0 && away) || (minutes > 0 && idle) {
+            if asked {
                 self.lock_now();
-            } else {
+            } else if !self.lock_if_away(focused) {
                 ctx.request_repaint_after(Duration::from_secs(15));
             }
         }
         if !self.lock.locked {
             return false;
         }
-        if self.lock.at_start {
-            self.looks_tick(&ctx);
-        } else {
-            // Reminders, sync and saving go on behind the lock screen.
-            self.looks_tick(&ctx);
-            self.work_tick(&ctx);
-        }
+        // Reminders, sync and saving go on behind the lock screen
+        // (`App::background`).
+        self.looks_tick(&ctx);
         self.lock_screen(ui);
         true
     }
@@ -213,12 +230,11 @@ impl App {
                 return;
             }
             let (data, note) = store.load();
-            let mut app = App::new(data, Some(store));
-            app.chrome = self.chrome;
-            app.system_frame = self.system_frame;
-            app.maximized = self.maximized;
-            app.load_note = note;
-            *self = app;
+            let made = self.lock.made.take();
+            self.reopen(data, store, note);
+            if let Some(made) = made.filter(|_| !self.unread) {
+                self.take_made(made);
+            }
             return;
         }
         let right = self.store.as_ref().is_some_and(|s| s.check_passcode(&code));
