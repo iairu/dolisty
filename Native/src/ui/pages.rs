@@ -798,6 +798,8 @@ impl App {
         let p = self.pal;
         let before = self.data.settings.clone();
         let mut test_reminder = false;
+        #[cfg(not(target_arch = "wasm32"))]
+        let mut open_reports = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
         settings_search::forget_old(ui.ctx());
@@ -1098,7 +1100,7 @@ impl App {
                     });
                     #[cfg(not(target_arch = "wasm32"))]
                     if ui.button(t("Choose folder…")).clicked() {
-                        if let Some(folder) = rfd::FileDialog::new().pick_folder() {
+                        if let Some(folder) = crate::freeze::file_dialog().pick_folder() {
                             s.auto_export.folder = folder.display().to_string();
                         }
                     }
@@ -1207,6 +1209,10 @@ impl App {
                     ui.ctx()
                         .open_url(egui::OpenUrl::new_tab(crate::support::feedback_url()));
                 }
+                #[cfg(not(target_arch = "wasm32"))]
+                if ui.button(t("Problem reports…")).clicked() {
+                    open_reports = true;
+                }
             });
 
             heading(ui, t("Keyboard shortcuts"));
@@ -1238,6 +1244,10 @@ impl App {
         }
         if test_reminder {
             self.test_reminder();
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if open_reports {
+            self.open_reports(None);
         }
     }
 }

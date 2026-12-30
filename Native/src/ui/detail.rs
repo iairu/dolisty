@@ -1273,7 +1273,7 @@ impl App {
         }
         #[cfg(not(target_arch = "wasm32"))]
         if attach {
-            match (&self.store, rfd::FileDialog::new().pick_file()) {
+            match (&self.store, crate::freeze::file_dialog().pick_file()) {
                 (Some(store), Some(path)) => match store.attach(&path) {
                     Ok(stored) => self.attached(&task.id, stored),
                     Err(e) => self.toast(tf!(
