@@ -8,7 +8,9 @@ Changes:
 - `src/native/graphics.rs` (new, public as `eframe::graphics`): whether the
   graphics driver was reset (`lost`), whether it is at work right now
   (`at_work`, for crash and freeze reports), and `on_window_created`, which
-  hands over the main window before the driver is loaded for it.
+  hands over the main window before the driver is loaded for it. The main
+  window's AccessKit adapter is made just before that, as it has to exist
+  before the window is shown.
 - `src/native/glow_integration.rs`: asks for an OpenGL context that reports a
   reset (falling back to the stock list of contexts), asks for the reset after
   each frame, and ends `run_native` with `Error::GraphicsLost` instead of

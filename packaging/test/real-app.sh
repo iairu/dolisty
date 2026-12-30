@@ -71,11 +71,20 @@ start() {
   pid=$!
   # It listens for links once its window works.
   for _ in $(seq 1 120); do
-    [ -S "$DOLISTY_HOME/links.sock" ] && return 0
+    if [ -S "$DOLISTY_HOME/links.sock" ]; then started_well; return 0; fi
     kill -0 "$pid" 2>/dev/null || fail "Dolisty quit as it started"
     sleep 0.25
   done
   fail "no window after 30 seconds"
+}
+# Killed within its first 5 seconds, Dolisty takes that for a start that
+# failed, and the next one asks in a dialog whether to start safely.
+started_well() {
+  for _ in $(seq 1 80); do
+    [ -e "$DOLISTY_HOME/starting" ] || return 0
+    sleep 0.25
+  done
+  fail "the start does not count as a good one after 20 seconds"
 }
 
 # The program itself, not only the AppImage's or a shell's process around it.

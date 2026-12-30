@@ -49,6 +49,8 @@ impl Drop for AtWork {
 
 /// Call `hook` once with the next main window, after it was made (hidden)
 /// and before the graphics driver is loaded for it, which can take a while.
+/// The hook may show the window: AccessKit, which has to come before that,
+/// is already connected to it.
 /// Where the driver has to be loaded first (OpenGL on Linux and macOS), the
 /// hook is called later or not at all.
 pub fn on_window_created(hook: impl FnOnce(&winit::window::Window) + Send + 'static) {
@@ -62,6 +64,18 @@ pub(crate) fn window_created(window: &winit::window::Window) {
     if let Some(hook) = hook {
         hook(window);
     }
+}
+
+/// Connects a window to screen readers. AccessKit panics unless this happens
+/// before the window is shown for the first time, so it is done as soon as
+/// the window exists, and handed to its `egui_winit::State` later.
+#[cfg(feature = "accesskit")]
+pub(crate) fn connect_accesskit(
+    event_loop: &winit::event_loop::ActiveEventLoop,
+    window: &winit::window::Window,
+    proxy: winit::event_loop::EventLoopProxy<super::winit_integration::UserEvent>,
+) -> egui_winit::accesskit_winit::Adapter {
+    egui_winit::accesskit_winit::Adapter::with_event_loop_proxy(event_loop, window, proxy)
 }
 
 /// OpenGL's `glGetGraphicsResetStatus`, where the driver has it.
