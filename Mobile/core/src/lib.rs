@@ -387,8 +387,32 @@ struct State {
 }
 
 impl State {
+    /// The data file could not be read when it was opened (an iPhone that
+    /// is locked keeps files closed): try again, and put what was added in
+    /// the meantime into it. Returns whether it was read now.
+    fn read_again(&mut self) -> bool {
+        if !self.store.unreadable() {
+            return false;
+        }
+        let (data, note) = self.store.load();
+        if self.store.unreadable() || self.store.needs_passcode() {
+            return false;
+        }
+        self.tracker.stamp(&mut self.data);
+        let made = std::mem::replace(&mut self.data, data);
+        dolisty::core::sync::carry_over(&mut self.data, made);
+        self.tracker.reset(&self.data);
+        self.history = History::default();
+        self.note = note;
+        if let Err(e) = self.store.save(&self.data) {
+            self.note = Some(tf!("Could not save: {error}", error = e));
+        }
+        true
+    }
+
     /// After every change: stamp it, save it, and hand it to sync.
     fn commit(&mut self) {
+        self.read_again();
         self.tracker.stamp(&mut self.data);
         if let Some(sync) = &mut self.sync {
             sync.publish(&self.data);
@@ -445,6 +469,7 @@ impl State {
     /// Start or stop sync as Settings and the app's state want, and take in
     /// what arrived. Returns whether the data changed.
     fn tick(&mut self) -> bool {
+        let read = self.read_again();
         let want = self.wanted_sync();
         if want.as_ref() != self.sync.as_ref().map(|s| &s.config) {
             self.sync = None;
@@ -515,7 +540,7 @@ impl State {
         }
         // A file that came in: the screen shows it.
         let arrived = !self.files.take_arrived().is_empty();
-        changed | arrived | self.calendar_tick()
+        read | changed | arrived | self.calendar_tick()
     }
 
     fn row(&self, t: &Task, depth: u32, list_project: Option<&str>, today: NaiveDate) -> TaskRow {
@@ -926,7 +951,7 @@ impl Dolisty {
         dolisty::i18n::set("system");
         let (mut data, note) = store.load();
 
-        let fresh = !store.file().exists();
+        let fresh = !store.unreadable() && !store.file().exists();
         if fresh || data.settings.sync.device_name == "This computer" {
             data.settings.sync.device_name = device_name;
         }
@@ -984,7 +1009,8 @@ impl Dolisty {
     /// turns on finding computers by broadcast.
     #[uniffi::constructor]
     pub fn open(dir: String, device_name: String, discovery: bool) -> Arc<Dolisty> {
-        Dolisty::open_store(Store::new(PathBuf::from(dir)), device_name, discovery)
+        let store = Store::patient(PathBuf::from(dir), std::time::Duration::from_millis(500));
+        Dolisty::open_store(store, device_name, discovery)
     }
 
     /// Use the language of `locale` ("sk-SK", "pt_BR", "system") for the
