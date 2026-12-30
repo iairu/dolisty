@@ -295,9 +295,23 @@ pub fn dialog<R>(
         egui::ScrollArea::vertical()
             .id_salt("dialog")
             .max_height(room)
+            // Grows with what is in it: not held to the size it had before.
+            .min_scrolled_height(room)
             .show(ui, add)
             .inner
     })
+}
+
+/// The part of a dialog above its buttons: scrolls when the window is too
+/// low for it and `below` (the height the buttons and the title need).
+pub fn dialog_body<R>(ui: &mut Ui, below: f32, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let room = (ui.ctx().content_rect().height() - 40.0 - below).max(60.0);
+    egui::ScrollArea::vertical()
+        .id_salt("dialog-body")
+        .max_height(room)
+        .min_scrolled_height(room)
+        .show(ui, add)
+        .inner
 }
 
 pub fn primary_button(ui: &mut Ui, p: &Pal, text: &str) -> Response {

@@ -3,6 +3,7 @@
 //! sounds and notifications. Nothing here talks to a server; the page is
 //! static and the tasks never leave the browser.
 
+pub mod fonts;
 pub mod geo;
 pub mod hotkey;
 pub mod net;
@@ -471,6 +472,7 @@ pub fn start() {
                 eframe::WebOptions::default(),
                 Box::new(move |cc| {
                     crate::ui::theme::install_fonts(&cc.egui_ctx);
+                    fonts::install(&cc.egui_ctx);
                     set_context(&cc.egui_ctx);
                     let mut app = app(demo);
                     if let Some(page) = &page {
