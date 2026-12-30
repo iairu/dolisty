@@ -452,7 +452,8 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Tray** on Windows and Linux: close Dolisty into the tray and keep getting reminders. On Linux the icon shows on KDE, Xfce, Cinnamon, MATE, LXQt and GNOME with the AppIndicator extension (Ubuntu has it on); under Wayland, closing minimises the window instead of hiding it, and `dolisty --quick-add` bound to a key in the system's keyboard settings stands in for the global shortcut.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.
-* **Text size, animations and keyboard hints** on buttons can all be adjusted in Settings.
+* **Text size, animations and keyboard hints** on buttons can all be adjusted in Settings. Animations follow the system's reduce-motion setting unless you choose otherwise.
+* **Screen readers:** dialogs, messages, reminders, fields and task rows have names a screen reader can say, and the keyboard goes into a dialog and back to where it was.
 
 ### Themes
 
@@ -501,6 +502,8 @@ A repeating task comes back a set time after you tick it off. In the task, **Cou
 
 Press <kbd>?</kbd> in the app for the full list. Hints are also shown on the buttons (switchable in Settings).
 
+<kbd>Ctrl</kbd>+<kbd>K</kbd> opens the command palette, which finds every command, project, filter, tag, setting and task. After the first key of a two-key shortcut, a small box shows the keys that can follow. Every shortcut can be changed in Settings → Keyboard shortcuts, with a warning when the keys are already in use.
+
 | Keys | Action | Keys | Action |
 | --- | --- | --- | --- |
 | <kbd>Q</kbd> | Quick add | <kbd>V</kbd> <kbd>L</kbd> | List view |
@@ -515,7 +518,7 @@ Press <kbd>?</kbd> in the app for the full list. Hints are also shown on the but
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo | <kbd>,</kbd> | Settings |
 | <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Redo | <kbd>Del</kbd> | Delete selected tasks |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | Quick add from anywhere (global) | <kbd>Esc</kbd> | Close or clear selection |
-| <kbd>A</kbd> | Show or hide the assistant | | |
+| <kbd>A</kbd> | Show or hide the assistant | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Command palette |
 
 On a Mac the same single keys work, <kbd>⌘</kbd> takes the place of <kbd>Ctrl</kbd> (<kbd>⌘</kbd><kbd>Z</kbd> undo, <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd> redo), <kbd>⌫</kbd> deletes the selected tasks, and the menu bar adds <kbd>⌘</kbd><kbd>N</kbd> new task, <kbd>⌘</kbd><kbd>,</kbd> Settings, <kbd>⌘</kbd><kbd>F</kbd> search, <kbd>⌘</kbd><kbd>1</kbd>–<kbd>3</kbd> Inbox, Today and Upcoming, and <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd>–<kbd>5</kbd> list, board, calendar, matrix and timeline.
 

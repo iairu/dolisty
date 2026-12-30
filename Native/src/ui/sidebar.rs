@@ -569,7 +569,7 @@ impl App {
                             t("Karma & Activity"),
                             Glyph::Karma,
                             None,
-                            Some("G K"),
+                            self.keys_of("karma").as_deref(),
                             self.page == Page::Karma,
                             0.0,
                         )
@@ -583,7 +583,7 @@ impl App {
                         t("History Log"),
                         Glyph::History,
                         None,
-                        Some("G H"),
+                        self.keys_of("history").as_deref(),
                         self.page == Page::History,
                         0.0,
                     )
@@ -602,7 +602,7 @@ impl App {
                         t("Settings"),
                         Glyph::Settings,
                         None,
-                        Some(","),
+                        self.keys_of("settings").as_deref(),
                         self.page == Page::Settings,
                         0.0,
                     )
@@ -617,14 +617,14 @@ impl App {
             .show(ui, |ui| {
                 let on_tasks = self.page == Page::Tasks;
                 for (label, glyph, view, keys) in [
-                    (t("Inbox"), Glyph::Inbox, View::Inbox, "G I"),
-                    (t("Today"), Glyph::Today, View::Today, "G T"),
-                    (t("Upcoming"), Glyph::Upcoming, View::Upcoming, "G U"),
+                    (t("Inbox"), Glyph::Inbox, View::Inbox, self.keys_of("inbox")),
+                    (t("Today"), Glyph::Today, View::Today, self.keys_of("today")),
+                    (t("Upcoming"), Glyph::Upcoming, View::Upcoming, self.keys_of("upcoming")),
                 ] {
                     let count = self.data.count(&view, today);
                     let active = on_tasks && self.view == view;
                     let response =
-                        self.nav_row(ui, label, glyph, Some(count), Some(keys), active, 0.0);
+                        self.nav_row(ui, label, glyph, Some(count), keys.as_deref(), active, 0.0);
                     if response.clicked() {
                         self.act(Action::Go(view.clone()));
                     }
@@ -693,7 +693,7 @@ impl App {
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if widgets::quiet_button(ui, &p, t("+ Project"))
-                            .on_hover_text(t("New project (C P)"))
+                            .on_hover_text(self.with_keys(t("New project (C P)"), "new-project"))
                             .clicked()
                         {
                             self.act(Action::Ask(
@@ -702,7 +702,7 @@ impl App {
                             ));
                         }
                         if widgets::quiet_button(ui, &p, t("+ Group"))
-                            .on_hover_text(t("New project group (C G)"))
+                            .on_hover_text(self.with_keys(t("New project group (C G)"), "new-group"))
                             .clicked()
                         {
                             self.act(Action::Ask(Prompt::NewGroup, String::new()));
