@@ -80,6 +80,10 @@ pub(crate) fn plain(text: &str) -> String {
 /// How well a name fits the words typed, `None` when one of them is nowhere
 /// in it. Both are [`plain`]. `others` are more words it can be found by.
 pub(crate) fn score(words: &[&str], name: &str, others: &str) -> Option<i32> {
+    // Nothing typed: all of them, in the order they have.
+    if words.is_empty() {
+        return Some(0);
+    }
     let mut sum = 0;
     for word in words {
         let begins = |text: &str| {
@@ -101,7 +105,7 @@ pub(crate) fn score(words: &[&str], name: &str, others: &str) -> Option<i32> {
         };
     }
     // Of two that fit alike, the shorter name is closer to what was typed.
-    Some(sum * 10 / words.len().max(1) as i32 - (name.chars().count() as i32).min(90) / 3)
+    Some(sum * 10 / words.len() as i32 - (name.chars().count() as i32).min(90) / 3)
 }
 
 fn initials(name: &str) -> String {
@@ -376,6 +380,7 @@ mod tests {
         assert!(s("board", "Open the board") > s("board", "Keyboard shortcuts"));
         assert!(s("view board", "Board view").is_some());
         assert!(s("view boards", "Board view").is_none());
+        assert_eq!(score(&[], "a longer name", ""), score(&[], "name", ""));
         assert!(s("gi", "Go to Inbox").is_none() && s("gti", "Go to Inbox").is_some());
     }
 }

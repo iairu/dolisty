@@ -2297,6 +2297,7 @@ impl App {
             ui.add_space(4.0);
             egui::ScrollArea::vertical()
                 .max_height((ctx.content_rect().height() - 180.0).max(120.0))
+                .auto_shrink([false, true])
                 .show(ui, |ui| self.shortcut_table(ui));
             ui.add_space(6.0);
             ui.horizontal(|ui| {
