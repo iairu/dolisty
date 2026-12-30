@@ -23,8 +23,18 @@ path = "tests/ui.rs"
 required-features = ["gui"]
 
 [[test]]
+name = "notifications"
+path = "tests/notifications.rs"
+required-features = ["gui"]
+
+[[test]]
 name = "damaged"
 path = "tests/damaged.rs"
+required-features = ["gui"]
+
+[[test]]
+name = "cloud_dropbox"
+path = "tests/cloud_dropbox.rs"
 required-features = ["gui"]
 
 [[test]]
@@ -37,7 +47,7 @@ required-features = ["gui"]
 # build on (see Mobile/).
 [features]
 default = ["gui"]
-gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:ksni", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:secret-service", "dep:security-framework"]
+gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:ksni", "dep:x11rb", "dep:zbus", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications", "dep:secret-service", "dep:security-framework"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
 cloud = ["dep:ureq", "dep:rustls", "dep:ring", "dep:webpki-roots", "dep:pollster", "dep:roxmltree"]
@@ -102,7 +112,7 @@ eframe = { version = "0.38", default-features = false, features = ["wgpu"], opti
 # The window icon in every size, and rounded corners (src/win.rs).
 raw-window-handle = { version = "0.6", optional = true }
 tray-icon = { version = "0.28.0", default-features = false, optional = true }
-windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Media_Audio", "Win32_Security_Credentials", "Win32_System_Console", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Security_Credentials", "Win32_System_Console", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
 # Reminders as Windows notifications, scheduled ahead (src/toast.rs).
 windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
 
@@ -111,6 +121,11 @@ windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundat
 # extension (Ubuntu's default) show. Pure Rust: no GTK at build or run time.
 [target.'cfg(target_os = "linux")'.dependencies]
 ksni = { version = "0.3.9", default-features = false, features = ["tokio", "blocking"], optional = true }
+# Reminders as notifications of the desktop (src/linuxnote.rs), over the same
+# D-Bus library as the tray icon.
+zbus = { version = "5", default-features = false, features = ["tokio", "blocking-api"], optional = true }
+# What the panels leave free of the screen (src/screen.rs).
+x11rb = { version = "0.13", optional = true }
 # The key of the saved sign-ins (src/keychain.rs), in the desktop's keyring.
 secret-service = { version = "5.2", default-features = false, features = ["rt-tokio-crypto-rust"], optional = true }
 
@@ -121,8 +136,10 @@ secret-service = { version = "5.2", default-features = false, features = ["rt-to
 tray-icon = { version = "0.28.0", default-features = false, optional = true }
 objc2 = { version = "0.6", optional = true }
 block2 = { version = "0.6", optional = true }
-objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSSet", "NSDate", "NSDictionary", "NSBundle", "NSError", "NSObject", "NSThread", "NSCalendar", "NSEnumerator", "NSURL"], optional = true }
-objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication", "NSPasteboard"], optional = true }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSSet", "NSDate", "NSDictionary", "NSBundle", "NSError", "NSObject", "NSThread", "NSCalendar", "NSEnumerator", "NSGeometry", "NSURL"], optional = true }
+# The screen's free part (src/screen.rs).
+raw-window-handle = { version = "0.6", optional = true }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication", "NSPasteboard", "NSScreen", "NSView", "NSWindow"], optional = true }
 objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "bitflags", "UNNotification", "UNNotificationAction", "UNNotificationCategory", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSettings", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter"], optional = true }
 
 # The key of the saved sign-ins, in the Keychain (src/keychain.rs).
@@ -131,10 +148,6 @@ security-framework = { version = "3.7", optional = true }
 [dev-dependencies]
 egui_kittest = "0.38"
 tempfile = "3"
-
-# The test with a covered window (tests/covered.rs).
-[target.'cfg(target_os = "linux")'.dev-dependencies]
-x11rb = "0.13"
 
 [profile.release]
 opt-level = 2

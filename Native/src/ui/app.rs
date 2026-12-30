@@ -401,6 +401,11 @@ pub struct App {
     pub hidden: bool,
     /// A frame was asked for to open a reminder over an unseen window.
     pub(crate) reminder_asked: bool,
+    /// The free part of the screen Dolisty is on, read before a reminder
+    /// opens.
+    pub(crate) work_area: Option<crate::screen::WorkArea>,
+    /// Where the open reminder window belongs.
+    pub(crate) reminder_spot: Option<super::reminder::Spot>,
     dirty: bool,
     /// Why the last save did not work. It is tried again by itself, and
     /// the window says so until it works.
@@ -534,6 +539,8 @@ impl App {
             quick_return: None,
             hidden: false,
             reminder_asked: false,
+            work_area: None,
+            reminder_spot: None,
             dirty: false,
             save_trouble: None,
             unread,
@@ -1779,6 +1786,14 @@ impl App {
             egui::ViewportCommand::Minimized(false),
             egui::ViewportCommand::Focus,
         ]);
+        // Wayland lets no program raise its own window: ask the desktop to
+        // bring it forward (KDE does; GNOME says Dolisty is ready).
+        if crate::hotkey::wayland() {
+            self.window_cmd
+                .push(egui::ViewportCommand::RequestUserAttention(
+                    egui::UserAttentionType::Informational,
+                ));
+        }
     }
 
     /// The theme, text size and language as Settings want them.
@@ -1853,6 +1868,8 @@ impl App {
             self.last_due_check = Some(Instant::now());
             self.check_due(first);
         }
+        #[cfg(target_os = "linux")]
+        self.system.ctx.get_or_insert_with(|| ctx.clone());
         self.system_tick();
         self.open_requests();
         let auto = self.data.settings.auto_export.clone();

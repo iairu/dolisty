@@ -343,6 +343,7 @@ pub(super) async fn run(
             backend: config.backend,
             access: None,
             file: String::new(),
+            watch: None,
         },
         shared,
         files,

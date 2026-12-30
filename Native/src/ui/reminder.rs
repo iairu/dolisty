@@ -8,16 +8,28 @@ use super::app::{Action, App};
 use super::theme;
 use super::widgets;
 use crate::i18n::{t, tf};
+use crate::screen::WorkArea;
 use crate::sound::{self, Sound};
 use chrono::{Duration, NaiveDateTime};
 use eframe::egui::{
     self, pos2, vec2, CornerRadius, Id, Sense, Stroke, Ui, ViewportBuilder, ViewportClass,
-    ViewportId,
+    ViewportCommand, ViewportId,
 };
 
 /// Seconds a reminder stays up in the `timeout` mode.
 pub const TIMEOUT: f64 = 8.0;
 const SIZE: egui::Vec2 = vec2(380.0, 172.0);
+/// Between the window and the edges of the screen's free part.
+const MARGIN: f32 = 16.0;
+
+/// The corner a reminder window opens in, kept while it is open.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Spot {
+    /// As asked for when the window is made, in the main window's points.
+    at: egui::Pos2,
+    /// How often it was moved since.
+    moves: u8,
+}
 
 /// One reminder: what the task looked like when it came due.
 #[derive(Clone, Debug, PartialEq)]
@@ -41,6 +53,28 @@ enum Outcome {
     Open,
 }
 
+impl Spot {
+    /// Screens can have different scales, and which one counts is only
+    /// known once the window is there: put it right then. A few times at
+    /// most, in case the window manager has other plans.
+    fn settle(&mut self, ctx: &egui::Context, area: WorkArea) {
+        let (native, outer) = ctx.input(|i| {
+            let v = i.viewport();
+            (v.native_pixels_per_point, v.outer_rect)
+        });
+        let (Some(native), Some(outer)) = (native, outer) else {
+            return;
+        };
+        let units = WorkArea::units(native, ctx.zoom_factor());
+        let want = area.corner(outer.size() * units, MARGIN * units);
+        let away = (want - outer.min * units).abs();
+        if self.moves < 3 && away.max_elem() > 2.0 {
+            self.moves += 1;
+            ctx.send_viewport_cmd(ViewportCommand::OuterPosition(want / units));
+        }
+    }
+}
+
 impl App {
     /// Queue a reminder for a task, with a tone if Settings ask for one.
     pub(crate) fn remind(&mut self, reminder: Reminder) {
@@ -51,7 +85,7 @@ impl App {
         {
             return;
         }
-        // Windows notifications, when Settings ask for them.
+        // The system's notifications, when Settings ask for them.
         if self.remind_by_system(&reminder) {
             return;
         }
@@ -85,15 +119,26 @@ impl App {
 
     /// A sample reminder, from the button in Settings.
     pub fn test_reminder(&mut self) {
-        let time = self.now().format("%H:%M").to_string();
-        self.remind(Reminder {
+        let reminder = self.sample_reminder();
+        self.remind(reminder);
+    }
+
+    pub(crate) fn sample_reminder(&self) -> Reminder {
+        Reminder {
             task_id: String::new(),
             title: t("This is how reminders look").into(),
             project: t("Dolisty").into(),
-            time,
+            time: self.now().format("%H:%M").to_string(),
             priority: 1,
             shown_at: None,
-        });
+        }
+    }
+
+    /// Remind of a task again in some minutes.
+    pub(crate) fn snooze(&mut self, id: String, minutes: i64) {
+        let until = self.now() + Duration::minutes(minutes);
+        self.snoozed.push((id, until));
+        self.toast(tf!("Snoozed until {time}.", time = until.format("%H:%M")));
     }
 
     /// Snoozed reminders whose time has come go back in the queue.
@@ -112,6 +157,30 @@ impl App {
         }
     }
 
+    /// Whether the next frame opens a reminder window, which needs to know
+    /// where the screen has room.
+    pub(crate) fn reminder_opens(&self) -> bool {
+        !self.reminders.is_empty() && self.reminder_spot.is_none()
+    }
+
+    /// The first guess at the corner, in the main window's points.
+    fn reminder_corner(&self, ctx: &egui::Context) -> egui::Pos2 {
+        let (native, monitor) = ctx.input(|i| {
+            let v = i.viewport();
+            (v.native_pixels_per_point.unwrap_or(1.0), v.monitor_size)
+        });
+        match self.work_area {
+            Some(area) => {
+                let units = WorkArea::units(native, ctx.zoom_factor());
+                (area.corner(SIZE * units, MARGIN * units).to_vec2() / units).to_pos2()
+            }
+            None => {
+                let monitor = monitor.unwrap_or(vec2(1280.0, 800.0));
+                pos2(monitor.x - SIZE.x - MARGIN, monitor.y - SIZE.y - 64.0)
+            }
+        }
+    }
+
     /// Show the first queued reminder in its own window (or, where the
     /// platform has no extra windows, over the app).
     pub(crate) fn reminder_window(&mut self, ctx: &egui::Context) {
@@ -121,18 +190,21 @@ impl App {
             r.task_id.is_empty() || data.task(&r.task_id).is_some_and(|t| data.reminds(t))
         });
         let Some(mut reminder) = self.reminders.front().cloned() else {
+            self.reminder_spot = None;
             return;
         };
         let now = ctx.input(|i| i.time);
         let new = reminder.shown_at.is_none();
         let shown_at = *reminder.shown_at.get_or_insert(now);
-        let monitor = ctx
-            .input(|i| i.viewport().monitor_size)
-            .unwrap_or(vec2(1280.0, 800.0));
+        let mut spot = self.reminder_spot.unwrap_or_else(|| Spot {
+            at: self.reminder_corner(ctx),
+            moves: 0,
+        });
+        let area = self.work_area;
         let builder = ViewportBuilder::default()
             .with_title(tf!("Dolisty reminder: {title}", title = reminder.title))
             .with_inner_size(SIZE)
-            .with_position(pos2(monitor.x - SIZE.x - 16.0, monitor.y - SIZE.y - 64.0))
+            .with_position(spot.at)
             .with_decorations(false)
             .with_resizable(false)
             .with_always_on_top()
@@ -159,6 +231,9 @@ impl App {
             ViewportId::from_hash_of("dolisty-reminder"),
             builder,
             |ctx, class| {
+                if let Some(area) = area.filter(|_| class != ViewportClass::EmbeddedWindow) {
+                    spot.settle(ctx, area);
+                }
                 if ctx.input(|i| i.viewport().close_requested()) {
                     outcome = Some(Outcome::Close);
                 }
@@ -193,6 +268,7 @@ impl App {
                 }
             },
         );
+        self.reminder_spot = Some(spot);
         ctx.set_embed_viewports(embedded);
         if hovered {
             // Reading it: start the countdown again.
@@ -221,11 +297,7 @@ impl App {
                     self.act(Action::Toggle(id, None));
                 }
             }
-            Outcome::Snooze(minutes) => {
-                let until = self.now() + Duration::minutes(minutes);
-                self.snoozed.push((id, until));
-                self.toast(tf!("Snoozed until {time}.", time = until.format("%H:%M")));
-            }
+            Outcome::Snooze(minutes) => self.snooze(id, minutes),
             Outcome::Open => {
                 self.show_window();
                 self.open_detail(&id);
