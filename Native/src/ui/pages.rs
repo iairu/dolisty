@@ -4,6 +4,7 @@ use super::app::{shortcut_table, Action, App, Export, Prompt};
 use super::theme::{self, THEMES};
 use super::widgets;
 use crate::core::karma;
+use crate::core::model::Settings;
 use crate::core::ops::{GroupBy, SortBy, View};
 use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
@@ -61,6 +62,63 @@ pub(crate) fn heading(ui: &mut Ui, text: &str) {
         shown.scroll_to_me(Some(egui::Align::TOP));
         ui.data_mut(|d| d.remove::<String>(id));
     }
+}
+
+/// The list of interface languages.
+pub(crate) fn language_choice(ui: &mut Ui, s: &mut Settings) {
+    let lang_name = |code: &str| {
+        crate::i18n::by_code(code)
+            .map(|l| {
+                if l.code == "en" {
+                    l.name.to_string()
+                } else {
+                    format!("{} · {}", l.name, l.english)
+                }
+            })
+            .unwrap_or_default()
+    };
+    let current = if s.language == "system" || s.language.is_empty() {
+        tf!(
+            "Match the system ({language})",
+            language = crate::i18n::by_code(&crate::i18n::resolve("system"))
+                .map(|l| l.name)
+                .unwrap_or("English")
+        )
+    } else {
+        lang_name(&s.language)
+    };
+    egui::ComboBox::from_id_salt("language")
+        .selected_text(current)
+        .width(200.0)
+        .height(420.0)
+        .show_ui(ui, |ui| {
+            ui.selectable_value(
+                &mut s.language,
+                "system".to_string(),
+                t("Match the system"),
+            );
+            for l in crate::i18n::LANGS {
+                ui.selectable_value(
+                    &mut s.language,
+                    l.code.to_string(),
+                    lang_name(l.code),
+                );
+            }
+        })
+        .response
+        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
+}
+
+pub(crate) fn text_size_choice(ui: &mut Ui, s: &mut Settings) {
+    ui.horizontal(|ui| {
+        for (id, label) in [
+            ("small", t("Small")),
+            ("medium", t("Medium")),
+            ("large", t("Large")),
+        ] {
+            ui.selectable_value(&mut s.font_size, id.to_string(), label);
+        }
+    });
 }
 
 /// Where Settings should scroll to next: the text of a section heading.
@@ -713,47 +771,7 @@ impl App {
                 .spacing(vec2(24.0, 10.0))
                 .show(ui, |ui| {
                     ui.label(t("Language"));
-                    let lang_name = |code: &str| {
-                        crate::i18n::by_code(code)
-                            .map(|l| {
-                                if l.code == "en" {
-                                    l.name.to_string()
-                                } else {
-                                    format!("{} · {}", l.name, l.english)
-                                }
-                            })
-                            .unwrap_or_default()
-                    };
-                    let current = if s.language == "system" || s.language.is_empty() {
-                        tf!(
-                            "Match the system ({language})",
-                            language = crate::i18n::by_code(&crate::i18n::resolve("system"))
-                                .map(|l| l.name)
-                                .unwrap_or("English")
-                        )
-                    } else {
-                        lang_name(&s.language)
-                    };
-                    egui::ComboBox::from_id_salt("language")
-                        .selected_text(current)
-                        .width(200.0)
-                        .height(420.0)
-                        .show_ui(ui, |ui| {
-                            ui.selectable_value(
-                                &mut s.language,
-                                "system".to_string(),
-                                t("Match the system"),
-                            );
-                            for l in crate::i18n::LANGS {
-                                ui.selectable_value(
-                                    &mut s.language,
-                                    l.code.to_string(),
-                                    lang_name(l.code),
-                                );
-                            }
-                        })
-                        .response
-                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
+                    language_choice(ui, s);
                     ui.end_row();
                     ui.label(t("Theme"));
                     let current = if s.theme == "system" {
@@ -821,15 +839,7 @@ impl App {
                         ui.end_row();
                     }
                     ui.label(t("Text size"));
-                    ui.horizontal(|ui| {
-                        for (id, label) in [
-                            ("small", t("Small")),
-                            ("medium", t("Medium")),
-                            ("large", t("Large")),
-                        ] {
-                            ui.selectable_value(&mut s.font_size, id.to_string(), label);
-                        }
-                    });
+                    text_size_choice(ui, s);
                     ui.end_row();
                     ui.label(t("Layout"));
                     ui.vertical(|ui| {
@@ -853,6 +863,9 @@ impl App {
                     ui.checkbox(&mut s.animations, t("Animations"));
                     ui.end_row();
                 });
+
+            self.settings_background(ui);
+            let s = &mut self.data.settings;
 
             heading(ui, t("Game mode"));
             ui.checkbox(
@@ -996,6 +1009,9 @@ impl App {
                     ui.end_row();
                 });
 
+            self.settings_profiles(ui);
+            let s = &mut self.data.settings;
+
             if !crate::WEB {
                 heading(ui, t("Auto export"));
                 ui.checkbox(
@@ -1119,6 +1135,9 @@ impl App {
                 if ui.button(t("Get help on GitHub")).clicked() {
                     ui.ctx()
                         .open_url(egui::OpenUrl::new_tab(crate::support::GET_HELP));
+                }
+                if ui.button(t("First-start choices…")).clicked() {
+                    self.start_setup();
                 }
                 if ui.button(t("Submit feedback…")).clicked() {
                     ui.ctx()

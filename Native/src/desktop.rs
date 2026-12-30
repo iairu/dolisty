@@ -202,6 +202,9 @@ fn load(demo: bool, start: Start) -> App {
     } else {
         // An antivirus or a sync program can hold the file for a moment.
         let store = Store::patient(store::data_dir(), std::time::Duration::from_secs(1));
+        // A first start asks for the main choices; not under the packaging
+        // checks, which look at an empty window.
+        let first = store.is_new() && std::env::var_os(SHOT_ENV).is_none();
         let (data, note) = store.load();
         let mut app = App::new(data, Some(store));
         app.load_note = note;
@@ -210,6 +213,9 @@ fn load(demo: bool, start: Start) -> App {
         // system does not have the key.
         if std::env::var_os("DOLISTY_HOME").is_none_or(|v| v.is_empty()) {
             app.vault.source = Some(Arc::new(dolisty::keychain::key));
+        }
+        if first {
+            app.start_setup();
         }
         app
     };

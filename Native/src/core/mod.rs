@@ -1,4 +1,5 @@
 pub mod assistant;
+pub mod background;
 pub mod caldav;
 pub mod capture;
 pub mod datewords;
@@ -30,6 +31,7 @@ pub mod theme;
 pub mod timer;
 pub mod trash;
 pub mod print;
+pub mod profiles;
 pub mod voice;
 pub mod webhook;
 pub mod weblinks;
