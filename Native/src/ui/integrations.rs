@@ -106,7 +106,7 @@ impl App {
         if self.ics_written.as_deref() == Some(text.as_str()) {
             return;
         }
-        match std::fs::write(&path, &text) {
+        match crate::core::safe_write::write_export(path.as_ref(), text.as_bytes()) {
             Ok(()) => self.ics_written = Some(text),
             Err(e) => {
                 self.ics_written = Some(text);
