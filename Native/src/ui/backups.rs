@@ -222,7 +222,7 @@ impl App {
                 &auto.folder
             });
             if ui.button(t("Choose folder…")).clicked() {
-                if let Some(folder) = rfd::FileDialog::new().pick_folder() {
+                if let Some(folder) = crate::freeze::file_dialog().pick_folder() {
                     auto.folder = folder.display().to_string();
                 }
             }
@@ -440,7 +440,7 @@ impl App {
                 });
             ui.horizontal_wrapped(|ui| {
                 if ui.add_enabled(!busy, egui::Button::new(t("Choose a file…"))).clicked() {
-                    let file = rfd::FileDialog::new()
+                    let file = crate::freeze::file_dialog()
                         .add_filter(t("Dolisty backup"), &["zip", "age"])
                         .pick_file();
                     pick = file.map(|f| (f, None));

@@ -124,6 +124,7 @@ async fn run(
         backend,
         access: None,
         file: FEED_FILE.into(),
+        watch: None,
     };
     let mut sent_rev = 0u64;
     let mut last_upload: Option<web_time::Instant> = None;
@@ -239,6 +240,7 @@ pub async fn remove(backend: Backend) {
         backend,
         access: None,
         file: FEED_FILE.into(),
+        watch: None,
     };
     match store.backend.clone() {
         Backend::Dropbox { .. } => {

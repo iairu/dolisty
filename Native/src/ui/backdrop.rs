@@ -263,7 +263,7 @@ impl App {
 
     #[cfg(not(target_arch = "wasm32"))]
     fn choose_background(&mut self, ctx: &egui::Context) {
-        let Some(path) = rfd::FileDialog::new()
+        let Some(path) = crate::freeze::file_dialog()
             .add_filter(t("Pictures"), &["png", "jpg", "jpeg", "webp", "gif", "bmp"])
             .pick_file()
         else {
