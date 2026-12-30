@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/fr/docs/integrations/google-calendar#page","url":"https://dolisty.app/fr/docs/integrations/google-calendar","name":"Synchronisation avec Google Agenda et CalDAV","headline":"Synchronisation avec Google Agenda et CalDAV","description":"Synchronisation bidirectionnelle de toute vue calendrier de Dolisty avec Google Agenda, iCloud, Fastmail ou Nextcloud, sans API payante.","inLanguage":"fr","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/fr/docs/integrations/google-calendar#page","url":"https://dolisty.app/fr/docs/integrations/google-calendar","name":"Synchronisation avec Google Agenda et CalDAV","headline":"Synchronisation avec Google Agenda et CalDAV","description":"Synchronisation bidirectionnelle de toute vue calendrier de Dolisty avec Google Agenda, iCloud, Fastmail ou Nextcloud, sans API payante.","inLanguage":"fr","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/fr/docs"},{"@type":"ListItem","position":3,"name":"Intégrations","item":"https://dolisty.app/fr/docs/integrations"},{"@type":"ListItem","position":4,"name":"Synchronisation Google Agenda","item":"https://dolisty.app/fr/docs/integrations/google-calendar"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La synchronisation avec Google Agenda est-elle payante ?","acceptedAnswer":{"@type":"Answer","text":"Non. Dolisty utilise l’accès CalDAV dont dispose chaque compte Google, avec un mot de passe d’application, et non l’API Calendar payante de Google, et il n’y a aucun serveur Dolisty entre les deux."}},{"@type":"Question","name":"Pourquoi Dolisty a-t-il besoin d’un mot de passe d’application et pas de mon mot de passe Google ?","acceptedAnswer":{"@type":"Answer","text":"Google ne permet pas aux apps d’accéder aux agendas avec votre mot de passe habituel. Un mot de passe d’application ne sert qu’à cela, peut être révoqué à tout moment sur myaccount.google.com/apppasswords, et est conservé sur votre ordinateur (et dans votre fichier de synchronisation cloud chiffré, si vous en utilisez un)."}},{"@type":"Question","name":"Puis-je synchroniser sur mon téléphone ?","acceptedAnswer":{"@type":"Answer","text":"La synchronisation du calendrier fonctionne dans l’app pour ordinateur. Les événements synchronisés s’affichent dans Google Agenda sur votre téléphone comme n’importe quels autres événements, et vos tâches arrivent dans l’app mobile Dolisty grâce à la synchronisation propre à Dolisty."}}]}</script>
 </head>
@@ -143,7 +143,7 @@
 </div>
 </div>
 
-<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Partir d’une vue calendrier</h2>
+<h2 id="partir-d-une-vue-calendrier"><a class="anchor" href="#partir-d-une-vue-calendrier" aria-hidden="true" tabindex="-1">#</a>Partir d’une vue calendrier</h2>
 <ol class="steps">
 <li>Ouvrez la liste que vous voulez voir dans votre agenda, comme <span class="path">À venir</span>, un projet, une étiquette ou un filtre enregistré, et passez-la en <a href="/fr/docs/views/calendar">vue calendrier</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
 <li>Cliquez sur <span class="path">Synchroniser…</span> à l’extrémité droite de la barre du calendrier et choisissez <span class="path">Synchroniser avec Google Agenda…</span> ou <span class="path">Synchroniser avec iCloud, Fastmail, Nextcloud ou CalDAV…</span>.</li>
@@ -151,7 +151,7 @@
 </ol>
 <p>Une fois la vue synchronisée, son bouton affiche <span class="path">Synchronisé · N</span>. Vous pouvez aussi commencer dans <span class="path">Paramètres → Synchronisation du calendrier</span> et y choisir la vue : Toutes les tâches, À venir, Aujourd’hui, Boîte de réception, Un jour, n’importe quel projet, filtre enregistré ou étiquette.</p>
 
-<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Connecter Google Agenda</h2>
+<h2 id="connecter-google-agenda"><a class="anchor" href="#connecter-google-agenda" aria-hidden="true" tabindex="-1">#</a>Connecter Google Agenda</h2>
 <p>Google donne accès aux apps de calendrier avec un <em>mot de passe d’application</em>, un mot de passe distinct réservé à Dolisty que vous pouvez révoquer à tout moment. C’est gratuit et ne demande aucun projet Google Cloud.</p>
 <ol class="steps">
 <li>Activez la validation en deux étapes sur votre compte Google, si ce n’est pas déjà fait. Cliquez ensuite sur <span class="path">Créer un mot de passe d’application</span> dans Dolisty, qui ouvre <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, et créez-en un nommé Dolisty.</li>
@@ -163,10 +163,10 @@
 <p>Pour synchroniser plusieurs projets à la fois, chacun avec son propre agenda Google, utilisez plutôt <span class="path">Les projets et leurs agendas Google</span> : cochez les projets, choisissez un agenda pour chacun et cliquez sur <span class="path">Synchroniser les projets cochés</span>. <span class="path">Nouveau projet pour :</span> crée un projet Dolisty pour un agenda Google qui n’en a pas encore.</p>
 <div class="callout warn"><p><b>Bon à savoir.</b> Les agendas Google ne contiennent que des événements, pas de tâches. Les nouveaux agendas Google doivent d’abord être créés dans Google Agenda. Les comptes professionnels et scolaires bloquent souvent les mots de passe d’application ; demandez à votre administrateur, ou utilisez un <a href="/fr/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">fichier .ics en direct</a>. Si Google refuse un jour la connexion, Dolisty vous le signale et propose plutôt le fichier en direct.</p></div>
 
-<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud et autres serveurs CalDAV</h2>
+<h2 id="icloud-fastmail-nextcloud-et-autres-serveurs-caldav"><a class="anchor" href="#icloud-fastmail-nextcloud-et-autres-serveurs-caldav" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud et autres serveurs CalDAV</h2>
 <p>Choisissez le service sous <span class="path">Synchroniser avec</span>, connectez-vous avec le nom de votre compte et un mot de passe d’application (iCloud et Fastmail en créent un dans les réglages du compte ; Nextcloud sous <span class="path">Paramètres → Sécurité</span>), cliquez sur <span class="path">Chercher les calendriers</span>, choisissez-en un et cliquez sur <span class="path">Démarrer la synchronisation du calendrier</span>. <span class="path">Autre CalDAV</span> demande aussi l’adresse du serveur.</p>
 
-<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Ce qui est synchronisé</h2>
+<h2 id="ce-qui-est-synchronise"><a class="anchor" href="#ce-qui-est-synchronise" aria-hidden="true" tabindex="-1">#</a>Ce qui est synchronisé</h2>
 <ul>
 <li>Les tâches de la vue que vous avez synchronisée, et rien d’autre.</li>
 <li>Le titre, les notes, la date et l’heure, la durée, la priorité, les étiquettes (sous forme de catégories) et les répétitions.</li>
@@ -175,7 +175,7 @@
 </ul>
 <p>Dolisty cherche les changements toutes les 60 secondes et envoie vos modifications environ 3 secondes après que vous les avez faites. Chaque synchronisation a <span class="path">Synchroniser maintenant</span> et <span class="path">Arrêter</span>. Arrêter laisse l’agenda tel quel.</p>
 
-<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Événements en tâches</h2>
+<h2 id="evenements-en-taches"><a class="anchor" href="#evenements-en-taches" aria-hidden="true" tabindex="-1">#</a>Événements en tâches</h2>
 <p><span class="path">Paramètres → Synchronisation du calendrier → Événements de l’agenda</span> décide du sort des événements créés dans l’autre app :</p>
 <ul>
 <li><b>Les afficher à côté des tâches</b> (par défaut) : ils s’affichent en gris dans les vues calendrier de Dolisty, comme les <a href="/fr/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">calendriers que vous suivez</a>.</li>
@@ -192,7 +192,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>Mis à jour le 2026-12-11</span>
+        <span>Mis à jour le 2026-12-12</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/fr/integrations/google-calendar.html">Modifier cette page sur GitHub</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Une erreur ou un oubli ? Dites-le-nous</a>
       </div>
@@ -204,7 +204,7 @@
   </main>
   <aside class="toc" aria-label="Sur cette page">
     <p class="toc__title">Sur cette page</p>
-    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Partir d’une vue calendrier</a></li><li class="l2"><a href="#connect-google-calendar">Connecter Google Agenda</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud et autres serveurs CalDAV</a></li><li class="l2"><a href="#what-syncs">Ce qui est synchronisé</a></li><li class="l2"><a href="#events-as-tasks">Événements en tâches</a></li><li class="l2"><a href="#questions">Questions</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#partir-d-une-vue-calendrier">Partir d’une vue calendrier</a></li><li class="l2"><a href="#connecter-google-agenda">Connecter Google Agenda</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-et-autres-serveurs-caldav">iCloud, Fastmail, Nextcloud et autres serveurs CalDAV</a></li><li class="l2"><a href="#ce-qui-est-synchronise">Ce qui est synchronisé</a></li><li class="l2"><a href="#evenements-en-taches">Événements en tâches</a></li><li class="l2"><a href="#questions">Questions</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="Aucun résultat pour « {q} ». Essayez un autre mot, ou &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;posez la question sur GitHub&lt;/a&gt;.">

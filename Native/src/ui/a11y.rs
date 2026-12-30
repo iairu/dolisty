@@ -163,6 +163,10 @@ impl App {
     }
 
     fn over(&self) -> bool {
+        #[cfg(not(target_arch = "wasm32"))]
+        if self.font_list.is_some() {
+            return true;
+        }
         !matches!(self.dialog, Dialog::None)
             || self.detail.is_some()
             || self.preview_open.is_some()

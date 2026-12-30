@@ -266,7 +266,7 @@ impl App {
         let plan_project = plan_task.as_ref().map(project_of);
         match &mut self.dialog {
             Dialog::Filter { id, name, query } => {
-                let response = egui::Modal::new(Id::unique("filter-editor")).show(ctx, |ui| {
+                let response = super::widgets::dialog(ctx, Id::unique("filter-editor"), |ui| {
                     ui.set_width(width);
                     ui.label(
                         egui::RichText::new(if id.is_some() { t("Edit filter") } else { t("New filter") })
@@ -340,7 +340,7 @@ impl App {
             }
             Dialog::PlanDay { ids, at, planned } => {
                 let total = ids.len();
-                let response = egui::Modal::new(Id::unique("plan-day")).show(ctx, |ui| {
+                let response = super::widgets::dialog(ctx, Id::unique("plan-day"), |ui| {
                     ui.set_width(width);
                     ui.horizontal(|ui| {
                         ui.label(egui::RichText::new(t("Plan my day")).font(theme::display(18.0)));

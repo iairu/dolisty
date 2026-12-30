@@ -228,6 +228,9 @@ pub enum Dialog {
     QuickAdd,
     Cheatsheet,
     Palette,
+    /// Bringing a backup back.
+    #[cfg(not(target_arch = "wasm32"))]
+    Restore,
     /// New keys for a command: the ones pressed so far.
     Shortcut {
         command: &'static str,
@@ -302,8 +305,8 @@ pub struct Detail {
     pub link_from: Option<String>,
 }
 
-struct Toast {
-    text: String,
+pub(crate) struct Toast {
+    pub(crate) text: String,
     until: f64,
     karma: bool,
 }
@@ -370,7 +373,7 @@ pub struct App {
     pub(crate) focus_search: bool,
     pub focus_quick: bool,
     pub(crate) focus_dialog: bool,
-    toasts: Vec<Toast>,
+    pub(crate) toasts: Vec<Toast>,
     sparkles: Vec<Sparkle>,
     /// Keys pressed that wait for the rest of their shortcut.
     pub(crate) pending: super::commands::Pending,
@@ -448,11 +451,19 @@ pub struct App {
     pub(crate) unread: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
+    #[cfg(not(target_arch = "wasm32"))]
     last_auto_export: Instant,
-    applied_theme: Option<(Pal, String)>,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) backups: super::backups::Backups,
+    applied_theme: Option<(Pal, u32, theme::Smooth)>,
     /// The language in use, and whether the fonts for every language are
     /// loaded (for the language list in Settings).
-    applied_lang: Option<(String, bool)>,
+    applied_lang: Option<(String, theme::Letters)>,
+    /// Ctrl with the mouse wheel: what is left of a zoom step.
+    pub(crate) zoom_rest: f32,
+    /// The list of installed fonts, while it is open.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) font_list: Option<super::fontlist::FontList>,
     /// The header width the full set of header controls needed when they
     /// last did not fit (longer labels in some languages); below it the
     /// header folds the view options into one menu.
@@ -587,9 +598,15 @@ impl App {
             unread,
             changed_at: Instant::now(),
             last_due_check: None,
+            #[cfg(not(target_arch = "wasm32"))]
             last_auto_export: Instant::now(),
+            #[cfg(not(target_arch = "wasm32"))]
+            backups: Default::default(),
             applied_theme: None,
             applied_lang: None,
+            zoom_rest: 0.0,
+            #[cfg(not(target_arch = "wasm32"))]
+            font_list: None,
             wide_header_needs: 0.0,
             header_row_needs: 0.0,
             assistant: Default::default(),
@@ -1744,13 +1761,19 @@ impl App {
         let Some(paths) = crate::freeze::file_dialog()
             .add_filter(
                 t("Dolisty backup, Todoist, TickTick, CSV, .ics or a text list"),
-                &["json", "csv", "ics", "txt", "md"],
+                &["json", "csv", "ics", "txt", "md", "zip", "age"],
             )
             .pick_files()
         else {
             return;
         };
         for path in paths {
+            // A backup of auto export has everything: it replaces, and asks.
+            let kind = path.extension().unwrap_or_default().to_ascii_lowercase();
+            if kind == "zip" || kind == "age" {
+                self.open_restore(Some(path));
+                continue;
+            }
             let text = match std::fs::read(&path) {
                 Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
                 Err(e) => {
@@ -1818,13 +1841,27 @@ impl App {
         }
     }
 
-    /// The interface language, and the computer's fonts for its script.
+    /// The interface font picked in Settings and how smooth its letters are.
+    fn letters(&self) -> theme::Letters {
+        theme::Letters {
+            smooth: theme::Smooth::from_setting(&self.data.settings.smooth_font),
+            #[cfg(not(target_arch = "wasm32"))]
+            faces: match self.data.settings.interface_font.as_str() {
+                "" => None,
+                name => match crate::fonts::faces(name) {
+                    crate::fonts::Answer::Ready(faces) => Some(faces),
+                    // Dolisty's own until it is read, or when it is gone.
+                    _ => None,
+                },
+            },
+        }
+    }
+
+    /// The interface language, and the fonts for it.
     fn lang_tick(&mut self, ctx: &egui::Context) {
         let code = crate::i18n::resolve(&self.data.settings.language);
         crate::i18n::set(&code);
-        let all =
-            self.page == Page::Settings || self.applied_lang.as_ref().is_some_and(|(_, all)| *all);
-        let want = (code, all);
+        let want = (code, self.letters());
         if self.applied_lang.as_ref() == Some(&want) {
             return;
         }
@@ -1836,12 +1873,15 @@ impl App {
         if script.is_rtl() {
             super::mirror::install(ctx);
         }
-        let had_extra = self.applied_lang.as_ref().is_some_and(|(c, all)| {
-            *all || crate::i18n::by_code(c)
-                .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
+        let had_extra = self.applied_lang.as_ref().is_some_and(|(c, letters)| {
+            *letters != want.1
+                || crate::i18n::by_code(c)
+                    .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
         });
-        if script != crate::i18n::Script::Bundled || all || had_extra || was_rtl {
-            theme::install_fonts_with(ctx, &theme::scripts_for(script, all));
+        let extra = script != crate::i18n::Script::Bundled;
+        if extra || had_extra || was_rtl || want.1 != theme::Letters::default() {
+            let scripts = if extra { vec![script] } else { Vec::new() };
+            theme::install_fonts_with(ctx, &scripts, &want.1);
         }
         self.applied_lang = Some(want);
     }
@@ -1908,6 +1948,7 @@ impl App {
 
     /// The theme, text size and language as Settings want them.
     pub(crate) fn looks_tick(&mut self, ctx: &egui::Context) {
+        self.zoom_input(ctx);
         let system_dark = ctx
             .system_theme()
             .map(|t| t == egui::Theme::Dark)
@@ -1919,14 +1960,16 @@ impl App {
             &s.last_light_theme,
             &s.last_dark_theme,
         );
-        let size = self.data.settings.font_size.clone();
         self.backdrop_tick(ctx);
-        let restyled = self.applied_theme.as_ref() != Some(&(pal, size.clone()));
+        let s = &self.data.settings;
+        let zoom = super::zoom::percent(s);
+        let smooth = theme::Smooth::from_setting(&s.smooth_font);
+        let restyled = self.applied_theme != Some((pal, zoom, smooth));
         if restyled {
             self.pal = pal;
-            theme::apply(ctx, &pal);
-            ctx.set_zoom_factor(theme::scale(&size));
-            self.applied_theme = Some((pal, size));
+            theme::apply(ctx, &pal, smooth);
+            ctx.set_zoom_factor(super::zoom::factor(&self.data.settings));
+            self.applied_theme = Some((pal, zoom, smooth));
         }
         self.motion_tick(ctx, restyled);
         self.lang_tick(ctx);
@@ -1997,36 +2040,16 @@ impl App {
         self.system.ctx.get_or_insert_with(|| ctx.clone());
         self.job(&"Reminders", App::system_tick);
         self.open_requests();
-        let auto = self.data.settings.auto_export.clone();
-        if auto.enabled
-            && !self.unread
-            && !auto.folder.is_empty()
-            && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60
+        #[cfg(not(target_arch = "wasm32"))]
         {
-            self.last_auto_export = Instant::now();
-            self.job(&"Auto export", App::auto_export);
+            self.job(&"Auto export", |a| a.backup_tick(ctx));
+            let every = self.data.settings.auto_export.interval_minutes.max(1) as u64 * 60;
+            if self.last_auto_export.elapsed().as_secs() >= every && self.backup_due() {
+                self.last_auto_export = Instant::now();
+                self.job(&"Auto export", App::auto_export);
+            }
         }
         ctx.request_repaint_after(std::time::Duration::from_secs(20));
-    }
-
-    pub fn auto_export(&mut self) {
-        if crate::WEB {
-            return;
-        }
-        let folder = std::path::PathBuf::from(&self.data.settings.auto_export.folder);
-        let result = std::fs::create_dir_all(&folder).and_then(|_| {
-            std::fs::write(
-                folder.join("dolisty_backup_auto.json"),
-                store::export_json(&self.data),
-            )
-        });
-        if let Err(e) = result {
-            self.toast(tf!(
-                "Auto export to {path} failed: {error}",
-                path = folder.display(),
-                error = e
-            ));
-        }
     }
 
     /// Queue reminders for tasks that just came due. On the first check
@@ -2296,6 +2319,8 @@ impl App {
             |a| a.share_dialog(&ctx),
             |a| a.share_ui = Default::default(),
         );
+        #[cfg(not(target_arch = "wasm32"))]
+        self.overlay(&ctx, &"Dialog", |a| a.font_dialog(&ctx), |a| a.font_list = None);
         self.overlay(&ctx, &"Dialog", |a| a.setup_window(&ctx), |a| a.setup = None);
         self.drag_ghost(&ctx);
         self.following_keys(&ctx);
@@ -2387,8 +2412,10 @@ impl App {
             | Dialog::PlanDay { .. }
             | Dialog::Palette
             | Dialog::Shortcut { .. } => {}
+            #[cfg(not(target_arch = "wasm32"))]
+            Dialog::Restore => {}
             Dialog::QuickAdd => {
-                let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("quick-add"), |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
                     ui.label(egui::RichText::new(t("Quick add")).font(theme::display(18.0)));
                     if let Some(text) = pasted_outline(ui.ctx(), Id::unique("quick-add-input")) {
@@ -2430,7 +2457,7 @@ impl App {
                 confirm,
                 action,
             } => {
-                let response = egui::Modal::new(Id::unique("confirm")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("confirm"), |ui| {
                     ui.set_width(dialog_width(380.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     ui.label(egui::RichText::new(body.as_str()).color(p.muted));
@@ -2454,7 +2481,7 @@ impl App {
                 close |= response.should_close();
             }
             Dialog::Prompt { kind, title, value } => {
-                let response = egui::Modal::new(Id::unique("prompt")).show(ctx, |ui| {
+                let response = widgets::dialog(ctx, Id::unique("prompt"), |ui| {
                     ui.set_width(dialog_width(340.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     let edit = ui.add(
@@ -2490,6 +2517,8 @@ impl App {
         match self.dialog {
             Dialog::Filter { .. } | Dialog::PlanDay { .. } => self.more_dialogs(ctx),
             Dialog::Palette => self.palette_dialog(ctx),
+            #[cfg(not(target_arch = "wasm32"))]
+            Dialog::Restore => self.restore_dialog(ctx),
             Dialog::Shortcut { .. } => self.shortcut_dialog(ctx),
             _ => {}
         }
@@ -2563,6 +2592,8 @@ impl App {
             .anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0))
             .order(egui::Order::Tooltip)
             .show(ctx, |ui| {
+                // As wide as it needs: not as the message shown before it.
+                ui.set_max_width((ctx.content_rect().width() - 40.0).clamp(120.0, 520.0));
                 for (i, toast) in self.toasts.iter().enumerate() {
                     let (fill, text) = if toast.karma {
                         (p.karma, if p.dark { p.bg } else { Color32::WHITE })
@@ -2663,11 +2694,21 @@ impl App {
         }
     }
 
-    pub fn shutdown(&mut self) {
-        let auto = &self.data.settings.auto_export;
-        if auto.enabled && !self.unread && auto.on_exit && !auto.folder.is_empty() {
-            self.auto_export();
+    /// Once on this computer: how to turn off that Windows stretches the
+    /// window.
+    #[cfg(windows)]
+    pub(crate) fn tell_stretched(&mut self) {
+        let Some(store) = &self.store else {
+            return;
+        };
+        let told = store.dir.join(".stretched-told");
+        if crate::sharpness::read().is_some_and(|s| s.stretched()) && !told.exists() {
+            let _ = std::fs::write(told, "");
+            self.toast(t(STRETCHED));
         }
+    }
+
+    pub fn shutdown(&mut self) {
         // Calendar edits still waiting go out now.
         self.caldav_flush();
         #[cfg(not(target_arch = "wasm32"))]
@@ -2675,6 +2716,9 @@ impl App {
         #[cfg(target_arch = "wasm32")]
         let limit = Default::default();
         self.finish_saves(limit);
+        // Last: it can take seconds, and the data file is safe by now.
+        #[cfg(not(target_arch = "wasm32"))]
+        self.backup_on_exit();
     }
 }
 
@@ -2683,9 +2727,14 @@ pub fn week_from(from: NaiveDate) -> Vec<NaiveDate> {
     (0..7).map(|i| from + Duration::days(i)).collect()
 }
 
+/// Said once, and in Settings, while Windows stretches the window.
+pub(crate) const STRETCHED: &str = crate::i18n::mark("Windows stretches Dolisty's window, so it looks blurry. To turn that off: right-click dolisty.exe > Properties > Compatibility > Change high DPI settings, and clear \"Override high DPI scaling behavior\".");
+
 /// A dialog's width: as designed, or the window's width less a margin.
 pub(crate) fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
-    designed.min(ctx.content_rect().width() - 56.0).max(200.0)
+    designed
+        .min(ctx.content_rect().width() - 56.0)
+        .max(120.0)
 }
 
 /// A paste of several lines into the add field with this id: taken out of

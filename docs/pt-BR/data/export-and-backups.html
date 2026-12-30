@@ -20,7 +20,9 @@ description: Exporte o Dolisty como backup JSON, CSV reimportável, esboço em t
 <h2>Exportação automática</h2>
 <div class="os">
 <div data-os="windows,mac,linux" data-label="Computador">
-<p>Em <span class="path">Configurações → Exportação automática</span>, marque <span class="path">Gravar um arquivo de backup periodicamente</span>, defina o intervalo em minutos e clique em <span class="path">Escolher pasta…</span>. O Dolisty grava ali um backup JSON nesse intervalo e quando é fechado. Aponte para uma pasta que tenha backup ou seja sincronizada (OneDrive, iCloud Drive, Dropbox, um NAS) e tenha backups sem precisar pensar neles.</p>
+<p>Em <span class="path">Configurações → Exportação automática</span>, marque <span class="path">Gravar um arquivo de backup periodicamente</span>, defina o intervalo em minutos e clique em <span class="path">Escolher pasta…</span>. O Dolisty grava ali um backup nesse intervalo e quando é fechado. Aponte para uma pasta que tenha backup ou seja sincronizada (OneDrive, iCloud Drive, Dropbox, um NAS) e tenha backups sem precisar pensar neles.</p>
+<p>Cada dia com alterações tem um arquivo com suas tarefas, projetos, configurações e arquivos anexados. O Dolisty relê cada novo backup antes de excluir os antigos. Os logins não são incluídos.</p>
+<p><span class="path">Criptografar os backups com uma senha</span>: Guarde a senha também em um lugar seguro: sem ela ninguém consegue abrir os backups, e o Dolisty a pede em um computador novo. Os arquivos usam o formato age, então o programa age também os abre.</p>
 </div> <!-- /panel -->
 <div data-os="web,android,ios" data-label="Celulares e web">
 <p>A exportação automática precisa de uma pasta onde gravar, então só existe nos apps para computador. Nos celulares e no app web, exporte um backup de vez em quando, ou ative a <a href="/docs/sync">sincronização</a> para que outro dispositivo tenha uma cópia.</p>
@@ -29,3 +31,5 @@ description: Exporte o Dolisty como backup JSON, CSV reimportável, esboço em t
 
 <h2>Restaurar um backup</h2>
 <p>Importe o backup JSON com <span class="path">Configurações → Dados → Importar…</span>. Os registros dele são mesclados com o que você já tem, então importar o mesmo backup duas vezes não duplica nada.</p>
+<p><span class="path">Configurações → Exportação automática → Restaurar um backup…</span>: Isso substitui todas as tarefas e projetos, também nos dispositivos sincronizados. Desfazer os traz de volta. Em um computador novo, entre novamente nas suas contas.</p>
+<p><span class="path">Configurações → Dados → Voltar a um dia anterior…</span>: O Dolisty guarda uma cópia das suas tarefas de cada um dos últimos cinco dias em que elas mudaram. Voltar substitui todas as tarefas e projetos, também nos dispositivos sincronizados. As configurações ficam, e Desfazer traz de volta o estado atual.</p>

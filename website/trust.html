@@ -155,7 +155,7 @@ footer a:hover { color: var(--ink); }
   .wrap { padding: 0 14px; }
 }
 </style>
-<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dolisty.app/trust#webpage","url":"https://dolisty.app/trust","name":"Privacy policy and trust center · Dolisty","description":"How Dolisty handles your data: it stays on your devices. Our GDPR and CCPA privacy notice, your rights and how to use them, and an honest SOC 2 readiness report.","inLanguage":"en","isPartOf":{"@id":"https://dolisty.app/#website"},"about":{"@id":"https://dolisty.app/#app"},"primaryImageOfPage":"https://dolisty.app/assets/og/trust.png","breadcrumb":{"@id":"https://dolisty.app/trust#crumbs"},"datePublished":"2026-12-11","dateModified":"2026-12-29"},{"@type":"BreadcrumbList","@id":"https://dolisty.app/trust#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Privacy and trust","item":"https://dolisty.app/trust"}]}]}</script>
+<!--JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dolisty.app/trust#webpage","url":"https://dolisty.app/trust","name":"Privacy policy and trust center · Dolisty","description":"How Dolisty handles your data: it stays on your devices. Our GDPR and CCPA privacy notice, your rights and how to use them, and an honest SOC 2 readiness report.","inLanguage":"en","isPartOf":{"@id":"https://dolisty.app/#website"},"about":{"@id":"https://dolisty.app/#app"},"primaryImageOfPage":"https://dolisty.app/assets/og/trust.png","breadcrumb":{"@id":"https://dolisty.app/trust#crumbs"},"datePublished":"2026-12-11","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","@id":"https://dolisty.app/trust#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Privacy and trust","item":"https://dolisty.app/trust"}]}]}</script>
 </head>
 <body>
 
@@ -256,7 +256,7 @@ footer a:hover { color: var(--ink); }
         </tr>
         <tr>
           <td>Backups and exports</td>
-          <td data-label="Where it is kept">Only where you save them: JSON, CSV, .ics or text exports, and the optional timed auto-export file <code>dolisty_backup_auto.json</code> in a folder you choose</td>
+          <td data-label="Where it is kept">Only where you save them: JSON, CSV, .ics or text exports, and the optional timed backups (<code>dolisty-backup_….zip</code>, or <code>.zip.age</code> with a password) in a folder you choose</td>
           <td data-label="Who can see it">You, and whoever can open that folder (for example a cloud drive you chose)</td>
           <td data-label="How long">Until you delete the files</td>
           <td data-label="How to remove it">Delete the files; turn off Settings → Data → Auto export</td>
@@ -487,7 +487,7 @@ footer a:hover { color: var(--ink); }
     <ul>
       <li><strong>Sync</strong> only talks to devices on your own network that know your pairing code. The key is derived from the code with PBKDF2, and every message is encrypted and authenticated with ChaCha20-Poly1305. Pick a long code and treat it like a password.</li>
       <li><strong>Cloud sync</strong> encrypts the whole file on your device before upload, with a key derived from your passphrase (PBKDF2-SHA256, 600,000 rounds, random salt) and ChaCha20-Poly1305, which also detects any tampering. A device with the wrong passphrase refuses the file and never overwrites it. Dropbox sign-in uses OAuth with PKCE and an app-folder-only permission, so Dolisty cannot see the rest of your Dropbox and holds no Dropbox password. Pick a long passphrase: anyone who has both your file and your passphrase can read your tasks.</li>
-      <li><strong>Your data file</strong> is as safe as your device. Use your operating system's disk encryption (BitLocker, FileVault, LUKS) and a screen lock. Backups you save are not encrypted by Dolisty.</li>
+      <li><strong>Your data file</strong> is as safe as your device. Use your operating system's disk encryption (BitLocker, FileVault, LUKS) and a screen lock. Passwords and other sign-ins in it are encrypted with a key kept in Windows Credential Manager, the macOS Keychain or the Linux keyring. Timed backups never contain sign-ins, and can be encrypted with a password. Files you export by hand are not encrypted by Dolisty.</li>
       <li><strong>The assistant</strong> reaches only the Ollama address you set. Keep Ollama on your own computer or network; anything you send to someone else's server is visible to them.</li>
       <li><strong>This website</strong> is static, sends strict security headers, and loads nothing from third parties except the GitHub API call that finds the latest release.</li>
     </ul>

@@ -1,5 +1,8 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod cli;
+/// Dated, encrypted backups and bringing them back.
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod backup;
 /// Copying secrets, kept out of clipboard histories.
 #[cfg(feature = "gui")]
 pub mod clipboard;
@@ -15,6 +18,8 @@ pub mod freeze;
 /// Which way the window is drawn (`--graphics`).
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod graphics;
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod fonts;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
@@ -42,6 +47,8 @@ pub mod ollama;
 pub mod relaunch;
 #[cfg(feature = "gui")]
 pub mod screen;
+#[cfg(feature = "gui")]
+pub mod sharpness;
 #[cfg(feature = "gui")]
 pub mod sound;
 pub mod support;

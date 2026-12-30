@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-tw/docs/integrations/save-from-other-apps#page","url":"https://dolisty.app/zh-tw/docs/integrations/save-from-other-apps","name":"從其他 App 儲存","headline":"從其他 App 儲存","description":"把網頁、選取的文字、電子郵件或分享的訊息變成 Dolisty 任務：「儲存到 Dolisty」書籤、.eml 檔案、Mac 服務選單和分享選單。","inLanguage":"zh-TW","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/save-from-other-apps#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-tw/docs/integrations/save-from-other-apps#page","url":"https://dolisty.app/zh-tw/docs/integrations/save-from-other-apps","name":"從其他 App 儲存","headline":"從其他 App 儲存","description":"把網頁、選取的文字、電子郵件或分享的訊息變成 Dolisty 任務：「儲存到 Dolisty」書籤、.eml 檔案、Mac 服務選單和分享選單。","inLanguage":"zh-TW","datePublished":"2026-12-12","dateModified":"2026-12-12","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/save-from-other-apps#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"說明文件","item":"https://dolisty.app/zh-tw/docs"},{"@type":"ListItem","position":3,"name":"整合","item":"https://dolisty.app/zh-tw/docs/integrations"},{"@type":"ListItem","position":4,"name":"從其他 App 儲存","item":"https://dolisty.app/zh-tw/docs/integrations/save-from-other-apps"}]}</script>
 </head>
 <body>
@@ -132,7 +132,7 @@
       <div class="prose">
 <p>你儲存的任何內容都會以任務的形式進入<a href="/zh-tw/docs/organize/smart-views#inbox">收件匣</a>：包含標題、連結，以及放在備註中的選取文字或訊息。</p>
 
-<h2 id="from-the-browser-the-save-to-dolisty-bookmark"><a class="anchor" href="#from-the-browser-the-save-to-dolisty-bookmark" aria-hidden="true" tabindex="-1">#</a>從瀏覽器：「儲存到 Dolisty」書籤</h2>
+<h2 id="dolisty"><a class="anchor" href="#dolisty" aria-hidden="true" tabindex="-1">#</a>從瀏覽器：「儲存到 Dolisty」書籤</h2>
 <ol class="steps">
 <li>開啟 <span class="path">設定 → 從其他 App 儲存</span>，並點一下<span class="path">複製「儲存到 Dolisty」書籤</span>。</li>
 <li>在瀏覽器中建立一個新書籤（用 <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> 顯示書籤列），命名為<em>儲存到 Dolisty</em>，並把複製的文字貼上作為它的網址。</li>
@@ -141,10 +141,10 @@
 <p>這個書籤在每種瀏覽器中都能使用，會傳送到 Windows、Linux 或 Mac App（如果 App 已關閉，會自動啟動），或傳送到網頁 App。它在背後會開啟一個 <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> 連結，腳本和其他 App 也可以開啟這種連結；網頁 App 則會從 <code>https://dolisty.app/app/?add&amp;title=…</code> 讀取相同的欄位。</p>
 <figure><img src="/assets/docs/settings-data.webp" alt="設定中的資料和從其他 App 儲存，含有複製「儲存到 Dolisty」書籤的按鈕" style="width:min(100%,820px)" width="966" height="228" loading="lazy" decoding="async"></figure>
 
-<h2 id="emails"><a class="anchor" href="#emails" aria-hidden="true" tabindex="-1">#</a>電子郵件</h2>
+<h2 id="section"><a class="anchor" href="#section" aria-hidden="true" tabindex="-1">#</a>電子郵件</h2>
 <p>把電子郵件儲存為 <code>.eml</code> 檔案，然後拖放到 Dolisty 的視窗上：主旨會成為標題，寄件者、日期和郵件內容會放進備註。你可以直接從 Thunderbird 或 Apple 郵件把郵件拖出來，或在 Gmail 中使用<span class="path">下載郵件</span>、在網頁版 Outlook 中使用<span class="path">另存新檔</span>。</p>
 
-<h2 id="per-platform"><a class="anchor" href="#per-platform" aria-hidden="true" tabindex="-1">#</a>各平台</h2>
+<h2 id="section-2"><a class="anchor" href="#section-2" aria-hidden="true" tabindex="-1">#</a>各平台</h2>
 <div class="os-tabs" data-os-group>
 <div class="os-tabs__bar" role="tablist" aria-label="平台"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows linux">Windows 和 Linux</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="ios">iPhone 和 iPad</button><button type="button" role="tab" id="os1-t4" aria-controls="os1-p4" aria-selected="false" data-os="web">網頁 App</button></div>
 <div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="mac"><p class="os-tabs__label">macOS</p>
@@ -170,7 +170,7 @@
 
       </div>
       <div class="doc-meta">
-        <span>更新於 2026-12-11</span>
+        <span>更新於 2026-12-12</span>
         <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-TW/integrations/save-from-other-apps.html">在 GitHub 上編輯此頁</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">有錯誤或缺漏嗎？告訴我們</a>
       </div>
@@ -182,7 +182,7 @@
   </main>
   <aside class="toc" aria-label="本頁內容">
     <p class="toc__title">本頁內容</p>
-    <nav><ul><li class="l2"><a href="#from-the-browser-the-save-to-dolisty-bookmark">從瀏覽器：「儲存到 Dolisty」書籤</a></li><li class="l2"><a href="#emails">電子郵件</a></li><li class="l2"><a href="#per-platform">各平台</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#dolisty">從瀏覽器：「儲存到 Dolisty」書籤</a></li><li class="l2"><a href="#section">電子郵件</a></li><li class="l2"><a href="#section-2">各平台</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="找不到「{q}」的相關結果。試試其他字詞，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;到 GitHub 上提問&lt;/a&gt;。">

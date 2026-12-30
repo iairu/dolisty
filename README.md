@@ -452,7 +452,10 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Tray** on Windows and Linux: close Dolisty into the tray and keep getting reminders. On Linux the icon shows on KDE, Xfce, Cinnamon, MATE, LXQt and GNOME with the AppIndicator extension (Ubuntu has it on); under Wayland, closing minimises the window instead of hiding it, and `dolisty --quick-add` bound to a key in the system's keyboard settings stands in for the global shortcut.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.
-* **Text size, animations and keyboard hints** on buttons can all be adjusted in Settings. Animations follow the system's reduce-motion setting unless you choose otherwise.
+* **Sharp at every size:** zoom the whole interface from 50% to 300% (Ctrl++, Ctrl+-, Ctrl+0 or Ctrl and the mouse wheel), pick any installed font, and choose how smooth letters look.
+* **Opens where you left it:** the window comes back at its place and size, on the same monitor.
+* **Every script:** Dolisty draws characters its own fonts lack, emoji included, with the fonts of your computer.
+* **Animations and keyboard hints** on buttons can be adjusted in Settings. Animations follow the system's reduce-motion setting unless you choose otherwise.
 * **Screen readers:** dialogs, messages, reminders, fields and task rows have names a screen reader can say, and the keyboard goes into a dialog and back to where it was.
 
 ### Themes
@@ -687,7 +690,11 @@ Everything lives in one JSON file you can back up, version, or read with any too
 
 Set `DOLISTY_HOME` to keep it somewhere else.
 
-**App lock.** Settings → App lock locks Dolisty with a passcode, on every platform. The data file is then encrypted with it (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), and Dolisty asks for it when it starts and after you have been away for the minutes you pick (Ctrl+Shift+L locks at once on the desktop). On Android and iPhone a fingerprint, Face ID or Touch ID can open it, the passcode is kept in the phone's keychain so reminders still come, and the widget shows no tasks while the lock is on. The command line and the MCP server read a locked file when `DOLISTY_PASSCODE` holds the passcode. A forgotten passcode cannot be recovered. Exports, auto export, .ics copies and attached files are not encrypted. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
+**App lock.** Settings → App lock locks Dolisty with a passcode, on every platform. The data file is then encrypted with it (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), and Dolisty asks for it when it starts and after you have been away for the minutes you pick (Ctrl+Shift+L locks at once on the desktop). On Android and iPhone a fingerprint, Face ID or Touch ID can open it, the passcode is kept in the phone's keychain so reminders still come, and the widget shows no tasks while the lock is on. The command line and the MCP server read a locked file when `DOLISTY_PASSCODE` holds the passcode. A forgotten passcode cannot be recovered. Exports, .ics copies and attached files are not encrypted. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
+
+**Sign-ins.** Passwords, tokens and sync codes are encrypted in the data file with a key that Windows Credential Manager, the macOS Keychain or the Linux keyring (Secret Service) keeps, so a copied file does not give them away. Without such a store, and with `DOLISTY_HOME` set, they stay as plain text; Settings → Data says which.
+
+**Backups.** Settings → Auto export writes one zip file for each day with changes (`dolisty-backup_<computer>_<date>.zip`) with tasks, projects, settings and attached files, without sign-ins. It reads each new one back before deleting older ones and keeps as many days as you pick (5). With a password the files are encrypted in the [age](https://age-encryption.org) format: `age -d -o backup.zip backup.zip.age` opens one without Dolisty. Restore a backup… brings one back, on a new computer too.
 
 Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
 

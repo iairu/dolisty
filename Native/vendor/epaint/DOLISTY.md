@@ -21,3 +21,11 @@ Changes:
 
 To upgrade egui, copy the new epaint release over this folder and re-apply the
 three changes above (`git diff` against the pristine crate shows them).
+
+Two more changes, for fonts (0.9.2):
+
+- `src/image.rs`: `FontColorTransferFunction::Threshold`, letters without grey
+  edges, for Settings > Appearance > Smooth font > Off.
+- `src/text/family.rs`, `src/text/font_face.rs`: characters that are emoji by
+  themselves take a font with colour glyphs over an earlier one without, and
+  ask the font providers for one.

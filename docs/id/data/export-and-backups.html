@@ -20,7 +20,9 @@ description: Ekspor Dolisty sebagai cadangan JSON, CSV yang bisa diimpor kembali
 <h2>Ekspor otomatis</h2>
 <div class="os">
 <div data-os="windows,mac,linux" data-label="Desktop">
-<p>Di <span class="path">Pengaturan → Ekspor otomatis</span>, centang <span class="path">Tulis file cadangan secara berkala</span>, atur selang waktunya dalam menit, lalu klik <span class="path">Pilih folder…</span>. Dolisty menulis cadangan JSON di sana sesuai jadwal itu dan saat aplikasi ditutup. Arahkan ke folder yang dicadangkan atau disinkronkan (OneDrive, iCloud Drive, Dropbox, NAS) agar Anda punya cadangan tanpa perlu memikirkannya.</p>
+<p>Di <span class="path">Pengaturan → Ekspor otomatis</span>, centang <span class="path">Tulis file cadangan secara berkala</span>, atur selang waktunya dalam menit, lalu klik <span class="path">Pilih folder…</span>. Dolisty menulis cadangan di sana sesuai jadwal itu dan saat aplikasi ditutup. Arahkan ke folder yang dicadangkan atau disinkronkan (OneDrive, iCloud Drive, Dropbox, NAS) agar Anda punya cadangan tanpa perlu memikirkannya.</p>
+<p>Setiap hari yang ada perubahannya punya satu file berisi tugas, proyek, setelan, dan file lampiran Anda. Dolisty membaca ulang cadangan baru sebelum menghapus yang lama. Info masuk tidak disertakan.</p>
+<p><span class="path">Enkripsi cadangan dengan kata sandi</span>: Simpan juga kata sandinya di tempat aman: tanpanya tidak ada yang bisa membuka cadangan, dan Dolisty memintanya di komputer baru. File memakai format age, jadi program age juga bisa membukanya.</p>
 </div> <!-- /panel -->
 <div data-os="web,android,ios" data-label="Ponsel dan web">
 <p>Ekspor otomatis memerlukan folder untuk ditulisi, jadi fitur ini hanya ada di aplikasi desktop. Di ponsel dan aplikasi web, ekspor cadangan sesekali, atau nyalakan <a href="/docs/sync">sinkronisasi</a> agar perangkat lain menyimpan salinannya.</p>
@@ -29,3 +31,5 @@ description: Ekspor Dolisty sebagai cadangan JSON, CSV yang bisa diimpor kembali
 
 <h2>Pulihkan cadangan</h2>
 <p>Impor cadangan JSON dengan <span class="path">Pengaturan → Data → Impor…</span>. Catatan-catatannya digabungkan dengan yang sudah Anda miliki, jadi mengimpor cadangan yang sama dua kali tidak akan menggandakan apa pun.</p>
+<p><span class="path">Pengaturan → Ekspor otomatis → Pulihkan cadangan…</span>: Ini mengganti semua tugas dan proyek, juga di perangkat yang disinkronkan. Batalkan mengembalikannya. Di komputer baru, masuk lagi ke akun Anda.</p>
+<p><span class="path">Pengaturan → Data → Kembali ke hari sebelumnya…</span>: Dolisty menyimpan salinan tugas Anda untuk masing-masing dari lima hari terakhir saat tugas berubah. Kembali akan mengganti semua tugas dan proyek, juga di perangkat yang disinkronkan. Pengaturan tetap, dan Batalkan mengembalikan keadaan sekarang.</p>

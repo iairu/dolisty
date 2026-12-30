@@ -17,7 +17,11 @@ pub mod connect;
 pub mod demo;
 pub mod commands;
 mod detail;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod backups;
 mod flow;
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) mod fontlist;
 #[cfg(not(target_arch = "wasm32"))]
 mod going_back;
 mod integrations;
@@ -28,6 +32,8 @@ mod more;
 mod motion;
 mod notify;
 mod pages;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod place;
 pub mod palette;
 mod places;
 mod planning;
@@ -50,6 +56,7 @@ mod terminal;
 pub mod theme;
 pub mod webhooks;
 pub mod widgets;
+pub mod zoom;
 
 pub use app::{App, Page};
 
@@ -102,6 +109,9 @@ pub struct Window {
     shot_done: Arc<AtomicBool>,
     hotkeys: Option<crate::hotkey::Hotkeys>,
     quitting: bool,
+    /// Where the window is, for the next start.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub place: Option<place::Keeper>,
     /// Input for egui from the Mac's Edit menu, handed over next frame.
     inject: Vec<egui::Event>,
     /// The check of everyday clicks in the real window (`DOLISTY_FLOW`).
@@ -165,6 +175,8 @@ impl Window {
             shot_done: Default::default(),
             hotkeys: None,
             quitting: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            place: None,
             inject: Vec::new(),
             flow: flow::Flow::from_env(),
             #[cfg(all(unix, not(target_arch = "wasm32")))]
@@ -477,7 +489,29 @@ impl eframe::App for Window {
         crate::freeze::frame_begins();
         let _doing = crate::crash::doing(&"Window");
         let ctx = ui.ctx().clone();
+        #[cfg(target_os = "macos")]
+        if crate::mac::title::pressed() {
+            // egui did not see the press: give it a click there.
+            let pos = egui::pos2(ctx.content_rect().center().x, 4.0);
+            self.inject.push(egui::Event::PointerMoved(pos));
+            for pressed in [true, false] {
+                self.inject.push(egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: Default::default(),
+                });
+            }
+        }
+        #[cfg(windows)]
+        if self.frames == 30 && self.screenshot.is_none() {
+            self.app.tell_stretched();
+        }
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(place) = self.place.as_mut().filter(|_| !self.app.hidden) {
+            place.tick(&ctx);
+        }
         // Emails, exports and lists dropped on the window.
         let dropped = capture::dropped_files(&ctx);
         if !dropped.is_empty() && self.screenshot.is_none() {
@@ -529,6 +563,10 @@ impl eframe::App for Window {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(place) = &mut self.place {
+            place.keep();
+        }
         #[cfg(target_arch = "wasm32")]
         self.app.shutdown();
         #[cfg(not(target_arch = "wasm32"))]
@@ -578,7 +616,7 @@ impl eframe::App for Window {
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings`, `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
+/// `history`, `tags`, `settings`, `restore` (a backup), `palette`, `shortcuts`, `matrix`, `timeline`, `stats`, `habits`,
 /// `focus`, `setup` (the first start's window), `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 pub fn open_page(app: &mut App, page: &str) {
@@ -601,6 +639,8 @@ pub fn open_page(app: &mut App, page: &str) {
         "shortcuts" => app.dialog = crate::ui::app::Dialog::Cheatsheet,
         "reminder" => app.test_reminder(),
         "setup" => app.start_setup(),
+        #[cfg(not(target_arch = "wasm32"))]
+        "restore" => app.open_restore(None),
         "matrix" => {
             app.view = crate::core::ops::View::Upcoming;
             app.mode = crate::ui::app::Mode::Matrix;

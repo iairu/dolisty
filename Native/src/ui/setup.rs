@@ -198,8 +198,8 @@ impl App {
             }
         });
 
-        caption(ui, t("Text size"));
-        super::pages::text_size_choice(ui, s);
+        caption(ui, t("Interface zoom"));
+        super::pages::zoom_choice(ui, s);
 
         caption(ui, t("Week starts on"));
         ui.horizontal(|ui| {
