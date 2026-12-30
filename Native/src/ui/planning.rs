@@ -266,7 +266,7 @@ impl App {
         let plan_project = plan_task.as_ref().map(project_of);
         match &mut self.dialog {
             Dialog::Filter { id, name, query } => {
-                let response = egui::Modal::new(Id::unique("filter-editor")).show(ctx, |ui| {
+                let response = super::widgets::dialog(ctx, Id::unique("filter-editor"), |ui| {
                     ui.set_width(width);
                     ui.label(
                         egui::RichText::new(if id.is_some() { t("Edit filter") } else { t("New filter") })
@@ -332,11 +332,15 @@ impl App {
                         }
                     });
                 });
+                super::a11y::dialog(
+                    &response.response,
+                    if id.is_some() { t("Edit filter") } else { t("New filter") },
+                );
                 close |= response.should_close();
             }
             Dialog::PlanDay { ids, at, planned } => {
                 let total = ids.len();
-                let response = egui::Modal::new(Id::unique("plan-day")).show(ctx, |ui| {
+                let response = super::widgets::dialog(ctx, Id::unique("plan-day"), |ui| {
                     ui.set_width(width);
                     ui.horizontal(|ui| {
                         ui.label(egui::RichText::new(t("Plan my day")).font(theme::display(18.0)));
@@ -414,6 +418,7 @@ impl App {
                         close = true;
                     }
                 });
+                super::a11y::dialog(&response.response, t("Plan my day"));
                 close |= response.should_close();
                 if step.is_some() {
                     *at += 1;
@@ -875,15 +880,6 @@ impl App {
                 .clicked()
         {
             self.act(Action::PlanDay);
-        }
-    }
-
-    /// Keys for the new views: V M, V T.
-    pub(crate) fn more_mode_key(&mut self, c: char) -> Option<Action> {
-        match c {
-            'm' => Some(Action::SetMode(Mode::Matrix)),
-            't' => Some(Action::SetMode(Mode::Timeline)),
-            _ => None,
         }
     }
 }

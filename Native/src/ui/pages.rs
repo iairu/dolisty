@@ -1,6 +1,7 @@
 //! The pages that are not task lists: karma, the history log, tags and settings.
 
-use super::app::{shortcut_table, Action, App, Export, Prompt};
+use super::app::{Action, App, Export, Prompt};
+use super::settings_search::{self, Named};
 use super::theme::{self, THEMES};
 use super::widgets;
 use crate::core::karma;
@@ -109,16 +110,37 @@ pub(crate) fn language_choice(ui: &mut Ui, s: &mut Settings) {
         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
 }
 
-pub(crate) fn text_size_choice(ui: &mut Ui, s: &mut Settings) {
+pub(crate) fn zoom_choice(ui: &mut Ui, s: &mut Settings) {
+    let now = super::zoom::percent(s);
+    let mut zoom = now;
     ui.horizontal(|ui| {
-        for (id, label) in [
-            ("small", t("Small")),
-            ("medium", t("Medium")),
-            ("large", t("Large")),
-        ] {
-            ui.selectable_value(&mut s.font_size, id.to_string(), label);
+        let step = |ui: &mut Ui, on: bool, sign: &str, label: &str, keys| {
+            let button = ui
+                .add_enabled(on, egui::Button::new(sign))
+                .on_hover_text(crate::i18n::keys(keys));
+            button.widget_info(|| WidgetInfo::labeled(Role::Button, on, label));
+            button.clicked()
+        };
+        if step(ui, now > super::zoom::MIN, "−", t("Zoom out"), "Ctrl+-") {
+            zoom = super::zoom::stepped(now, -1);
+        }
+        egui::ComboBox::from_id_salt("zoom")
+            .selected_text(format!("{now}%"))
+            .width(84.0)
+            .show_ui(ui, |ui| {
+                for n in [50, 75, 90, 100, 110, 125, 150, 175, 200, 250, 300] {
+                    ui.selectable_value(&mut zoom, n, format!("{n}%"));
+                }
+            })
+            .response
+            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Interface zoom")));
+        if step(ui, now < super::zoom::MAX, "+", t("Zoom in"), "Ctrl++") {
+            zoom = super::zoom::stepped(now, 1);
         }
     });
+    if zoom != now {
+        s.interface_zoom = zoom;
+    }
 }
 
 /// Where Settings should scroll to next: the text of a section heading.
@@ -150,11 +172,20 @@ const NAV_WIDTH: f32 = 210.0;
 
 /// Draws the section list (beside the page, or above it when narrow) and
 /// returns where the page itself goes.
-fn settings_nav(ui: &mut Ui, p: &theme::Pal) -> (Rect, egui::Id, SettingsNav) {
+fn settings_nav(
+    ui: &mut Ui,
+    p: &theme::Pal,
+) -> (
+    Rect,
+    egui::Id,
+    SettingsNav,
+    Option<&'static settings_search::Setting>,
+) {
     let nav_id = egui::Id::unique("settings-nav");
     let mut nav: SettingsNav = ui.data(|d| d.get_temp(nav_id)).unwrap_or_default();
     let full = ui.available_rect_before_wrap();
     let mut pick = None;
+    let mut found = None;
     let content = if full.width() >= NAV_WIDE {
         let side = Rect::from_min_max(full.min, pos2(full.left() + NAV_WIDTH, full.bottom()));
         ui.scope_builder(UiBuilder::new().max_rect(side), |ui| {
@@ -166,12 +197,18 @@ fn settings_nav(ui: &mut Ui, p: &theme::Pal) -> (Rect, egui::Id, SettingsNav) {
                         .inner_margin(egui::Margin {
                             left: 10,
                             right: 10,
-                            // Level with the first section of the page.
-                            top: 58,
+                            top: 14,
                             bottom: 16,
                         })
                         .show(ui, |ui| {
                             ui.spacing_mut().item_spacing.y = 2.0;
+                            let (setting, searching) = settings_search::field(ui, p);
+                            found = setting;
+                            if searching {
+                                return;
+                            }
+                            // Level with the first section of the page.
+                            ui.add_space(14.0);
                             for (i, name) in nav.sections.iter().enumerate() {
                                 if nav_entry(ui, p, name, i == nav.current).clicked() {
                                     pick = Some(name.clone());
@@ -215,7 +252,7 @@ fn settings_nav(ui: &mut Ui, p: &theme::Pal) -> (Rect, egui::Id, SettingsNav) {
         ui.data_mut(|d| d.insert_temp(egui::Id::unique(JUMP), name.clone()));
         nav.picked = Some(name);
     }
-    (content, nav_id, nav)
+    (content, nav_id, nav, found)
 }
 
 /// After the page is drawn: which section is on screen, for the next frame.
@@ -259,8 +296,33 @@ fn settings_nav_after(
     ui.data_mut(|d| d.insert_temp(nav_id, nav.clone()));
 }
 
+/// Whether things move: as the system says, always, or never.
+fn motion_choice(ui: &mut Ui, s: &mut crate::core::model::Settings) -> egui::Response {
+    let choices = [
+        ((true, false), t("Match the system")),
+        ((true, true), t("On")),
+        ((false, false), t("Off")),
+    ];
+    // The phones only know on and off.
+    let mut now = (s.animations, s.animations && s.animations_always);
+    let shown = choices.iter().find(|(c, _)| *c == now).map_or("", |c| c.1);
+    let combo = egui::ComboBox::from_id_salt("motion")
+        .selected_text(shown)
+        .width(200.0)
+        .show_ui(ui, |ui| {
+            for (choice, label) in choices {
+                ui.selectable_value(&mut now, choice, label);
+            }
+        })
+        .response
+        .on_hover_text(t("Off stops everything that moves: menus, scrolling, sparkles, spinners and the blinking cursor"));
+    combo.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Animations")));
+    (s.animations, s.animations_always) = now;
+    combo
+}
+
 /// One entry in the section list beside Settings.
-fn nav_entry(ui: &mut Ui, p: &theme::Pal, label: &str, active: bool) -> egui::Response {
+pub(crate) fn nav_entry(ui: &mut Ui, p: &theme::Pal, label: &str, active: bool) -> egui::Response {
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
     let name = label.to_string();
     response.widget_info(move || WidgetInfo::selected(Role::Button, true, active, &name));
@@ -635,14 +697,14 @@ impl App {
             ui.horizontal(|ui| {
                 if ui
                     .add_enabled(self.history.can_undo(), egui::Button::new(t("Undo")))
-                    .on_hover_text(crate::i18n::keys("Ctrl+Z"))
+                    .on_hover_text(self.keys_shown("undo"))
                     .clicked()
                 {
                     self.act(Action::Undo);
                 }
                 if ui
                     .add_enabled(self.history.can_redo(), egui::Button::new(t("Redo")))
-                    .on_hover_text(crate::i18n::keys("Ctrl+Y"))
+                    .on_hover_text(self.keys_shown("redo"))
                     .clicked()
                 {
                     self.act(Action::Redo);
@@ -757,12 +819,22 @@ impl App {
         let p = self.pal;
         let before = self.data.settings.clone();
         let mut test_reminder = false;
+        #[cfg(not(target_arch = "wasm32"))]
+        let mut pick_font = false;
+        #[cfg(not(target_arch = "wasm32"))]
+        let mut open_reports = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
-        let (content, nav_id, mut nav) = settings_nav(ui, &p);
+        settings_search::forget_old(ui.ctx());
+        let beside = ui.available_width() >= NAV_WIDE;
+        let (content, nav_id, mut nav, mut found) = settings_nav(ui, &p);
         SECTIONS.with(|s| *s.borrow_mut() = Some(Vec::new()));
         let out = ui.scope_builder(UiBuilder::new().max_rect(content), |ui| page_scroll(ui, |ui| {
             ui.label(egui::RichText::new(t("Settings")).font(theme::display(22.0)));
+            // No section list beside the page: the search is on top of it.
+            if !beside {
+                found = settings_search::field(ui, &p).0;
+            }
 
             heading(ui, t("Appearance"));
             let s = &mut self.data.settings;
@@ -770,10 +842,10 @@ impl App {
                 .num_columns(2)
                 .spacing(vec2(24.0, 10.0))
                 .show(ui, |ui| {
-                    ui.label(t("Language"));
+                    ui.label(t("Language")).named("Language");
                     language_choice(ui, s);
                     ui.end_row();
-                    ui.label(t("Theme"));
+                    ui.label(t("Theme")).named("Theme");
                     let current = if s.theme == "system" {
                         t("Match the system")
                     } else {
@@ -800,7 +872,7 @@ impl App {
                         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Theme")));
                     ui.end_row();
                     for (label, dark) in [(t("Light theme"), false), (t("Dark theme"), true)] {
-                        ui.label(label);
+                        ui.label(label).named(if dark { "Dark theme" } else { "Light theme" });
                         let slot = if dark {
                             &mut s.last_dark_theme
                         } else {
@@ -838,12 +910,30 @@ impl App {
                         }
                         ui.end_row();
                     }
-                    ui.label(t("Text size"));
-                    text_size_choice(ui, s);
+                    ui.label(t("Interface zoom")).named("Interface zoom");
+                    zoom_choice(ui, s);
+                    ui.end_row();
+                    #[cfg(not(target_arch = "wasm32"))]
+                    {
+                        ui.label(t("Font")).named("Font");
+                        pick_font = super::fontlist::font_button(ui, &s.interface_font);
+                        ui.end_row();
+                    }
+                    ui.label(t("Smooth font")).named("Smooth font");
+                    ui.horizontal(|ui| {
+                        for (id, label, hint) in [
+                            ("system", t("As the system"), t("As this computer draws its own text")),
+                            ("on", t("On"), t("Smooth letters with their stems on whole pixels")),
+                            ("off", t("Off"), t("Letters without grey edges")),
+                        ] {
+                            ui.selectable_value(&mut s.smooth_font, id.to_string(), label)
+                                .on_hover_text(hint);
+                        }
+                    });
                     ui.end_row();
                     ui.label(t("Layout"));
                     ui.vertical(|ui| {
-                        ui.checkbox(&mut s.compact_mode, t("Compact mode"));
+                        ui.checkbox(&mut s.compact_mode, t("Compact mode")).named("Compact mode");
                         let note = if auto_compact {
                             t("On by itself right now: the window is small.")
                         } else {
@@ -857,10 +947,11 @@ impl App {
                     });
                     ui.end_row();
                     ui.label(t("Shortcuts"));
-                    ui.checkbox(&mut s.keyboard_hints, t("Show keyboard hints on buttons"));
+                    ui.checkbox(&mut s.keyboard_hints, t("Show keyboard hints on buttons"))
+                        .named("Show keyboard hints on buttons");
                     ui.end_row();
-                    ui.label(t("Motion"));
-                    ui.checkbox(&mut s.animations, t("Animations"));
+                    ui.label(t("Animations"));
+                    motion_choice(ui, s).named("Animations");
                     ui.end_row();
                 });
 
@@ -872,14 +963,15 @@ impl App {
                 &mut s.game_mode,
                 t("Earn karma, levels and achievements for completed tasks"),
             );
-            ui.checkbox(&mut s.sparkles, t("Sparkle when a task is completed"));
+            ui.checkbox(&mut s.sparkles, t("Sparkle when a task is completed"))
+                .named("Sparkle when a task is completed");
 
             heading(ui, t("Preferences"));
             egui::Grid::new("settings-preferences")
                 .num_columns(2)
                 .spacing(vec2(24.0, 10.0))
                 .show(ui, |ui| {
-                    ui.label(t("Default view"));
+                    ui.label(t("Default view")).named("Default view");
                     ui.horizontal(|ui| {
                         for (id, label) in [
                             ("list", t("List")),
@@ -890,7 +982,7 @@ impl App {
                         }
                     });
                     ui.end_row();
-                    ui.label(t("Default sort"));
+                    ui.label(t("Default sort")).named("Default sort");
                     egui::ComboBox::from_id_salt("default-sort")
                         .selected_text(SortBy::from_id(&s.default_sort).label())
                         .show_ui(ui, |ui| {
@@ -905,7 +997,7 @@ impl App {
                         .response
                         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Default sort")));
                     ui.end_row();
-                    ui.label(t("Default grouping"));
+                    ui.label(t("Default grouping")).named("Default grouping");
                     egui::ComboBox::from_id_salt("default-group")
                         .selected_text(GroupBy::from_id(&s.default_group_by).label())
                         .show_ui(ui, |ui| {
@@ -922,13 +1014,13 @@ impl App {
                             WidgetInfo::labeled(Role::ComboBox, true, t("Default grouping"))
                         });
                     ui.end_row();
-                    ui.label(t("Week starts on"));
+                    ui.label(t("Week starts on")).named("Week starts on");
                     ui.horizontal(|ui| {
                         ui.selectable_value(&mut s.first_day_of_week, 1, t("Monday"));
                         ui.selectable_value(&mut s.first_day_of_week, 0, t("Sunday"));
                     });
                     ui.end_row();
-                    ui.label(t("Calendar snapping"));
+                    ui.label(t("Calendar snapping")).named("Calendar snapping");
                     egui::ComboBox::from_id_salt("calendar-snap")
                         .selected_text(tn!("{n} minute", "{n} minutes", s.calendar_snap_minutes))
                         .show_ui(ui, |ui| {
@@ -947,9 +1039,10 @@ impl App {
                         });
                     ui.end_row();
                     ui.label(t("Deleting"));
-                    ui.checkbox(&mut s.confirm_delete, t("Ask before deleting tasks"));
+                    ui.checkbox(&mut s.confirm_delete, t("Ask before deleting tasks"))
+                        .named("Ask before deleting tasks");
                     ui.end_row();
-                    ui.label(t("Reminders"));
+                    ui.label(t("Reminders")).named("Reminders");
                     ui.vertical(|ui| {
                         let mode = if !s.notifications {
                             "off"
@@ -993,19 +1086,29 @@ impl App {
                             )
                             .on_hover_text(t("macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs."));
                         }
-                        ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"));
+                        if cfg!(target_os = "linux") {
+                            ui.checkbox(
+                                &mut s.system_notifications,
+                                t("Show them as notifications of the desktop"),
+                            )
+                            .on_hover_text(t("The desktop shows them where it shows all others, with buttons to complete or snooze the task. Off, or where the desktop has no such notifications: Dolisty shows its own window."));
+                        }
+                        ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"))
+                            .named("Play a sound with each reminder");
                         ui.checkbox(
                             &mut s.skip_done_reminders,
                             t("Skip reminders of tasks completed before their time"),
                         )
-                        .on_hover_text(t("A task you complete early does not remind you at its time. Off: it still reminds you."));
+                        .on_hover_text(t("A task you complete early does not remind you at its time. Off: it still reminds you."))
+                        .named("Skip reminders of tasks completed before their time");
                         if ui.button(t("Show a test reminder")).clicked() {
                             test_reminder = true;
                         }
                     });
                     ui.end_row();
                     ui.label(t("Sounds"));
-                    ui.checkbox(&mut s.completion_sound, t("Play a sound when a task is completed"));
+                    ui.checkbox(&mut s.completion_sound, t("Play a sound when a task is completed"))
+                        .named("Play a sound when a task is completed");
                     ui.end_row();
                 });
 
@@ -1017,7 +1120,8 @@ impl App {
                 ui.checkbox(
                     &mut s.auto_export.enabled,
                     t("Write a backup file on a timer"),
-                );
+                )
+                .named("Write a backup file on a timer");
             }
             if s.auto_export.enabled && !crate::WEB {
                 ui.horizontal(|ui| {
@@ -1037,7 +1141,7 @@ impl App {
                     });
                     #[cfg(not(target_arch = "wasm32"))]
                     if ui.button(t("Choose folder…")).clicked() {
-                        if let Some(folder) = rfd::FileDialog::new().pick_folder() {
+                        if let Some(folder) = crate::freeze::file_dialog().pick_folder() {
                             s.auto_export.folder = folder.display().to_string();
                         }
                     }
@@ -1146,10 +1250,14 @@ impl App {
                     ui.ctx()
                         .open_url(egui::OpenUrl::new_tab(crate::support::feedback_url()));
                 }
+                #[cfg(not(target_arch = "wasm32"))]
+                if ui.button(t("Problem reports…")).clicked() {
+                    open_reports = true;
+                }
             });
 
             heading(ui, t("Keyboard shortcuts"));
-            shortcut_table(ui, &p);
+            self.shortcut_editor(ui);
 
             heading(ui, t("Danger zone"));
             if ui
@@ -1164,6 +1272,20 @@ impl App {
                     .font(theme::mono(11.0))
                     .color(p.muted),
             );
+            let zoom = super::zoom::percent(&self.data.settings);
+            let size = ui.ctx().content_rect().size() * ui.ctx().zoom_factor();
+            ui.label(
+                egui::RichText::new(crate::sharpness::line(
+                    ui.ctx().native_pixels_per_point().unwrap_or(1.0),
+                    zoom,
+                    size.into(),
+                ))
+                .font(theme::mono(11.0))
+                .color(p.muted),
+            );
+            if crate::sharpness::read().is_some_and(|s| s.stretched()) {
+                ui.label(t(super::app::STRETCHED));
+            }
         }));
         let seen = SECTIONS.with(|s| s.borrow_mut().take()).unwrap_or_default();
         let page = out.inner;
@@ -1172,8 +1294,19 @@ impl App {
         if self.data.settings != before {
             self.settings_changed();
         }
+        if let Some(setting) = found {
+            settings_search::open(self, ui.ctx(), setting);
+        }
         if test_reminder {
             self.test_reminder();
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if pick_font {
+            self.font_list = Some(Default::default());
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        if open_reports {
+            self.open_reports(None);
         }
     }
 }

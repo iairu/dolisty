@@ -9,6 +9,7 @@
 //! `crate::core::assistant`). Each gets an Add or Apply button: the model
 //! never changes the list by itself unless Settings allow it.
 
+use super::settings_search::Named;
 use super::app::{Action, App};
 use super::theme;
 use super::widgets;
@@ -307,7 +308,7 @@ impl App {
             ui.label(egui::RichText::new(t("Assistant")).font(theme::display(18.0)));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if widgets::quiet_button(ui, &p, t("Close"))
-                    .on_hover_text(t("Hide the assistant (A)"))
+                    .on_hover_text(self.with_keys(t("Hide the assistant (A)"), "assistant"))
                     .clicked()
                 {
                     close = true;
@@ -390,7 +391,7 @@ impl App {
                     }
                     if turn.text.is_empty() && last && busy {
                         ui.horizontal(|ui| {
-                            ui.spinner();
+                            App::busy(ui);
                             ui.label(
                                 egui::RichText::new(if self.assistant.thinking {
                                     t("Thinking…")
@@ -549,7 +550,7 @@ impl App {
         };
         if self.assistant.searching() && self.assistant.server.is_none() {
             ui.horizontal(|ui| {
-                ui.spinner();
+                App::busy(ui);
                 super::widgets::link_label(ui, small(t("Looking for Ollama…"), p.muted));
             });
             return;
@@ -681,13 +682,14 @@ impl App {
         let p = self.pal;
         super::pages::heading(ui, t("Assistant"));
         let before = self.data.settings.assistant.clone();
+        let pane = self.with_keys(t("Show the assistant pane (A)"), "assistant");
         let a = &mut self.data.settings.assistant;
-        ui.checkbox(&mut a.open, t("Show the assistant pane (A)"));
+        ui.checkbox(&mut a.open, pane);
         egui::Grid::new("settings-assistant")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label(t("Ollama address"));
+                ui.label(t("Ollama address")).named("Ollama address");
                 ui.add(
                     egui::TextEdit::singleline(&mut a.url)
                         .hint_text(t("Automatic"))
@@ -702,11 +704,13 @@ impl App {
         ui.checkbox(
             &mut a.share_tasks,
             t("Tell the model about my open tasks, so it can plan with them"),
-        );
+        )
+        .named("Tell the model about my open tasks, so it can plan with them");
         ui.checkbox(
             &mut a.auto_apply,
             t("Apply the assistant's changes without asking (Undo still takes them back)"),
-        );
+        )
+        .named("Apply the assistant's changes without asking (Undo still takes them back)");
         let url_ok = a.url.trim().is_empty() || ollama::normalise_url(&a.url).is_some();
         if !url_ok {
             ui.label(

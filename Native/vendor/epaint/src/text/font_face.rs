@@ -541,6 +541,19 @@ impl FontFace {
             .filter_map(|(chr, _)| char::from_u32(chr).filter(|c| !self.ignore_character(*c)))
     }
 
+    /// Does this face draw `c` in colour? (Dolisty patch.)
+    pub(super) fn has_color_char(&mut self, c: char) -> bool {
+        #[cfg(feature = "color_fonts")]
+        if self.font.borrow_dependent().has_color_glyphs {
+            return matches!(
+                self.glyph_id_resolution(c),
+                Some(GlyphIdResolution::Glyph(_))
+            );
+        }
+        let _ = c;
+        false
+    }
+
     /// Resolve a `char` to a [`GlyphId`] within this face.
     ///
     /// Location-independent. Returns `None` when this face cannot represent

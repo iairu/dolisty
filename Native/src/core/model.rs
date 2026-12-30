@@ -593,13 +593,28 @@ pub struct Settings {
     pub background: String,
     /// How strongly the picture shows, in percent.
     pub background_strength: u8,
-    /// `small`, `medium`, `large`.
+    /// `small`, `medium`, `large`: the text size of the phone apps, and of
+    /// the desktop up to 0.9.1 (see `interface_zoom`).
     pub font_size: String,
+    /// The size of everything in the desktop and web app, in percent (50 to
+    /// 300). 0: not picked yet, as `font_size` had it.
+    pub interface_zoom: u32,
+    /// An installed font for the interface on the desktop. Empty: Dolisty's
+    /// own fonts.
+    pub interface_font: String,
+    /// The fonts picked last, newest first.
+    pub recent_fonts: Vec<String>,
+    /// Smooth letters: `system`, `on` (stems on whole pixels) or `off` (no
+    /// grey edges).
+    pub smooth_font: String,
     pub compact_mode: bool,
     pub keyboard_hints: bool,
     pub game_mode: bool,
     pub sparkles: bool,
+    /// Off stops everything that moves. On follows the system's own
+    /// setting, unless `animations_always` is set too.
     pub animations: bool,
+    pub animations_always: bool,
     pub confirm_delete: bool,
     pub notifications: bool,
     /// How a reminder window closes: `timeout` (after 8 seconds) or `manual`.
@@ -612,7 +627,7 @@ pub struct Settings {
     pub skip_done_reminders: bool,
     /// Windows: reminders as Windows notifications, handed to Windows ahead
     /// of time so they come with Dolisty closed, instead of Dolisty's own
-    /// window.
+    /// window. Linux: as notifications of the desktop, while Dolisty runs.
     pub system_notifications: bool,
     /// Play a short tone when a task is completed.
     pub completion_sound: bool,
@@ -642,6 +657,10 @@ pub struct Settings {
     pub break_minutes: u32,
     /// The global quick-add shortcut, such as `Ctrl+Alt+Space`. Empty is off.
     pub global_hotkey: String,
+    /// Changed keyboard shortcuts by command (see `ui::commands`), such as
+    /// `"today": "Ctrl+1"`; empty text is no shortcut.
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub shortcuts: std::collections::BTreeMap<String, String>,
     /// Closing the window keeps Dolisty running in the tray.
     pub close_to_tray: bool,
     /// Keep an .ics copy of dated tasks in this file. Empty is off.
@@ -1039,11 +1058,16 @@ impl Default for Settings {
             background: String::new(),
             background_strength: BACKGROUND_STRENGTH,
             font_size: "medium".into(),
+            interface_zoom: 0,
+            interface_font: String::new(),
+            recent_fonts: Vec::new(),
+            smooth_font: "system".into(),
             compact_mode: true,
             keyboard_hints: true,
             game_mode: true,
             sparkles: true,
             animations: true,
+            animations_always: false,
             confirm_delete: true,
             notifications: true,
             notification_mode: "timeout".into(),
@@ -1064,6 +1088,7 @@ impl Default for Settings {
             focus_minutes: 25,
             break_minutes: 5,
             global_hotkey: "Ctrl+Alt+Space".into(),
+            shortcuts: Default::default(),
             close_to_tray: false,
             ics_export: String::new(),
             calendar_files: Vec::new(),

@@ -198,7 +198,7 @@ impl App {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let Some(path) = rfd::FileDialog::new()
+        let Some(path) = crate::freeze::file_dialog()
             .set_file_name(file_label(&name))
             .save_file()
         else {
@@ -349,7 +349,11 @@ impl App {
                         if let Some(texture) = self.preview_image(ctx, &stored) {
                             let size = texture.resolution_vec2();
                             let scale = (room.x / size.x).min(room.y / size.y).min(1.0);
-                            ui.add(egui::Image::new(&texture).fit_to_exact_size(size * scale));
+                            ui.add(
+                                egui::Image::new(&texture)
+                                    .fit_to_exact_size(size * scale)
+                                    .alt_text(label.as_str()),
+                            );
                         }
                     }
                     _ => {
@@ -369,6 +373,7 @@ impl App {
                     }
                 }
             });
+        super::a11y::dialog(&response.response, &label);
         if !keep || response.should_close() {
             self.preview_open = None;
         }

@@ -6,14 +6,29 @@ pub mod clipboard;
 #[cfg(feature = "cloud")]
 pub mod cloud;
 pub mod core;
+/// Errors that stay in one place, and crash reports.
+#[cfg(feature = "gui")]
+pub mod crash;
+/// Reports of a window that did not answer.
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod freeze;
+/// Which way the window is drawn (`--graphics`).
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod graphics;
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod fonts;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
+#[cfg(all(feature = "gui", unix, not(target_arch = "wasm32")))]
+pub mod interrupt;
 /// The key of the saved sign-ins, in the system's credential store.
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod keychain;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod links;
+#[cfg(all(target_os = "linux", feature = "gui"))]
+pub mod linuxnote;
 #[cfg(all(target_os = "macos", feature = "gui"))]
 pub mod mac;
 #[cfg(all(target_os = "macos", feature = "gui"))]
@@ -24,6 +39,13 @@ pub mod mcp;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod net;
 pub mod ollama;
+/// Opening again after a crash or a graphics driver reset, and safe starts.
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod relaunch;
+#[cfg(feature = "gui")]
+pub mod screen;
+#[cfg(feature = "gui")]
+pub mod sharpness;
 #[cfg(feature = "gui")]
 pub mod sound;
 pub mod support;
