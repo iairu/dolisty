@@ -17,6 +17,21 @@ impl Drop for Running {
     }
 }
 
+/// What a Dolisty left behind, for when the test fails.
+struct Told<'a>(&'a Path);
+
+impl Drop for Told<'_> {
+    fn drop(&mut self) {
+        if std::thread::panicking() {
+            let stderr = std::fs::read_to_string(self.0.join("stderr.txt"));
+            println!("stderr: {}", stderr.unwrap_or_default());
+            for report in reports(self.0) {
+                println!("report: {report}");
+            }
+        }
+    }
+}
+
 fn wait_for<T>(what: &str, mut f: impl FnMut() -> Option<T>) -> T {
     let start = Instant::now();
     loop {
@@ -72,7 +87,8 @@ fn dolisty_opens_again_after_a_crash_and_a_driver_reset() {
             .env("XDG_DATA_HOME", home.path().join("share"))
             .env("DOLISTY_CRASH", format!("{how}:6"))
             .stdout(Stdio::null())
-            .stderr(Stdio::null())
+            // The Dolisty that follows writes to it as well.
+            .stderr(std::fs::File::create(home.path().join("stderr.txt")).unwrap())
             .spawn()
             .unwrap();
         (how.to_string(), home, Running(child))
@@ -93,7 +109,10 @@ fn dolisty_opens_again_after_a_crash_and_a_driver_reset() {
             continue;
         }
         let old = child.0.id();
-        wait_for(&format!("the end after {how}"), || child.0.try_wait().unwrap());
+        let end = wait_for(&format!("the end after {how}"), || child.0.try_wait().unwrap());
+        // Told only when the test fails.
+        println!("{how}: {end}");
+        let _told = Told(home.path());
         let new = wait_for(&format!("a new Dolisty after {how}"), || follower(old));
         // It has taken over once it listens for links itself.
         wait_for("the new window", || {

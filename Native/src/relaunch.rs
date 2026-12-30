@@ -185,6 +185,14 @@ impl Follows {
             while unsafe { libc::getppid() } as u32 == self.pid && Instant::now() < end {
                 std::thread::sleep(Duration::from_millis(20));
             }
+            // After a crash that can be a moment before its last threads
+            // are gone, and with them the socket it listened on. Asked in
+            // that moment, it would pass for a Dolisty that is running, and
+            // this one would close again.
+            let end = Instant::now() + Duration::from_secs(2);
+            while crate::links::answers() && Instant::now() < end {
+                std::thread::sleep(Duration::from_millis(20));
+            }
         }
         #[cfg(windows)]
         // SAFETY: plain Win32 calls; the handle is closed again.
