@@ -11,7 +11,9 @@ use std::collections::HashMap;
 #[cfg(not(target_arch = "wasm32"))]
 use std::fs;
 use std::io;
-use std::path::{Path, PathBuf};
+#[cfg(not(target_arch = "wasm32"))]
+use std::path::Path;
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
@@ -73,10 +75,6 @@ pub const PASSCODE_ENV: &str = "DOLISTY_PASSCODE";
 /// that another program holds.
 #[cfg(not(target_arch = "wasm32"))]
 pub const PATIENCE: std::time::Duration = std::time::Duration::from_secs(3);
-
-/// The key prefix for attachments kept in the browser's storage.
-#[cfg(target_arch = "wasm32")]
-const WEB_ATTACHMENT: &str = "dolisty.attachment.";
 
 impl Store {
     /// The store in `dir`. A locked data file opens with the passcode in
@@ -331,16 +329,16 @@ impl Store {
         })
     }
 
-    /// The bytes of an attached file.
-    pub fn read_attachment(&self, stored: &str) -> Option<Vec<u8>> {
+    /// The bytes of an attached file. In the browser an error means that
+    /// they are on their way: ask again when the window is drawn next.
+    pub fn read_attachment(&self, stored: &str) -> Result<Option<Vec<u8>>, ()> {
         #[cfg(target_arch = "wasm32")]
         {
-            let text = crate::web::read_key(&format!("{WEB_ATTACHMENT}{stored}"))?;
-            Some(crate::web::base64_decode(&text))
+            Ok(crate::web::kept::file_now(stored)?.map(|b| b.to_vec()))
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            fs::read(self.attachment_path(stored)).ok()
+            Ok(fs::read(self.attachment_path(stored)).ok())
         }
     }
 
@@ -348,7 +346,7 @@ impl Store {
     pub fn attachment_size(&self, stored: &str) -> Option<u64> {
         #[cfg(target_arch = "wasm32")]
         {
-            self.read_attachment(stored).map(|b| b.len() as u64)
+            crate::web::kept::file_size(stored)
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
@@ -365,7 +363,7 @@ impl Store {
     /// The saved file's bytes (a locked one as its sealed bytes), `None`
     /// when nothing was saved yet.
     fn raw(&self) -> io::Result<Option<Vec<u8>>> {
-        let text = crate::web::read_data().map_err(io::Error::other)?;
+        let text = crate::web::kept::read_data().map_err(io::Error::other)?;
         Ok(text.map(|text| lock::from_text(&text).unwrap_or_else(|| text.into_bytes())))
     }
 
@@ -382,7 +380,7 @@ impl Store {
         } else {
             String::from_utf8_lossy(raw).into_owned()
         };
-        crate::web::keep_aside(&aside, &text).then_some(aside)
+        crate::web::kept::keep_aside(&aside, &text).then_some(aside)
     }
 
     pub fn save(&self, data: &AppData) -> io::Result<()> {
@@ -392,29 +390,24 @@ impl Store {
         } else {
             String::from_utf8(bytes).map_err(io::Error::other)?
         };
-        crate::web::write_data(&text).map_err(io::Error::other)
+        crate::web::kept::write_data(&text).map_err(io::Error::other)
     }
 
-    /// Keep a file's bytes in the browser's storage. Returns the stored name.
-    pub fn attach_bytes(&self, name: &str, bytes: &[u8]) -> io::Result<String> {
-        let name = Path::new(name)
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_else(|| "file".into());
-        let stored = format!("{}-{}", &new_id()[..8], name);
-        crate::web::write_key(
-            &format!("{WEB_ATTACHMENT}{stored}"),
-            &crate::web::base64_encode(bytes),
-        )
-        .map_err(io::Error::other)?;
-        Ok(stored)
+    /// Data another tab saved. `None` when this one cannot open it.
+    pub fn read_text(&self, text: &str) -> Option<AppData> {
+        match lock::from_text(text) {
+            Some(sealed) => self.decode(&sealed),
+            None => self.decode(text.as_bytes()),
+        }
+        .ok()
     }
+
     pub fn remove_attachment(&self, stored: &str) {
-        crate::web::remove_key(&format!("{WEB_ATTACHMENT}{stored}"));
+        crate::web::kept::remove_file(stored);
     }
     /// Delete all data: attached files and picked calendar files too.
     pub fn remove_all_attachments(&self) {
-        crate::web::remove_keys_starting(WEB_ATTACHMENT);
+        crate::web::kept::remove_all_files();
         crate::web::remove_keys_starting("dolisty.calendar.");
     }
 }
