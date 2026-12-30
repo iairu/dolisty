@@ -1150,6 +1150,11 @@ impl Dolisty {
     /// Cannot be undone.
     pub fn clear_all(&self) {
         let mut s = self.lock();
+        s.read_again();
+        if s.store.unreadable() {
+            s.note = Some(text(dolisty::core::store::UNREADABLE_NOTE).into());
+            return;
+        }
         s.sync = None;
         s.cloud = None;
         let mut settings = s.data.settings.clone();
