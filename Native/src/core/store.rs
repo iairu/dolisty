@@ -86,6 +86,15 @@ impl Store {
         self.read_raw().is_some_and(|b| lock::is_locked(&b))
     }
 
+    /// There is no data file yet: Dolisty starts here for the first time.
+    pub fn is_new(&self) -> bool {
+        #[cfg(target_arch = "wasm32")]
+        return self.read_raw().is_none();
+        // Not when the file cannot be read, or its folder cannot be reached.
+        #[cfg(not(target_arch = "wasm32"))]
+        matches!(self.file().try_exists(), Ok(false))
+    }
+
     /// The data file is locked and the passcode has not been given yet.
     pub fn needs_passcode(&self) -> bool {
         self.key.is_none() && self.file_locked()

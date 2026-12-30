@@ -198,9 +198,15 @@ fn load(demo: bool, start: Start) -> App {
         app
     } else {
         let store = Store::new(store::data_dir());
+        // A first start asks for the main choices; not under the packaging
+        // checks, which look at an empty window.
+        let first = store.is_new() && std::env::var_os(SHOT_ENV).is_none();
         let (data, note) = store.load();
         let mut app = App::new(data, Some(store));
         app.load_note = note;
+        if first {
+            app.start_setup();
+        }
         app
     };
     app.system_frame = cfg!(target_os = "macos");

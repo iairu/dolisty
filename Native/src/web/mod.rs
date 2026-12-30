@@ -170,6 +170,8 @@ pub enum Purpose {
     Attach(String),
     /// A calendar whose events show in the calendar views.
     Calendar,
+    /// The picture behind the pages.
+    Background,
 }
 
 /// A file the person picked, read into memory.
@@ -511,8 +513,12 @@ fn app(demo: bool) -> crate::ui::App {
         return app;
     }
     let store = Store::new(store::data_dir());
+    let first = store.is_new();
     let (data, note) = store.load();
     let mut app = App::new(data, Some(store));
     app.load_note = note;
+    if first {
+        app.start_setup();
+    }
     app
 }
