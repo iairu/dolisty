@@ -55,6 +55,18 @@ fn own_app_steps() -> Vec<String> {
 pub const PENDING_KEY: &str = "dolisty-cloud-pending";
 const MIN_PASSPHRASE: usize = 8;
 
+/// How sync is doing, as the title bar shows it.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum SyncMark {
+    Fine,
+    /// Under way or still waiting; with how far the first round is.
+    Busy(Option<f32>),
+    /// Only the person can fix it: the passphrase or the sign-in.
+    Needs,
+    /// It is tried again by itself.
+    Failed,
+}
+
 impl App {
     /// The cloud sync settings as the sync needs them, or `None` when off.
     pub(crate) fn wanted_cloud(&self) -> Option<cloud::Config> {
@@ -166,12 +178,14 @@ impl App {
             if let Some(config) = want {
                 self.stamp_changes();
                 let wake = ctx.clone();
-                self.cloud = Some(cloud::Sync::start_with_files(
+                let sync = cloud::Sync::start_with_files(
                     config,
                     &self.data,
                     self.files.clone(),
                     move || wake.request_repaint(),
-                ));
+                );
+                sync.listen();
+                self.cloud = Some(sync);
             }
         }
         let docs = self
@@ -324,6 +338,43 @@ impl App {
         self.settings_changed();
     }
 
+    /// How sync is doing, for the mark in the title bar: cloud sync, or
+    /// else the sync between computers. `None` when neither is on.
+    pub fn sync_mark(&self) -> Option<(SyncMark, String)> {
+        let s = &self.data.settings;
+        if s.cloud.enabled {
+            let status = self.cloud.as_ref().map(|c| c.status()).unwrap_or_default();
+            let (mark, text) = if s.cloud.passphrase.trim().is_empty() {
+                (SyncMark::Needs, t("The passphrase is missing.").to_string())
+            } else if let Some(e) = status.error {
+                let yours = status.wrong_passphrase || status.signed_out;
+                (if yours { SyncMark::Needs } else { SyncMark::Failed }, e)
+            } else if let Some(step) = status.step {
+                (SyncMark::Busy(Some(step.fraction())), step.text().into())
+            } else if status.unsent {
+                (SyncMark::Busy(None), t("Syncing…").into())
+            } else if let Some(at) = status.last_sync {
+                let text = tf!("Last synced at {time}.", time = at.format("%H:%M:%S"));
+                (SyncMark::Fine, text)
+            } else {
+                (SyncMark::Busy(None), t("Waiting to sync.").into())
+            };
+            return Some((mark, format!("{}: {text}", t("Cloud sync"))));
+        }
+        let on = s.sync.enabled && crate::net::AVAILABLE;
+        let status = self.sync.as_ref().filter(|_| on)?.status();
+        let last = status.peers.iter().filter_map(|p| p.last_sync).max();
+        let (mark, text) = if let Some(e) = status.error {
+            (SyncMark::Failed, e)
+        } else if let Some(at) = last {
+            let text = tf!("Last synced at {time}.", time = at.format("%H:%M:%S"));
+            (SyncMark::Fine, text)
+        } else {
+            (SyncMark::Busy(None), t("Waiting to sync.").into())
+        };
+        Some((mark, format!("{}: {text}", t("Sync over Wi-Fi"))))
+    }
+
     /// The Cloud sync section of Settings.
     pub(crate) fn settings_cloud(&mut self, ui: &mut Ui) {
         let p = self.pal;
@@ -357,7 +408,28 @@ impl App {
                     )),
                 );
             }
-            let line = if status.busy {
+            if let Some(step) = status.step {
+                // The first round after signing in can take a while.
+                ui.add(
+                    egui::ProgressBar::new(step.fraction())
+                        .desired_width(320.0)
+                        .desired_height(6.0)
+                        .corner_radius(egui::CornerRadius::same(3))
+                        .fill(p.accent),
+                )
+                .widget_info(|| {
+                    let mut info = egui::WidgetInfo::labeled(
+                        egui::accesskit::Role::ProgressIndicator,
+                        true,
+                        t("Cloud sync"),
+                    );
+                    info.value = Some(f64::from(step.fraction()));
+                    info
+                });
+            }
+            let line = if let Some(step) = status.step {
+                step.text().to_string()
+            } else if status.busy {
                 t("Syncing…").to_string()
             } else if let Some(at) = status.last_sync {
                 tf!("Last synced at {time}.", time = at.format("%H:%M:%S"))

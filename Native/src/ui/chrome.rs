@@ -24,6 +24,65 @@ const BUTTON_W: f32 = 46.0;
 const MAC_BUTTONS_W: f32 = 70.0;
 const EDGE: f32 = 5.0;
 
+/// Room for the sync mark beside the window buttons.
+const SYNC_MARK_W: f32 = 40.0;
+
+/// A small cloud with a sign in it: a tick, an arrow up and down (or a bar
+/// for the first round), an exclamation mark, or a cross. The signs differ
+/// in shape, so nothing depends on telling the colours apart.
+fn paint_sync_mark(
+    painter: &egui::Painter,
+    c: egui::Pos2,
+    mark: super::cloud::SyncMark,
+    quiet: Color32,
+    loud: Color32,
+) {
+    use super::cloud::SyncMark;
+    let colour = match mark {
+        SyncMark::Fine | SyncMark::Busy(_) => quiet,
+        SyncMark::Needs | SyncMark::Failed => loud,
+    };
+    // The outline, clockwise from the lower left: three bumps over a base.
+    let arc = |centre: egui::Vec2, r: f32, from: f32, to: f32| {
+        (0..=8).map(move |i| {
+            let a = (from + (to - from) * i as f32 / 8.0).to_radians();
+            c + centre + vec2(a.cos(), a.sin()) * r
+        })
+    };
+    let mut points: Vec<egui::Pos2> = Vec::new();
+    points.extend(arc(vec2(-5.6, 2.2), 3.8, 90.0, 255.0));
+    points.extend(arc(vec2(-0.6, -1.4), 5.2, 195.0, 335.0));
+    points.extend(arc(vec2(5.8, 2.0), 4.0, 285.0, 450.0));
+    painter.add(egui::Shape::closed_line(points, Stroke::new(1.4, colour)));
+    let line = Stroke::new(1.4, colour);
+    let s = c + vec2(0.0, 1.4);
+    let path = |points: &[(f32, f32)]| {
+        painter.line(points.iter().map(|(x, y)| s + vec2(*x, *y)).collect(), line);
+    };
+    match mark {
+        SyncMark::Fine => path(&[(-2.6, 0.0), (-0.8, 1.9), (2.8, -1.9)]),
+        SyncMark::Busy(Some(part)) => {
+            let bar = Rect::from_center_size(s + vec2(0.0, 0.4), vec2(9.0, 2.6));
+            painter.rect_filled(bar, CornerRadius::same(1), colour.gamma_multiply(0.35));
+            let done = Rect::from_min_size(bar.min, vec2(bar.width() * part, bar.height()));
+            painter.rect_filled(done, CornerRadius::same(1), colour);
+        }
+        SyncMark::Busy(None) => {
+            for dx in [-3.2, 0.0, 3.2] {
+                painter.circle_filled(s + vec2(dx, 0.4), 1.0, colour);
+            }
+        }
+        SyncMark::Needs => {
+            path(&[(0.0, -3.0), (0.0, 0.8)]);
+            painter.circle_filled(s + vec2(0.0, 2.8), 0.95, colour);
+        }
+        SyncMark::Failed => {
+            path(&[(-2.0, -1.8), (2.0, 2.2)]);
+            path(&[(2.0, -1.8), (-2.0, 2.2)]);
+        }
+    }
+}
+
 impl App {
     /// Whether the title bar shows the menu button: the sidebar is hidden,
     /// or the window is narrow and the sidebar is a drawer.
@@ -78,11 +137,17 @@ impl App {
         } else {
             painter.hline(bar.x_range(), bar.bottom() - 0.5, Stroke::new(1.0, p.line));
         }
+        if !coloured && !self.lock.locked {
+            self.paint_backdrop(&painter, bar);
+        }
 
         // The web app lives in a browser tab, which has its own buttons;
         // on a Mac the system's buttons sit at the left of the bar.
         let own_buttons = !crate::WEB && !self.system_frame;
         let buttons = if own_buttons { BUTTON_W * 3.0 } else { 0.0 };
+        let window_buttons = buttons;
+        let mark = self.sync_mark().filter(|_| !self.is_locked());
+        let buttons = buttons + if mark.is_some() { SYNC_MARK_W } else { 0.0 };
         let strip = Rect::from_min_max(bar.min, pos2(bar.right() - buttons, bar.bottom()));
         let drag = ui.interact(strip, Id::unique("titlebar-drag"), Sense::click_and_drag());
         drag.widget_info(|| WidgetInfo::labeled(Role::TitleBar, true, t("Dolisty title bar")));
@@ -105,6 +170,31 @@ impl App {
         } else {
             p.hover
         };
+        if let Some((mark, text_of)) = mark {
+            let r = Rect::from_min_size(
+                pos2(bar.right() - buttons, bar.top() + 4.0),
+                vec2(
+                    buttons - window_buttons - 4.0,
+                    bar.height() - 8.0,
+                ),
+            );
+            let response = ui.interact(r, Id::unique("titlebar-sync"), Sense::click());
+            response.widget_info(|| WidgetInfo::labeled(Role::Button, true, &text_of));
+            if response.hovered() {
+                painter.rect_filled(r, CornerRadius::same(p.look.radius()), hover_fill);
+            }
+            let quiet = if coloured { text } else { p.muted };
+            let loud = if coloured { text } else { p.accent_text };
+            paint_sync_mark(&painter, r.center(), mark, quiet, loud);
+            if response.on_hover_text(text_of).clicked() {
+                self.act(super::app::Action::GoPage(super::Page::Integrations));
+                self.integration = if self.data.settings.cloud.enabled {
+                    super::connect::Integration::Cloud
+                } else {
+                    super::connect::Integration::Wifi
+                };
+            }
+        }
         let mut x = bar.left()
             + if self.system_frame {
                 MAC_BUTTONS_W

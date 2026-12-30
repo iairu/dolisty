@@ -1533,10 +1533,10 @@ pub fn find_date(text: &str, today: NaiveDate, code: &str) -> Option<(Range<usiz
         let day = match which(&m, "u", 5)? {
             // Hours: whichever day that lands on is for the caller's time.
             0 => today,
-            1 => today + Duration::days(n as i64),
-            2 => today + Duration::weeks(n as i64),
+            1 => today.checked_add_signed(Duration::days(n as i64))?,
+            2 => today.checked_add_signed(Duration::weeks(n as i64))?,
             3 => today.checked_add_months(Months::new(n))?,
-            _ => today.checked_add_months(Months::new(12 * n))?,
+            _ => today.checked_add_months(Months::new(n.checked_mul(12)?))?,
         };
         Some((m.get(0)?.range(), day))
     });

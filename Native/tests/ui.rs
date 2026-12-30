@@ -1777,6 +1777,71 @@ fn a_locked_data_file_opens_with_its_passcode() {
     assert!(t.has("Dolisty is locked"));
 }
 
+/// The data file is there but cannot be read (a folder in its place).
+fn held_app(dir: &std::path::Path) -> App {
+    let store = Store::new(dir.to_path_buf());
+    std::fs::create_dir(store.file()).unwrap();
+    let (data, _) = store.load();
+    let mut app = App::new(data, Some(store));
+    app.fixed_now = Some(noon());
+    app
+}
+
+#[test]
+fn a_held_data_file_is_waited_for_and_never_overwritten() {
+    const HELD: &str = "Your saved tasks cannot be read right now. Nothing is saved over them, and Dolisty tries again every few seconds. What you add until then joins them.";
+    let dir = tempfile::tempdir().unwrap();
+    let mut t = harness(held_app(dir.path()));
+    let file = dir.path().join("data.json");
+    assert!(t.has(HELD));
+    t.type_into_quick_add("Added meanwhile");
+    t.app().save_now();
+    t.app().read_again();
+    t.app().act(Action::ClearAll);
+    t.steps();
+    assert!(file.is_dir());
+    assert!(t.has(HELD));
+    // The file can be read again: the saved tasks are back, with the new one.
+    let mut saved = AppData::default();
+    saved.project_groups[0].name = "Renamed".into();
+    saved.settings.theme = "dark".into();
+    saved.tasks.push(dolisty::core::model::Task::new("Saved before"));
+    std::fs::remove_dir(&file).unwrap();
+    Store::new(dir.path().to_path_buf()).save(&saved).unwrap();
+    t.app().read_again();
+    t.steps();
+    assert!(!t.has(HELD));
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().shutdown();
+    let (back, note) = Store::new(dir.path().to_path_buf()).load();
+    assert!(note.is_none());
+    let titles: Vec<&str> = back.tasks.iter().map(|t| t.title.as_str()).collect();
+    assert_eq!(titles, ["Saved before", "Added meanwhile"]);
+    assert_eq!(back.project_groups[0].name, "Renamed");
+}
+
+#[test]
+fn a_held_locked_file_asks_for_its_passcode_later() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut t = harness(held_app(dir.path()));
+    t.type_into_quick_add("Added meanwhile");
+    std::fs::remove_dir(dir.path().join("data.json")).unwrap();
+    let mut saved = AppData::default();
+    saved.tasks.push(dolisty::core::model::Task::new("Secret plan"));
+    let mut store = Store::new(dir.path().to_path_buf());
+    store.set_passcode_rounds(Some("2468"), &saved, 10).unwrap();
+    t.app().read_again();
+    t.steps();
+    assert!(t.has("Dolisty is locked"));
+    t.h.get_by(|n| n.role() == Role::PasswordInput || (n.is_focused() && n.role() == Role::TextInput))
+        .type_text("2468");
+    t.steps();
+    t.click("Unlock");
+    t.steps();
+    let titles: Vec<&str> = t.app().data.tasks.iter().map(|t| t.title.as_str()).collect();
+    assert_eq!(titles, ["Secret plan", "Added meanwhile"]);
+}
+
 #[test]
 fn the_weekly_review_walks_its_steps_and_finishes() {
     let mut t = start();
@@ -1838,6 +1903,109 @@ fn files_show_their_progress_and_whether_they_are_here() {
     assert!(t.has("Downloading 50%"));
 }
 
+
+#[test]
+fn the_first_start_asks_for_the_main_choices() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(store.is_new());
+    let mut app = App::new(AppData::default(), Some(store));
+    app.start_setup();
+    let mut t = harness_sized(app, 420.0, 480.0);
+    assert!(t.has("Welcome to Dolisty"));
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    // Shortcuts wait until it is closed.
+    t.h.key_press(egui::Key::Comma);
+    t.steps();
+    assert_eq!(t.app().page, Page::Tasks);
+    // The buttons are in a low window too.
+    let button = t.h.get_by_label("Start using Dolisty").rect();
+    assert!(button.bottom() < 480.0, "{button:?}");
+    t.click("Start using Dolisty");
+    assert!(!t.has("Welcome to Dolisty"));
+    t.app().save_now();
+    let store = Store::new(dir.path().to_path_buf());
+    assert!(!store.is_new());
+    assert_eq!(store.load().0.settings.theme, "dark");
+}
+
+#[test]
+fn skipping_the_first_start_changes_nothing() {
+    let mut app = demo_app();
+    app.start_setup();
+    let mut t = harness(app);
+    t.h.get_by_role_and_label(Role::RadioButton, "Dark").click();
+    t.steps();
+    t.click("Skip");
+    assert!(!t.has("Welcome to Dolisty"));
+    assert_eq!(t.app().data.settings.theme, "light");
+}
+
+#[test]
+fn profiles_are_made_switched_and_deleted() {
+    let mut t = start();
+    assert!(!t.has_text("Profile: "), "one profile needs no switch");
+    t.app().act(Action::Answer(
+        dolisty::ui::app::Prompt::NewProfile,
+        "Work".into(),
+    ));
+    t.steps();
+    t.app().data.settings.theme = "dark".into();
+    t.steps();
+    t.click("Profile: Work");
+    t.click("Default");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(t.has("Profile: Default"));
+    let work = t.app().profile_list()[1].0.clone();
+    t.app().act(Action::UseProfile(work.clone()));
+    t.steps();
+    assert_eq!(t.app().data.settings.theme, "dark");
+    t.app().act(Action::AskDeleteProfile(work));
+    t.steps();
+    t.click("Delete");
+    assert_eq!(t.app().data.settings.theme, "light");
+    assert!(!t.has_text("Profile: "));
+}
+
+#[test]
+fn a_background_picture_is_kept_shown_and_removed() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut app = App::new(AppData::default(), Some(Store::new(dir.path().into())));
+    app.data.settings.theme = "light".into();
+    let mut t = harness(app);
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(64, 32, image::Rgb([0, 0, 255]))
+        .write_to(&mut png, image::ImageFormat::Png)
+        .unwrap();
+    let ctx = t.h.ctx.clone();
+    t.app().pick_background(&ctx, png.into_inner());
+    for _ in 0..200 {
+        if t.app().has_backdrop() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        t.steps();
+    }
+    assert!(t.app().has_backdrop());
+    let folder = dir.path().join("backgrounds");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    // A second profile shows the same picture until it gets its own.
+    let work = t.app().data.settings.add_profile("Work");
+    t.app().page = Page::Settings;
+    t.steps();
+    t.click("Remove picture");
+    assert!(!t.app().has_backdrop());
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 1);
+    t.app().act(Action::UseProfile("default".into()));
+    t.steps();
+    t.app().act(Action::DeleteProfile(work));
+    t.steps();
+    t.click("Remove picture");
+    assert_eq!(std::fs::read_dir(&folder).unwrap().count(), 0);
+}
+
 /// The background work of a window that is minimized: no frame is drawn.
 fn minimized(app: &mut App, focused: bool) -> egui::LogicOutput {
     let ctx = egui::Context::default();
@@ -1891,4 +2059,18 @@ fn a_minimized_window_locks_itself() {
     assert!(!app.is_locked());
     minimized(&mut app, false);
     assert!(app.is_locked());
+}
+
+#[test]
+fn the_title_bar_shows_how_sync_is_doing() {
+    let mut t = start();
+    assert!(t.app().sync_mark().is_none(), "no sync, no mark");
+    t.app().data.settings.cloud.enabled = true;
+    t.steps();
+    t.click("Cloud sync: The passphrase is missing.");
+    assert_eq!(t.app().page, Page::Integrations);
+    assert!(t.has("Turn off and sign out"), "the details are open");
+    t.app().data.settings.cloud.passphrase = "long enough".into();
+    t.steps();
+    assert!(t.has("Cloud sync: Waiting to sync."));
 }

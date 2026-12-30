@@ -35,6 +35,9 @@ pub struct LockState {
     pub changing: bool,
     /// Settings: what the last change did (an error when `true`).
     pub message: Option<(bool, String)>,
+    /// What was added before the data file could be read and turned out to
+    /// be locked (see `App::read_again`).
+    pub made: Option<crate::core::model::AppData>,
 }
 
 impl LockState {
@@ -51,6 +54,7 @@ impl LockState {
             repeat: String::new(),
             changing: false,
             message: None,
+            made: None,
         }
     }
 }
@@ -226,12 +230,11 @@ impl App {
                 return;
             }
             let (data, note) = store.load();
-            let mut app = App::new(data, Some(store));
-            app.chrome = self.chrome;
-            app.system_frame = self.system_frame;
-            app.maximized = self.maximized;
-            app.load_note = note;
-            *self = app;
+            let made = self.lock.made.take();
+            self.reopen(data, store, note);
+            if let Some(made) = made.filter(|_| !self.unread) {
+                self.take_made(made);
+            }
             return;
         }
         let right = self.store.as_ref().is_some_and(|s| s.check_passcode(&code));

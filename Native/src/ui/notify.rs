@@ -108,7 +108,8 @@ impl App {
     /// Keep what the system will show in step with the tasks: every couple
     /// of seconds, hand over the coming reminders if they changed.
     pub(crate) fn system_tick(&mut self) {
-        if self.fixed_now.is_some() || self.store.is_none() {
+        // Nor with an empty start, which would take every reminder back.
+        if self.fixed_now.is_some() || self.store.is_none() || self.unread {
             return;
         }
         if self
