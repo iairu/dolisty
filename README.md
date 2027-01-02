@@ -333,7 +333,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Works without an account, data stays local:** Reminders works on-device without iCloud.
 * **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export, and any view or selection exports to CSV in the order shown. To Do's export tool is promised before retirement.
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
-* **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
+* **Sharing and assignees:** Dolisty shares a project with an invitation link, without accounts: members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". The project is encrypted on each device, and a relay on dolisty.app passes on a file it cannot read. A WebDAV folder of your own works too.
 * **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. On iPhone, Shortcuts and Siri can add, list and complete tasks. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
 * **Widgets, tray or menu bar:** Dolisty has a Today widget on Android and iPhone home screens and the iPhone Lock Screen, a tray icon on Windows and Linux, and a menu bar icon on Mac. Opening Dolisty again brings the running window forward from the tray.
@@ -342,7 +342,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Multi-select and bulk edit:** Dolisty: Ctrl-click picks single tasks and Shift-click a range, in the list, the matrix and the board.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
 * **Help docs and support:** Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.
-* **Languages other than English:** Dolisty speaks 24 languages plus English on desktop and phone, including Arabic and Hebrew, which mirror the whole window right to left. Quick-add syntax is typed in English.
+* **Languages other than English:** Dolisty speaks 24 languages plus English on desktop and phone, including Arabic and Hebrew, which mirror the whole window right to left. Quick add reads dates and repeats in your own language, and in English.
 
 </details>
 <!--/GAPS-->
@@ -669,7 +669,7 @@ Why these two: Dropbox is the only big provider whose sign-in works entirely in 
 
 ## Shared projects
 
-A project can be shared with other people, each using their own Dolisty on any platform. There is still no Dolisty server and no account: the project lives in one encrypted file in a WebDAV folder every member can reach, such as a shared Nextcloud folder or a NAS.
+A project can be shared with other people, each using their own Dolisty on any platform. There is no account: **Share project…** creates an invitation link, and whoever opens it joins. The project is encrypted on each device with a secret only the link holds, and a small relay on dolisty.app passes on a file it cannot read. To keep the file on your own server instead, use a WebDAV folder every member can reach, such as a shared Nextcloud folder or a NAS:
 
 1. Set **Your name** under **Settings → Shared projects**, so the others see who wrote a comment and who a task is for.
 2. Open a project's menu and choose **Share project…**. Type the file's address (for example `https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty`; a folder address uses `dolisty.share` in it), the user name and app password, and a passphrase.

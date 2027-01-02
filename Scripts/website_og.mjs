@@ -11,17 +11,17 @@ import { createServer } from "node:http";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { GUIDES } from "./website_guides.mjs";
+
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(REPO_ROOT, "website");
 
-// Scores come from the comparison data on the home page, like Scripts/website_seo.mjs.
-const index = readFileSync(join(SITE, "index.html"), "utf8");
-const grab = (re) => Function('"use strict";return (' + index.match(re)[1] + ")")();
-const APPS = grab(/var APPS = (\[[^\]]*\]);/);
-const CMP = grab(/var CMP = (\[[\s\S]*?\n  \]);/);
-const rows = CMP.flatMap(([, fs]) => fs.map(([, s]) => s));
+// Scores come from the comparison data on the feature gaps page, like Scripts/website_seo.mjs.
+const gaps = readFileSync(join(SITE, "feature-gaps.html"), "utf8");
+const D = Function('"use strict";return (' + gaps.match(/const D=(\[[\s\S]*?\n\]);/)[1] + ")")();
+const rows = D.flatMap(([, fs]) => fs.map(([, s]) => s));
 const pct = (i) => Math.round((rows.reduce((a, s) => a + (s[i] === "y" ? 1 : s[i] === "p" ? 0.5 : 0), 0) / rows.length) * 100);
 
 const MARK = `<svg viewBox="0 0 120 120" class="mark"><defs><mask id="g" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask></defs><circle cx="56" cy="70" r="34" fill="none" stroke="#E8321F" stroke-width="12" mask="url(#g)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="#E8321F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -57,11 +57,12 @@ ${score ? `<div class="score"><div class="me"><b>${score[0]}%</b><span>Dolisty</
 ${shot ? `<img class="shot" src="/assets/shots/${shot}-light.webp">` : ""}
 </body></html>`;
 
-const VS = [["todoist", "Todoist", 1], ["ticktick", "TickTick", 2], ["microsoft-to-do", "Microsoft To Do", 3], ["things-3", "Things 3", 4], ["any-do", "Any.do", 5]];
+const VS = [["todoist", "Todoist", 1], ["ticktick", "TickTick", 2], ["microsoft-to-do", "Microsoft To Do", 3], ["things-3", "Things 3", 4], ["any-do", "Any.do", 5], ["google-tasks", "Google Tasks", 7], ["apple-reminders", "Apple Reminders", 8], ["notion", "Notion", 9]];
 const jobs = [
   ["website/assets/og.png", { title: "Finishing should<br><em>feel like something.</em>", sub: "A free, open-source to-do list app. Nested tasks, mind maps, board and calendar, habits and karma.", shot: "today" }],
   ["website/assets/og/app.png", { eyebrow: "dolisty.app/app", title: "Your to-do list,<br><em>in the browser.</em>", sub: "Works offline, no account. Tasks stay on your device.", shot: "board", foot: "Any browser · iPhone and Android included" }],
   ...VS.map(([slug, name, i]) => [`website/assets/og/vs-${slug}.png`, { eyebrow: `Dolisty vs ${name}`, title: `A free, open-source<br><em>${name} alternative.</em>`, score: [pct(0), name, pct(i)], foot: `${rows.length} features compared · ${PLATFORMS}` }]),
+  ...GUIDES.map((g) => [`website/assets/og/guide-${g.slug}.png`, { eyebrow: g.og[0], title: g.og[1], sub: g.og[2], foot: "dolisty.app/guides" }]),
   ["website/assets/og/feature-gaps.png", { eyebrow: "Feature research", title: "How Dolisty compares with <em>ten to-do and notes apps.</em>", sub: "What it leads on, and what is still missing.", foot: "Todoist · TickTick · Things · Notion · Evernote and five more" }],
   ["website/assets/og/letter-not-the-best.png", { eyebrow: "An open letter to to-do app makers", title: "We don't want<br>to be <em>the best.</em>", sub: "We want people to own their lists and move freely between apps.", foot: "dolisty.app/letters" }],
   ["website/assets/og/letter-take-our-code.png", { eyebrow: "An open letter to app builders", title: "You're free to<br><em>take our code.</em>", sub: "Dolisty is MIT licensed. The quick-add parser, the sync, the mind map: no permission needed.", foot: "dolisty.app/letters" }],

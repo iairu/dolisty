@@ -12,7 +12,13 @@ Key facts:
 - Import from Todoist, TickTick, Microsoft To Do, Outlook, Any.do CSV and .ics; export JSON, CSV and an .ics calendar feed.
 - Command line (dolisty add/list/done/import/export-ics), saved filters with a query language.
 - Private AI assistant through a local Ollama install; nothing leaves the computer.
-- 20 themes, 23 interface languages.
+- 20 themes, 25 interface languages, including Arabic and Hebrew. Quick add reads dates in each of them.
+- Shared projects through an invitation link, with assignees and comments, encrypted on each device. The relay on dolisty.app cannot read them.
+- Two-way sync with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar.
+- Apple Watch and Wear OS apps, home screen widgets, a browser extension and email to task.
+- MCP server for Claude, Cursor, VS Code and other AI apps, and webhooks for Zapier, Make and n8n.
+- Limits: the phone apps are not in the app stores yet, and the desktop installers are not code-signed.
+- Formerly called 2DoListy.
 - Alternatives it is often compared with: Todoist, TickTick, Microsoft To Do, Things 3, Any.do, Google Tasks, Apple Reminders, Notion, Evernote, OneNote.
 
 ## Pages
@@ -23,6 +29,13 @@ Key facts:
 - [Dolisty vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do)
 - [Dolisty vs Things 3](https://dolisty.app/vs/things-3)
 - [Dolisty vs Any.do](https://dolisty.app/vs/any-do)
+- [Dolisty vs Google Tasks](https://dolisty.app/vs/google-tasks)
+- [Dolisty vs Apple Reminders](https://dolisty.app/vs/apple-reminders)
+- [Dolisty vs Notion](https://dolisty.app/vs/notion)
+- [Guides](https://dolisty.app/guides): sourced answers about choosing and switching to-do apps
+  - [Microsoft To Do is retiring](https://dolisty.app/guides/microsoft-to-do-retirement): the June 30, 2027 date, how to export, where to move
+  - [Open-source to-do apps compared](https://dolisty.app/guides/open-source-todo-apps): Dolisty, Super Productivity, Vikunja, Tasks.org, Planify, Taskwarrior
+  - [To-do apps without an account](https://dolisty.app/guides/todo-app-without-account)
 - [Documentation](https://dolisty.app/docs): how to install and use every feature, with steps for each platform
   - [Install Dolisty](https://dolisty.app/docs/getting-started/install)
   - [Quick add syntax](https://dolisty.app/docs/tasks/quick-add)
@@ -36,6 +49,9 @@ Key facts:
 - [Open letter: You're free to take our code](https://dolisty.app/letters/take-our-code): the MIT-licensed parts other apps can reuse
 - [Brand book](https://dolisty.app/brand): logo, colours, type, voice
 - [Privacy and trust](https://dolisty.app/trust): GDPR and CCPA notice, data inventory, SOC 2 readiness
+
+## Full text
+- [llms-full.txt](https://dolisty.app/llms-full.txt): the FAQ, guides, comparison and English documentation in one file
 
 ## Source
 - [GitHub repository](https://github.com/iairu/dolisty)
