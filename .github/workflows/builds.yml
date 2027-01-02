@@ -17,8 +17,8 @@ name: Builds and release
 # commit finishes that release.
 #
 # After a release, the "website" job points dolisty.app's download links
-# at it and commits that to master. The website itself deploys through
-# Vercel.
+# at it, puts its web app into website/app and commits that to master.
+# The website itself deploys through Vercel.
 
 on:
   push:
