@@ -41,9 +41,8 @@
 
 
 <script type="module">
-import init, * as bindings from '/app/dolisty-2ccfba355bbaed02.js';
-
-const wasm = await init({ module_or_path: '/app/dolisty-d061821405630568_bg.wasm' });
+import init, * as bindings from '/app/dolisty-a9803a665cc997be.js';
+const wasm = await init({ module_or_path: '/app/dolisty-a9803a665cc997be_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -52,6 +51,7 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
+
 
 
 
@@ -108,7 +108,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   @keyframes pulse { 50% { opacity: .55; transform: scale(.94); } }
   @media (prefers-reduced-motion: reduce) { #loading img { animation: none; } }
 </style>
-<link rel="modulepreload" href="/app/dolisty-2ccfba355bbaed02.js" crossorigin="anonymous" integrity="sha384-jdnjfTU7MaAxlyvJ1gGlYgQYK8aWEzE11GuFW+LWCPMCceQfC+kPOn+SV1HaM4So"><link rel="preload" href="/app/dolisty-d061821405630568_bg.wasm" crossorigin="anonymous" integrity="sha384-OvFFx5TqgOagjs73mI8I8nSnFdTqQIeSio9xBdTYVzhX3Gzo63abPua0IJX9+Irf" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/app/dolisty-a9803a665cc997be.js" crossorigin="anonymous" integrity="sha384-LDvFeDqji35Uk/fii+CwS1AS+cTg0uOXJzFUYOYV0atwq6Lh54JYQE+6AUbnN1mQ"><link rel="preload" href="/app/dolisty-a9803a665cc997be_bg.wasm" crossorigin="anonymous" integrity="sha384-XmeqlvquASOPmXy4HHo1p3NwvQGMfS9VSLmZho6zdY8pONsNw7MdYTP1cT8mdMn6" as="fetch" type="application/wasm"></head>
 <body>
 <header class="sr">
   <h1>Dolisty web app</h1>
@@ -121,6 +121,11 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   <noscript><p>Dolisty needs JavaScript and WebAssembly. <a href="/">Learn about Dolisty</a> or <a href="/#download">download the desktop app</a>.</p></noscript>
 </div>
 <script>
+  // Ctrl+K opens Dolisty's command palette, not the browser's search field.
+  // The key still reaches the app, which listens on the page too.
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") e.preventDefault();
+  }, { capture: true });
   // Work offline after the first visit. The service worker only caches the
   // app's own files; tasks stay in this browser's storage.
   if ("serviceWorker" in navigator && location.protocol === "https:") {

@@ -1,7 +1,8 @@
 name: Website download links
 
-# Points dolisty.app's download links at a release and commits that to
-# master. Called by builds.yml after a release (and again once the iPhone
+# Points dolisty.app's download links at a release, puts that release's web
+# app (built by web-app.yml in the same run) into website/app and commits
+# both to master. Called by builds.yml after a release (and again once the iPhone
 # app is added to it). Pushes with the workflow token, which starts no new
 # workflow run, so this cannot loop; Vercel deploys dolisty.app from the
 # new master commit.
@@ -47,19 +48,37 @@ jobs:
         run: |
           node Scripts/website_release_links.mjs "$TAG"
           node Scripts/website_seo.mjs
+      # dolisty.app/app is this folder, as it is: without this step it stays
+      # at the version it was last built from.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        # Missing when that build failed; the site keeps the web app it has.
+        continue-on-error: true
+        with:
+          name: dolisty-web
+          path: ${{ runner.temp }}/web
+      - name: Put the release's web app on the website
+        env:
+          TAG: ${{ inputs.tag }}
+          WEB: ${{ runner.temp }}/web
+        run: |
+          if ! ls "$WEB"/index.html "$WEB"/*.wasm > /dev/null 2>&1; then
+            echo "::warning::No web app build: dolisty.app/app stays at the version before $TAG"; exit 0
+          fi
+          rm -rf website/app
+          cp -r "$WEB" website/app
       - name: Commit to master
         id: commit
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          if git diff --quiet -- website; then
-            echo "The website already links $TAG"; exit 0
+          if [ -z "$(git status --porcelain -- website)" ]; then
+            echo "The website is already at $TAG"; exit 0
           fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add website
-          git commit -m "Website: download links for $TAG [skip ci]"
+          git commit -m "Website: download links and web app for $TAG [skip ci]"
           # master may have moved while the apps were building.
           for try in 1 2 3; do
             git push origin HEAD:master && exit 0

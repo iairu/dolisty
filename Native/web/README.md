@@ -37,5 +37,9 @@ cargo install --locked trunk
 Scripts/build_web_app.sh     # builds into website/app
 ```
 
+Each release does this by itself: `web-app.yml` builds the app and
+`website-links.yml` commits it to `website/app` on `master`. Changes here
+reach dolisty.app/app with the next release.
+
 `?demo` opens the sample data (nothing saved); `?page=settings` (or any
 `DOLISTY_PAGE` value) opens a page, for screenshots and tests.
